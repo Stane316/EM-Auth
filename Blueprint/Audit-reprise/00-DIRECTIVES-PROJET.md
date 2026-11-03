@@ -36,5 +36,5 @@ Le push est **indéniable et couplé au commit** : aucune implémentation ne res
 
 | Date | Livrable | Commit | Push |
 |---|---|---|---|
-| 04-11-2026 | Présente fiche de directives + mise à jour du registre (validation) | à renseigner | à renseigner |
-| 04-11-2026 | Registre d'analyse exhaustive 196/196 (`01-REGISTRE-ANALYSE.md`) | à renseigner | à renseigner |
+| 04-11-2026 | Présente fiche de directives + mise à jour du registre (validation) | `d48dc7d` | `origin/arena/b6e9d1a0-em-auth` (branche créée) |
+| 04-11-2026 | Registre d'analyse exhaustive 196/196 (`01-REGISTRE-ANALYSE.md`) | `d48dc7d` | `origin/arena/b6e9d1a0-em-auth` — local == distant vérifié |
