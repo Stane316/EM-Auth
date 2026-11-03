@@ -1,0 +1,14 @@
+# P15 — Registre des décisions d’architecture candidates
+**Version :** 0.1 | **Statut documentaire :** PROPOSED | **Date :** 28-10-2026  
+[Architecture](SYSTEM_ARCHITECTURE.md) · [API](API_CONTRACTS.md) · [Données](DATA_MODEL.md) · [Décisions communes](../00-GOVERNANCE/DECISION_REGISTER.md).
+
+| ADR | Statut / recommandation | Alternatives et conséquences | Conditions d’invalidation / preuve |
+|---|---|---|---|
+| ADR15-01 | RECOMMANDÉ — qualifier l’existant avant ajout d’un IdP et BFF. | Intégration native, passerelle, SaaS/hybride possibles ; nouveaux composants augmentent exploitation et surface d’attaque. | Existant sans MFA, anti-contournement, retrait démontré ou responsabilités = exclu pour ce cas ; P08 E01–E08. |
+| ADR15-02 | RECOMMANDÉ — session RP serveur et jetons hors navigateur si BFF compatible ; OIDC Code + PKCE S256 candidat. | SAML si application adaptée, SPA public après analyse, passerelle qualifiée. BFF demande serveurs, protection CSRF, gestion session et disponibilité. | Échec interop, preuve fraîche, révocation, compétences ou coût invalide l’option ; aucun protocole choisi. |
+| ADR15-03 | RECOMMANDÉ — ressource propriétaire des décisions fonction/objet/propriété ; IdP authentifie. | Gateway ou décision centralisée comme complément mais pas confiance aveugle. | Route directe, API ou droits non maîtrisés = périmètre non protégé ; essais BOLA/contournement. |
+| ADR15-04 | RECOMMANDÉ — état par cible, vérification de refus, INCONNU explicite. | Introspection, état de session, JWT + état et contrôle manuel selon cible ; compromis fraîcheur, disponibilité et coût. | Absence de vérification ou délai excessif empêche confirmation globale ; aucun seuil fixé. |
+| ADR15-05 | RECOMMANDÉ — données minimales et système source autoritatif si qualifié. | Répertoire existant ou nouvelle instance ; manuel contrôlé ou SCIM qualifié. | Identité ambiguë, source non mandatée ou obligations de transfert inconnues interdisent le traitement réel. |
+| ADR15-06 | PROVISOIRE — contrat sémantique d’API d’abord, OpenAPI après sélection et revue. | Produire OpenAPI plus tôt si périmètre et profils établis ; SAML/OIDC/SCIM restent leurs standards. | Ne pas interpréter contrat conceptuel comme API construite ; revue avant implémentation. |
+| ADR15-07 | RECOMMANDÉ — sauvegarde protégée + réconciliation préalable à réouverture. | Haute disponibilité, copies ou service tiers selon budget ; pas de capacité présumée. | Historique insuffisant, accès révoqué ressuscité ou restauration non testée : accès concernés restent fermés. |
+| ADR15-08 | RECOMMANDÉ — instance et isolation selon évaluation P10 ; pas de multi-tenant comme MVP implicite. | Instance dédiée ou partagée selon risques, TCO, contrats, réseau et données. | Isolation non prouvée dans stockage, cache, audit, sauvegarde et accès = pas de pilote partagé. |

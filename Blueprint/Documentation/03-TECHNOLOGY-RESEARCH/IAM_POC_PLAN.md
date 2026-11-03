@@ -1,0 +1,27 @@
+# P08 — Protocole de PoC comparative isolée
+**Version :** 0.1 | **Statut :** PROPOSED | **Date :** 28-10-2026  
+[Grille IAM et critères E01–E08](IAM_COMPARISON.md) · [tests P05](../02-SECURITY-RESEARCH/AUTHENTICATION_EVALUATION.md) · [P06](../02-SECURITY-RESEARCH/IDENTITY_RECOVERY_EXERCISES.md) · [P07](../02-SECURITY-RESEARCH/SESSION_REVOCATION_TESTS.md). **Tous tests NON EXÉCUTÉS.**
+
+## Conditions et conception
+Avant essai : choisir scénarios comparables, version stable exacte et hachage, licence, configuration, packages et périmètre ; répertorier vulnérabilités et versions corrigées via sources éditeur ; utiliser réseau non public, identités et données synthétiques uniquement, secrets éphémères, TLS adapté, aucune liaison à production ni connexion à IdP réel. Ne pas acheter, créer de compte SaaS ou utiliser données/ressources client sans autorisations ; fournisseur SaaS éventuel par contrat et compte expressément autorisés. Pour un PoC isolé interne, identifier opérateur, ressources, destruction et limites de sécurité. Aucun PoC n'a été lancé : cas réel, version pertinente et environnement à qualifier ; lancer une démo générique ne prouverait pas faisabilité du client.
+
+Composants fictifs : source et annuaire de test, deux utilisateurs et un administrateur fictifs, RP web de test avec sessions indépendantes et règles métier minimales, API protégée, éventuellement second IdP amont et proxy avec application HTTP fictive. Tester A0 d'abord si baseline disponible, puis deux candidats au minimum choisis selon sens des protocoles et licences ; si A1 retenue comparer un chemin natif ou baseline. Une application de test ne remplace pas la validation de la véritable application avant pilote.
+
+Journal de preuve sans secrets : ID, date/heure, scénario, produit/version/édition, topologie, paramètres, préconditions, étapes, résultat observé/attendu, photos/logs expurgés, limites et responsable. Mesures horodatées, incertitudes et seuils définis **avant** essai ; statuts PASS, FAIL, INCONNU, NON APPLICABLE motivé ou NON EXÉCUTÉ. Un PASS signifie seulement conditions testées, pas conformité globale.
+
+| ID | Essai et lien | Critère et mesure à renseigner |
+|---|---|---|
+| POC08-01 E01 | Flux valide de référence et tests négatifs OIDC/SAML dans le sens réellement retenu ; mapping d'identité non ambigu. | Flux de référence accepté, assertions altérées, mauvais issuer/audience et rejeu refusés ; protocole absent = FAIL pour cas exigeant. |
+| POC08-02 E02 | Privilégié et action sensible, méthode MFA P05, fraîcheur de preuve, enrôlement et secours P06. | Résistance et UV effectivement vérifiées, contournements et reprise non gouvernée refusés ; inventaire matériel et exceptions. |
+| POC08-03 E03 | Départ fictif, deux sessions et API, logout, retrait de droits et refresh ; répéter en cache et sur nœuds. | Mesurer depuis ordre jusqu'au dernier refus stable P07 ; chaque chemin dans seuil futur, sinon FAIL, hors ligne = INCONNU. |
+| POC08-04 E01/04 | Si passerelle : bypass réseau, hôte alternatif, API et injection d'en-têtes. | Accès direct impossible, en-têtes clients éliminés, droits métier refusent actions non autorisées. |
+| POC08-05 E05 | Simuler panne IdP, base, réseau ou fournisseur ; tentatives d'accès sensible ; tester compte d'urgence et rétablissement. | Comportement conforme politique approuvée ; aucun accès accidentel, journal/alerte, mesurer panne et reprise. |
+| POC08-06 E05/07 | Sauvegarder et restaurer instance fictive, base, config et clés de façon isolée ; s'assurer qu'événements/sessions manquants sont connus. | Cohérence et accès légitimes retrouvés, accès révoqué ne réapparaît pas ; mesurer perte et durée ; données sensibles protégées. |
+| POC08-07 E06/08 | Inventorier chemins, données, journaux, rôles opérateur et contrats pour architecture. | Flux justifiés et minimisés, aucun secret dans logs, responsable identifié et portes P03 satisfaites avant réel. |
+| POC08-08 E07 | Migrer comptes fictifs et groupes vers seconde instance/produit ; rejouer bascule et retour, droits et double écriture. | Rapprochement sans confusion, état de départ conservé, MFA ré-enrôlée si nécessaire ; rollback ne réactive pas comptes suspendus. |
+| POC08-09 E04 | Sur proxy authentik si retenu : comparer domaines et mode par application, deux droits fictifs distincts. | Aucun droit croisé ; domaine partagé seul ne satisfait pas contrôle distinct selon doc, et chemin direct reste fermé. |
+| POC08-10 E07 | Examiner licence versionnée, édition, distribution, usage réseau, sortie et coût comparables. | Preuve examinée par responsable spécialisé ; contraintes ou conditions de contrat incompatibles = FAIL pour scénario. |
+| POC08-11 E05 | Simuler expiration certificat et rotation clé/signature, cache de confiance et retour en ligne. | Rejet de clé non fiable, rotation contrôlée et caches pris en compte ; temps et anomalies consignés. |
+| POC08-12 E01/05 | Mesurer parcours sur appareils et réseau simulés représentatifs, sans émuler des données client. | Indiquer conditions, succès/échecs et durée observée ; aucune conclusion terrain sans validation sur parc réel. |
+
+Décision : enregistrer les échecs et retests, puis renseigner E01–E08. Si une porte reste INCONNUE aucune recommandation de pilote n'est transformée en PASS. Détruire l'environnement et secrets de test ; obtenir autorisations spécifiques pour essai applicatif réel et validation humaine avant architecture figée.

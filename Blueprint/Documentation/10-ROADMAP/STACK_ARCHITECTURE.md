@@ -1,0 +1,45 @@
+# Stack principale, sécurité et architecture proposées
+[Accueil](README.md) · **Recommandation non approuvée ; aucun essai exécuté.**
+
+## Choix du premier cas
+| Option | Valeur / complexité | Dépendances | Avis |
+|---|---|---|---|
+| A. Démo purement locale | Faible coût et excellente réversibilité ; aucune preuve métier | Données fictives, machine adaptée | PoC technique uniquement, étape vers B. |
+| **B. Une organisation et une application web interne** | Intégration standard, risques et support maîtrisables comparativement | Application réelle ultérieurement identifiée, responsable, consentements/contrat, hébergement, sécurité | **MVP cible recommandé** ; données fictives jusqu'aux autorisations ; ni client ni application existante supposés. |
+| C. Plateforme multi-tenant SaaS / banque | Couverture ambitieuse ; isolation, SLA, droit et intégrations bien plus coûteux | Équipe, budget, infrastructure, audit, accords et exigences sectorielles | Reporter jusqu'à preuves et commande. |
+
+Cible B : connexion OIDC, MFA, enrôlement, désactivation/révocation, administration minimale, intégration accompagnée, journalisation et reprise testées ; pas de SAML, SCIM, offline, portail self-service avancé, facturation, provisioning universel ni contrôle métier complet dans le premier lot. WebAuthn résistant au phishing obligatoire pour comptes privilégiés/actions sensibles ; compatibilité appareil/recours à valider. Usage ordinaire et step-up exacts à décider ; le SMS n'est pas solution équivalente au phishing-resistant.
+
+## Architecture principale unique
+- **IAM : Keycloak 26.x stable corrigé**, conteneur officiel incluant OpenJDK 21 ; un realm pour la seule organisation initiale. Configurer les fonctions stables uniquement, sans extension Java au départ. Admin console privée, pas d'accès public d'administration. Choisir patch/digest à la réalisation après avis de sécurité et compatibilité ; ne jamais déployer `latest`.
+- **Base : PostgreSQL 18.x stable corrigé**, base Keycloak et base applicative logiquement distinctes, comptes et droits séparés ; Keycloak documente 18.x comme supporté ; ne pas sélectionner PostgreSQL 19 RC ni 14 proche EOL. Au minimum réseau privé, TLS authentifié entre machines, sauvegarde chiffrée et compte de restauration contrôlé. Une base unique est une dépendance et un point de panne, pas une HA.
+- **Produit / intégration : Node.js 24 LTS corrigé, TypeScript, Express 5 corrigé, openid-client 6**, BFF côté serveur, OIDC Authorization Code + PKCE S256, client confidentiel, `state` et nonce à usage unique, redirect URI strictes, issuer/audience/signatures/expiration validés par bibliothèque et tests. Ne jamais développer son propre serveur d'identité. Les droits sur les ressources restent décidés par l'application métier, éventuellement avec des claims minimisés ; le login seul n'autorise rien.
+- **Interface : React 19, Vite, TypeScript, rendu client classique**, sans React Server Components ; textes français, HTML sémantique, navigation clavier, messages sobres ; frontend ne reçoit pas de refresh token. Cookies opaques HttpOnly, Secure, SameSite approprié, protection CSRF, session côté serveur persistante dans base applicative ; aucune donnée sensible en localStorage. Page de connexion via IdP, personnalisation minimale.
+- **Exécution :** Debian stable supportée, conteneurs OCI, Docker Compose pour environnement simple, reverse proxy Nginx, TLS ACME ; firewall et accès administration restreint. Locale synthétique d'abord ; serveur(s) et segmentation sélectionnés après dimensionnement. Une machine = point de panne unique ; pas d'engagement de disponibilité. Certificats ACME gratuits sous réserve de domaine/validation, renouvellement et alertes à tester.
+- **Ingénierie :** dépôt Git privé, GitHub Team candidat pour protections de branche privées, GitHub Actions, Vitest et Playwright, tests contractuels/intégration sur Keycloak et PostgreSQL réels, lint, audit dépendances et secrets, SBOM et builds reproductibles épinglés. $4/utilisateur/mois tarif affiché, non souscrit ; plan alternatif à évaluer si budget. GitHub Free privé ne fournit pas la protection de branche classique ; règles manuelles ne remplacent pas une protection technique.
+- Journalisation structurée sans mots de passe, codes, cookies, jetons ou clés, transport chiffré vers stockage séparé si approuvé. Alertes sur échecs anormaux, verrouillages, backups, disponibilité et expiration certificats ; support humain nécessaire. Les journaux ne contiennent pas toute l'histoire des autorisations métier.
+
+Sources et versions : [sources](SOURCES.md). La version courante de la documentation Keycloak indique 26.8.1, mais ce n'est pas une garantie de sécurité ni un choix de correctif définitif. **CVE-2026-111181**, publiée 28-10-2026 : body-parser 2.0.0–2.3.0 ; mise à jour au moins 2.4.0 (et validation de la chaîne réellement résolue), ou rejet des requêtes compressées par `inflate: false` en mesure temporaire ; retester et surveiller les correctifs. Aucun système actuel n'est déclaré vulnérable.
+
+## Flux et frontières
+1. Navigateur ↔ reverse proxy en HTTPS → UI/BFF ; cookie opaque et session côté serveur ; l'application initie redirection navigateur vers Keycloak.
+2. Keycloak authentifie et retourne code au BFF ; échange serveur à serveur avec PKCE + authentification client ; BFF valide réponses et conserve jetons uniquement côté serveur. Droits métier contrôlés à chaque ressource, pas en se fondant sur un simple rôle UI.
+3. Enrôlement vérifié et audit ; deux moyens résistants au phishing quand faisable, ou voie de secours encadrée : vérification indépendante + double contrôle + délai/alerte et révocation des anciens facteurs ; procédures et capacité humaine à établir, ne pas ouvrir automatiquement un accès moins sûr. Appareil partagé : non-mémorisation, fermeture et expiration explicites.
+4. Désactivation : annuler session IdP et session BFF, empêcher renouvellement, vérifier l'effet sur application et API ; un JWT déjà émis peut rester valable jusqu'à expiration si API ne contrôle pas état/introspection. Temps maximum d'exposition négocié et mesuré, aucune révocation instantanée promise. Échec de validation, révocation ou dépendance critique → refuser toute nouvelle action sensible.
+5. Secrets hors dépôt : injection contrôlée par gestionnaire du fournisseur retenu ou fichier monté à droits limités comme solution provisoire ; chiffrement, séparation des accès, rotation, révocation et audit ; aucune solution de coffre ni clé maître n'est supposée disponible. Clés de sauvegarde séparées et procédure de récupération indépendante.
+
+## Menaces, panne et tests
+| Situation | Mesure candidate | Test / preuve attendue |
+|---|---|---|
+| Phishing / AiTM | WebAuthn avec vérification d'origine/RP ID, facteur lié au domaine | faux domaine et relais refusés ; test réel navigateur/authentificateur. |
+| Vol de session / poste partagé | cookies protégés, rotation, délai d'inactivité, fermeture, CSRF | replay, fixation, vol et changement de privilège ; invalidation prouvée. |
+| Perte facteur ou compromission support | vérification hors bande indépendante, 2 personnes et journal de récupération | simulation fraude et refus si aucun opérateur disponible ; aucune régression silencieuse. |
+| Panne IdP, réseau, SMTP ou DB | refuser nouvelles authentifications sensibles ; message et reprise contrôlés, pas d'offline | injection de panne ; distinguer sessions déjà ouvertes des nouvelles ; aucun objectif chiffré sans décision. |
+| Panne/disparition machine | backup chiffré hors machine, restauration isolée et rotation secrets | restauration chronométrée, intégrité, RPO/RTO mesurés puis négociés. |
+| Injection / dépendance vulnérable | requêtes paramétrées, limites, correctifs, inventaire/SBOM et revue | SAST, analyse versions et test abuse sur composants réels. |
+| Accès hors organisation | une seule organisation initiale ; pas de promesse multitenant | tests accès négatifs ; segmentation multi-tenant à concevoir et valider avant extension. |
+
+SAML est une alternative **future** à tester sur application effectivement identifiée, avec protections signatures/audience/replay ; pas un engagement MVP. Une intégration nécessite matrice des flux, responsable des droits et tests sur application réelle autorisée. Les techniques recommandées n'établissent ni conformité ni sécurité effective.
+
+## Repli conditionnel
+Si l'équipe ne peut exploiter Keycloak, comparer à un IAM managé OIDC supportant WebAuthn et export ; envisager **Microsoft Entra ID** seulement si licences, localisation, coût, conditions de service et compétences sont confirmés. Refaire PoC, analyse de transfert et TCO ; ne pas mélanger ce fournisseur au socle principal. Sans budget pour GitHub Team, évaluer forge privée supportée avec règles techniques et administrateur indépendant ; aucun déploiement client si contrôle de revue non disponible. Réversibilité : export utilisateurs/claims et configuration documentés, import à éprouver ; les clés privées WebAuthn ne sont pas exportables par EM-AUTH, un réenrôlement peut être nécessaire. Aucun verrou technologique n'est supposé nul.

@@ -1,0 +1,31 @@
+# P07 — Tests et mesure des sessions, jetons et révocation
+**Version :** 0.1 | **Statut :** PROPOSED | **Date :** 28-10-2026  
+Dépendances : [sémantique P07](SESSIONS_AND_TOKENS.md) · [menaces P04](THREAT_MODEL.md) · [départ P06](IDENTITY_LIFECYCLE.md) · [portes P03](../01-DISCOVERY/LEGAL_ASSESSMENT.md). **Tous les tests ci-dessous sont NON EXÉCUTÉS.**
+
+## 1. Préconditions
+Environnement fictif isolé, comptes et données synthétiques, horloges vérifiées, au moins deux sessions et toute réplique disponible ; définir commandes, périmètre, contacts et protocole d'arrêt. Système réel uniquement avec mandat écrit, accès autorisé, fenêtres/retour arrière, validation de l'opérateur et conformité P03 si données réelles ; aucun test destructif ou de charge non autorisé. Paramètres provisoires P07 §2 ne sont ni SLO ni configuration appliquée.
+
+Recueillir ID, version, environnement, configuration/protocoles, compte fictif, rôles, nœuds, événements, horloges et cadence d'observation, étapes, attente/observé, preuve expurgée, résultat PASS/FAIL/NON EXÉCUTÉ/NON APPLICABLE justifié, responsable, anomalies et retest. Ne conserver ni cookies, codes, tokens, OTP, secrets ou données personnelles dans preuves/journaux. Les tests conditionnels ne valent que pour les branches effectivement retenues.
+
+## 2. Plan d'essais
+| ID → exigence | Test conceptuel | Critère à observer |
+|---|---|---|
+| STT-01 → ST-01 | Avant/après authentification et élévation, vérifier identifiant de session, indicateurs cookie et protection d'actions CSRF, y compris API. | Identifiant antérieur ne donne pas accès ; cookie et gardes correspondent à politique ; CSRF non autorisée refusée. |
+| STT-02 → ST-01 | Déconnecter localement, rejouer cookie, retour navigateur, changer utilisateur sur poste partagé ; attendre inactivité/globale. | Ancienne session refusée sur toutes répliques ; aucune donnée protégée utilisable depuis cache ; temps mesurés. |
+| STT-03 → ST-02 | Avec deux appareils et deux sessions RP, désactiver identité puis essayer sessions, nouvelle connexion et routes locales. | Toutes cibles identifiées refusent après traitement ; mesurer ordre→dernier refus et pannes, sans présumer instantané. |
+| STT-04 → ST-02 | Avec token fictif encore valide et refresh, retirer rôle ou compte ; tester chaque API, cache et réplique. | Aucun accès après borne approuvée ; si token autonome valide reste accepté, enregistrer fenêtre réelle et échec si borne exigée dépassée. |
+| STT-05 → ST-03 | Si OIDC : modifier issuer, audience, signature, clé, nonce, state, redirect ou PKCE ; tenter ID token comme jeton API. | Toutes réponses invalides refusées, aucune session ou opération API ; flux valide de référence fonctionne. |
+| STT-06 → ST-03 | Session RP expirée, IdP encore active ; demander nouvelle authentification et action sensible ; vérifier `auth_time`, méthode et `max_age` selon politique. | Une assertion silencieuse ancienne ne satisfait pas l'exigence de preuve fraîche ; RP refuse ou demande réelle réauthentification. |
+| STT-07 → ST-03 | Si SAML retenu : assertion fausse, expirée, rejouée, mauvais émetteur/audience/destinataire ou signature sur mauvais élément ; SLO partiel. | Rejet des assertions invalides ; logout partiel signalé, sessions restantes non déclarées fermées. |
+| STT-08 → ST-04 | Si refresh présent : utiliser deux fois l'ancien après rotation ; vérifier nouvelle chaîne et client ; opérations simultanées contrôlées. | Politique de détection appliquée, ancienne valeur refusée et famille/grant traité comme documenté ; distinguer course légitime, sans extrapoler à tous fournisseurs. |
+| STT-09 → ST-04 | Simuler réponse refresh perdue ou révocation HTTP 200/503 sur serveur fictif puis vérifier renouvellement et API. | 200 n'est pas pris pour preuve de propagation ; 503 laisse état incertain et relance bornée ; aucun nouveau token après effet attendu, fenêtre API mesurée. |
+| STT-10 → ST-05 | Indisponibilité de l'introspection avec cache positif expiré et non expiré ; tester action sensible et ordinaire. | Action sensible refusée si état invérifiable ; éventuel cache ordinaire respecte borne explicitement approuvée et `exp`, aucune prolongation silencieuse ; alerte émise. |
+| STT-11 → ST-05 | Si OIDC logout utilisé : RP non joignable ou navigateur interrompt front-channel ; reprendre service. | RP local fermé, autre cible marquée non confirmée, reprise/réconciliation et notification de l'échec ; aucune garantie globale affichée. |
+| STT-12 → ST-06 | Marquer secrets fictifs et inspecter logs du RP, IdP, proxy, API, erreurs et support. | Aucun code, cookie, token, graine ou secret visible ; événements minimaux utiles conservés. |
+| STT-13 → ST-06 | Rotation clé de signature et cache JWKS ; jeton signé par clé non approuvée ou clé supprimée. | Rejet de clé non fiable et comportement après retrait conforme à politique ; temps des caches et incident mesurés. |
+| STT-14 → ST-07 | Si DPoP/mTLS : jeton lié sans preuve, autre clé, mauvaise URI/méthode, preuve rejouée ou acceptation bearer. | Rejet des requêtes non liées, y compris par toutes répliques ; preuve valide acceptée ; limites XSS documentées. |
+| STT-15 → ST-03 | Si back-channel : logout token signature, `iss`, `aud`, `iat`, `exp`, `events`, `sub`/`sid`, `nonce` altérés ou rejeu. | Tokens invalides refusés ; token valide ferme uniquement portée attendue ; répétition gérée sans recréer accès ; surveillance échec. |
+| STT-16 → ST-02/05 | Demande de retrait pendant une opération en cours et lors d'événement retardé ; vérifier parallélisme. | Comportement avant/après point d'autorisation conforme au contrat choisi ; aucune nouvelle action après borne mesurée, retard/échec tracés. |
+
+## 3. Fiche de mesure
+Pour chaque cible : ordre autorisé `t0`, traitement source `t1`, effet IdP `t2`, dernière acceptation puis premier refus stable `t3` avec cadence d'échantillonnage, confirmation `t4`. Noter marge due au polling et désynchronisation ; un refus n'est pas preuve que toutes répliques ou sessions sont closes. Documenter journal des tentatives à faible volume et fenêtres, sans secret. Toute cible hors service ou non observée = **INCONNU**, pas PASS. Les seuils doivent être définis par le client et la criticité ; si la fenêtre mesurée dépasse le besoin, changer conception ou refuser le pilote.
