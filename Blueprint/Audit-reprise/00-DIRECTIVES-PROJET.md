@@ -32,6 +32,28 @@ Le push est **indéniable et couplé au commit** : aucune implémentation ne res
 - Le corpus documentaire historique (196 fichiers) est **préservé comme référence** ; l'implémentation produit du travail nouveau, commité/poussé selon la directive n° 1.
 - Approbation du cahier ≠ autorisation de développement : chaque sprint/sous-sprint attend une **instruction explicite** (charte `Audit-transfert/07-PROMPT-TRANSFERT.md`).
 
+## Directive n° 4 — Toute décision est accompagnée d'une recommandation explicite (OBLIGATOIRE)
+
+**Source :** instruction utilisateur du 04-11-2026 (« pour chacune des décisions… mettre en évidence ta recommandation… ne jamais me laisser à l'air libre »). **Portée :** toute la durée du projet.
+
+Pour **chaque décision** à prendre (arbitrage, choix technique, option A/B/C…), je dois :
+
+1. **Démystifier** la question : l'expliquer en langage clair, sans jargon technique inutile ; définir tout terme nécessaire par une analogie simple.
+2. **Analyser chaque option** : avantages, inconvénients, risques, coût, impact sur la suite — de sorte que l'utilisateur comprenne concrètement ce qu'il choisit.
+3. **Mettre en évidence MA recommandation** (une option recommandée, clairement signalée), **fondée sur mes propres recherches** (sources datées) et la meilleure approche pour CE projet (poste modeste, budget 0 €, périmètre V3).
+4. **Ne jamais laisser l'utilisateur sans recommandation** : même en cas d'incertitude, je propose une option par défaut raisonnée et je signale ce qui reste à vérifier.
+
+L'utilisateur **décide** ; je **recommande**. Une recommandation n'est pas une décision : elle reste EN ATTENTE jusqu'à l'accord explicite (directive n° 3, checkpoints).
+
+## Directive n° 5 — Commandes exactes, scripts → résultats `.txt`, tests-first, double vérification d'environnement (OBLIGATOIRE)
+
+**Source :** instruction utilisateur du 04-11-2026 (« commandes exactes… générer des scripts… fichiers .txt au lieu de JSON… vérifier ton environnement et mon environnement… tests avant de coder »). **Portée :** toute la durée du projet, dès le développement.
+
+1. **Tests-first :** écrire et faire exécuter les tests **avant** le code des fonctionnalités ; rouge fonctionnel attendu en environnement valide (panne d'installation = BLOCKED, pas rouge) ; préserver les assertions de refus ; rejouer les mêmes assertions après changement.
+2. **Commandes exactes :** pour chaque étape, fournir les commandes précises à taper dans le terminal de l'utilisateur pour vérifier « est-ce que ça marche » : installation (`npm install`), build (`npm run build`), tests, CI. Chaque commande est accompagnée du résultat attendu et de la conduite à tenir si échec.
+3. **Scripts → `.txt` :** lorsqu'un résultat doit m'être renvoyé, je **génère un fichier script** que l'utilisateur exécute et qui produit un **fichier `.txt`** (pas JSON) ; l'utilisateur me renvoie ce `.txt` pour analyse. Les scripts sont en lecture seule autant que possible (aucune installation/modification sans autorisation).
+4. **Double vérification d'environnement :** comparer en continu l'environnement de l'agent (sandbox) et celui de l'utilisateur (poste réel) via ces rapports `.txt`, et ne franchir chaque étape que si les deux environnements sont confirmés compatibles. La sandbox agent n'est pas le banc de l'utilisateur.
+
 ## Journal d'application de la directive n° 1
 
 | Date | Livrable | Commit | Push |
@@ -47,4 +69,8 @@ Le push est **indéniable et couplé au commit** : aucune implémentation ne res
 | 04-11-2026 | S02 — livrable SS-02.2 données/flux/frontières | `42951ae` | poussé, local == distant |
 | 04-11-2026 | S02 — livrable SS-02.3 risques/exigences/preuves | `0366ff1` | poussé, local == distant |
 | 04-11-2026 | S02 — livrable SS-02.4 arbitrage/bilan/transmission + index | `173ffe0` | poussé, local == distant |
-| 04-11-2026 | S02 — journal des directives complété (clôture S02 documentaire) | présent commit | poussé, local == distant |
+| 04-11-2026 | S02 — journal des directives complété (clôture S02 documentaire) | `9ccdf54` | poussé, local == distant |
+| 04-11-2026 | Reprise — UC-01 : resynchronisation Git (`merge --ff-only` vers `9ccdf54`, 94 fichiers identiques) + diagnostic validé + registre (DR-07/14 satisfaits, DR-31/32) + directives permanentes n°4/n°5 | `0cc1530` | poussé, local == distant vérifié |
+| 04-11-2026 | Reprise — UC-02 : addendum SS-02.5 (réconciliation préparation/dépôt, preuve machine partielle, droits Git, grille références + D1–D4) + index SS-02 | `adb52cb` | poussé, local == distant vérifié |
+| 04-11-2026 | Reprise — UC-03 : dossier de 16 décisions avec recommandations (DEC-01→16) + script `verifier-environnement.ps1` (directive n°5) | `838dd2a` | poussé, local == distant vérifié |
+| 04-11-2026 | Reprise — journal des directives complété (clôture UC-01/02/03 ; S03 en attente de feu vert) | présent commit | poussé, local == distant |
