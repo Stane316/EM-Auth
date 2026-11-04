@@ -92,4 +92,6 @@ Pour **tout point ou toute décision qui bloque** le passage au sprint suivant o
 | 04-11-2026 | Directive permanente n°6 (décisions blocantes expliquées/détaillées) + registre à jour (DR-17 satisfait, DR-33, 33 entrées) + DEC-06 mise à jour | `99b2c9e` | poussé, local == distant vérifié |
 | 04-11-2026 | Journal des directives complété (analyse environnement ; S03 en attente de feu vert) | `6f41a68` | poussé, local == distant |
 | 04-11-2026 | Analyse environnement round 2 — disque ✅ (18,24 Go), Docker ✅ opérationnel, `.wslconfig` créé ; seul restant RAM (Brave ~4,84 Go à fermer) ; 2 preuves sanitées + DEC-06/registre à jour | `10cc4ed` | poussé, local == distant vérifié |
-| 04-11-2026 | Journal des directives complété (round 2 ; S03 en attente de feu vert) | présent commit | poussé, local == distant |
+| 04-11-2026 | Journal des directives complété (round 2 ; S03 en attente de feu vert) | `45f9b4a` | poussé, local == distant |
+| 04-11-2026 | Round 3 — machine PRÊTE (RAM 5,94 Go) ; DEC-06 close ; décisions attestées : G2 FRANCHIE, DEC-02/08/14 confirmées, DEC-04 modèle opérateur ; preuve sanitée | `1ca8dcc` | poussé, local == distant vérifié (après 1 erreur serveur GitHub transitoire, retry réussi) |
+| 04-11-2026 | Script `diagnostic-processus.ps1` (lecture seule + option fermeture USER-APP sur confirmation) + guide étape 5 processus ; journal complété | présent commit | poussé, local == distant |

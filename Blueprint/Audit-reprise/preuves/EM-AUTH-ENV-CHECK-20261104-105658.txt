@@ -1,0 +1,134 @@
+EM AUTH - RAPPORT DE VERIFICATION ENVIRONNEMENT (poste utilisateur)
+Genere le : 2026-11-04 10:56:58 +01:00
+Schema    : em-auth-env-check-v1 (lecture seule)
+Objet     : combler les inconnues Docker / Node / Java / virtualisation
+Confidentialite : aucun nom d utilisateur, serie, secret ou chemin personnel nomme.
+
+======================================================================
+SYSTEME
+======================================================================
+OS        : Microsoft Windows 11 Professionnel (build 26300)
+Architecture : 64 bits
+Machine   : HP HP ProBook 450 G5
+CPU       : Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz (4 coeurs / 8 threads)
+Hyperviseur present (virtualisation active) : True
+Virtualisation firmware (BIOS) activee      : False
+
+======================================================================
+MEMOIRE
+======================================================================
+RAM totale     : 23.86 GiB
+RAM disponible : 5.94 GiB  (instantane)
+Repere banc    : Keycloak + PostgreSQL demandent ~2 GiB libres + marge OS/build.
+
+======================================================================
+DISQUE
+======================================================================
+C: total 237.62 GiB / libre 18.24 GiB (NTFS)
+
+======================================================================
+DOCKER (inconnue decisive pour le banc)
+======================================================================
+
+--- Docker CLI ---
+Chemin : C:\Program Files\Docker\Docker\resources\bin\docker.exe
+Sortie : Docker version 29.8.0, build 88096ef
+STATUT : PRESENT
+
+--- Docker Compose v2 ---
+Chemin : C:\Program Files\Docker\Docker\resources\bin\docker.exe
+Sortie : Docker Compose version v5.5.1
+STATUT : PRESENT
+
+--- Docker daemon (moteur) ---
+Serveur Docker : 29.8.0
+STATUT : moteur Docker OPERATIONNEL
+
+======================================================================
+NODE.JS / NPM (inconnue decisive pour le BFF)
+======================================================================
+
+--- Node.js ---
+Chemin : C:\Program Files\nodejs\node.exe
+Sortie : v24.14.0
+STATUT : PRESENT
+
+--- npm ---
+Chemin : C:\Program Files\nodejs\npm.ps1
+Sortie : 11.21.0
+STATUT : PRESENT
+
+======================================================================
+JAVA (non requis si Keycloak en conteneur)
+======================================================================
+
+--- Java ---
+Chemin : C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin\java.exe
+Sortie : java.exe : openjdk version "25.0.5" 2026-10-20 LTS
+Au caractère %USERPROFILE%\Downloads\EM 
+Auth\scripts\verifier-environnement.ps1:40 : 16
++         $out = & $exe @cmdArgs 2>&1 | Out-String
++                ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (openjdk 
+    version "25.0.5" 2026-10-20 LTS:String) [], Rem  
+  oteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+OpenJDK Runtime Environment Temurin-25.0.5+8 (build 
+25.0.5+8-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5+8 (build 
+25.0.5+8-LTS, mixed mode, sharing)
+STATUT : PRESENT
+
+======================================================================
+WSL / VIRTUALISATION (prerequis Docker Desktop)
+======================================================================
+
+--- WSL statut ---
+Chemin : C:\WINDOWS\system32\wsl.exe
+Sortie : Distribution par d�faut�: Ubuntu
+
+Version par d�faut�: 2
+
+
+STATUT : PRESENT
+
+--- WSL distributions ---
+Chemin : C:\WINDOWS\system32\wsl.exe
+Sortie :  NAME              STATE           VERSION
+
+* Ubuntu            Running         2
+
+  docker-desktop    Running         2
+
+
+STATUT : PRESENT
+
+--- Fonctionnalites Windows (lecture) ---
+Lecture fonctionnalites limitee (sans elevation) : L’opération demandée nécessite une élévation.
+
+
+======================================================================
+OUTILS DEJA CONNUS (reconfirmation)
+======================================================================
+
+--- Git ---
+Chemin : C:\Program Files\Git\cmd\git.exe
+Sortie : git version 2.53.0.windows.1
+STATUT : PRESENT
+
+--- Python (lanceur py) ---
+Chemin : %USERPROFILE%\AppData\Local\Programs\Python\Launcher\py.exe
+Sortie : -V:3.11 *        %USERPROFILE%\AppData\Local\Programs\Python\Python311\python.exe
+ -V:Astral/CPython3.11.15 %USERPROFILE%\AppData\Roaming\uv\python\cpython-3.11.15-windows-x86_64-none\python.exe
+STATUT : PRESENT
+
+PowerShell : 5.1.26100.9818 (Desktop)
+
+======================================================================
+SYNTHESE POUR L AGENT
+======================================================================
+Inconnues a combler en priorite : Docker (CLI+moteur), Node.js, npm, virtualisation/WSL.
+Java n est pas requis si Keycloak tourne en conteneur (Java embarque dans l image).
+RAM disponible et disque libre : a comparer aux reperes du banc (~2 GiB RAM + images).
+Ce rapport est en lecture seule : il n a rien installe ni modifie.
