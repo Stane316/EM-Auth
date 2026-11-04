@@ -1,0 +1,13 @@
+{
+  "name": "em-auth-bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Banc synthétique EM Auth — harness de tests S03.3 (test-first). La configuration du banc (compose.yaml, fixtures) est produite en S03.4 ; les tests sont écrits avant elle.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

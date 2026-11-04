@@ -12,8 +12,8 @@
 | Sous-sprint | Livrable | Statut | Preuve / note |
 |---|---|---|---|
 | **03.1 Mandat et faisabilité** | [S03-1-FICHE-MANDAT-FAISABILITE.md](S03-1-FICHE-MANDAT-FAISABILITE.md) | **VALIDÉ utilisateur** | Périmètre technique confirmé le 04-11 (port 5433, arrêt non destructif). Faisabilité documentaire FAISABLE sous mandat. |
-| **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **SOUMIS (checkpoint)** | Matrice versions/licences/compatibilité/avis rendue ; digests INCONNU (à figer S03.4) ; script `resoudre-digests.ps1` préparé non exécuté. Aucun téléchargement. |
-| 03.3 Tests d'abord et CI | — | NON COMMENCÉ | Attend 03.1–03.2 + mandat écriture/exécution. |
+| **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **VALIDÉ utilisateur** | Versions validées le 04-11 (Keycloak 26.8.1, PostgreSQL 18.6, Node 24.22.2 + node:test). Digests à figer S03.4. |
+| **03.3 Tests d'abord et CI** | [S03-3-CATALOGUE-TESTS-CI.md](S03-3-CATALOGUE-TESTS-CI.md) + harness `bench/` | **SOUMIS (checkpoint)** | 12 tests écrits AVANT la config, exécutés : 9 rouges fonctionnels, 2 verts (contrôles négatifs), 1 bloqué (Docker). Étude CI : CI NON EXÉCUTÉE/BLOQUÉE + repli local. Banc NON construit. |
 | 03.4 Banc synthétique | — | NON COMMENCÉ | Attend G2 (acquise) + autorisations précises + versions + tests. |
 | 03.5 Bilan et relais | — | NON COMMENCÉ | Synthèse des sorties réelles 03.1–03.4. |
 
@@ -41,6 +41,17 @@
 - **Livrable produit :** matrice versions/licences/compatibilité/avis + recommandation + inconnues I-01/I-07/I-09/I-10 + transmission 03.3.
 - **Aucun acte technique :** pas de pull, pas d'installation, pas de test, pas de digest résolu.
 - **Checkpoint :** soumis à l'utilisateur — validation de la recommandation de versions + feu vert pour S03.3 (tests d'abord + CI, sous mandat d'écriture/exécution).
+
+### 04-11-2026 — Checkpoint S03.2 validé, puis S03.3 exécuté (tests + étude CI) et soumis
+
+- **Décision utilisateur (04-11) :** versions validées (Keycloak 26.8.1 · PostgreSQL 18.6 · Node 24.22.2 + `node:test`) ; feu vert S03.3 ; **écriture/exécution/développement autorisés**.
+- **Test-first :** harness `bench/` créé (runner `node:test`, zéro dépendance). **12 tests écrits AVANT la configuration du banc** (`compose.yaml`, `fixtures/` non produits — ce sera S03.4).
+- **Exécution (sandbox, Node v22.22.3, Docker absent) :** `node --test` → **9 ROUGES fonctionnels** (config absente), **2 VERTS** (contrôles négatifs séparation/secrets), **1 BLOQUÉ** (disponabilité T-10, Docker absent = précondition infrastructure, pas rouge). Preuve : [S03-3-PREUVE-TESTS-ROUGE.txt](S03-3-PREUVE-TESTS-ROUGE.txt).
+- **Correction harness :** `node --test tests/` échouait (MODULE_NOT_FOUND = panne infrastructure) → corrigé en `node --test` (découverte auto). Distinction panne/rouge respectée.
+- **Étude CI (gh) :** dépôt privé ; **aucun workflow** ; protection branche main + permissions Actions = **403 non vérifiable** (≠ absence) ; rulesets `[]`. → **CI NON EXÉCUTÉE/BLOQUÉE**, repli local documenté (≠ branche protégée). Aucun compte/dépense/service activé.
+- **Assertions figées** pour le retest S03.4 (aucune affaiblie pour obtenir PASS).
+- **Banc NON construit** (S03.4). Aucun pull, aucun conteneur, aucun secret réel.
+- **Checkpoint :** soumis à l'utilisateur — feu vert pour S03.4 (construction du banc + retest vert des mêmes assertions).
 
 ---
 
