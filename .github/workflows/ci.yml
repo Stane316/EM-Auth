@@ -1,19 +1,30 @@
 # ============================================================================
 # EM AUTH - CI Phase 1 (S04.1, directive CI confirmee Q2 le 04-11).
 # ----------------------------------------------------------------------------
+# *** DESACTIVEE TEMPORAIREMENT - OPTION D (decision utilisateur 04-11) ***
+# Cause : blocage de FACTURATION GitHub Actions du compte (depot prive) — les jobs
+# ne demarraient pas ("payments have failed / spending limit"). Ce n'etait PAS un
+# defaut de code. Voir Blueprint/Sprints/Sprint-04/Livrables/S04-CI-DIAGNOSTIC-FACTURATION.md.
+# Les declencheurs automatiques (push/PR) sont retires -> plus de checks rouges.
+# Le workflow reste lancable MANUELLEMENT (workflow_dispatch) et les tests se
+# jouent toujours en LOCAL (bench/ et app/).
+# POUR REACTIVER : regulariser la facturation, puis restaurer les declencheurs
+# push/PR commentes ci-dessous (et retirer workflow_dispatch si souhaite).
+# ----------------------------------------------------------------------------
 # Tests de configuration + logique du banc synthetique (sans secret, sans banc).
 # T-10 (disponibilite reelle) se marque BLOQUE sur le runner (banc non demarre) :
-# c'est une precondition, pas un rouge. Phase 2 (banc reel + secrets fictifs)
-# documentee dans Blueprint/Sprints/Sprint-04/Livrables/S04-1-CI-ETUDE-PROJET.md.
-# Moindre privilege : lecture seule. Aucune donnee reelle, aucun secret reel.
+# c'est une precondition, pas un rouge. Moindre privilege : lecture seule.
 # ============================================================================
 name: CI banc synthetique
 
 on:
-  push:
-    branches: [develop, "arena/b6e9d1a0-em-auth"]
-  pull_request:
-    branches: [develop]
+  # Option D : declenchement MANUEL uniquement (pas de push/PR automatique).
+  workflow_dispatch:
+  # --- Declencheurs automatiques DESACTIVES (option D). Pour reactiver, decommenter :
+  # push:
+  #   branches: [develop, "arena/b6e9d1a0-em-auth"]
+  # pull_request:
+  #   branches: [develop]
 
 permissions:
   contents: read

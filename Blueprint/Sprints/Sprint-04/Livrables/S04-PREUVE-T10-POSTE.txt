@@ -1,0 +1,30 @@
+EM AUTH - PREUVE T-10 VERT (POSTE UTILISATEUR, banc reel demarre)
+==============================================================================
+Source    : EM-AUTH-T10-VERT.txt transmis par l'utilisateur (ANIAMBOSSOU Stane).
+Recu le   : 04-11-2026 (session agent). Environnement : POSTE reel (Windows,
+            Node 24.x, Docker present, banc Keycloak+PG demarre et sain).
+Commande  : cd bench ; node --test --test-reporter=spec tests/04-availability.test.mjs 2>&1 | Out-File -Encoding utf8 ..\EM-AUTH-T10-VERT.txt
+Guide     : S04-GUIDE-CAPTURE-T10.md (encodage UTF-8 applique -> capture PROPRE,
+            aucun artefact CP437 cette fois).
+Niveau    : REEL (mesure de disponibilite depuis l'hote, boucle locale uniquement).
+Objet     : leve la reserve Q4 (capture T-10 confirmee mais non transmise).
+==============================================================================
+
+✔ T-10 — disponibilite des composants reels (precondition) (1359.3075ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1551.5198
+
+==============================================================================
+LECTURE : T-10 VERT sur le poste (pass 1 / fail 0 / skipped 0). Les 4 sondes
+reelles sont satisfaites : Docker repond, les 2 services (postgres, keycloak) sont
+demarres, PostgreSQL est "healthy", Keycloak repond en HTTP sur
+127.0.0.1:8080/realms/master et PostgreSQL est joignable en TCP sur 127.0.0.1:5433.
+Le banc synthetique est donc REELLEMENT operationnel sur le poste. Aucun secret ni
+chemin personnel dans cette capture. Reserve Q4 : LEVEE.
+==============================================================================
