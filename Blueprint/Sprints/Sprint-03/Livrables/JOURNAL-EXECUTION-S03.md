@@ -14,8 +14,8 @@
 | **03.1 Mandat et faisabilité** | [S03-1-FICHE-MANDAT-FAISABILITE.md](S03-1-FICHE-MANDAT-FAISABILITE.md) | **VALIDÉ utilisateur** | Périmètre technique confirmé le 04-11 (port 5433, arrêt non destructif). Faisabilité documentaire FAISABLE sous mandat. |
 | **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **VALIDÉ utilisateur** | Versions validées le 04-11 (Keycloak 26.8.1, PostgreSQL 18.6, Node 24.22.2 + node:test). Digests à figer S03.4. |
 | **03.3 Tests d'abord et CI** | [S03-3-CATALOGUE-TESTS-CI.md](S03-3-CATALOGUE-TESTS-CI.md) + harness `bench/` | **SOUMIS (checkpoint)** | 12 tests écrits AVANT la config, exécutés : 9 rouges fonctionnels, 2 verts (contrôles négatifs), 1 bloqué (Docker). Étude CI : CI NON EXÉCUTÉE/BLOQUÉE + repli local. Banc NON construit. |
-| 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` | **EN COURS (banc opérationnel sur le poste)** | Démarrage réel réussi (PG healthy, KC started, ~2 h stables). Incident volume PG18 corrigé (T-11). Faux BLOQUE T-10 détecté sur le poste et corrigé en test-first (T-12). Harness 17 tests : 16 verts / 1 bloqué sandbox. Reste : rejeu T-10 réel sur le poste (doit passer vert) pour clore S03.4. |
-| 03.5 Bilan et relais | — | NON COMMENCÉ | Synthèse des sorties réelles 03.1–03.4. |
+| 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` + [Bilan S03.4](S03-4-BILAN-BANC-SYNTHETIQUE.md) | **CLOS (technique) — SOUMIS** | Banc réel démarré et vérifié sur le poste ; **T-10 vert déclaré par l'utilisateur (04-11)**. 17 tests (16 V / 1 B sandbox ; 17 V attendus poste). 2 incidents corrigés (volume PG18, faux BLOQUÉ T-10). Exposition 127.0.0.1 constatée, arrêt non destructif (volume conservé). CI NON EXÉCUTÉE/BLOQUÉE. Capture T-10 à archiver. Transmis à 03.5. |
+| 03.5 Bilan et relais | — | NON COMMENCÉ (transmission S03.4 prête) | Synthèse des sorties réelles 03.1–03.4 + relais S04. Attend le feu vert utilisateur. |
 
 ---
 
@@ -87,6 +87,16 @@
   1. **Bloc git merge nommé EN TÊTE** de chaque livraison de commandes : récupérer le travail de l'agent (`fetch`), l'intégrer à `develop` par un **commit de merge nommé** (`--no-ff -m "merge(...)"`), puis `push`. **`develop` local = base de vérité** ; le travail arena s'y ajoute. **Ne pas obliger l'utilisateur à pousser ses travaux locaux avant** (`--autostash`). Pas de conflit forcé, pas de force-push ; en cas de conflit → `abort` + transmettre.
   2. **Expliquer le but et le résultat attendu de CHAQUE commande** fournie (pédagogie), que le résultat soit bon ou non.
 - **Checkpoint :** l'utilisateur récupère via le bloc git merge, relance le banc et rejoue T-10 (doit être vert). Disponibilité réelle à consigner pour clore S03.4. **Arrêt ici** (pas de saut vers S03.5).
+
+### 04-11-2026 (clôture) — S03.4 CLOS (technique) : T-10 vert déclaré, bilan rendu, transmission à 03.5
+
+- **Retour utilisateur :** « c'est vert nous pouvons continuer » + réémission du **Prompt 03.4 officiel**. **T-10 est donc vert sur le poste** (déclaration utilisateur ; la sortie capturée reste à archiver via la commande fournie). La disponibilité réelle est par ailleurs étayée par les journaux de démarrage capturés (PG `healthy`, KC `started`, ~2 h stables).
+- **Application du tronc commun + fiche SS-03-4 :** relecture mandat/versions/critères ; suite exécutable ; rouge attendu déjà enregistré (S03.3). Banc réel isolé (KC 26.8.1 + PG 18.6 épinglés, données fictives, volume dédié, secrets hors dépôt). Démarrage + **exposition effective constatée** (`127.0.0.1`, colonne PORTS). Mêmes tests + cas négatifs rejoués. CI **NON EXÉCUTÉE/BLOQUÉE** (repli local). Ressources conservées, **arrêt non destructif vérifié**.
+- **Bilan de clôture rendu :** [S03-4-BILAN-BANC-SYNTHETIQUE.md](S03-4-BILAN-BANC-SYNTHETIQUE.md) — mappé sur les 6 activités + critères de sortie de la fiche. **Aucune prétention OIDC/MFA/production.**
+- **Rejeu sandbox (vérification agent) :** **17 tests, 16 verts / 0 rouge / 1 bloqué** (T-10, Docker absent). Mêmes assertions.
+- **Environnement agent :** sandbox re-clonée (refs perdues) → restaurée via `fetch` + `reset --mixed origin/arena` (arbre vérifié identique à `0c70f2f`, aucun fichier perdu).
+- **Transmission à 03.5 : PRÉPARÉE, NON EXÉCUTÉE.** 03.5 (bilan + relais S04) attend un **feu vert utilisateur distinct**. Pas de création du dossier détaillé S04, pas d'exécution de ses travaux.
+- **Checkpoint :** S03.4 clos (technique), soumis. **Arrêt ici.** L'utilisateur décidera de lancer 03.5.
 
 ---
 
