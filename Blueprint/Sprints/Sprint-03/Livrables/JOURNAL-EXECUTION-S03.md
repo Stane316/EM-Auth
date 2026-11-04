@@ -11,8 +11,8 @@
 
 | Sous-sprint | Livrable | Statut | Preuve / note |
 |---|---|---|---|
-| **03.1 Mandat et faisabilité** | [S03-1-FICHE-MANDAT-FAISABILITE.md](S03-1-FICHE-MANDAT-FAISABILITE.md) | **SOUMIS (checkpoint)** | Fiche de mandat + inconnues + procédure d'arrêt + faisabilité documentaire rendues. Aucun acte technique exécuté. |
-| 03.2 Versions et dépendances | — | NON COMMENCÉ | Attend checkpoint 03.1 + mandat téléchargements/digests. |
+| **03.1 Mandat et faisabilité** | [S03-1-FICHE-MANDAT-FAISABILITE.md](S03-1-FICHE-MANDAT-FAISABILITE.md) | **VALIDÉ utilisateur** | Périmètre technique confirmé le 04-11 (port 5433, arrêt non destructif). Faisabilité documentaire FAISABLE sous mandat. |
+| **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **SOUMIS (checkpoint)** | Matrice versions/licences/compatibilité/avis rendue ; digests INCONNU (à figer S03.4) ; script `resoudre-digests.ps1` préparé non exécuté. Aucun téléchargement. |
 | 03.3 Tests d'abord et CI | — | NON COMMENCÉ | Attend 03.1–03.2 + mandat écriture/exécution. |
 | 03.4 Banc synthétique | — | NON COMMENCÉ | Attend G2 (acquise) + autorisations précises + versions + tests. |
 | 03.5 Bilan et relais | — | NON COMMENCÉ | Synthèse des sorties réelles 03.1–03.4. |
@@ -31,6 +31,16 @@
 - **Aucun acte technique :** pas de pull, pas de conteneur, pas de test, pas de diagnostic supplémentaire sur le poste. Exécution technique **EN ATTENTE** des autorisations précises (§2) et des sous-sprints 03.2/03.3.
 - **Checkpoint :** soumis à l'utilisateur — confirmation du périmètre technique précis (§2) et feu vert pour S03.2.
 - **Git :** travail sur `arena/b6e9d1a0-em-auth` ; livrables S03.1 commités **`12300ac`**, push vérifié **local == distant** (après erreurs GitHub 500 transitoires, retry réussi).
+
+### 04-11-2026 — Checkpoint S03.1 validé, puis S03.2 engagé (documentaire) et soumis
+
+- **Décision utilisateur (04-11) :** « je valide le périmètre technique proposé (§3), en particulier le port **5433** pour le PostgreSQL du banc et l'**arrêt non destructif**. Feu vert pour **S03.2** (versions exactes + digests + licences + avis de sécurité, **documentaire, sans rien télécharger**) ». → S03.1 **VALIDÉ** ; S03.2 engagé.
+- **Recherches datées du 04-11 (sources officielles) :** Keycloak **26.8.1** (patch sécu 13-10-2026, image `quay.io/keycloak/keycloak:26.8.1`, **OpenJDK 21 embarqué**, 26.8.x seule ligne supportée) ; **PostgreSQL 18.6** (mineure corrective 13-08-2026, **compatible Keycloak officiellement**, 18.x testé) ; **Node 24.22.2** (Maintenance LTS, upgrade patch depuis 24.14.0) ; **body-parser CVE-2026-111181** (High, correctifs 1.20.9/2.4.0) consigné pour S04 (non applicable au banc, aucun composant installé déclaré vulnérable).
+- **Licences vérifiées :** Keycloak Apache 2.0 ; PostgreSQL PostgreSQL License ; Node MIT ; Docker Engine Apache 2.0 ; **Docker Desktop gratuit usage personnel/éducation** (cas étudiant → 0 €).
+- **Digests : INCONNU** — la résolution exige un accès registre (= téléchargement), hors mandat documentaire S03.2. Procédure exacte consignée + script **`scripts/resoudre-digests.ps1`** préparé (**non exécuté**, à lancer avec le mandat S03.4).
+- **Livrable produit :** matrice versions/licences/compatibilité/avis + recommandation + inconnues I-01/I-07/I-09/I-10 + transmission 03.3.
+- **Aucun acte technique :** pas de pull, pas d'installation, pas de test, pas de digest résolu.
+- **Checkpoint :** soumis à l'utilisateur — validation de la recommandation de versions + feu vert pour S03.3 (tests d'abord + CI, sous mandat d'écriture/exécution).
 
 ---
 
