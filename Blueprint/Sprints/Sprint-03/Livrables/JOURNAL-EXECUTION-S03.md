@@ -14,7 +14,7 @@
 | **03.1 Mandat et faisabilité** | [S03-1-FICHE-MANDAT-FAISABILITE.md](S03-1-FICHE-MANDAT-FAISABILITE.md) | **VALIDÉ utilisateur** | Périmètre technique confirmé le 04-11 (port 5433, arrêt non destructif). Faisabilité documentaire FAISABLE sous mandat. |
 | **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **VALIDÉ utilisateur** | Versions validées le 04-11 (Keycloak 26.8.1, PostgreSQL 18.6, Node 24.22.2 + node:test). Digests à figer S03.4. |
 | **03.3 Tests d'abord et CI** | [S03-3-CATALOGUE-TESTS-CI.md](S03-3-CATALOGUE-TESTS-CI.md) + harness `bench/` | **SOUMIS (checkpoint)** | 12 tests écrits AVANT la config, exécutés : 9 rouges fonctionnels, 2 verts (contrôles négatifs), 1 bloqué (Docker). Étude CI : CI NON EXÉCUTÉE/BLOQUÉE + repli local. Banc NON construit. |
-| 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` (config produite) | **PRÉPARATION (attend le go)** | Config produite avec digests épinglés ; retest 11 verts / 1 bloqué. Démarrage conteneurs + disponibilité réelle attendus du feu vert utilisateur. |
+| 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` | **EN COURS** | Lancement réel sur le poste → incident volume PG18 détecté et corrigé (test-first T-11). Retest 12 verts / 1 bloqué. Reste : re-démarrage banc + disponibilité réelle. |
 | 03.5 Bilan et relais | — | NON COMMENCÉ | Synthèse des sorties réelles 03.1–03.4. |
 
 ---
@@ -63,6 +63,18 @@
 - **Commandes fournies** (directive permanente) : préparation `.env`, `npm test`, digests, `docker compose up/ps/logs/down`, test de disponibilité — voir `bench/README.md` et la synthèse chat.
 - **Pas de démarrage de conteneurs** (Docker absent sandbox ; le démarrage réel + disponibilité sur le poste attendent le **feu vert S03.4** de l'utilisateur).
 - **Checkpoint :** préparation soumise ; l'utilisateur donnera le go pour S03.4 après vérification de son côté.
+
+### 04-11-2026 — S03.4 engagé par l'utilisateur : tests verts sur le poste, incident volume PG18 corrigé (test-first)
+
+- **Retours utilisateur (sorties de commandes sur le poste) :** `npm test` / `node --test` / `node --test --test-reporter=spec` → **11 verts, 0 rouge, 1 bloqué** (T-10) ; `node --test tests/01-compose.test.mjs` → 6 verts. **Les tests sont donc confirmés verts sur le poste réel (Node 24).**
+- **Digests 123000 analysés** ([EM-AUTH-DIGESTS-20261104-123000.txt](EM-AUTH-DIGESTS-20261104-123000.txt)) : **identiques** à 121025 → références stables, déjà épinglées dans le compose. (Note : `resoudre-digests.ps1` se lance depuis la **racine**, pas depuis `bench/` — l'utilisateur a corrigé le chemin.)
+- **INCIDENT réel au `docker compose up -d` :** `emauth-bench-postgres exited (1)` — « in 18+ … pg_ctlcluster … PostgreSQL data in /var/lib/postgresql/data (unused mount/volume) ». Images bien tirées (digests), réseau + volume créés, mais PostgreSQL refuse de démarrer.
+- **Cause racine (recherche datée) :** PostgreSQL 18 (PR docker-library/postgres **#1259**) a déplacé le répertoire de données ; le volume doit être monté sur **`/var/lib/postgresql`** (pas `/var/lib/postgresql/data`, convention ≤17). L'image stocke dans `/var/lib/postgresql/18/docker` et refuse l'ancien montage même vide.
+- **Correctif test-first :** ajout **T-11** (montage `/var/lib/postgresql`) AVANT correctif → **rouge observé** ; puis `compose.yaml` corrigé (`emauth_bench_pgdata:/var/lib/postgresql`). **Correction légitime de T-11 documentée** : ignorer les commentaires (un commentaire citant l'ancien chemin créait un faux positif) ; ancien résultat rouge, retest vert.
+- **Retest final :** **13 tests, 12 verts, 0 rouge, 1 bloqué** (T-10 disponibilité, Docker absent sandbox). Preuve : [S03-4-PREUVE-INCIDENT-PG18-VOLUME.txt](S03-4-PREUVE-INCIDENT-PG18-VOLUME.txt).
+- **Volume :** `emauth_bench_pgdata` (créé par le lancement échoué) est **vide** ; le nouveau montage permettra une initialisation propre. **Aucune suppression de volume** (arrêt non destructif respecté ; `docker compose down` sans `-v` déjà fait par l'utilisateur).
+- **Commandes fournies** (directive permanente) pour re-démarrer le banc corrigé + disponibilité — voir synthèse chat et `bench/README.md`.
+- **Checkpoint :** l'utilisateur re-lance le banc corrigé sur son poste ; disponibilité réelle à consigner ensuite.
 
 ---
 
