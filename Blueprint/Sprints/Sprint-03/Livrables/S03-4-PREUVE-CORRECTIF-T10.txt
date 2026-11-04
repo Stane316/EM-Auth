@@ -1,0 +1,118 @@
+EM AUTH - S03.4 - CORRECTIF TEST-FIRST du test de disponibilite T-10
+==================================================================
+Genere le : 2026-11-04 14:11:43 +0000
+Schema    : em-auth-s034-t10-fix-v1
+Environnement : sandbox agent (Node v22.22.3, Docker ABSENT) — pas le poste reel.
+
+DEFAUT OBSERVE (poste utilisateur, 04-11, sorties transmises) :
+  Banc demarre depuis ~2 h (docker compose ps : Up, postgres healthy),
+  mais T-10 rendait 'BLOQUE : banc non demarre'. Cause : stub S03.3 qui,
+  apres avoir detecte Docker, declarait 'banc non demarre' SANS jamais
+  consulter l'etat reel du banc. T-10 ne pouvait donc JAMAIS passer.
+
+METHODE TEST-FIRST :
+  1. Extraction fidele du comportement existant dans bench/lib/bench-status.mjs
+     (v1 = stub : Docker present => toujours 'banc non demarre').
+  2. Ajout de tests a DOUBLES (entrees synthetiques, sans Docker) :
+     T-12 (banc demarre => PASS), T-12neg (banc demarre mais KC injoignable => FAIL),
+     T-12b (preconditions absentes => BLOQUE), T-12c (parsing Windows CRLF).
+  3. PHASE ROUGE (ci-dessous) : T-12 et T-12neg echouent contre le stub.
+  4. Correctif : logique reelle (services demarres + sante postgres + HTTP KC + TCP PG)
+     + T-10 reecrit avec sondes reelles (docker compose ps, docker inspect, fetch, net).
+  5. PHASE VERTE : memes assertions rejouees, plus aucun echec.
+
+===================== PHASE 1 : ROUGE (avant correctif) =====================
+✔ T-01 — le manifeste Compose du banc existe (0.69541ms)
+✔ T-02 — service keycloak avec image epinglee 26.8.1 (0.334588ms)
+✔ T-03 — service postgres avec image epinglee 18.6 (1.237428ms)
+✔ T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif) (0.236107ms)
+✔ T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique (0.355437ms)
+✔ T-06 — aucun tag flottant latest (0.212363ms)
+✔ T-11 — volume PostgreSQL monte sur /var/lib/postgresql (convention PG18+) (0.23857ms)
+✔ T-07 — le dossier de fixtures synthetiques existe et est non vide (0.757409ms)
+✔ T-08 — fixtures marquees synthetiques et domaines reserves uniquement (0.567763ms)
+✔ T-08neg — cas negatif : le controle refuse un domaine non reserve (0.144292ms)
+✔ T-09 — aucun secret reel dans la configuration du banc (0.99545ms)
+✔ T-09neg — cas negatif : le detecteur rejette un faux secret synthetique (0.251223ms)
+﹣ T-10 — disponibilite des composants reels (precondition) (2.980617ms) # BLOQUE : Docker absent dans cet environnement (sandbox). Preconditions a executer sur le poste autorise avec Docker (S03.4) — pas un rouge fonctionnel.
+✖ T-12 — banc demarre et composants joignables => PASS (regression 04-11) (1.37926ms)
+✖ T-12neg — banc demarre mais Keycloak injoignable => rouge fonctionnel (pas bloque) (0.250898ms)
+✔ T-12b — preconditions absentes => BLOQUE (Docker absent, ou banc arrete) (0.201377ms)
+✔ T-12c — parsing Windows CRLF de docker compose ps --services (0.836989ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 259.697329
+
+✖ failing tests:
+
+test at tests/05-availability-logic.test.mjs:23:1
+✖ T-12 — banc demarre et composants joignables => PASS (regression 04-11) (1.37926ms)
+  AssertionError [ERR_ASSERTION]: attendu pass, obtenu blocked (banc non demarre) — le 04-11 le banc tournait depuis 2 h mais T-10 bloquait a tort
+  
+  'blocked' !== 'pass'
+  
+      at TestContext.<anonymous> (file://<depot>/bench/tests/05-availability-logic.test.mjs:25:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'blocked',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/05-availability-logic.test.mjs:32:1
+✖ T-12neg — banc demarre mais Keycloak injoignable => rouge fonctionnel (pas bloque) (0.250898ms)
+  AssertionError [ERR_ASSERTION]: banc demarre mais composant injoignable = rouge, pas bloque
+  
+  'blocked' !== 'fail'
+  
+      at TestContext.<anonymous> (file://<depot>/bench/tests/05-availability-logic.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'blocked',
+    expected: 'fail',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+===================== PHASE 2 : VERT (apres correctif, memes assertions) =====================
+✔ T-01 — le manifeste Compose du banc existe (0.626516ms)
+✔ T-02 — service keycloak avec image epinglee 26.8.1 (0.325729ms)
+✔ T-03 — service postgres avec image epinglee 18.6 (1.090851ms)
+✔ T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif) (0.256336ms)
+✔ T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique (0.30454ms)
+✔ T-06 — aucun tag flottant latest (0.184621ms)
+✔ T-11 — volume PostgreSQL monte sur /var/lib/postgresql (convention PG18+) (0.209912ms)
+✔ T-07 — le dossier de fixtures synthetiques existe et est non vide (0.58625ms)
+✔ T-08 — fixtures marquees synthetiques et domaines reserves uniquement (0.485636ms)
+✔ T-08neg — cas negatif : le controle refuse un domaine non reserve (0.126089ms)
+✔ T-09 — aucun secret reel dans la configuration du banc (0.690575ms)
+✔ T-09neg — cas negatif : le detecteur rejette un faux secret synthetique (0.157058ms)
+﹣ T-10 — disponibilite des composants reels (precondition) (2.490189ms) # BLOQUE : Docker absent dans cet environnement — precondition, pas un rouge fonctionnel.
+✔ T-12 — banc demarre et composants joignables => PASS (regression 04-11) (0.639524ms)
+✔ T-12neg — banc demarre mais Keycloak injoignable => rouge fonctionnel (pas bloque) (0.177239ms)
+✔ T-12b — preconditions absentes => BLOQUE (Docker absent, ou banc arrete) (0.095819ms)
+✔ T-12c — parsing Windows CRLF de docker compose ps --services (0.755195ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 223.262354

@@ -14,7 +14,7 @@
 | **03.1 Mandat et faisabilité** | [S03-1-FICHE-MANDAT-FAISABILITE.md](S03-1-FICHE-MANDAT-FAISABILITE.md) | **VALIDÉ utilisateur** | Périmètre technique confirmé le 04-11 (port 5433, arrêt non destructif). Faisabilité documentaire FAISABLE sous mandat. |
 | **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **VALIDÉ utilisateur** | Versions validées le 04-11 (Keycloak 26.8.1, PostgreSQL 18.6, Node 24.22.2 + node:test). Digests à figer S03.4. |
 | **03.3 Tests d'abord et CI** | [S03-3-CATALOGUE-TESTS-CI.md](S03-3-CATALOGUE-TESTS-CI.md) + harness `bench/` | **SOUMIS (checkpoint)** | 12 tests écrits AVANT la config, exécutés : 9 rouges fonctionnels, 2 verts (contrôles négatifs), 1 bloqué (Docker). Étude CI : CI NON EXÉCUTÉE/BLOQUÉE + repli local. Banc NON construit. |
-| 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` | **EN COURS** | Lancement réel sur le poste → incident volume PG18 détecté et corrigé (test-first T-11). Retest 12 verts / 1 bloqué. Reste : re-démarrage banc + disponibilité réelle. |
+| 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` | **EN COURS (banc opérationnel sur le poste)** | Démarrage réel réussi (PG healthy, KC started, ~2 h stables). Incident volume PG18 corrigé (T-11). Faux BLOQUE T-10 détecté sur le poste et corrigé en test-first (T-12). Harness 17 tests : 16 verts / 1 bloqué sandbox. Reste : rejeu T-10 réel sur le poste (doit passer vert) pour clore S03.4. |
 | 03.5 Bilan et relais | — | NON COMMENCÉ | Synthèse des sorties réelles 03.1–03.4. |
 
 ---
@@ -76,6 +76,18 @@
 - **Commandes fournies** (directive permanente) pour re-démarrer le banc corrigé + disponibilité — voir synthèse chat et `bench/README.md`.
 - **Checkpoint :** l'utilisateur re-lance le banc corrigé sur son poste ; disponibilité réelle à consigner ensuite.
 
+### 04-11-2026 (suite) — Banc démarré avec succès sur le poste ; faux BLOQUE T-10 corrigé ; 2 directives permanentes
+
+- **Analyse des sorties du poste (preuve [S03-4-PREUVE-DEMARRAGE-POSTE.txt](S03-4-PREUVE-DEMARRAGE-POSTE.txt), provenance utilisateur) :** `docker compose up -d` → **3/3, PostgreSQL `healthy` (7,4 s), Keycloak `started`** ; initdb au bon chemin `/var/lib/postgresql/18/docker` (**correctif T-11 confirmé en réel**) ; Keycloak crée son schéma + admin, démarre en 83,6 s ; banc **stable ~2 h** ; exposition **127.0.0.1** confirmée (colonne PORTS) ; `docker compose down` **non destructif** (volume conservé). Les 2 lignes `ERROR … does not exist` sont du **bruit normal de premier démarrage** (Liquibase teste puis crée ses tables).
+- **Commande « qui ne finit jamais » = `docker compose logs -f` :** flux **continu** par conception (`-f` = follow), arrêt par **Ctrl+C** ; ce n'est **pas un plantage** et le Ctrl+C de l'utilisateur n'a rien cassé (banc `Up 2 hours` ensuite). **Ma consigne était mal calibrée** → remplacée par `docker compose logs --tail 50` (sortie finie) dans le README.
+- **ANOMALIE réelle (défaut de l'agent) :** T-10 rendait « BLOQUE : banc non démarré » **alors que le banc tournait depuis 2 h**. Cause : **stub S03.3** qui, après détection de Docker, déclarait « banc non démarré » **sans jamais consulter le banc** → T-10 ne pouvait jamais passer. Mon annonce « T-10 passera une fois le banc démarré » était donc fausse en l'état.
+- **Correctif test-first T-10 (preuve [S03-4-PREUVE-CORRECTIF-T10.txt](S03-4-PREUVE-CORRECTIF-T10.txt)) :** extraction fidèle du stub dans `bench/lib/bench-status.mjs` → ajout de tests à **doubles** T-12/T-12neg/T-12b/T-12c (`bench/tests/05-availability-logic.test.mjs`) → **rouge observé (2 échecs)** → logique réelle + T-10 réécrit avec sondes réelles (`docker compose ps`, `docker inspect`, HTTP `http://127.0.0.1:8080/realms/master`, TCP `127.0.0.1:5433`) → **retest vert, mêmes assertions**. Harness **17 tests : 16 verts / 0 rouge / 1 bloqué** (T-10, Docker absent sandbox). Sur le poste avec banc démarré, T-10 doit passer **vert**.
+- **Environnement agent :** sandbox re-clonée (refs perdues) → restaurée via `fetch` + `reset --mixed origin/arena` (arbre vérifié identique à `de13830`, aucun fichier perdu).
+- **NOUVELLES DIRECTIVES PERMANENTES (utilisateur, ce message) :**
+  1. **Bloc git merge nommé EN TÊTE** de chaque livraison de commandes : récupérer le travail de l'agent (`fetch`), l'intégrer à `develop` par un **commit de merge nommé** (`--no-ff -m "merge(...)"`), puis `push`. **`develop` local = base de vérité** ; le travail arena s'y ajoute. **Ne pas obliger l'utilisateur à pousser ses travaux locaux avant** (`--autostash`). Pas de conflit forcé, pas de force-push ; en cas de conflit → `abort` + transmettre.
+  2. **Expliquer le but et le résultat attendu de CHAQUE commande** fournie (pédagogie), que le résultat soit bon ou non.
+- **Checkpoint :** l'utilisateur récupère via le bloc git merge, relance le banc et rejoue T-10 (doit être vert). Disponibilité réelle à consigner pour clore S03.4. **Arrêt ici** (pas de saut vers S03.5).
+
 ---
 
 ## Règles rappelées (tronc commun)
@@ -86,3 +98,5 @@
 - Aucun client/donnée réelle, service exposé, compte externe, dépense, pilote ou production implicite. Ne détruire aucun volume/fichier hors mandat.
 - Sandbox ≠ poste réel. Preuves expurgées. Arrêt après chaque sous-sprint ; silence ≠ accord.
 - **DIRECTIVE PERMANENTE (04-11) : à chaque fin d'implémentation de fonctionnalité, TOUJOURS fournir à l'utilisateur les commandes exactes** (tests, exécution, vérification) pour qu'il confirme de son côté que tout est opérationnel. Ne jamais oublier les commandes.
+- **DIRECTIVE PERMANENTE (04-11, suite) : fournir EN TÊTE de chaque livraison le bloc git de récupération + merge nommé vers `develop` + push.** `develop` local = base de vérité ; arena s'y ajoute par commit de merge nommé (`--no-ff -m "merge(...)"`). Ne pas obliger l'utilisateur à pousser ses travaux locaux avant (`--autostash`). Pas de force-push ; conflit → `abort` + transmettre.
+- **DIRECTIVE PERMANENTE (04-11, suite) : expliquer le but et le résultat attendu de CHAQUE commande fournie** (pédagogie), que le résultat soit bon ou non.
