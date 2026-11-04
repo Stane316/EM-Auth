@@ -5,6 +5,8 @@
 **Base :** votre rapport `EM-AUTH-ENV-CHECK-20261104-100259.txt` (Docker, Node 24, Java, WSL2 présents ; disque 6,31 Go libres ; RAM 2,2 Go libres ; moteur Docker non démarré).
 **Règle d'or :** les étapes de **nettoyage suppriment des fichiers** — elles ne sont proposées qu'après diagnostic, et **vous seul décidez** ce qui est supprimé. Rien n'est automatique.
 
+> **🔄 ÉTAT ACTUEL (round 2, 04-11 10:32) :** ✅ disque résolu (18,24 Go libres) ; ✅ Docker démarré et opérationnel ; ✅ `.wslconfig` créé. **Il ne reste QUE la RAM (étape 3)** : 1,56 Go libres, car **Brave consomme ~4,84 Go**. **Action : fermez Brave** (toutes fenêtres/onglets), puis relancez `verifier-environnement.ps1` (étape 4) et renvoyez le `.txt`. Les étapes 0/1/2 ci-dessous sont déjà faites ou optionnelles.
+
 ---
 
 ## Étape 0 — Diagnostic disque (lecture seule, sans rien supprimer)
