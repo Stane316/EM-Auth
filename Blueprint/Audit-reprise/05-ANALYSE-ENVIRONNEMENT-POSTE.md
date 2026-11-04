@@ -3,7 +3,42 @@
 **Version :** 1.0 · **Date :** 4 novembre 2026 · **Auteur :** agent Arena
 **Source :** rapport `EM-AUTH-ENV-CHECK-20261104-100259.txt` fourni par l'utilisateur (preuve sanitée : [preuves/EM-AUTH-ENV-CHECK-20261104-100259.txt](preuves/EM-AUTH-ENV-CHECK-20261104-100259.txt)), produit par `scripts/verifier-environnement.ps1` (directive n°5).
 **Objet :** lever les inconnues Docker / Node / Java / virtualisation (décision DEC-06) et identifier précisément ce qui bloque encore le banc synthétique.
-**Statut :** analyse soumise. **Aucune porte franchie ; G1/G2 toujours NON FRANCHIES.** Les recommandations ci-dessous ne sont pas des décisions.
+**Statut :** analyse soumise, mise à jour en continu. **État courant : machine PRÊTE (round 3), G2 FRANCHIE (04-11) ; G1 non franchie (cas réel reporté, sans bloquer le banc synthétique).** Les recommandations ci-dessous ne sont pas des décisions.
+
+---
+
+## 0ter. MISE À JOUR — Analyse des processus (rapport du 04-11, 11:13)
+
+Rapport analysé : [EM-AUTH-PROC-CHECK-20261104-111352.txt](preuves/EM-AUTH-PROC-CHECK-20261104-111352.txt), produit par `scripts/diagnostic-processus.ps1` (lecture seule). **RAM disponible : 6,76 Go** (machine 24 Go) — encore mieux qu'au round 3. **Aucune fermeture n'est requise** ; ce qui suit est une optimisation optionnelle et un point de vigilance pour le sprint 3.
+
+### A. Où part la RAM (totaux par application, toutes catégories)
+
+| Application | RAM | Processus | Catégorie / avis |
+|---|---|---|---|
+| **Brave** | **5,36 Go** | 25 | USER-APP — plus gros consommateur (navigateur). |
+| **VS Code** | 2,30 Go | 25 | DEV — **à garder** (votre éditeur). |
+| **Edge** | 1,52 Go | 13 | USER-APP — 2ᵉ navigateur, fermable si vous utilisez Brave. |
+| **msedgewebview2** | 0,86 Go | 13 | composant Edge/WebView (widgets, apps). |
+| **Assistants IA** (claude, codex, copilot…) | ~0,58 Go | ~20 | AUTRE — votre choix ; fermables si inutilisés. |
+| **Apps optionnelles** (WhatsApp, Media Player, Phone Link, widgets, Xbox, Taskmgr…) | ~1,0 Go | ~20 | AUTRE — fermables sans risque. |
+| **Docker + WSL** (vmmemWSL, Docker Desktop, backend) | ~1,2 Go | — | DEV — **à garder** (moteur du banc). |
+| **Système** (svchost, Memory Compression, Defender, explorer…) | ~4,1 Go | — | SYSTEME — **ne jamais fermer**. |
+
+**Levier principal si vous voulez plus de marge :** le navigateur. Brave (5,36 Go) + Edge (1,52 Go) = ~6,9 Go. Comme vous avez besoin d'un navigateur pour me parler, la bonne cible est de **fermer le navigateur dont vous ne vous servez pas** (ex. Edge si vous êtes sur Brave) et de **réduire les onglets ouverts** dans l'autre. Gain typique : 1,5 à 5 Go. **Mais avec 6,76 Go libres, ce n'est pas nécessaire pour le banc** (le banc consomme ~3 Go : Keycloak ~2 Go + PostgreSQL ~0,5 Go + applicatif).
+
+### B. ⚠️ Point de vigilance pour le sprint 3 : un PostgreSQL NATIF tourne déjà
+
+Le rapport montre **10 processus `postgres` + 1 `pg_ctl` qui tournent directement sous Windows** (pas dans Docker/WSL). C'est une instance PostgreSQL **déjà installée et démarrée** sur votre poste, probablement à l'écoute du port **5432**.
+
+**Pourquoi c'est important :** le banc EM Auth lancera son propre PostgreSQL **dans Docker**. Si on mappe le conteneur sur le port 5432 de l'hôte, il entrera **en conflit** avec votre PostgreSQL natif déjà présent.
+
+**Recommandation (non invasive) :** ne pas toucher à votre PostgreSQL natif. Pour le banc, **mapper le PostgreSQL du conteneur sur un autre port de l'hôte, par exemple `5433`** (le conteneur écoute en interne sur 5432, mais on publie `5433:5432`). Ainsi le banc est isolé et ne perturbe rien. Ce choix de port sera formalisé en **S03.2/S03.3** (manifeste Compose). *(Un petit processus `java` de 19 Mo tourne aussi ; trop petit pour être Keycloak, sans enjeu.)*
+
+### C. Conclusion
+
+- **RAM : 6,76 Go libres → largement suffisant.** Aucune action obligatoire.
+- **Optionnel :** fermer le navigateur inutilisé + les apps optionnelles (~1 Go) + les assistants IA inutilisés (~0,6 Go) pour plus de marge.
+- **À retenir pour S03 :** prévoir le port **5433** (ou autre port libre) pour le PostgreSQL du banc, afin d'éviter le conflit avec le PostgreSQL natif détecté.
 
 ---
 
