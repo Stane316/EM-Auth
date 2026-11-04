@@ -1,0 +1,96 @@
+﻿{
+    "report_schema":  "em-mlops-windows-diagnostic-v1",
+    "generated_local":  "2026-11-03T11:18:32.2465314+01:00",
+    "collection_scope":  "Lecture locale des informations systÃ¨me. Aucune Ã©lÃ©vation, installation, modification de configuration, requÃªte rÃ©seau ou lecture de code applicatif. Un seul rapport JSON est Ã©crit.",
+    "privacy":  {
+                    "computer_name_collected":  false,
+                    "username_included_in_report":  false,
+                    "serial_number_collected":  false,
+                    "secrets_collected":  false,
+                    "personal_paths":  "chemins de profil remplacÃ©s par %USERPROFILE% ou %USER%",
+                    "package_inventory":  "non collectÃ©",
+                    "repository_or_git_config":  "non collectÃ©"
+                },
+    "windows":  {
+                    "name":  "Microsoft Windows 11 Professionnel",
+                    "version":  "10.0.26300",
+                    "build":  "26300",
+                    "architecture":  "64 bits",
+                    "display_version":  "26H2"
+                },
+    "hardware_model":  {
+                           "manufacturer":  "HP",
+                           "model":  "HP ProBook 450 G5"
+                       },
+    "processors":  [
+                       {
+                           "name":  "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+                           "architecture":  "x64",
+                           "cores":  4,
+                           "logical_processors":  8,
+                           "max_clock_mhz_reported":  1800
+                       }
+                   ],
+    "memory":  {
+                   "total_gib":  23.86,
+                   "available_at_collection_gib":  3.11
+               },
+    "graphics_adapters":  [
+                              {
+                                  "name":  "Intel(R) UHD Graphics 620",
+                                  "video_processor":  "Intel(R) UHD Graphics Family",
+                                  "adapter_memory_gib_reported":  1,
+                                  "driver_version":  "31.0.101.2140"
+                              }
+                          ],
+    "local_volumes":  [
+                          {
+                              "drive":  "C:",
+                              "kind":  "fixe/local",
+                              "file_system":  "NTFS",
+                              "total_gib":  237.62,
+                              "free_gib":  17.5
+                          }
+                      ],
+    "python_interpreters":  [
+                                {
+                                    "executable":  "%USERPROFILE%\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+                                    "probe_status":  "interprÃ©teur repÃ©rÃ©; sonde standard limitÃ©e indisponible"
+                                },
+                                {
+                                    "executable":  "%USERPROFILE%\\AppData\\Roaming\\uv\\python\\cpython-3.11.15-windows-x86_64-none\\python.exe",
+                                    "probe_status":  "interprÃ©teur repÃ©rÃ©; sonde standard limitÃ©e indisponible"
+                                }
+                            ],
+    "python_launcher":  {
+                            "available":  true,
+                            "listing":  [
+                                            " -V:3.11 *        %USERPROFILE%\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+                                            " -V:Astral/CPython3.11.15 %USERPROFILE%\\AppData\\Roaming\\uv\\python\\cpython-3.11.15-windows-x86_64-none\\python.exe"
+                                        ]
+                        },
+    "powershell":  {
+                       "version":  "5.1.26100.9818",
+                       "edition":  "Desktop",
+                       "process_bits":  64
+                   },
+    "git":  {
+                "available":  true,
+                "command_path":  "C:\\Program Files\\Git\\cmd\\git.exe",
+                "version_output":  [
+                                       "git version 2.53.0.windows.1"
+                                   ]
+            },
+    "visual_studio_code":  {
+                               "available":  true,
+                               "command_path":  "%USERPROFILE%\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\code.cmd",
+                               "version_output":  [
+                                                      "1.143.1",
+                                                      "e646868227c3e3a9e3f24277c8c7220be42c0be7",
+                                                      "x64"
+                                                  ]
+                           },
+    "collection_notes":  [
+
+                         ]
+}
