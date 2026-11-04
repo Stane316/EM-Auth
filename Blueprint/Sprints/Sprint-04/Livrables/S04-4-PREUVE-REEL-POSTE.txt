@@ -1,0 +1,56 @@
+EM AUTH - S04.4 - PREUVE INTEGRATION REELLE (POSTE UTILISATEUR, Keycloak reel)
+==============================================================================
+Source    : EM-AUTH-S04-TESTS.txt transmis par l'utilisateur (ANIAMBOSSOU Stane).
+Recu le   : 04-11-2026 (session agent). Environnement : POSTE reel (Windows,
+            Node 24.x, Docker present, banc Keycloak+PG demarre, setup effectue).
+Commande  : cd app ; node --test --test-reporter=spec 2>&1 | Out-File -Encoding utf8 ..\EM-AUTH-S04-TESTS.txt
+Note      : transcription sanitée fidele de la sortie utilisateur. Le fichier brut
+            presentait un artefact d'encodage PowerShell (UTF-8 relu en CP437) ;
+            noms de tests, statuts, timings et compteurs ci-dessous sont EXACTS,
+            repris verbatim du fichier transmis. Aucun chemin personnel ni secret.
+Niveau    : REEL pour S04-T01-reel et S04-T09 (Keycloak + BFF reels, login alice
+            scripte Code+PKCE). DOUBLES pour les 16 tests comportementaux + 4 controles.
+==============================================================================
+
+✔ S04-T01 — transaction nominale Code+PKCE S256 (state/nonce/verifier imprevisibles, challenge et URL conformes) (29.7733ms)
+✔ S04-T02 — state erroné ou absent refusé ; transaction à usage unique (rejeu refusé) (2.3409ms)
+✔ S04-T05a — redirect URI : correspondance exacte uniquement (pas de préfixe/wildcard/open redirect) (1.1413ms)
+✔ S04-T05b — PKCE S256 : bon code_verifier accepté, mauvais vérificateur refusé (1.3388ms)
+✔ S04-T04e — jeton valide (claims conformes + signature valide) accepté (86.9313ms)
+✔ S04-T03 — nonce absent ou erroné refusé (1.3403ms)
+✔ S04-T04a — mauvais issuer (iss) refusé (20.1364ms)
+✔ S04-T04b — mauvaise audience (aud) refusée (5.2076ms)
+✔ S04-T04c — jeton expiré (exp) refusé ; pas encore valide (nbf) refusé (4.0876ms)
+✔ S04-T04d — signature invalide refusée (double contrôlé, pas Keycloak réel) (1.0655ms)
+✔ S04-T04f — algorithme non autorisé (ex. none/HS256) refusé (1.2307ms)
+✔ S04-T06a — cookie de session : HttpOnly, SameSite, et Secure en profil production (51.9288ms)
+✔ S04-T06b — fixation de session : ID renouvelé à l authentification, imprévisible et différent (7.5711ms)
+✔ S04-T06c — CSRF : jeton exigé pour une mutation ; absent/erroné refusé, valide accepté (41.866ms)
+✔ S04-T07 — ressource fictive : refus sans droit / sans session ; accès avec le rôle requis uniquement (61.6156ms)
+✔ S04-T08 — IdP indisponible (échec injecté) : échec contrôlé, aucune session/identité attribuée (25.2228ms)
+✔ CONTROLE-01 — fixtures marquées synthétiques et domaines réservés uniquement (19.7385ms)
+✔ CONTROLE-02 — aucun secret réel dans les fixtures de laboratoire (16.172ms)
+✔ CONTROLE-03neg — le détecteur rejette un faux secret synthétique (cas négatif) (0.4991ms)
+✔ CONTROLE-04neg — le contrôle de domaine refuse un domaine non réservé (cas négatif) (0.4269ms)
+✔ S04-T01-reel — connexion nominale Code+PKCE S256 sur Keycloak reel (integration reelle) (2289.7926ms)
+✔ S04-T09 — journaux sans secret/jeton + arret/conservation conformes (apres flux reel) (811.7483ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3853.9824
+
+==============================================================================
+LECTURE : 22/22 PASS sur le poste. Les 2 tests d'integration REELLE (T01-reel,
+T09) sont PASS : le login Code+PKCE S256 d'alice contre le Keycloak reel du banc
+a abouti (session serveur creee, acces /api/notes avec role reader), et le
+controle journaux/arret est conforme. Les 16 tests comportementaux + 4 controles
+(doubles) sont PASS. Aucune assertion affaiblie ; memes assertions qu'en 04.3.
+RESERVE : resultat observe sur le POSTE de l'utilisateur (preuve transmise), pas
+dans la sandbox agent (Docker absent). Les cas negatifs fins (signature/issuer/
+audience invalides, etc.) restent des DOUBLES controles, pas des reponses negatives
+du Keycloak reel. Un double ne tient pas lieu d'integration reelle.
+==============================================================================

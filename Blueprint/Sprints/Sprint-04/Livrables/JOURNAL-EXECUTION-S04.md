@@ -12,8 +12,8 @@
 | 04.1 Mandat et prérequis | [Fiche mandat](S04-1-FICHE-MANDAT-PREREQUIS.md) + [Étude CI](S04-1-CI-ETUDE-PROJET.md) | **RENDU + confirmations Q1–Q4 actées** | Portée S04 synthétique CONFIRMÉE (Q1) ; CI Phase 1 créée (Q2) ; `http://localhost` (Q3) ; capture T-10 à archiver (Q4). |
 | 04.2 Contrat OIDC + menaces | [Contrat OIDC + modèle menaces](S04-2-CONTRAT-OIDC-MODELE-MENACES.md) | **DOCUMENTAIRE RENDU** | Flux Code + PKCE S256, validations, session/CSRF, autorisation ressource, menaces→scénarios S04-T01→T09, critères négatifs. Aucun développement. Transmis à 04.3. |
 | 04.3 Tests d'abord | [Catalogue tests](S04-3-CATALOGUE-TESTS.md) + [Preuve rouge](S04-3-PREUVE-TESTS-ROUGE.txt) + harness `app/` | **EXÉCUTÉ — rouge fonctionnel observé** | 22 tests écrits AVANT le BFF : 16 rouges (comportement manquant), 4 verts (contrôles), 2 bloqués (intégration réelle). Assertions figées pour 04.4. Transmis à 04.4. |
-| 04.4 Intégration BFF + session | [Catalogue intégration](S04-4-CATALOGUE-INTEGRATION.md) + [Preuve verte](S04-4-PREUVE-INTEGRATION.txt) + BFF `app/` | **EXÉCUTÉ — 20/22 verts (doubles), réel bloqué sandbox** | BFF implémenté (lib logique pure + serveur openid-client). Mêmes assertions rejouées : 16 rouges → verts. Intégration réelle prête, à exécuter poste. Transmis à 04.5. |
-| 04.5 Bilan + relais S05 | — | NON COMMENCÉ | Requiert résultats 04.1–04.4 effectifs. |
+| 04.4 Intégration BFF + session | [Catalogue intégration](S04-4-CATALOGUE-INTEGRATION.md) + [Preuve verte](S04-4-PREUVE-INTEGRATION.txt) + [Preuve réel poste](S04-4-PREUVE-REEL-POSTE.txt) + BFF `app/` | **EXÉCUTÉ — 20/22 verts sandbox ; 22/22 poste (réel PASS)** | BFF implémenté (lib logique pure + serveur openid-client). Mêmes assertions : 16 rouges → verts. **Intégration réelle exécutée sur le poste : 22/22 PASS (T01-reel + T09 réels).** Transmis à 04.5. |
+| 04.5 Bilan + relais S05 | [Bilan + relais S05](S04-5-BILAN-RELAIS-S05.md) | **RENDU — effectif consolidé, S05 EN ATTENTE** | Scénarios qualifiés réel/double/bloqué ; écarts/réserves ; S04 démontré/ne démontré pas ; besoins futurs S05 (WebAuthn/récupération) non réalisés. Aucun lancement S05. |
 
 ---
 
@@ -73,6 +73,15 @@
 - **Versions :** openid-client 6.8.9, jose 6.2.15, oauth4webapi 3.8.8, express 5.3.0 ; `package-lock.json` versionné.
 - **Limites :** intégration réelle **non exécutée en sandbox** (Docker absent) → 2 tests réels BLOQUÉS, pas PASS ; setup + login scripté à valider sur le poste. Session mémoire (labo) ; PG production non implémenté. Aucun pilote/sécurité globale/conformité.
 - **Checkpoint :** 04.4 rendu. **Arrêt après cette unité.** Prochaine étape : exécuter le réel sur le poste (banc + `npm run setup:keycloak` + `npm start` + test 06), puis **04.5 bilan** (feu vert distinct). CI mise à jour pour inclure les tests `app/` (désormais verts).
+
+### 04-11-2026 — Retour poste S04.4 : intégration RÉELLE 22/22 PASS ; puis S04.5 EXÉCUTÉ (bilan + relais S05)
+
+- **Retour utilisateur (preuve réelle) :** fichier `EM-AUTH-S04-TESTS.txt` transmis → **22 tests / 22 pass / 0 fail / 0 skipped**, dont **`S04-T01-reel` (2289 ms) et `S04-T09` (811 ms) PASS**. L'intégration **réelle** a donc réussi **sur le poste** : banc démarré + `npm run setup:keycloak` + login Code+PKCE scripté d'alice contre le Keycloak réel (session serveur, accès `/api/notes` reader), et contrôle journaux/arrêt conforme. Le setup et le login scripté (non testables en sandbox) sont **validés en réel par l'utilisateur**.
+- **Encodage :** le fichier brut présentait un artefact PowerShell (UTF-8 relu en CP437, BOM). Données extraites fidèlement (noms/statuts/timings/compteurs exacts) ; preuve sanitée archivée : [S04-4-PREUVE-REEL-POSTE.txt](S04-4-PREUVE-REEL-POSTE.txt). **Aucun chemin personnel ni secret.** Réserve : résultat observé sur le **poste** (preuve transmise), pas dans la sandbox agent.
+- **Récupération sandbox :** re-clone (refs perdues, HEAD `219b91a`) → restauré `fetch` + `reset --mixed origin/arena` (HEAD `6ba12dd`, arbre préservé, `app/lib` présent). Aucun fichier perdu.
+- **S04.5 EXÉCUTÉ (bilan, Prompt 04.5) :** lecture fiche `SS-04-5`. **Livrable :** [S04-5-BILAN-RELAIS-S05.md](S04-5-BILAN-RELAIS-S05.md) — (1) mandats effectifs vs non autorisé ; (2) environnement/versions/composants/ressources conservées ; (3) consolidation S04-T01→T09 (test avant code, résultat initial, même assertion après, niveau **réel/double**, statut) ; (4) écarts/réserves (session mémoire, CSRF mutation réelle, droits bob réel, panne réelle, CI inconnue, capture T-10 non transmise) ; (5) S04 démontre/ne démontre pas (ni MFA phishing-resistant, ni récupération, ni révocation globale, ni production, ni conformité) ; (6) **besoins futurs S05** (WebAuthn enrôlement/perte/fraude support/double contrôle, récupération) **non réalisés** ; (7) décisions consignées ; (8) clôture labo **proposée sous revue**, **S05 EN ATTENTE**.
+- **Conformité fiche :** aucun lancement S05, **aucun dossier détaillé S05 créé** ; approbations non documentées **EN ATTENTE** ; doubles qualifiés comme tels (ne tiennent pas lieu d'intégration réelle) ; aucun scénario critique sans preuve.
+- **Checkpoint :** 04.5 bilan rendu. **Arrêt après cette unité.** J'attends la revue utilisateur pour la clôture labo S04 et/ou un feu vert S05 distinct. Silence ≠ accord ; aucune approbation non documentée présumée.
 
 ---
 
