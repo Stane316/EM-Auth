@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "note": "Jeu fictif EM Auth - donnees 100% synthetiques. Domaines reserves (example.com / example.org). Aucune donnee reelle, aucun client reel.",
+  "users": [
+    {
+      "username": "alice.example",
+      "email": "alice@example.com",
+      "firstName": "Alice",
+      "lastName": "Example",
+      "enabled": true
+    },
+    {
+      "username": "bob.example",
+      "email": "bob@example.org",
+      "firstName": "Bob",
+      "lastName": "Example",
+      "enabled": true
+    }
+  ]
+}

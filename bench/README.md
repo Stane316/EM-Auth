@@ -13,13 +13,58 @@
 - **`node:test`** (intégré Node, zéro dépendance ajoutée). Cible : **Node 24.22.2**.
 - Commande : `npm test` (ou `node --test`). Découverte automatique de `tests/*.test.mjs`.
 
-## Exécuter les tests
-```bash
+## Commandes (à exécuter sur le poste autorisé)
+
+> **Directive permanente :** les commandes sont fournies à chaque implémentation pour que l'utilisateur vérifie de son côté. Toutes les commandes ci-dessous sont à lancer depuis la **racine du dépôt**, sauf mention.
+
+### 1. Préparer les identifiants de test (hors dépôt)
+```powershell
+cd bench
+Copy-Item .env.example .env
+# Puis éditer bench/.env et remplacer CHANGE_ME par des valeurs de TEST fictives.
+```
+`.env` est ignoré par git (ne jamais le committer).
+
+### 2. Rejouer l'ensemble des tests (Node 24 requis)
+```powershell
 cd bench
 npm test
+# équivalent : node --test
 ```
-- **S03.3 (actuel) :** rouge fonctionnel attendu (configuration absente). Le test de disponibilité est BLOQUÉ si Docker n'est pas présent.
-- **S03.4 (à venir) :** après production de `compose.yaml` + `fixtures/` et démarrage du banc, les mêmes assertions doivent passer au vert.
+- Un test ciblé : `node --test tests/01-compose.test.mjs`
+- Rapport détaillé : `node --test --test-reporter=spec`
+- **Attendu après production de la config :** 11 verts, 0 rouge, 1 bloqué (T-10 disponibilité si Docker/banc non démarré).
+
+### 3. Résoudre / vérifier les digests des images (Docker démarré)
+```powershell
+# depuis la racine du dépôt
+powershell -ExecutionPolicy Bypass -File .\scripts\resoudre-digests.ps1
+# -> produit EM-AUTH-DIGESTS-<date>.txt à renvoyer à l'agent
+```
+
+### 4. Démarrer le banc (pull + conteneurs, S03.4 après feu vert)
+```powershell
+cd bench
+docker compose up -d
+docker compose ps          # état des conteneurs
+docker compose logs -f     # journaux (Ctrl+C pour quitter)
+```
+
+### 5. Test de disponibilité (après démarrage du banc)
+```powershell
+cd bench
+node --test tests/04-availability.test.mjs
+# Vérification manuelle complémentaire :
+docker compose ps
+# Keycloak local : http://127.0.0.1:8080  ; PostgreSQL local : 127.0.0.1:5433
+```
+
+### 6. Arrêt NON destructif (conserve le volume)
+```powershell
+cd bench
+docker compose down        # SANS -v : le volume emauth_bench_pgdata est conservé
+```
+> Ne pas utiliser `docker compose down -v` ni `docker volume rm` sans autorisation explicite (destruction du volume hors mandat).
 
 ## Tests
 | Fichier | Scénario |

@@ -1,0 +1,5 @@
+# Identifiants de test du banc : HORS depot (mandat S03.1).
+.env
+# Artefacts locaux / dependances eventuelles
+node_modules/
+*.local.txt
