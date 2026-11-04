@@ -14,7 +14,7 @@
 | **03.1 Mandat et faisabilité** | [S03-1-FICHE-MANDAT-FAISABILITE.md](S03-1-FICHE-MANDAT-FAISABILITE.md) | **VALIDÉ utilisateur** | Périmètre technique confirmé le 04-11 (port 5433, arrêt non destructif). Faisabilité documentaire FAISABLE sous mandat. |
 | **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **VALIDÉ utilisateur** | Versions validées le 04-11 (Keycloak 26.8.1, PostgreSQL 18.6, Node 24.22.2 + node:test). Digests à figer S03.4. |
 | **03.3 Tests d'abord et CI** | [S03-3-CATALOGUE-TESTS-CI.md](S03-3-CATALOGUE-TESTS-CI.md) + harness `bench/` | **SOUMIS (checkpoint)** | 12 tests écrits AVANT la config, exécutés : 9 rouges fonctionnels, 2 verts (contrôles négatifs), 1 bloqué (Docker). Étude CI : CI NON EXÉCUTÉE/BLOQUÉE + repli local. Banc NON construit. |
-| 03.4 Banc synthétique | — | NON COMMENCÉ | Attend G2 (acquise) + autorisations précises + versions + tests. |
+| 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` (config produite) | **PRÉPARATION (attend le go)** | Config produite avec digests épinglés ; retest 11 verts / 1 bloqué. Démarrage conteneurs + disponibilité réelle attendus du feu vert utilisateur. |
 | 03.5 Bilan et relais | — | NON COMMENCÉ | Synthèse des sorties réelles 03.1–03.4. |
 
 ---
@@ -53,6 +53,17 @@
 - **Banc NON construit** (S03.4). Aucun pull, aucun conteneur, aucun secret réel.
 - **Checkpoint :** soumis à l'utilisateur — feu vert pour S03.4 (construction du banc + retest vert des mêmes assertions).
 
+### 04-11-2026 — Préparation S03.4 : configuration produite, digests analysés, retest vert
+
+- **NOUVELLE DIRECTIVE PERMANENTE (utilisateur, 04-11) :** « toujours m'envoyer les commandes lorsque tu finis les implémentations des fonctionnalités, pour que je m'assure qu'à mon niveau tout soit opérationnel ». → **À chaque fin d'implémentation, fournir les commandes exactes à l'utilisateur.** Consigné ici et appliqué (voir `bench/README.md` §Commandes + synthèse chat).
+- **Demande utilisateur :** produire `bench/compose.yaml` (versions, port 5433, liaisons 127.0.0.1, volume dédié) + `bench/fixtures/` ; être capable de rejouer tous les tests ; analyser le fichier de digests ; fournir/exécuter le test de disponibilité.
+- **Digests reçus et analysés** ([EM-AUTH-DIGESTS-20261104-121025.txt](EM-AUTH-DIGESTS-20261104-121025.txt), résolus sur le poste, Docker Server 29.8.0, méthode buildx imagetools inspect) : Keycloak 26.8.1 → `sha256:3f3c5f8e…77332` ; PostgreSQL 18.6 → `sha256:3a426452…44b81`. Format valide (64 hex). **Épinglés dans `compose.yaml` (tag@digest).**
+- **Configuration produite :** `bench/compose.yaml` (Keycloak 26.8.1 + PostgreSQL 18.6, port 5433, liaison 127.0.0.1, volume nommé `emauth_bench_pgdata`, identifiants via `.env` hors dépôt) ; `bench/fixtures/users.json` (synthétique, domaines réservés) ; `bench/.env.example` + `bench/.gitignore`. YAML validé (PyYAML), ports/liaison/volume conformes.
+- **Retest (mêmes assertions, aucune modifiée) :** `node --test` → **11 VERTS, 0 rouge, 1 BLOQUÉ** (T-10 disponibilité, Docker absent sandbox). Preuve : [S03-3-PREUVE-RETEST-VERT.txt](S03-3-PREUVE-RETEST-VERT.txt).
+- **Commandes fournies** (directive permanente) : préparation `.env`, `npm test`, digests, `docker compose up/ps/logs/down`, test de disponibilité — voir `bench/README.md` et la synthèse chat.
+- **Pas de démarrage de conteneurs** (Docker absent sandbox ; le démarrage réel + disponibilité sur le poste attendent le **feu vert S03.4** de l'utilisateur).
+- **Checkpoint :** préparation soumise ; l'utilisateur donnera le go pour S03.4 après vérification de son côté.
+
 ---
 
 ## Règles rappelées (tronc commun)
@@ -62,3 +73,4 @@
 - Vérifier mandat, machine, opérateur, données fictives, réseau, ressources, téléchargements, conservation, arrêt **avant chaque action technique** ; sans autorisation → préparation documentaire + BLOCKED.
 - Aucun client/donnée réelle, service exposé, compte externe, dépense, pilote ou production implicite. Ne détruire aucun volume/fichier hors mandat.
 - Sandbox ≠ poste réel. Preuves expurgées. Arrêt après chaque sous-sprint ; silence ≠ accord.
+- **DIRECTIVE PERMANENTE (04-11) : à chaque fin d'implémentation de fonctionnalité, TOUJOURS fournir à l'utilisateur les commandes exactes** (tests, exécution, vérification) pour qu'il confirme de son côté que tout est opérationnel. Ne jamais oublier les commandes.

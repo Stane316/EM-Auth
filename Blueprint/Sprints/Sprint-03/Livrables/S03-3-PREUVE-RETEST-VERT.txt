@@ -1,0 +1,35 @@
+EM AUTH - PREUVE DE RETEST APRES PRODUCTION DE LA CONFIGURATION (TEST-FIRST)
+==========================================================================
+Genere le : 2026-11-04 11:20:26 +0000
+Schema    : em-auth-s033-retest-v1
+Environnement : SANDBOX agent (Node v22.22.3, Docker ABSENT) - pas le poste reel
+Contexte  : bench/compose.yaml + bench/fixtures/ produits (digests epingles).
+            Mêmes assertions que le rouge S03.3, AUCUNE modifiee/affaiblie.
+Attendu   : tests de configuration -> VERT ; disponibilite T-10 -> BLOQUE (Docker absent).
+==========================================================================
+
+✔ T-01 — le manifeste Compose du banc existe (0.900102ms)
+✔ T-02 — service keycloak avec image epinglee 26.8.1 (0.367964ms)
+✔ T-03 — service postgres avec image epinglee 18.6 (0.286831ms)
+✔ T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif) (1.172855ms)
+✔ T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique (0.26269ms)
+✔ T-06 — aucun tag flottant latest (0.227438ms)
+✔ T-07 — le dossier de fixtures synthetiques existe et est non vide (0.850798ms)
+✔ T-08 — fixtures marquees synthetiques et domaines reserves uniquement (0.643639ms)
+✔ T-08neg — cas negatif : le controle refuse un domaine non reserve (0.166252ms)
+✔ T-09 — aucun secret reel dans la configuration du banc (1.067387ms)
+✔ T-09neg — cas negatif : le detecteur rejette un faux secret synthetique (0.206758ms)
+﹣ T-10 — disponibilite des composants reels (precondition) (3.685261ms) # BLOQUE : Docker absent dans cet environnement (sandbox). Preconditions a executer sur le poste autorise avec Docker (S03.4) — pas un rouge fonctionnel.
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 235.542497
+
+==========================================================================
+Resume : 11 verts (config + controles), 0 rouge, 1 bloque (T-10 disponibilite, Docker).
+Le test de disponibilite et le demarrage reel des conteneurs seront executes sur le
+poste autorise (Node 24 + Docker) lors de S03.4, apres feu vert utilisateur.
