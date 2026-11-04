@@ -1,11 +1,12 @@
-# Application synthétique EM Auth — BFF OIDC (S04, tests-first)
+# Application synthétique EM Auth — BFF OIDC (S04.4, implémenté)
 
-**Statut :** **tests-first (04.3).** Les tests sont écrits **avant** le comportement du BFF. Le BFF (`app/lib/*.mjs`) **n'est pas encore implémenté** (il le sera en **04.4**). Les tests comportementaux sont donc **rouges** (comportement manquant) ; les contrôles sont verts ; l'intégration réelle est bloquée (banc absent).
+**Statut :** **04.4 EXÉCUTÉ.** Le BFF est implémenté : logique pure (`app/lib/*.mjs`, testée par doubles) + serveur réel (`server.mjs`, OIDC via `openid-client`). Les **mêmes assertions** qu'en 04.3 sont rejouées : **22 tests → 20 pass / 0 fail / 2 bloqués** (intégration réelle bloquée si banc/setup absent). Les 16 rouges test-first de 04.3 sont passés au vert **par implémentation**, aucune assertion affaiblie.
 
 ## Périmètre
-- Laboratoire **synthétique, isolé, données 100 % fictives**, **0 €**. Contexte `http://localhost` (confirmé Q3).
-- BFF = client OIDC **confidentiel** + serveur de session ; Keycloak réel de test (banc S03) ; PostgreSQL réel si session côté base.
-- **Aucun jeton côté navigateur** (cookie de session opaque) ; aucun secret réel ; aucune identité/application réelle.
+- Laboratoire **synthétique, isolé, données 100 % fictives**, **0 €**. Contexte `http://localhost` (Q3).
+- BFF = client OIDC **confidentiel** + serveur de session ; Keycloak réel de test (banc S03).
+- **Aucun jeton côté navigateur** (cookie de session opaque `HttpOnly`) ; aucun secret réel dans le dépôt ; jetons côté serveur.
+- **Bibliothèque OIDC maintenue :** `openid-client` 6.8.9 (pas d'IdP maison, pas de crypto réinventée).
 
 ## 0. Récupérer le travail de l'agent et l'intégrer à `develop` (merge nommé)
 
@@ -16,53 +17,63 @@ cd "C:\Users\HP\Downloads\EM Auth"
 git status        # BUT : photo de l'état local. ATTENDU : vos fichiers/modifs.
 git fetch origin  # BUT : télécharger mes commits sans toucher vos fichiers. ATTENDU : refs à jour.
 git checkout develop   # BUT : votre branche de vérité. ATTENDU : "Switched to branch 'develop'".
-git merge --no-ff --autostash origin/arena/b6e9d1a0-em-auth -m "merge(S04.3): tests-first OIDC/BFF (22 tests, rouge fonctionnel attendu) + catalogue (arena -> develop)"
+git merge --no-ff --autostash origin/arena/b6e9d1a0-em-auth -m "merge(S04.4): integration BFF OIDC (openid-client) + session/CSRF/authz, 22 tests 20V/0R/2B (arena -> develop)"
 # BUT : commit de merge NOMME ; --autostash préserve vos modifs locales. ATTENDU : merge réussi.
 git push origin develop   # BUT : publier develop. ATTENDU : push accepté.
 ```
 > Conflit → `git merge --abort` + renvoyez la sortie. Push refusé → `git pull --no-rebase origin develop` puis `git push origin develop`.
 
-## 1. Rejouer les tests (Node 24 requis)
+## 1. Installer + rejouer les tests (doubles)
 
-**But :** vérifier l'état test-first. **Attendu (BFF absent) :** 22 tests → 16 rouges (comportement manquant), 4 verts (contrôles), 2 bloqués (intégration réelle).
+**But :** vérifier le BFF (mêmes assertions 04.3). **Attendu :** 22 tests → 20 pass, 0 fail, 2 skipped (réel bloqué si banc/setup absent).
 ```powershell
 cd app
-npm test
-# équivalent : node --test
+npm install     # BUT : express + openid-client (lock versionné). ATTENDU : ~68 paquets, 0 erreur.
+npm test        # BUT : rejouer les assertions. ATTENDU : 20 pass / 0 fail / 2 skipped.
 # rapport détaillé : node --test --test-reporter=spec
-# un fichier ciblé : node --test tests/01-oidc-transaction.test.mjs
 ```
-> Le rouge est **fonctionnel** (`testCodeFailure`, « comportement BFF manquant »), pas une panne. Après 04.4 (BFF implémenté), les mêmes assertions passeront au vert.
 
-## 2. Capturer une preuve `.txt` (à renvoyer à l'agent)
+## 2. Configurer le client/realm labo (banc démarré requis)
 
-**But :** produire une preuve expurgeable de l'état des tests. **Attendu :** fichier UTF-8 avec les compteurs.
+**But :** créer le client OIDC fictif + realm + rôles + utilisateurs dans Keycloak. **Attendu :** `lab-secrets.json` écrit (ignoré git).
+```powershell
+cd ..\bench
+docker compose up -d      # BUT : démarrer Keycloak+PG. ATTENDU : conteneurs healthy.
+cd ..\app
+npm run setup:keycloak    # BUT : créer realm/client/roles/users + secrets. ATTENDU : "[setup] Termine".
+```
+> Prérequis : `bench/.env` renseigné (`KC_ADMIN_PASSWORD`). Aucun secret dans le dépôt (`lab-secrets.json` ignoré).
+
+## 3. Démarrer le BFF + intégration réelle
+
+**But :** flux OIDC réel sur Keycloak. **Attendu :** BFF sur `http://localhost:3000` ; test réel vert si banc+setup OK, sinon BLOQUÉ.
+```powershell
+cd app
+npm start                 # BUT : démarrer le BFF. ATTENDU : "BFF labo demarre".
+# Autre terminal :
+node --test tests/06-real-integration.test.mjs   # BUT : login réel alice scripté. ATTENDU : 2 pass, sinon BLOQUÉ.
+```
+> Test navigateur : ouvrir `http://localhost:3000` → « Se connecter » → s'authentifier avec alice (mot de passe dans `lab-secrets.json`) → vérifier `/api/notes`.
+
+## 4. Capturer une preuve `.txt` (à renvoyer à l'agent)
+
 ```powershell
 cd app
 node --test --test-reporter=spec 2>&1 | Out-File -Encoding utf8 ..\EM-AUTH-S04-TESTS.txt
-# Renvoyer EM-AUTH-S04-TESTS.txt à l'agent pour archivage sanitée.
-```
-
-## 3. Intégration réelle (après 04.4, banc démarré)
-
-**But :** exécuter le flux réel sur Keycloak + BFF. **Précondition :** banc démarré (`bench/`) + BFF implémenté + client/realm labo créé.
-```powershell
-cd ..\bench
-docker compose up -d       # démarrer le banc (Keycloak + PostgreSQL)
-cd ..\app
-node --test tests/06-real-integration.test.mjs   # intégration réelle (sinon BLOQUÉ)
 ```
 
 ## Niveaux de preuve
-- **Doubles :** logique pure BFF (transaction, claims, session, CSRF, authz) ; signature injectée (double contrôlé, ≠ Keycloak réel).
-- **Réel :** `tests/06-real-integration.test.mjs` (banc + BFF requis). Un double ne remplace pas l'intégration réelle.
-- **Contrôles verts :** refus sûrs sur fixtures/détecteurs, conservés valides (aucune assertion affaiblie).
+- **Doubles (01–05) :** logique pure BFF (transaction, claims, session, CSRF, authz) ; signature injectée (double contrôlé, ≠ Keycloak réel).
+- **Réel (06 + serveur) :** `openid-client` + Keycloak + BFF réels ; login Code+PKCE scripté. Bloqué si banc/setup absent. **Un double ne remplace pas l'intégration réelle.**
+- **Contrôles verts :** refus sûrs sur fixtures/détecteurs, conservés valides.
 
-## Sécurité
-- Aucun secret réel dans le dépôt/preuves ; faux secrets des contrôles construits par concaténation (anti push-protection).
-- Preuves `.txt` expurgées (chemins personnels, secrets). Ne pas affaiblir une assertion pour obtenir PASS.
+## Sécurité / limites
+- Jetons côté serveur ; cookie opaque `HttpOnly`/`SameSite=Lax`. `Secure` true en production, false explicite au labo localhost (jamais exporté en production).
+- `allowInsecureRequests` limité à l'issuer `http://localhost` du labo.
+- Session en mémoire (labo) ; PostgreSQL production non implémenté (DEC-09 à qualifier).
+- Aucun pilote, aucune sécurité globale, aucune conformité. Arrêt non destructif (volume conservé).
 
 ## Références
-- Catalogue : [Blueprint/Sprints/Sprint-04/Livrables/S04-3-CATALOGUE-TESTS.md](../Blueprint/Sprints/Sprint-04/Livrables/S04-3-CATALOGUE-TESTS.md)
+- Catalogue intégration : [Blueprint/Sprints/Sprint-04/Livrables/S04-4-CATALOGUE-INTEGRATION.md](../Blueprint/Sprints/Sprint-04/Livrables/S04-4-CATALOGUE-INTEGRATION.md)
+- Preuve verte : [Blueprint/Sprints/Sprint-04/Livrables/S04-4-PREUVE-INTEGRATION.txt](../Blueprint/Sprints/Sprint-04/Livrables/S04-4-PREUVE-INTEGRATION.txt)
 - Contrat OIDC : [Blueprint/Sprints/Sprint-04/Livrables/S04-2-CONTRAT-OIDC-MODELE-MENACES.md](../Blueprint/Sprints/Sprint-04/Livrables/S04-2-CONTRAT-OIDC-MODELE-MENACES.md)
-- Preuve rouge : [Blueprint/Sprints/Sprint-04/Livrables/S04-3-PREUVE-TESTS-ROUGE.txt](../Blueprint/Sprints/Sprint-04/Livrables/S04-3-PREUVE-TESTS-ROUGE.txt)
