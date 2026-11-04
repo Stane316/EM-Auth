@@ -55,3 +55,26 @@ test('T-06 — aucun tag flottant latest', () => {
   assert.ok(c !== null, 'compose.yaml manquant');
   assert.doesNotMatch(c, /:latest\b/, 'aucun tag :latest flottant attendu (reproductibilite)');
 });
+
+// T-11 — ajoute en S03.4 apres incident reel : postgres:18 refuse le montage
+// /var/lib/postgresql/data (convention <=17). Depuis PostgreSQL 18 (PR docker-library
+// #1259), le volume doit etre monte sur /var/lib/postgresql ; l'image stocke dans
+// /var/lib/postgresql/18/docker. Test ecrit AVANT le correctif (rouge attendu).
+test('T-11 — volume PostgreSQL monte sur /var/lib/postgresql (convention PG18+)', () => {
+  const c = readCompose();
+  assert.ok(c !== null, 'compose.yaml manquant');
+  // Correction legitime du test (documentee) : ignorer les lignes de commentaire,
+  // car un commentaire expliquant l'ancien chemin ne doit pas declencher le controle.
+  // Seul le montage reel (hors commentaires) est verifie.
+  const config = c.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+  assert.match(
+    config,
+    /emauth_bench_pgdata:\/var\/lib\/postgresql\s*$/m,
+    'le volume doit etre monte sur /var/lib/postgresql (PostgreSQL 18+ stocke dans 18/docker)'
+  );
+  assert.doesNotMatch(
+    config,
+    /\/var\/lib\/postgresql\/data/,
+    'ancien montage /var/lib/postgresql/data refuse par postgres:18+ (meme volume vide)'
+  );
+});

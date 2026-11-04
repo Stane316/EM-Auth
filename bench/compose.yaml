@@ -21,7 +21,9 @@ services:
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
-      - emauth_bench_pgdata:/var/lib/postgresql/data
+      # PostgreSQL 18+ : monter /var/lib/postgresql (pas /var/lib/postgresql/data).
+      # L'image stocke dans /var/lib/postgresql/18/docker (PR docker-library #1259).
+      - emauth_bench_pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-keycloak} -d keycloak"]
       interval: 5s

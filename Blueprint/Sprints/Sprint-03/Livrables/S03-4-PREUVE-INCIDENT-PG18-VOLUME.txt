@@ -1,0 +1,50 @@
+EM AUTH - S03.4 - INCIDENT PostgreSQL 18 (montage volume) + CORRECTIF TEST-FIRST
+==========================================================================
+Genere le : 2026-11-04 11:49:57 +0000
+Schema    : em-auth-s034-incident-pg18-v1
+
+INCIDENT (observe sur le poste utilisateur, docker compose up -d) :
+  Container emauth-bench-postgres exited (1).
+  Message : 'in 18+, these Docker images ... pg_ctlcluster ...' ;
+  'there appears to be PostgreSQL data in /var/lib/postgresql/data (unused mount/volume)'.
+
+CAUSE RACINE (recherchee, sources officielles/communautaires) :
+  PostgreSQL 18 (PR docker-library/postgres #1259) a change le repertoire de donnees.
+  Le volume doit etre monte sur /var/lib/postgresql (PAS /var/lib/postgresql/data).
+  L'image stocke dans /var/lib/postgresql/18/docker et refuse l'ancien montage,
+  meme sur un volume vide. compose.yaml initial montait /var/lib/postgresql/data (convention <=17).
+
+CORRECTIF TEST-FIRST :
+  1. Ajout du test T-11 (montage /var/lib/postgresql) AVANT correctif -> ROUGE observe (13 tests, 1 fail).
+  2. Correctif compose.yaml : emauth_bench_pgdata:/var/lib/postgresql.
+  3. Correction legitime du test T-11 : ignorer les commentaires (un commentaire citant
+     l'ancien chemin ne doit pas declencher le controle). Ancien resultat : rouge (faux positif
+     du commentaire). Justification : seul le montage reel compte. Retest : vert.
+  4. Retest final : 13 tests, 12 verts, 0 rouge, 1 bloque (T-10 disponibilite, Docker absent sandbox).
+
+NOTE VOLUME : le volume emauth_bench_pgdata cree par le lancement echoue est vide (postgres
+  n'a pas initialise). Le nouveau montage /var/lib/postgresql permettra une initialisation propre.
+  Aucune suppression de volume effectuee (arret non destructif respecte).
+==========================================================================
+
+✔ T-01 — le manifeste Compose du banc existe (1.121354ms)
+✔ T-02 — service keycloak avec image epinglee 26.8.1 (0.416431ms)
+✔ T-03 — service postgres avec image epinglee 18.6 (1.255964ms)
+✔ T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif) (0.251352ms)
+✔ T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique (0.269149ms)
+✔ T-06 — aucun tag flottant latest (0.271573ms)
+✔ T-11 — volume PostgreSQL monte sur /var/lib/postgresql (convention PG18+) (0.276149ms)
+✔ T-07 — le dossier de fixtures synthetiques existe et est non vide (0.973659ms)
+✔ T-08 — fixtures marquees synthetiques et domaines reserves uniquement (0.690296ms)
+✔ T-08neg — cas negatif : le controle refuse un domaine non reserve (0.186119ms)
+✔ T-09 — aucun secret reel dans la configuration du banc (1.319509ms)
+✔ T-09neg — cas negatif : le detecteur rejette un faux secret synthetique (0.281373ms)
+﹣ T-10 — disponibilite des composants reels (precondition) (4.248145ms) # BLOQUE : Docker absent dans cet environnement (sandbox). Preconditions a executer sur le poste autorise avec Docker (S03.4) — pas un rouge fonctionnel.
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 266.994481

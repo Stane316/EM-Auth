@@ -9,6 +9,8 @@
 - Liaison **locale uniquement** (`127.0.0.1`), aucune exposition publique.
 - **Arrêt non destructif** : `docker compose down` sans `-v` (volumes conservés).
 
+> **Note PostgreSQL 18 (incident S03.4 corrigé) :** le volume est monté sur **`/var/lib/postgresql`** (pas `/var/lib/postgresql/data`). Depuis PostgreSQL 18 (PR docker-library #1259), l'image stocke dans `/var/lib/postgresql/18/docker` et refuse l'ancien montage, même sur un volume vide. Le test **T-11** garde cette exigence. Si un ancien volume vide créé avec l'ancien montage gêne, sa suppression nécessite une autorisation explicite (hors mandat par défaut).
+
 ## Runner
 - **`node:test`** (intégré Node, zéro dépendance ajoutée). Cible : **Node 24.22.2**.
 - Commande : `npm test` (ou `node --test`). Découverte automatique de `tests/*.test.mjs`.
