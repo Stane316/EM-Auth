@@ -1,17 +1,19 @@
 # ============================================================================
-# EM AUTH — Vérification de l'environnement poste utilisateur (directive n° 5)
+# EM AUTH - Verification de l'environnement poste utilisateur (directive no 5)
 # ----------------------------------------------------------------------------
-# Rôle   : sonder le poste en LECTURE SEULE et produire un rapport .txt.
-#          Aucune installation, aucune modification, aucune élévation,
-#          aucun accès réseau applicatif. Un seul fichier .txt est écrit.
-# Usage  : ouvrir PowerShell dans le dossier du dépôt, puis taper :
+# Role   : sonder le poste en LECTURE SEULE et produire un rapport .txt.
+#          Aucune installation, aucune modification, aucune elevation,
+#          aucun acces reseau applicatif. Un seul fichier .txt est ecrit.
+# Usage  : ouvrir PowerShell dans le dossier du depot, puis taper :
 #          powershell -ExecutionPolicy Bypass -File .\scripts\verifier-environnement.ps1
-#          Renvoyer à l'agent le fichier EM-AUTH-ENV-CHECK-*.txt produit.
+#          Renvoyer a l'agent le fichier EM-AUTH-ENV-CHECK-*.txt produit.
 # Compat : Windows PowerShell 5.1 (Desktop) et PowerShell 7+.
+# Note   : script en ASCII pur (aucun accent / tiret special) pour eviter tout
+#          probleme d'encodage entre UTF-8 et Windows-1252 sur PowerShell 5.1.
 # ============================================================================
 
 $ErrorActionPreference = 'Continue'
-# Améliore la capture des sorties externes (docker/wsl peuvent émettre en UTF-16).
+# Ameliore la capture des sorties externes (docker/wsl peuvent emettre en UTF-16).
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 $OutputEncoding = [System.Text.Encoding]::UTF8
 $lines = New-Object System.Collections.Generic.List[string]
@@ -24,33 +26,33 @@ function Add-Section([string]$title) {
     Add-Line ('=' * 70)
 }
 
-# Exécute une commande externe si elle existe ; sinon signale ABSENT.
+# Execute une commande externe si elle existe ; sinon signale ABSENT.
 function Probe-Command([string]$label, [string]$exe, [string[]]$cmdArgs) {
     Add-Line ''
-    Add-Line ("--- " + $label + " ---")
+    Add-Line ('--- ' + $label + ' ---')
     $cmd = Get-Command $exe -ErrorAction SilentlyContinue
     if (-not $cmd) {
-        Add-Line ("STATUT : ABSENT (commande introuvable dans le PATH)")
+        Add-Line 'STATUT : ABSENT (commande introuvable dans le PATH)'
         return
     }
-    Add-Line ("Chemin : " + $cmd.Source)
+    Add-Line ('Chemin : ' + $cmd.Source)
     try {
         $out = & $exe @cmdArgs 2>&1 | Out-String
-        Add-Line ("Sortie : " + $out.Trim())
-        Add-Line ("STATUT : PRESENT")
+        Add-Line ('Sortie : ' + $out.Trim())
+        Add-Line 'STATUT : PRESENT'
     } catch {
-        Add-Line ("STATUT : ERREUR a l'execution — " + $_.Exception.Message)
+        Add-Line ('STATUT : ERREUR a l execution - ' + $_.Exception.Message)
     }
 }
 
 $now = Get-Date
-Add-Line 'EM AUTH — RAPPORT DE VERIFICATION ENVIRONNEMENT (poste utilisateur)'
+Add-Line 'EM AUTH - RAPPORT DE VERIFICATION ENVIRONNEMENT (poste utilisateur)'
 Add-Line ('Genere le : ' + $now.ToString('yyyy-MM-dd HH:mm:ss zzz'))
-Add-Line ('Schema    : em-auth-env-check-v1 (lecture seule)')
-Add-Line ('Objet     : combler les inconnues Docker / Node / Java / virtualisation')
-Add-Line ('Confidentialite : aucun nom d''utilisateur, serie, secret ou chemin personnel nomme.')
+Add-Line 'Schema    : em-auth-env-check-v1 (lecture seule)'
+Add-Line 'Objet     : combler les inconnues Docker / Node / Java / virtualisation'
+Add-Line 'Confidentialite : aucun nom d utilisateur, serie, secret ou chemin personnel nomme.'
 
-# --- Système --------------------------------------------------------------
+# --- Systeme --------------------------------------------------------------
 Add-Section 'SYSTEME'
 try {
     $os = Get-CimInstance Win32_OperatingSystem
@@ -64,7 +66,7 @@ try {
     Add-Line ('Virtualisation firmware (BIOS) activee      : ' + $cpu.VirtualizationFirmwareEnabled)
 } catch { Add-Line ('ERREUR systeme : ' + $_.Exception.Message) }
 
-# --- Mémoire --------------------------------------------------------------
+# --- Memoire --------------------------------------------------------------
 Add-Section 'MEMOIRE'
 try {
     $os = Get-CimInstance Win32_OperatingSystem
@@ -72,7 +74,7 @@ try {
     $freeGiB  = [math]::Round($os.FreePhysicalMemory / 1MB, 2)
     Add-Line ('RAM totale     : ' + $totalGiB + ' GiB')
     Add-Line ('RAM disponible : ' + $freeGiB + ' GiB  (instantane)')
-    Add-Line ('Repere banc    : Keycloak + PostgreSQL demandent ~2 GiB libres + marge OS/build.')
+    Add-Line 'Repere banc    : Keycloak + PostgreSQL demandent ~2 GiB libres + marge OS/build.'
 } catch { Add-Line ('ERREUR memoire : ' + $_.Exception.Message) }
 
 # --- Disque ---------------------------------------------------------------
@@ -103,7 +105,7 @@ if ($dockerCmd) {
             Add-Line ('Reponse : ' + $srv.Trim())
             Add-Line 'STATUT : CLI present mais moteur NON demarre (ouvrir Docker Desktop)'
         }
-    } catch { Add-Line ('STATUT : moteur NON joignable — ' + $_.Exception.Message) }
+    } catch { Add-Line ('STATUT : moteur NON joignable - ' + $_.Exception.Message) }
 } else {
     Add-Line 'STATUT : ABSENT (pas de CLI Docker)'
 }
@@ -117,7 +119,7 @@ Probe-Command 'npm' 'npm' @('--version')
 Add-Section 'JAVA (non requis si Keycloak en conteneur)'
 Probe-Command 'Java' 'java' @('-version')
 
-# --- WSL / virtualisation (prérequis Docker Desktop sur Windows) ---------
+# --- WSL / virtualisation (prerequis Docker Desktop sur Windows) ---------
 Add-Section 'WSL / VIRTUALISATION (prerequis Docker Desktop)'
 Probe-Command 'WSL statut' 'wsl' @('--status')
 Probe-Command 'WSL distributions' 'wsl' @('-l','-v')
@@ -131,21 +133,21 @@ try {
     }
 } catch { Add-Line ('Lecture fonctionnalites limitee (sans elevation) : ' + $_.Exception.Message) }
 
-# --- Outils déjà connus (reconfirmation) ---------------------------------
+# --- Outils deja connus (reconfirmation) ---------------------------------
 Add-Section 'OUTILS DEJA CONNUS (reconfirmation)'
 Probe-Command 'Git' 'git' @('--version')
 Probe-Command 'Python (lanceur py)' 'py' @('-0p')
 Add-Line ''
 Add-Line ('PowerShell : ' + $PSVersionTable.PSVersion.ToString() + ' (' + $PSVersionTable.PSEdition + ')')
 
-# --- Synthèse lisible -----------------------------------------------------
-Add-Section 'SYNTHESE POUR L''AGENT'
+# --- Synthese lisible -----------------------------------------------------
+Add-Section 'SYNTHESE POUR L AGENT'
 Add-Line 'Inconnues a combler en priorite : Docker (CLI+moteur), Node.js, npm, virtualisation/WSL.'
-Add-Line 'Java n''est pas requis si Keycloak tourne en conteneur (Java embarque dans l''image).'
+Add-Line 'Java n est pas requis si Keycloak tourne en conteneur (Java embarque dans l image).'
 Add-Line 'RAM disponible et disque libre : a comparer aux reperes du banc (~2 GiB RAM + images).'
-Add-Line 'Ce rapport est en lecture seule : il n''a rien installe ni modifie.'
+Add-Line 'Ce rapport est en lecture seule : il n a rien installe ni modifie.'
 
-# --- Écriture du fichier .txt (UTF-8 propre, sans BOM) --------------------
+# --- Ecriture du fichier .txt (UTF-8 propre, sans BOM) --------------------
 $stamp = $now.ToString('yyyyMMdd-HHmmss')
 $filename = 'EM-AUTH-ENV-CHECK-' + $stamp + '.txt'
 $outPath = Join-Path (Get-Location) $filename
@@ -154,7 +156,7 @@ try {
     [System.IO.File]::WriteAllLines($outPath, $lines, $utf8NoBom)
     Write-Host ''
     Write-Host ('Rapport ecrit : ' + $outPath)
-    Write-Host 'Renvoyez ce fichier .txt a l''agent pour analyse.'
+    Write-Host 'Renvoyez ce fichier .txt a l agent pour analyse.'
 } catch {
     Write-Host ('ERREUR ecriture : ' + $_.Exception.Message)
     $lines | ForEach-Object { Write-Host $_ }
