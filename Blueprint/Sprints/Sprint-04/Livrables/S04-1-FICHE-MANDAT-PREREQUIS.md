@@ -116,9 +116,22 @@ Relais vers [SS-04-2-CONTRAT-OIDC](../SS-04-2-CONTRAT-OIDC.md) : **étude docume
 
 ---
 
+## Addendum — Confirmations Q1–Q4 (04-11-2026, utilisateur)
+
+> L'analyse d'origine ci-dessus est préservée. Cet addendum acte les confirmations reçues de l'utilisateur (message du 04-11 : « je confirme le Q1, le Q2 ainsi que le Q3 et le Q4 »).
+
+| Question | Confirmation | Effet |
+|---|---|---|
+| **Q1 — Portée S04 synthétique** | **CONFIRMÉE** | Écriture/exécution code BFF + app fictive, client OIDC fictif, installation Express/jose/connect-pg-simple, réseau local — 100 % fictif, isolé, 0 €, arrêt non destructif. **Le BLOCKED « portée » est levé.** |
+| **Q2 — CI** | **CONFIRMÉE** | Création du workflow CI Phase 1 autorisée → `.github/workflows/ci.yml` créé (voir journal S04). Vérification Actions activation à la charge de l'utilisateur (guide fourni). |
+| **Q3 — Contexte navigateur** | **CONFIRMÉ** | `http://localhost` (contexte sécurisé labo) retenu pour le contrat OIDC (04.2). |
+| **Q4 — Capture T-10** | **CONFIRMÉE** | L'utilisateur archivera la capture T-10 verte (fichier à transmettre pour preuve complète). |
+
+**Conséquence :** la portée S04 synthétique est **autorisée**. Les unités techniques (04.3 tests-first, 04.4 intégration) peuvent être engagées **sur feu vert distinct par unité** (checkpoint). 04.2 (documentaire) rendu dans la foulée. **Aucune extension hors périmètre synthétique** ; G1 construction cible toujours distincte.
+
 ## Checkpoint
 
-**04.1 documentaire rendu. Exécution technique S04 : BLOCKED** (Q1 portée, Q2 CI). J'attends vos confirmations. **Aucun travail technique S04 exécuté, aucun dossier détaillé S04 créé** (seulement ce dossier `Livrables/` documentaire). Arrêt après cette unité.
+**04.1 documentaire rendu + confirmations Q1–Q4 actées.** Portée S04 synthétique autorisée ; CI Phase 1 créée. **Arrêt après chaque unité** ; les unités techniques suivantes attendent un feu vert distinct.
 
 ## Note export — liens hors `Blueprint`
 

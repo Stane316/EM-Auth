@@ -9,8 +9,8 @@
 
 | Sous-sprint | Livrable | Statut | Notes |
 |---|---|---|---|
-| 04.1 Mandat et prérequis | [Fiche mandat](S04-1-FICHE-MANDAT-PREREQUIS.md) + [Étude CI](S04-1-CI-ETUDE-PROJET.md) | **DOCUMENTAIRE RENDU — exécution BLOCKED** | Portée G2 S04 à confirmer (Q1) ; CI à activer sous autorisation (Q2). Banc S03 = preuves effectives vérifiées. |
-| 04.2 Contrat OIDC + menaces | — | NON COMMENCÉ (étude documentaire possible sans exécution) | Peut être préparé sur demande, indépendamment du BLOCKED technique. |
+| 04.1 Mandat et prérequis | [Fiche mandat](S04-1-FICHE-MANDAT-PREREQUIS.md) + [Étude CI](S04-1-CI-ETUDE-PROJET.md) | **RENDU + confirmations Q1–Q4 actées** | Portée S04 synthétique CONFIRMÉE (Q1) ; CI Phase 1 créée (Q2) ; `http://localhost` (Q3) ; capture T-10 à archiver (Q4). |
+| 04.2 Contrat OIDC + menaces | [Contrat OIDC + modèle menaces](S04-2-CONTRAT-OIDC-MODELE-MENACES.md) | **DOCUMENTAIRE RENDU** | Flux Code + PKCE S256, validations, session/CSRF, autorisation ressource, menaces→scénarios S04-T01→T09, critères négatifs. Aucun développement. Transmis à 04.3. |
 | 04.3 Tests d'abord | — | NON COMMENCÉ | Requiert mandat S04 + banc autorisés. |
 | 04.4 Intégration BFF + session | — | NON COMMENCÉ | Requiert mandat + tests établis. |
 | 04.5 Bilan + relais S05 | — | NON COMMENCÉ | Requiert résultats 04.1–04.4 effectifs. |
@@ -32,6 +32,15 @@
 - **Vérification agent :** sandbox re-clonée (refs perdues) → restaurée via `fetch` + `reset --mixed origin/arena` (arbre identique à `4f2783a`, aucun fichier perdu). Suite rejouée : **17 tests, 16 V / 0 R / 1 B** (T-10, Docker absent).
 - **Questions bloquantes posées (avec recommandations) :** Q1 portée S04 synthétique (recommandé : approuver) ; Q2 CI (recommandé : Phase 1 d'abord) ; Q3 contexte navigateur (recommandé : http://localhost, labo) ; Q4 capture T-10 (recommandé : archiver).
 - **Checkpoint :** 04.1 documentaire rendu, **exécution technique BLOCKED**. J'attends les confirmations Q1/Q2. **Aucun code/config/conteneur/workflow créé ou exécuté.** Arrêt après cette unité.
+
+### 04-11-2026 — Confirmations Q1–Q4 + activation CI Phase 1 + S04.2 EXÉCUTÉ (documentaire)
+
+- **Mandat reçu :** « je confirme le Q1, le Q2 ainsi que le Q3 et le Q4, passons donc au Prompt 04.2 ». **Q1 portée S04 synthétique CONFIRMÉE** (code BFF/app fictive, client OIDC fictif, dépendances, réseau local, 100 % fictif/0 €/arrêt non destructif) → BLOCKED « portée » levé. **Q2 CI CONFIRMÉE**. **Q3 `http://localhost` CONFIRMÉ**. **Q4 capture T-10 CONFIRMÉE** (fichier à transmettre). Addendum ajouté à la fiche mandat S04.1.
+- **CI Phase 1 activée (Q2, action distincte de l'analyse 04.2) :** `.github/workflows/ci.yml` créé — `ubuntu-latest`, Node 24.22.2, `permissions: contents: read` (moindre privilège), exécute `node --test` dans `bench/` (16 tests config/logique ; T-10 BLOQUÉ banc absent sur runner). **Déclencheurs :** push `develop` + `arena/b6e9d1a0-em-auth`, PR vers `develop`. **Vérifié :** YAML valide ; commande CI reproduite localement → **17 tests, 16 V / 0 R / 1 B, exit 0** (CI verte attendue). **Activation effective sur GitHub : à confirmer par l'utilisateur** (Settings → Actions ; le jeton agent a 403, ne peut lire ce réglage). Phase 2 (banc réel + secrets fictifs) documentée, non activée.
+- **S04.2 EXÉCUTÉ (documentaire, aucun développement) :** lecture fiche `SS-04-2` + recherche références sécurité (RFC 9700 Security BCP, PKCE RFC 7636, state/nonce, redirect exacte — sources datées). **Livrable :** [S04-2-CONTRAT-OIDC-MODELE-MENACES.md](S04-2-CONTRAT-OIDC-MODELE-MENACES.md) — acteurs/frontières (F1–F6), flux Code + PKCE S256 pas à pas (client confidentiel), validations déléguées bibliothèque OIDC (iss/signature/alg/aud/temps/nonce/state/PKCE), session serveur + cookies HttpOnly/Secure/SameSite + rotation + CSRF, autorisation côté ressource (identité≠droits), table menaces→scénarios S04-T01→T09, critères + scénarios négatifs pour 04.3. **Valeurs exactes (issuer/client_id/port/realm) NON inventées** — à fixer en environnement autorisé.
+- **Points à confirmer signalés (04.2 §8) :** port BFF (candidat 3000), redirect_uri exacte, cohérence issuer front/back-channel Keycloak (`KC_HOSTNAME`), bibliothèque OIDC (candidat `openid-client`), cookie `Secure` en HTTP localhost (profil labo), stockage session (DEC-09).
+- **Vérification agent :** suite rejouée → **17 tests, 16 V / 0 R / 1 B**. HEAD `907ed43` = origin avant édition, arbre propre.
+- **Checkpoint :** CI Phase 1 créée + 04.2 documentaire rendu. **Aucun développement OIDC** (04.3/04.4 non engagés). Prochaine unité : **04.3 tests-first** (attend feu vert distinct + valeurs exactes fixées). Arrêt après cette unité.
 
 ---
 
