@@ -73,4 +73,5 @@ L'utilisateur **décide** ; je **recommande**. Une recommandation n'est pas une 
 | 04-11-2026 | Reprise — UC-01 : resynchronisation Git (`merge --ff-only` vers `9ccdf54`, 94 fichiers identiques) + diagnostic validé + registre (DR-07/14 satisfaits, DR-31/32) + directives permanentes n°4/n°5 | `0cc1530` | poussé, local == distant vérifié |
 | 04-11-2026 | Reprise — UC-02 : addendum SS-02.5 (réconciliation préparation/dépôt, preuve machine partielle, droits Git, grille références + D1–D4) + index SS-02 | `adb52cb` | poussé, local == distant vérifié |
 | 04-11-2026 | Reprise — UC-03 : dossier de 16 décisions avec recommandations (DEC-01→16) + script `verifier-environnement.ps1` (directive n°5) | `838dd2a` | poussé, local == distant vérifié |
-| 04-11-2026 | Reprise — journal des directives complété (clôture UC-01/02/03 ; S03 en attente de feu vert) | présent commit | poussé, local == distant |
+| 04-11-2026 | Reprise — journal des directives complété (clôture UC-01/02/03 ; S03 en attente de feu vert) | `ed8526b` | poussé, local == distant |
+| 04-11-2026 | Correctif — `verifier-environnement.ps1` réécrit en ASCII pur (supprime le mojibage UTF-8/Windows-1252 qui cassait le parsing PowerShell 5.1 : tiret cadratin → guillemet intelligent) | présent commit | poussé, local == distant |
