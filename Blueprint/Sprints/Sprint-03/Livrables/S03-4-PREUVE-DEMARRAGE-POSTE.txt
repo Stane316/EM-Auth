@@ -1,0 +1,105 @@
+EM AUTH - S03.4 - DEMARRAGE REEL DU BANC SUR LE POSTE UTILISATEUR
+================================================================
+Schema    : em-auth-s034-demarrage-poste-v1
+Date      : 2026-11-04 (sorties transmises par l'utilisateur)
+PROVENANCE : sorties de commandes executees par l'utilisateur sur son poste
+             Windows (C:\Users\HP\Downloads\EM Auth, Docker Server 29.8.0,
+             Node 24). NON observees directement par l'agent (sandbox sans Docker).
+             Chemins personnels expurges en %USERPROFILE%. Aucun secret present.
+
+------------------------------------------------------------------
+1) docker compose up -d  =>  SUCCES (correctif volume PG18 confirme)
+------------------------------------------------------------------
+[+] up 3/3
+ Network bench_default           Created
+ Container emauth-bench-postgres Healthy        7.4s
+ Container emauth-bench-keycloak Started        8.0s
+
+docker compose ps :
+ emauth-bench-keycloak   ...26.8.1@sha256:3f3c5f8e...   Up   127.0.0.1:8080->8080/tcp
+ emauth-bench-postgres   ...18.6@sha256:3a426452...     Up (healthy)   127.0.0.1:5433->5432/tcp
+
+------------------------------------------------------------------
+2) Journaux PostgreSQL : initialisation PROPRE au nouveau chemin
+------------------------------------------------------------------
+ fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+ creating subdirectories ... ok
+ Data page checksums are enabled.
+ running bootstrap script ... ok
+ initdb: warning: enabling "trust" authentication for local connections
+ Success. You can now start the database server using:
+     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+ database system is ready to accept connections
+ CREATE DATABASE
+ PostgreSQL init process complete; ready for start up.
+ starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2)
+ database system is ready to accept connections
+
+ ANALYSE : le volume est desormais initialise dans /var/lib/postgresql/18/docker
+ (convention PG18, PR docker-library #1259). Le correctif T-11 fonctionne en reel.
+ L'avertissement "trust ... local connections" ne concerne que la socket locale
+ DANS le conteneur ; l'acces depuis l'hote exige le mot de passe (bench/.env).
+
+------------------------------------------------------------------
+3) Journaux Keycloak : schema cree + admin + demarrage
+------------------------------------------------------------------
+ Quarkus augmentation completed in 30937ms
+ Running the server in development mode. DO NOT use this configuration in production.
+ ERROR:  relation "migration_model" does not exist
+ ERROR:  relation "public.databasechangeloglock" does not exist
+ Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+ KC-SERVICES0050: Initializing master realm
+ KC-SERVICES0077: Created temporary admin user with username admin
+ Bootstrap completed in 61.133000 seconds
+ Keycloak 26.8.1 on JVM (powered by Quarkus 3.40.1) started in 83.609s.
+   Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+
+ ANALYSE : les 2 lignes ERROR sont du bruit NORMAL de premier demarrage :
+ Keycloak/Liquibase teste si ses tables existent ; comme la base est neuve, elles
+ n'existent pas encore, puis il les cree ("Initializing database schema"). Ce
+ n'est PAS un echec. "Listening on 0.0.0.0:8080" est l'ecoute DANS le conteneur ;
+ l'exposition hote reste 127.0.0.1:8080 (colonne PORTS de ps). Le port 9000
+ (management) n'est pas publie. "development mode" = start-dev, attendu au labo.
+
+------------------------------------------------------------------
+4) Stabilité : le banc est resté sain ~2 h (11:58 -> 13:55 UTC)
+------------------------------------------------------------------
+ Checkpoints PostgreSQL reguliers (~toutes les 10 min), sans erreur.
+ docker compose ps (2 h plus tard) : les 2 conteneurs "Up 2 hours", postgres healthy.
+
+------------------------------------------------------------------
+5) ANOMALIE DETECTEE : T-10 rendait BLOQUE a tort (defaut de l'agent, corrige)
+------------------------------------------------------------------
+ node --test tests/04-availability.test.mjs :
+ T-10 ... # BLOQUE : banc non demarre ...   (alors que le banc tournait depuis 2 h)
+ tests 1 / pass 0 / fail 0 / skipped 1
+
+ CAUSE : stub S03.3 qui, apres detection de Docker, declarait "banc non demarre"
+ SANS consulter l'etat reel du banc. T-10 ne pouvait donc jamais passer.
+ CORRECTIF : voir S03-4-PREUVE-CORRECTIF-T10.txt (test-first T-12, rouge puis vert).
+
+------------------------------------------------------------------
+6) npm test (suite complete) : conforme au attendu de l'epoque
+------------------------------------------------------------------
+ tests 13 / pass 12 / fail 0 / skipped 1   (le skip = T-10, anomalie ci-dessus)
+
+------------------------------------------------------------------
+7) docker compose down  =>  arret NON destructif (volume conserve)
+------------------------------------------------------------------
+[+] down 3/3
+ Container emauth-bench-keycloak   Removed
+ Container emauth-bench-postgres   Removed
+ Network bench_default             Removed
+ (le volume emauth_bench_pgdata n'est PAS supprime : down sans -v)
+
+------------------------------------------------------------------
+VERDICT
+------------------------------------------------------------------
+- Banc synthetique OPERATIONNEL sur le poste reel (Keycloak + PostgreSQL sains).
+- Correctif volume PG18 (T-11) confirme en conditions reelles.
+- Exposition boucle locale uniquement confirmee (colonne PORTS).
+- Arret non destructif confirme (volume conserve).
+- SEULE anomalie : T-10 (faux BLOQUE) -> corrigee en test-first dans ce depot.
+- NOTE : la commande `docker compose logs -f` est un flux CONTINU (ne se termine
+  jamais seul ; arret par Ctrl+C). Ce n'est pas un plantage. Elle a ete remplacee
+  dans le README par `docker compose logs --tail 50` (sortie finie).

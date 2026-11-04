@@ -98,6 +98,28 @@ Puisque la CI n'est pas disponible/vérifiable, la vérification repose sur le *
 
 ---
 
+## 7. Addendum S03.4 (évolution du harness — 04-11-2026)
+
+> L'historique S03.3 ci-dessus est **préservé tel quel**. Cet addendum acte les évolutions apportées en S03.4, en test-first, sans affaiblir d'assertion existante.
+
+**Nouveaux tests (le harness passe de 12 à 17) :**
+
+| Test | Fichier | Scénario | Origine |
+|---|---|---|---|
+| **T-11** | `01-compose.test.mjs` | Volume PostgreSQL monté sur `/var/lib/postgresql` (convention PG18+, pas `/data`) | Incident volume PG18 du 04-11 (rouge observé avant correctif, puis vert) |
+| **T-12** | `05-availability-logic.test.mjs` | Banc démarré + composants joignables → PASS (doubles) | Régression du faux BLOQUE T-10 observé sur le poste |
+| **T-12neg** | `05-availability-logic.test.mjs` | Banc démarré mais Keycloak injoignable → rouge fonctionnel (doubles) | Cas négatif du correctif T-10 |
+| **T-12b** | `05-availability-logic.test.mjs` | Préconditions absentes (Docker absent / banc arrêté) → BLOQUÉ (doubles) | Garde-fou |
+| **T-12c** | `05-availability-logic.test.mjs` | Parsing Windows CRLF de `docker compose ps --services` (doubles) | Robustesse Windows |
+
+**Correctif T-10 :** l'ancien stub S03.3 déclarait « banc non démarré » sans jamais consulter le banc (faux BLOQUE observé sur le poste, banc `Up` depuis 2 h). T-10 mesure désormais l'état réel : services démarrés (`docker compose ps`), santé PostgreSQL (`docker inspect`), Keycloak HTTP (`http://127.0.0.1:8080/realms/master`), PostgreSQL TCP (`127.0.0.1:5433`). La logique de décision pure vit dans `bench/lib/bench-status.mjs`, couverte par les tests à doubles T-12. **Méthode :** extraction fidèle du stub → T-12 rouge observé (2 échecs) → correctif → retest vert (mêmes assertions).
+
+**Comptages actuels (17 tests) :** sandbox (Docker absent) → **16 verts, 0 rouge, 1 bloqué** (T-10). Poste avec banc démarré → **17 verts, 0 rouge, 0 bloqué** attendu.
+
+**Preuves :** [S03-4-PREUVE-CORRECTIF-T10.txt](S03-4-PREUVE-CORRECTIF-T10.txt) (rouge→vert), [S03-4-PREUVE-INCIDENT-PG18-VOLUME.txt](S03-4-PREUVE-INCIDENT-PG18-VOLUME.txt) (T-11), [S03-4-PREUVE-DEMARRAGE-POSTE.txt](S03-4-PREUVE-DEMARRAGE-POSTE.txt) (démarrage réel, provenance utilisateur).
+
+---
+
 ## Note export — liens hors `Blueprint`
 
 Ce livrable référence le dépôt GitHub `Stane316/EM-Auth` (hors dépôt, pour l'étude CI) et les fiches sources `EM-AUTH/07-ENGINEERING/` (TEST_STRATEGY, SECURE_ENGINEERING_CI — **absences volontaires** hors `Blueprint`, signalées pour l'export). Les liens internes (fiches Sprint-03, livrables S03.1/S03.2, preuve) sont dans `Blueprint` et relatifs. Le code du harness est dans `bench/` (racine du dépôt).
