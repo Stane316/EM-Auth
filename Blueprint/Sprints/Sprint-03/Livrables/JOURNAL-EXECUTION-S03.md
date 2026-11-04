@@ -15,7 +15,7 @@
 | **03.2 Versions et dépendances** | [S03-2-MATRICE-VERSIONS-DEPENDANCES.md](S03-2-MATRICE-VERSIONS-DEPENDANCES.md) | **VALIDÉ utilisateur** | Versions validées le 04-11 (Keycloak 26.8.1, PostgreSQL 18.6, Node 24.22.2 + node:test). Digests à figer S03.4. |
 | **03.3 Tests d'abord et CI** | [S03-3-CATALOGUE-TESTS-CI.md](S03-3-CATALOGUE-TESTS-CI.md) + harness `bench/` | **SOUMIS (checkpoint)** | 12 tests écrits AVANT la config, exécutés : 9 rouges fonctionnels, 2 verts (contrôles négatifs), 1 bloqué (Docker). Étude CI : CI NON EXÉCUTÉE/BLOQUÉE + repli local. Banc NON construit. |
 | 03.4 Banc synthétique | `bench/compose.yaml` + `bench/fixtures/` + [Bilan S03.4](S03-4-BILAN-BANC-SYNTHETIQUE.md) | **CLOS (technique) — SOUMIS** | Banc réel démarré et vérifié sur le poste ; **T-10 vert déclaré par l'utilisateur (04-11)**. 17 tests (16 V / 1 B sandbox ; 17 V attendus poste). 2 incidents corrigés (volume PG18, faux BLOQUÉ T-10). Exposition 127.0.0.1 constatée, arrêt non destructif (volume conservé). CI NON EXÉCUTÉE/BLOQUÉE. Capture T-10 à archiver. Transmis à 03.5. |
-| 03.5 Bilan et relais | — | NON COMMENCÉ (transmission S03.4 prête) | Synthèse des sorties réelles 03.1–03.4 + relais S04. Attend le feu vert utilisateur. |
+| 03.5 Bilan et relais | [Bilan S03](S03-5-BILAN-SPRINT-03.md) + [Transmission S04](S03-5-TRANSMISSION-S04.md) | **RENDU — décision présentée** | Résultats effectifs 03.1–03.4 rassemblés ; écarts qualifiés (CI BLOCKED, protections INCONNU, capture T-10 à archiver). Clôture S03 avec réserves proposée à la personne habilitée. S04 NON lancé, dossier détaillé NON créé. Attend la décision. |
 
 ---
 
@@ -97,6 +97,18 @@
 - **Environnement agent :** sandbox re-clonée (refs perdues) → restaurée via `fetch` + `reset --mixed origin/arena` (arbre vérifié identique à `0c70f2f`, aucun fichier perdu).
 - **Transmission à 03.5 : PRÉPARÉE, NON EXÉCUTÉE.** 03.5 (bilan + relais S04) attend un **feu vert utilisateur distinct**. Pas de création du dossier détaillé S04, pas d'exécution de ses travaux.
 - **Checkpoint :** S03.4 clos (technique), soumis. **Arrêt ici.** L'utilisateur décidera de lancer 03.5.
+
+### 04-11-2026 — S03.5 EXÉCUTÉ (feu vert utilisateur) : bilan S03 rendu, décision présentée, relais S04 préparé
+
+- **Mandat :** feu vert utilisateur explicite pour 03.5 + réémission du **Prompt 03.5 officiel**. Application du tronc commun + fiche `SS-03-5-BILAN-TRANSITION`.
+- **Rassemblement des résultats effectifs 03.1→03.4 (uniquement) :** mandats (03.1 VALIDÉ), versions (03.2 VALIDÉES, digests confirmés 2×), préconditions, rouge/vert (03.3 : 9 rouges → retest vert ; 03.4 : 17 tests), composants réels (banc démarré poste), CI/protections (NON EXÉCUTÉE/BLOQUÉE, INCONNU), incidents (volume PG18 + faux BLOQUÉ T-10, corrigés), ressources (volume + images conservés), arrêt (non destructif vérifié).
+- **Séparation des natures :** disponibilité observée / tests à doubles (T-12) / composants réels (T-10) / CI / protections de branche — statuts distincts. Contrôle non observé = NON EXÉCUTÉ/INCONNU/BLOCKED, pas PASS.
+- **Écarts qualifiés :** CI **BLOCKED**, protections **INCONNU** (403), capture T-10 **à archiver** (déclaration utilisateur), occupation RAM/CPU **non mesurée**, sandbox ≠ poste, aucune OIDC/MFA/production (hors périmètre).
+- **Livrables rendus :** [S03-5-BILAN-SPRINT-03.md](S03-5-BILAN-SPRINT-03.md) (bilan daté, reproductible, mappé sur les 6 activités + critères de la fiche) + [S03-5-TRANSMISSION-S04.md](S03-5-TRANSMISSION-S04.md) (prérequis + objectifs futurs S04).
+- **Décision présentée à la personne habilitée (ANIAMBOSSOU Stane, DEC-04) :** clôturer S03 pour son périmètre (banc synthétique validé) **avec réserves**, et ouvrir la décision S04 séparément. **Aucune sécurité globale, conformité ou clôture technique complète déclarée** (preuves/autorisations manquantes signalées).
+- **Garde-fous respectés :** **S04 NON lancé, dossier détaillé S04 NON créé** ; roadmap + 560 liens = absences volontaires signalées, non corrigées ; documents existants préservés.
+- **Vérification agent :** suite rejouée sandbox → **17 tests, 16 verts / 0 rouge / 1 bloqué** (T-10, Docker absent). HEAD `0933969` = origin, arbre propre avant édition.
+- **Checkpoint :** bilan rendu, décision en attente. **Arrêt ici.** La personne habilitée choisira (A) clôture S03 avec réserves + instruction S04 distincte, (B) lever un écart d'abord, (C) suspendre.
 
 ---
 
