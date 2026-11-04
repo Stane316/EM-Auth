@@ -13,7 +13,7 @@
 | 01.1 | [SS-01-1-ETAT-DECISIONS.md](SS-01-1-ETAT-DECISIONS.md) | État de référence, chronologie, 6 décisions attestées, G0 satisfait / G1–G5 non franchies | `fe68e31` |
 | 01.2 | [SS-01-2-CAHIER-ECARTS.md](SS-01-2-CAHIER-ECARTS.md) | Revue du cahier v3 (10 critères satisfaits), 11 écarts sans correction des sources | `b0ed4bc` |
 | 01.3 | [SS-01-3-MATRICE-EXIGENCES.md](SS-01-3-MATRICE-EXIGENCES.md) | Matrice 36 REQ ↔ 36 T13, sémantique focale, seuils À DÉFINIR, règles test-first | `3f49f9f` |
-| 01.4 | [SS-01-4-PAQUET-DECISION-BILAN.md](SS-01-4-PAQUET-DECISION-BILAN.md) | Paquet de décision, bilan S01, transmission S02 | (présent dossier) |
+| 01.4 | [SS-01-4-PAQUET-DECISION-BILAN.md](SS-01-4-PAQUET-DECISION-BILAN.md) | Paquet de décision, bilan S01, transmission S02 | `0b5847c` |
 
 ## Lecture rapide
 
