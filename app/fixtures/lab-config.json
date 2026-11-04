@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "comment": "Configuration de laboratoire CANDIDATE pour S04 (fictive). A aligner avec le client OIDC reel cree dans Keycloak en 04.4. Aucune valeur reelle. Contexte http://localhost confirme (Q3).",
+  "issuer": "http://localhost:8080/realms/emauth-lab",
+  "clientId": "emauth-bff-lab",
+  "redirectUri": "http://localhost:3000/auth/callback",
+  "registeredRedirectUris": [
+    "http://localhost:3000/auth/callback"
+  ],
+  "bffPort": 3000,
+  "scope": "openid profile email",
+  "responseType": "code",
+  "codeChallengeMethod": "S256",
+  "allowedAlgorithms": ["RS256", "ES256"],
+  "sessionCookie": {
+    "httpOnly": true,
+    "sameSite": "lax",
+    "path": "/",
+    "secureProfileLabo": "a documenter (localhost contexte securise, ne pas exporter en production)"
+  },
+  "clockToleranceSeconds": 60
+}

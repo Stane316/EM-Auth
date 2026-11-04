@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 04.1 Mandat et prérequis | [Fiche mandat](S04-1-FICHE-MANDAT-PREREQUIS.md) + [Étude CI](S04-1-CI-ETUDE-PROJET.md) | **RENDU + confirmations Q1–Q4 actées** | Portée S04 synthétique CONFIRMÉE (Q1) ; CI Phase 1 créée (Q2) ; `http://localhost` (Q3) ; capture T-10 à archiver (Q4). |
 | 04.2 Contrat OIDC + menaces | [Contrat OIDC + modèle menaces](S04-2-CONTRAT-OIDC-MODELE-MENACES.md) | **DOCUMENTAIRE RENDU** | Flux Code + PKCE S256, validations, session/CSRF, autorisation ressource, menaces→scénarios S04-T01→T09, critères négatifs. Aucun développement. Transmis à 04.3. |
-| 04.3 Tests d'abord | — | NON COMMENCÉ | Requiert mandat S04 + banc autorisés. |
+| 04.3 Tests d'abord | [Catalogue tests](S04-3-CATALOGUE-TESTS.md) + [Preuve rouge](S04-3-PREUVE-TESTS-ROUGE.txt) + harness `app/` | **EXÉCUTÉ — rouge fonctionnel observé** | 22 tests écrits AVANT le BFF : 16 rouges (comportement manquant), 4 verts (contrôles), 2 bloqués (intégration réelle). Assertions figées pour 04.4. Transmis à 04.4. |
 | 04.4 Intégration BFF + session | — | NON COMMENCÉ | Requiert mandat + tests établis. |
 | 04.5 Bilan + relais S05 | — | NON COMMENCÉ | Requiert résultats 04.1–04.4 effectifs. |
 
@@ -41,6 +41,17 @@
 - **Points à confirmer signalés (04.2 §8) :** port BFF (candidat 3000), redirect_uri exacte, cohérence issuer front/back-channel Keycloak (`KC_HOSTNAME`), bibliothèque OIDC (candidat `openid-client`), cookie `Secure` en HTTP localhost (profil labo), stockage session (DEC-09).
 - **Vérification agent :** suite rejouée → **17 tests, 16 V / 0 R / 1 B**. HEAD `907ed43` = origin avant édition, arbre propre.
 - **Checkpoint :** CI Phase 1 créée + 04.2 documentaire rendu. **Aucun développement OIDC** (04.3/04.4 non engagés). Prochaine unité : **04.3 tests-first** (attend feu vert distinct + valeurs exactes fixées). Arrêt après cette unité.
+
+### 04-11-2026 — S04.3 EXÉCUTÉ (tests-first) : 22 tests écrits avant le BFF, rouge fonctionnel observé
+
+- **Mandat reçu :** Prompt 04.3 officiel (feu vert). Portée S04 synthétique déjà confirmée (Q1). Application tronc commun + fiche `SS-04-3-TEST-FIRST`.
+- **Préconditions vérifiées :** mandat d'écriture/exécution (Q1), contrat 04.2 disponible, banc S03 documenté. Harness `app/` créé (distinct de `bench/`), fixtures fictives (`lab-config.json`, `users.json`, `synthetic:true`, domaines réservés). Valeurs labo **candidates** (issuer/client/redirect/port) à aligner avec le client Keycloak réel en 04.4.
+- **Tests écrits AVANT le comportement (22) :** `01` transaction/state/redirect/PKCE (S04-T01/T02/T05) ; `02` validation jetons nonce/iss/aud/exp/signature/algorithme (S04-T03/T04) ; `03` session/cookie/fixation/CSRF (S04-T06) ; `04` droits ressource + panne injectée (S04-T07/T08) ; `05` contrôles (fixtures/secrets/domaines) ; `06` intégration réelle (S04-T01-reel/T09). Helper `load-bff.mjs` : module absent → `null` → assertion « comportement manquant ».
+- **Première observation (sandbox Node 22, Docker absent) :** **22 tests → 16 ROUGES fonctionnels** (`failureType: testCodeFailure`, « comportement BFF manquant » — pas une panne ni un crash harness), **4 VERTS** (contrôles, refus sûrs conservés valides), **2 BLOQUÉS** (intégration réelle, banc/BFF absents). Preuve : [S04-3-PREUVE-TESTS-ROUGE.txt](S04-3-PREUVE-TESTS-ROUGE.txt).
+- **Niveaux de preuve distingués :** doubles (logique pure + signature injectée) ≠ intégration réelle (`06`, bloquée). Panne injectée (T08) = réaction du BFF ; une panne réelle serait BLOCKED. **Aucune assertion affaiblie** pour provoquer un rouge ; les négatifs déjà PASS (contrôles) sont conservés.
+- **Catalogue + traçabilité :** [S04-3-CATALOGUE-TESTS.md](S04-3-CATALOGUE-TESTS.md) (scénario/test/précondition/assertion/niveau/observation). Interface BFF attendue définie par les tests (`oidc/session/csrf/authz`), à implémenter en 04.4. README `app/` avec commandes (bloc git merge en tête + but/attendu).
+- **Contrôles agent :** scan secrets `app/` = **0 motif réel** (faux secrets par concaténation, anti push-protection ; motif RSA redondant retiré) ; preuve expurgée (chemins → `<depot>/`). HEAD `ef1b201` = origin avant édition, arbre propre.
+- **Checkpoint :** 04.3 rendu (suite exécutable + rouge fonctionnel consignés). **Aucun BFF implémenté.** Prochaine unité : **04.4 intégration BFF** (attend feu vert distinct ; implémentera `app/lib/`, créera le client/realm labo, rejouera les mêmes assertions). Arrêt après cette unité.
 
 ---
 
