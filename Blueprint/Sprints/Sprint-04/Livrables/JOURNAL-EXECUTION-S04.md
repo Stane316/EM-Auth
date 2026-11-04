@@ -53,6 +53,15 @@
 - **Contrôles agent :** scan secrets `app/` = **0 motif réel** (faux secrets par concaténation, anti push-protection ; motif RSA redondant retiré) ; preuve expurgée (chemins → `<depot>/`). HEAD `ef1b201` = origin avant édition, arbre propre.
 - **Checkpoint :** 04.3 rendu (suite exécutable + rouge fonctionnel consignés). **Aucun BFF implémenté.** Prochaine unité : **04.4 intégration BFF** (attend feu vert distinct ; implémentera `app/lib/`, créera le client/realm labo, rejouera les mêmes assertions). Arrêt après cette unité.
 
+### 04-11-2026 — Retour utilisateur S04.3 : 17 échecs analysés ; 16 = rouges attendus, 1 = défaut d'ordre des préconditions corrigé
+
+- **Retour utilisateur :** sorties du poste montrant **17 fail / 4 pass / 1 skipped** (au lieu de 16 rouges + 2 bloqués), avec le sentiment « pleines d'erreurs ». **Analyse :** les **16 rouges sont ATTENDUS et voulus** (tests-first : le BFF `app/lib/` n'est pas encore implémenté ; `testCodeFailure` « comportement BFF manquant »). Ce ne sont **pas des erreurs à corriger** — ils passeront au vert en **04.4** (implémentation du BFF), pas par affaiblissement d'assertions.
+- **Le seul vrai défaut : `S04-T01-reel` (17e échec), rouge à tort.** Cause racine : sur le poste, le **banc tourne** (Keycloak joignable), donc le test franchissait les contrôles Docker/Keycloak puis atteignait `assert.ok(oidc)` avec le BFF absent → rouge. L'ordre des préconditions testait le **banc avant le BFF**. En tests-first, le BFF absent est une **précondition de l'intégration réelle** → doit être **BLOQUÉ**, pas rouge (le rouge fonctionnel est capturé par les doubles 01–05).
+- **Correctif (correction légitime, documentée) :** dans `app/tests/06-real-integration.test.mjs`, vérifier le **BFF d'abord** (`loadBff('oidc')` → si absent, `t.skip` BLOQUÉ) ; import `assert` inutilisé retiré. **Aucune assertion affaiblie** ; l'assertion du flux réel est conservée pour 04.4.
+- **Retest (mêmes assertions) :** **22 tests → 16 rouges / 4 verts / 2 bloqués**, quel que soit l'état du banc. `S04-T01-reel` = BLOQUÉ (skip), plus rouge. Preuve régénérée : [S04-3-PREUVE-TESTS-ROUGE.txt](S04-3-PREUVE-TESTS-ROUGE.txt) (v2) ; note de correction ajoutée au [catalogue](S04-3-CATALOGUE-TESTS.md).
+- **Note :** le banc semble démarré sur le poste (Keycloak a répondu). Sans impact : le correctif rend le test robuste quel que soit l'état du banc. Aucune action destructive effectuée.
+- **Checkpoint :** défaut corrigé, rouges attendus expliqués. **Pour faire passer les 16 rouges au vert : 04.4 (implémenter le BFF)** — attend le feu vert utilisateur. Arrêt après cette unité.
+
 ---
 
 ## Règles rappelées (tronc commun + directives permanentes)

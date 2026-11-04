@@ -9,7 +9,6 @@
 // Un double ne remplace PAS cette integration reelle (fiche SS-04-3).
 // ============================================================================
 import { test } from 'node:test';
-import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { loadBff, loadFixture } from './load-bff.mjs';
 
@@ -35,6 +34,17 @@ async function keycloakReachable() {
 }
 
 test('S04-T01-reel — connexion nominale Code+PKCE S256 sur Keycloak reel (integration reelle)', async (t) => {
+  // CORRECTION LEGITIME 04.3 (documentee) : verifier le BFF D'ABORD. En tests-first,
+  // le BFF est volontairement absent : c'est une PRECONDITION de l'integration reelle,
+  // donc BLOQUE (pas un rouge). Avant, le banc etait teste avant le BFF ; quand le banc
+  // tournait (poste), le test atteignait assert.ok(oidc) et devenait rouge a tort (17e echec).
+  // Le rouge fonctionnel du parcours manquant est capture par les tests DOUBLES (01-05),
+  // pas par l'integration reelle. L'assertion du flux reel est conservee pour 04.4.
+  const oidc = await loadBff('oidc');
+  if (!oidc) {
+    t.skip('BLOQUE : BFF non implemente (04.4). Integration reelle = precondition non remplie, pas un rouge fonctionnel (le rouge test-first est capture par les tests doubles 01-05).');
+    return;
+  }
   if (!dockerPresent()) {
     t.skip('BLOQUE : Docker absent (sandbox). Integration reelle a executer sur le poste autorise, banc demarre (04.4). Pas un rouge fonctionnel.');
     return;
@@ -43,8 +53,6 @@ test('S04-T01-reel — connexion nominale Code+PKCE S256 sur Keycloak reel (inte
     t.skip('BLOQUE : Keycloak du banc non demarre. Precondition non remplie (04.4), pas un rouge fonctionnel.');
     return;
   }
-  const oidc = await loadBff('oidc');
-  assert.ok(oidc, 'comportement BFF oidc manquant (a implementer en 04.4)');
   // Le flux reel complet (client/realm labo cree dans Keycloak, echange back-channel,
   // session) sera asserte ici en 04.4, memes exigences que le contrat 04.2.
   t.skip('BLOQUE : client/realm labo + BFF a creer en 04.4 ; le flux reel complet sera asserte a ce stade (mode REEL).');

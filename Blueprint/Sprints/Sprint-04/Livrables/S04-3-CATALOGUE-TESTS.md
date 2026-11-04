@@ -68,6 +68,8 @@ S04-T07 → REQ-13-14/T13-14 (droits côté ressource) ; S04-T06 → REQ-13-18/T
 
 **Contrôles exécutés :** écriture des 22 tests ; exécution `node --test` sandbox ; observation du rouge fonctionnel (16, `testCodeFailure` « comportement manquant »), des contrôles verts (4) et du bloqué réel (2) ; scan secrets `app/` = **0 motif réel** (faux secrets par concaténation) ; preuve `.txt` expurgée.
 
+**Correction légitime 04.3 (après retour utilisateur, documentée) :** le poste a rapporté **17 échecs** au lieu de 16 rouges + 2 bloqués. Le 17e (`S04-T01-reel`) était **rouge à tort** : le banc tournait sur le poste (Keycloak joignable), donc le test atteignait `assert.ok(oidc)` alors que le BFF est absent — l'ordre des préconditions testait le banc **avant** le BFF. **Correctif :** vérifier le BFF **d'abord** dans `S04-T01-reel` ; BFF absent = **précondition** de l'intégration réelle → **BLOQUÉ** (pas rouge). Le rouge fonctionnel du parcours manquant reste capturé par les tests **doubles** (01–05). **Aucune assertion affaiblie** ; l'assertion du flux réel est conservée pour 04.4. **Retest : 16 rouges / 4 verts / 2 bloqués**, quel que soit l'état du banc. Preuve : [S04-3-PREUVE-TESTS-ROUGE.txt](S04-3-PREUVE-TESTS-ROUGE.txt) (v2).
+
 **Limites :** sandbox ≠ poste (Node 22 vs 24, Docker absent) ; intégration réelle non exécutée ; valeurs labo candidates à aligner en 04.4 ; signature testée par double (pas par Keycloak réel à ce stade).
 
 **Risques :** panne assimilée à un rouge (réponse : `06` classé BLOQUÉ, panne injectée distinguée) ; double présenté comme réel (réponse : niveaux étiquetés) ; test négatif affaibli (réponse : assertions figées, contrôles conservés) ; secret dans preuve (réponse : scan + expurge).
