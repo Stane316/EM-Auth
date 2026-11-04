@@ -98,7 +98,9 @@
 ## 8. État de clôture technique et relais
 
 - **Objectif S04 (intégration synthétique) : démontré** pour les scénarios ciblés, avec les réserves §4. Tous les scénarios ont une preuve (réelle ou double qualifiée) ; aucun scénario critique sans preuve.
-- **Clôture technique du périmètre labo S04 : proposée**, sous réserve de votre revue (opérateur « toi et moi »). **Aucune clôture production/pilote/conformité.** Silence ≠ accord : je ne déclare pas la clôture sans votre confirmation.
+- **Clôture technique du périmètre labo S04 : VALIDÉE par l'utilisateur** (« je valide la cloture labo S04 », 04-11, ANIAMBOSSOU Stane). **Aucune clôture production/pilote/conformité.** S05 reste EN ATTENTE.
+- **Réserve CI mise à jour :** l'échec CI est **diagnostiqué = facturation GitHub Actions** (blocage compte, pas un défaut de code) — voir [S04-CI-DIAGNOSTIC-FACTURATION.md](S04-CI-DIAGNOSTIC-FACTURATION.md). Décision A/B/C/D en attente. La clôture labo est validée indépendamment (tests verts en local/poste).
+- **Capture T-10 :** guide complet rendu ([S04-GUIDE-CAPTURE-T10.md](S04-GUIDE-CAPTURE-T10.md)) ; preuve réelle à produire par l'utilisateur sur le poste (Q4).
 - **Relais S05 :** besoins futurs §6, **EN ATTENTE** d'autorisation. Aucun dossier S05 créé, aucun lancement.
 
 ---
