@@ -1,0 +1,10 @@
+{
+  "name": "em-auth-app-synthetique",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BFF + application synthetique EM AUTH (S04). Tests-first : les tests sont ecrits AVANT le comportement (04.4). Donnees 100% fictives, laboratoire isole, 0 EUR.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

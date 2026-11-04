@@ -1,0 +1,281 @@
+EM AUTH - S04.3 - PREUVE TESTS-FIRST (rouge fonctionnel attendu, BFF absent)
+==========================================================================
+Genere le : 2026-11-04 20:47:33 +0000
+Schema    : em-auth-s043-tests-rouge-v1
+Environnement : sandbox agent (Node v22.22.3, Docker ABSENT) — pas le poste reel.
+Commande  : cd app && node --test --test-reporter=spec
+
+CONTEXTE TEST-FIRST (fiche SS-04-3) :
+  Les tests sont ecrits AVANT le comportement du BFF (app/lib/*.mjs, a implementer en 04.4).
+  Le helper load-bff.mjs retourne null si le module est absent ; le test echoue alors par
+  l'assertion 'comportement manquant' = ROUGE FONCTIONNEL (failureType: testCodeFailure),
+  PAS une panne d'infrastructure ni un crash du harness (environnement Node valide).
+
+RESULTAT ATTENDU A CE STADE :
+  - 16 rouges fonctionnels : le BFF (oidc/session/csrf/authz) n'est pas encore implemente.
+  - 4 verts : CONTROLES (fixtures synthetiques, detecteur secrets/domaines) — refus sur deja
+    PASS, conserves valides (aucune assertion affaiblie pour provoquer un rouge).
+  - 2 bloques : INTEGRATION REELLE (S04-T01-reel, S04-T09) — banc/BFF absents (precondition).
+
+NIVEAUX DE PREUVE (fiche SS-04-3) :
+  - DOUBLES : logique pure BFF (transaction, claims, session, CSRF, authz) + signature injectee.
+  - REEL : integration Keycloak+BFF (06), BLOQUEE ici, a executer sur le poste en 04.4.
+  Un double ne tient pas lieu d'integration reelle.
+==========================================================================
+
+✖ S04-T01 — transaction nominale Code+PKCE S256 (state/nonce/verifier imprevisibles, challenge et URL conformes) (2.350883ms)
+✖ S04-T02 — state erroné ou absent refusé ; transaction à usage unique (rejeu refusé) (0.709317ms)
+✖ S04-T05a — redirect URI : correspondance exacte uniquement (pas de préfixe/wildcard/open redirect) (0.538107ms)
+✖ S04-T05b — PKCE S256 : bon code_verifier accepté, mauvais vérificateur refusé (0.616758ms)
+✖ S04-T04e — jeton valide (claims conformes + signature valide) accepté (5.517247ms)
+✖ S04-T03 — nonce absent ou erroné refusé (0.822045ms)
+✖ S04-T04a — mauvais issuer (iss) refusé (0.691837ms)
+✖ S04-T04b — mauvaise audience (aud) refusée (0.841648ms)
+✖ S04-T04c — jeton expiré (exp) refusé ; pas encore valide (nbf) refusé (0.899182ms)
+✖ S04-T04d — signature invalide refusée (double contrôlé, pas Keycloak réel) (0.642067ms)
+✖ S04-T04f — algorithme non autorisé (ex. none/HS256) refusé (0.760136ms)
+✖ S04-T06a — cookie de session : HttpOnly, SameSite, et Secure en profil production (2.027677ms)
+✖ S04-T06b — fixation de session : ID renouvelé à l authentification, imprévisible et différent (2.140929ms)
+✖ S04-T06c — CSRF : jeton exigé pour une mutation ; absent/erroné refusé, valide accepté (1.16578ms)
+✖ S04-T07 — ressource fictive : refus sans droit / sans session ; accès avec le rôle requis uniquement (5.129377ms)
+✖ S04-T08 — IdP indisponible (échec injecté) : échec contrôlé, aucune session/identité attribuée (0.903124ms)
+✔ CONTROLE-01 — fixtures marquées synthétiques et domaines réservés uniquement (1.207354ms)
+✔ CONTROLE-02 — aucun secret réel dans les fixtures de laboratoire (0.517734ms)
+✔ CONTROLE-03neg — le détecteur rejette un faux secret synthétique (cas négatif) (0.320995ms)
+✔ CONTROLE-04neg — le contrôle de domaine refuse un domaine non réservé (cas négatif) (0.153024ms)
+﹣ S04-T01-reel — connexion nominale Code+PKCE S256 sur Keycloak reel (integration reelle) (5.239653ms) # BLOQUE : Docker absent (sandbox). Integration reelle a executer sur le poste autorise, banc demarre (04.4). Pas un rouge fonctionnel.
+﹣ S04-T09 — journaux sans secret/jeton + arret/conservation conformes (apres flux reel) (3.982995ms) # BLOQUE : Docker absent (sandbox). Le controle des journaux/arret suivra le flux reel sur le poste (04.4).
+ℹ tests 22
+ℹ suites 0
+ℹ pass 4
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 502.710177
+
+✖ failing tests:
+
+test at tests/01-oidc-transaction.test.mjs:23:1
+✖ S04-T01 — transaction nominale Code+PKCE S256 (state/nonce/verifier imprevisibles, challenge et URL conformes) (2.350883ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/01-oidc-transaction.test.mjs:25:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-oidc-transaction.test.mjs:48:1
+✖ S04-T02 — state erroné ou absent refusé ; transaction à usage unique (rejeu refusé) (0.709317ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/01-oidc-transaction.test.mjs:50:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-oidc-transaction.test.mjs:65:1
+✖ S04-T05a — redirect URI : correspondance exacte uniquement (pas de préfixe/wildcard/open redirect) (0.538107ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/01-oidc-transaction.test.mjs:67:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-oidc-transaction.test.mjs:76:1
+✖ S04-T05b — PKCE S256 : bon code_verifier accepté, mauvais vérificateur refusé (0.616758ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/01-oidc-transaction.test.mjs:78:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-token-validation.test.mjs:36:1
+✖ S04-T04e — jeton valide (claims conformes + signature valide) accepté (5.517247ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/02-token-validation.test.mjs:38:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-token-validation.test.mjs:43:1
+✖ S04-T03 — nonce absent ou erroné refusé (0.822045ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/02-token-validation.test.mjs:45:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-token-validation.test.mjs:52:1
+✖ S04-T04a — mauvais issuer (iss) refusé (0.691837ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/02-token-validation.test.mjs:54:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-token-validation.test.mjs:59:1
+✖ S04-T04b — mauvaise audience (aud) refusée (0.841648ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/02-token-validation.test.mjs:61:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-token-validation.test.mjs:66:1
+✖ S04-T04c — jeton expiré (exp) refusé ; pas encore valide (nbf) refusé (0.899182ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/02-token-validation.test.mjs:68:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-token-validation.test.mjs:75:1
+✖ S04-T04d — signature invalide refusée (double contrôlé, pas Keycloak réel) (0.642067ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/02-token-validation.test.mjs:77:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-token-validation.test.mjs:83:1
+✖ S04-T04f — algorithme non autorisé (ex. none/HS256) refusé (0.760136ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/02-token-validation.test.mjs:85:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/03-session-csrf.test.mjs:14:1
+✖ S04-T06a — cookie de session : HttpOnly, SameSite, et Secure en profil production (2.027677ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF session manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/03-session-csrf.test.mjs:16:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/03-session-csrf.test.mjs:27:1
+✖ S04-T06b — fixation de session : ID renouvelé à l authentification, imprévisible et différent (2.140929ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF session manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/03-session-csrf.test.mjs:29:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/03-session-csrf.test.mjs:38:1
+✖ S04-T06c — CSRF : jeton exigé pour une mutation ; absent/erroné refusé, valide accepté (1.16578ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF csrf manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/03-session-csrf.test.mjs:41:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/04-authz-dependency.test.mjs:18:1
+✖ S04-T07 — ressource fictive : refus sans droit / sans session ; accès avec le rôle requis uniquement (5.129377ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF authz manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/04-authz-dependency.test.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/04-authz-dependency.test.mjs:37:1
+✖ S04-T08 — IdP indisponible (échec injecté) : échec contrôlé, aucune session/identité attribuée (0.903124ms)
+  AssertionError [ERR_ASSERTION]: comportement BFF oidc manquant (a implementer en 04.4)
+      at TestContext.<anonymous> (file://<depot>/app/tests/04-authz-dependency.test.mjs:39:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
