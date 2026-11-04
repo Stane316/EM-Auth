@@ -1,0 +1,11 @@
+# Dependances (installees via npm install, non versionnees)
+node_modules/
+
+# Secrets de laboratoire (JAMAIS dans le depot)
+.env
+.env.*
+*.secret
+lab-secrets.json
+
+# Journaux / captures locales
+*.log

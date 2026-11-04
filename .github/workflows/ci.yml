@@ -31,3 +31,22 @@ jobs:
       - name: Tests configuration + logique (T-10 bloque si banc absent)
         working-directory: bench
         run: node --test --test-reporter=spec
+
+  # S04.4 : tests du BFF (logique pure, doubles). Desormais verts (20 pass / 0 fail).
+  # L'integration reelle (06) se marque BLOQUEE sur le runner (Docker/banc absents) :
+  # precondition, pas un rouge. Aucun secret reel ; lab-secrets.json non versionne.
+  tests-bff:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Installer Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.2"
+      - name: Installer les dependances (lock versionne)
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Tests BFF (memes assertions 04.3 ; reel bloque si banc absent)
+        working-directory: app
+        run: node --test --test-reporter=spec

@@ -1,0 +1,58 @@
+EM AUTH - S04.4 - PREUVE INTEGRATION BFF (tests-first rejoues, memes assertions)
+==============================================================================
+Genere le : 2026-11-04 21:54:51 +0000
+Schema    : em-auth-s044-integration-v1
+Environnement : sandbox agent (Node v22.22.3, Docker ABSENT) — pas le poste reel.
+Commande  : cd app && node --test --test-reporter=spec
+
+RESULTAT 04.4 (BFF implemente, memes assertions qu'en 04.3, aucune affaiblie) :
+  - 22 tests : 20 PASS / 0 FAIL / 2 SKIPPES (BLOQUES).
+  - Les 16 rouges fonctionnels de 04.3 sont passes au VERT (comportement BFF implemente).
+  - Les 4 controles restent VERTS (refus surs, fixtures synthetiques).
+  - Les 2 tests d'INTEGRATION REELLE (S04-T01-reel, S04-T09) restent BLOQUES en sandbox
+    (Docker absent). Ils mesureront le flux REEL sur le poste (banc + setup + BFF).
+
+NIVEAUX DE PREUVE :
+  - DOUBLES (01-05) : logique pure BFF (transaction/claims/session/CSRF/authz), signature
+    injectee. CE N'EST PAS Keycloak reel. Un double ne tient pas lieu d'integration reelle.
+  - REEL (06) : Keycloak + BFF reels, login Code+PKCE scripte. BLOQUE ici, a executer poste.
+
+VERSIONS (bibliotheque OIDC maintenue + stack) :
+  openid-client 6.8.9  (jose 6.2.15, oauth4webapi 3.8.8)
+  express 5.3.0
+  Node v22.22.3
+
+SECURITE : scan secrets app/ (hors node_modules) = 0 motif reel ; lab-secrets.json et
+  node_modules IGNORES par git ; jetons cote serveur uniquement ; cookie opaque HttpOnly.
+==============================================================================
+
+✔ S04-T01 — transaction nominale Code+PKCE S256 (state/nonce/verifier imprevisibles, challenge et URL conformes) (3.088784ms)
+✔ S04-T02 — state erroné ou absent refusé ; transaction à usage unique (rejeu refusé) (0.608468ms)
+✔ S04-T05a — redirect URI : correspondance exacte uniquement (pas de préfixe/wildcard/open redirect) (0.453212ms)
+✔ S04-T05b — PKCE S256 : bon code_verifier accepté, mauvais vérificateur refusé (0.315042ms)
+✔ S04-T04e — jeton valide (claims conformes + signature valide) accepté (5.632307ms)
+✔ S04-T03 — nonce absent ou erroné refusé (0.306536ms)
+✔ S04-T04a — mauvais issuer (iss) refusé (0.329362ms)
+✔ S04-T04b — mauvaise audience (aud) refusée (0.209499ms)
+✔ S04-T04c — jeton expiré (exp) refusé ; pas encore valide (nbf) refusé (0.278623ms)
+✔ S04-T04d — signature invalide refusée (double contrôlé, pas Keycloak réel) (0.225555ms)
+✔ S04-T04f — algorithme non autorisé (ex. none/HS256) refusé (1.182855ms)
+✔ S04-T06a — cookie de session : HttpOnly, SameSite, et Secure en profil production (4.914528ms)
+✔ S04-T06b — fixation de session : ID renouvelé à l authentification, imprévisible et différent (0.600183ms)
+✔ S04-T06c — CSRF : jeton exigé pour une mutation ; absent/erroné refusé, valide accepté (1.009455ms)
+✔ S04-T07 — ressource fictive : refus sans droit / sans session ; accès avec le rôle requis uniquement (5.884576ms)
+✔ S04-T08 — IdP indisponible (échec injecté) : échec contrôlé, aucune session/identité attribuée (1.108994ms)
+✔ CONTROLE-01 — fixtures marquées synthétiques et domaines réservés uniquement (1.076145ms)
+✔ CONTROLE-02 — aucun secret réel dans les fixtures de laboratoire (0.414268ms)
+✔ CONTROLE-03neg — le détecteur rejette un faux secret synthétique (cas négatif) (0.27691ms)
+✔ CONTROLE-04neg — le contrôle de domaine refuse un domaine non réservé (cas négatif) (0.212224ms)
+﹣ S04-T01-reel — connexion nominale Code+PKCE S256 sur Keycloak reel (integration reelle) (8.489334ms) # BLOQUE : Docker absent (sandbox). Integration reelle a executer sur le poste, banc demarre. Pas un rouge fonctionnel.
+﹣ S04-T09 — journaux sans secret/jeton + arret/conservation conformes (apres flux reel) (2.310994ms) # BLOQUE : Docker absent (sandbox). Le controle journaux/arret suivra le flux reel sur le poste.
+ℹ tests 22
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 367.031029

@@ -12,7 +12,7 @@
 | 04.1 Mandat et prérequis | [Fiche mandat](S04-1-FICHE-MANDAT-PREREQUIS.md) + [Étude CI](S04-1-CI-ETUDE-PROJET.md) | **RENDU + confirmations Q1–Q4 actées** | Portée S04 synthétique CONFIRMÉE (Q1) ; CI Phase 1 créée (Q2) ; `http://localhost` (Q3) ; capture T-10 à archiver (Q4). |
 | 04.2 Contrat OIDC + menaces | [Contrat OIDC + modèle menaces](S04-2-CONTRAT-OIDC-MODELE-MENACES.md) | **DOCUMENTAIRE RENDU** | Flux Code + PKCE S256, validations, session/CSRF, autorisation ressource, menaces→scénarios S04-T01→T09, critères négatifs. Aucun développement. Transmis à 04.3. |
 | 04.3 Tests d'abord | [Catalogue tests](S04-3-CATALOGUE-TESTS.md) + [Preuve rouge](S04-3-PREUVE-TESTS-ROUGE.txt) + harness `app/` | **EXÉCUTÉ — rouge fonctionnel observé** | 22 tests écrits AVANT le BFF : 16 rouges (comportement manquant), 4 verts (contrôles), 2 bloqués (intégration réelle). Assertions figées pour 04.4. Transmis à 04.4. |
-| 04.4 Intégration BFF + session | — | NON COMMENCÉ | Requiert mandat + tests établis. |
+| 04.4 Intégration BFF + session | [Catalogue intégration](S04-4-CATALOGUE-INTEGRATION.md) + [Preuve verte](S04-4-PREUVE-INTEGRATION.txt) + BFF `app/` | **EXÉCUTÉ — 20/22 verts (doubles), réel bloqué sandbox** | BFF implémenté (lib logique pure + serveur openid-client). Mêmes assertions rejouées : 16 rouges → verts. Intégration réelle prête, à exécuter poste. Transmis à 04.5. |
 | 04.5 Bilan + relais S05 | — | NON COMMENCÉ | Requiert résultats 04.1–04.4 effectifs. |
 
 ---
@@ -61,6 +61,18 @@
 - **Retest (mêmes assertions) :** **22 tests → 16 rouges / 4 verts / 2 bloqués**, quel que soit l'état du banc. `S04-T01-reel` = BLOQUÉ (skip), plus rouge. Preuve régénérée : [S04-3-PREUVE-TESTS-ROUGE.txt](S04-3-PREUVE-TESTS-ROUGE.txt) (v2) ; note de correction ajoutée au [catalogue](S04-3-CATALOGUE-TESTS.md).
 - **Note :** le banc semble démarré sur le poste (Keycloak a répondu). Sans impact : le correctif rend le test robuste quel que soit l'état du banc. Aucune action destructive effectuée.
 - **Checkpoint :** défaut corrigé, rouges attendus expliqués. **Pour faire passer les 16 rouges au vert : 04.4 (implémenter le BFF)** — attend le feu vert utilisateur. Arrêt après cette unité.
+
+### 04-11-2026 — S04.4 EXÉCUTÉ : BFF implémenté (openid-client), 16 rouges → verts (mêmes assertions), réel prêt mais bloqué sandbox
+
+- **Mandat reçu :** feu vert 04.4 (« tu as mon feu vert ») + Prompt 04.4 officiel. Portée S04 synthétique confirmée (Q1). Application tronc commun + fiche `SS-04-4-INTEGRATION-BFF`.
+- **Récupération sandbox :** re-clone (refs perdues, HEAD revenu à `219b91a`) → restauré via `fetch` + `reset --mixed origin/arena` (arbre préservé, HEAD `e055b02`, correctif 04.3 présent, `app/lib` absent avant 04.4). Aucun fichier perdu.
+- **Implémentation (2 niveaux) :** (a) `app/lib/{oidc,session,csrf,authz}.mjs` = logique pure testée par les doubles (crypto `node:crypto`, signature déléguée) ; (b) `app/lib/keycloak.mjs` + `app/server.mjs` = **flux OIDC réel via `openid-client` 6.8.9** (découverte, Code+PKCE S256, échange back-channel, validation ID token JWKS/iss/aud/exp/nonce), session serveur opaque, CSRF, autorisation ressource. **Aucun IdP maison, aucune crypto réinventée.** (c) `app/scripts/setup-keycloak-client.mjs` = crée realm/client/roles/utilisateurs labo (idempotent), secrets → `lab-secrets.json` (ignoré git).
+- **Mêmes assertions rejouées (aucune affaiblie) :** **22 tests → 20 PASS / 0 FAIL / 2 SKIPPÉS**. Les **16 rouges de 04.3 sont verts** (comportement implémenté) ; 4 contrôles conservés verts ; 2 tests réels **BLOQUÉS** (Docker absent sandbox). Preuve : [S04-4-PREUVE-INTEGRATION.txt](S04-4-PREUVE-INTEGRATION.txt). Test 06 **complété** (assertions réelles ajoutées : login scripté alice, session, accès ressource, cookie opaque, secrets gitignorés) — pas affaibli.
+- **Smoke test serveur (sans Keycloak) :** `/`→200, `/api/notes`→401, `/api/csrf`→401, `/auth/login`→**503 échec contrôlé** ; démarrage sans secret → exit 1 propre. Syntaxe tous modules OK.
+- **Sécurité :** scan secrets `app/` (hors node_modules) = **0 motif** ; `lab-secrets.json` + `node_modules` ignorés git ; jetons côté serveur, cookie opaque HttpOnly ; `Secure`/`allowInsecureRequests` limités labo localhost, jamais production.
+- **Versions :** openid-client 6.8.9, jose 6.2.15, oauth4webapi 3.8.8, express 5.3.0 ; `package-lock.json` versionné.
+- **Limites :** intégration réelle **non exécutée en sandbox** (Docker absent) → 2 tests réels BLOQUÉS, pas PASS ; setup + login scripté à valider sur le poste. Session mémoire (labo) ; PG production non implémenté. Aucun pilote/sécurité globale/conformité.
+- **Checkpoint :** 04.4 rendu. **Arrêt après cette unité.** Prochaine étape : exécuter le réel sur le poste (banc + `npm run setup:keycloak` + `npm start` + test 06), puis **04.5 bilan** (feu vert distinct). CI mise à jour pour inclure les tests `app/` (désormais verts).
 
 ---
 
