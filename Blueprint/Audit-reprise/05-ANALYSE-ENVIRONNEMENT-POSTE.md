@@ -7,6 +7,26 @@
 
 ---
 
+## 0bis. MISE À JOUR — Round 3 (rapport du 04-11, 10:56) : MACHINE PRÊTE ✅
+
+Rapport analysé : [EM-AUTH-ENV-CHECK-20261104-105658.txt](preuves/EM-AUTH-ENV-CHECK-20261104-105658.txt). L'utilisateur a libéré de la RAM (fermeture d'applications).
+
+| Critère du banc | Seuil | Round 3 (10:56) | Verdict |
+|---|---|---|---|
+| Disque C: libre | ≥ 15 Go | **18,24 Go** | ✅ |
+| RAM disponible | ≥ ~4 Go | **5,94 Go** | ✅ |
+| Moteur Docker | opérationnel | **opérationnel** (Server 29.8.0) | ✅ |
+| Node / npm | présents | v24.14.0 / 11.21.0 | ✅ |
+| WSL2 / hyperviseur | actif | Ubuntu + docker-desktop « Running » | ✅ |
+
+**Conclusion : les trois blocages ressources (disque, RAM, Docker) sont TOUS résolus. La machine est prête pour le banc synthétique.** Je propose de **clore favorablement DEC-06** (machine = votre ProBook, option A). La décision « machine » est donc levée.
+
+**Décisions utilisateur du 04-11 (ce message) :** G2 **autorisée** (DEC-07) ; versions Keycloak/PostgreSQL/Docker/Node **confirmées** (DEC-02) ; **Docker Compose** confirmé (DEC-08) ; **données de test manuelles** confirmées (DEC-14) ; modèle opérateur « **toi et moi** » (DEC-04 : l'agent présente, l'utilisateur corrige/contrôle). Voir le dossier de décisions pour l'enregistrement daté.
+
+**Reste avant le banc :** aucune exigence machine. Le banc (S03.3/S03.4) peut être engagé sur instruction explicite, dans le périmètre G2 borné (fictif, isolé, 0 €).
+
+---
+
 ## 0. MISE À JOUR — Round 2 (rapports du 04-11, 10:26 et 10:32)
 
 L'utilisateur a libéré du disque, créé `.wslconfig` (6 Go) et démarré Docker Desktop. Nouveaux rapports analysés : [EM-AUTH-DISK-CHECK-20261104-102621.txt](preuves/EM-AUTH-DISK-CHECK-20261104-102621.txt) et [EM-AUTH-ENV-CHECK-20261104-103246.txt](preuves/EM-AUTH-ENV-CHECK-20261104-103246.txt).

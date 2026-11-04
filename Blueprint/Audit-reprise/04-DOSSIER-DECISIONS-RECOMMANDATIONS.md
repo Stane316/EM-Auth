@@ -9,6 +9,23 @@
 
 ---
 
+## 0. Décisions ATTESTÉES de l'utilisateur (04-11-2026) — preuve : message de session
+
+Conformément à la règle « chaque décision a auteur/date/portée/preuve », voici les décisions que l'utilisateur a explicitement prises dans son message du 04-11 (« je t'autorise le banc synthétique pour la porte G2… je confirme… versions… Compose… données de test manuel… toi et moi »). **Elles sont désormais ACQUISES, plus « en attente ».**
+
+| Décision | Contenu attesté | Portée | Effet |
+|---|---|---|---|
+| **DEC-07 / G2** | « je t'autorise le banc synthétique pour la porte G2… feu vert pour lancer Keycloak, Postgres fictif une fois la machine prête » | Banc synthétique borné (fictif, isolé, 0 €) | **G2 FRANCHIE** (autorisation écrite distincte obtenue) |
+| **DEC-02** | Versions confirmées : Keycloak 26.8.1, PostgreSQL 18.x, Node 24, Docker | Pile du banc | Versions approuvées (à figer par digests en S03.2) |
+| **DEC-08** | Docker Compose confirmé pour le banc | Banc S03 | Compose retenu ; Testcontainers différé |
+| **DEC-14** | Données de test manuelles confirmées (D1) | Fixtures S03–S09 | D1 retenu ; Faker différé ; ML écarté |
+| **DEC-04** | Modèle opérateur « toi et moi » : l'agent (Arena) présente/prépare ; l'utilisateur (ANIAMBOSSOU Stane) corrige et contrôle ; personne d'autre | Tout le projet | Séparation des rôles agent/utilisateur actée. **Réserve :** pour un pilote réel (G3+), l'exigence de deux humains indépendants pour la récupération sensible sera à requalifier ; pour le labo synthétique, ce modèle est celui convenu |
+| **DEC-06** | Machine = votre ProBook (option A), ressources prêtes au round 3 (disque 18,24 Go, RAM 5,94 Go, Docker opérationnel) | Banc S03 | **CLOSE favorablement** (preuve rapport 10:56) |
+
+**Conséquence :** avec G2 franchie, la machine prête et les choix techniques confirmés, **les prérequis du Sprint 3 sont réunis.** Le démarrage effectif de S03 reste soumis à votre instruction explicite (checkpoint).
+
+---
+
 ## 1. Tableau récapitulatif des 16 décisions et de mes recommandations
 
 | ID | Décision (en clair) | Priorité | **Ma recommandation** |
@@ -50,7 +67,7 @@
 
 **✅ MA RECOMMANDATION → Option A (votre ProBook), sous condition.** Recherche : Keycloak 26.x demande ~2 Go de RAM libre pour une petite instance, 4 Go pour être à l'aise, et Docker Engine 27+ avec Compose v2 ([guide Keycloak 2026](https://tech-insider.org/ca/keycloak-sso-self-hosted-setup-2026/)). **Je ne présume pas la capacité : je la vérifie avec votre rapport.**
 
-**🔄 MISE À JOUR du 04-11 — Round 2 (rapports 10:26 et 10:32 analysés) :** l'option A (votre ProBook) est **confirmée côté logiciels** (Docker v29.8.0 + Compose v5.5.1, Node v24.14.0, Java Temurin 25, WSL2 actif). **Progrès :** ✅ **disque résolu** (18,24 Go libres ≥ 15 Go cible) ; ✅ **moteur Docker résolu** (opérationnel, Server 29.8.0) ; `.wslconfig` créé (6 Go). **🔴 Seul blocage restant : la RAM** — 1,56 Go libres, car **Brave consomme ~4,84 Go**. **Action ciblée : fermer Brave** → ~6,4 Go libres, suffisant. Puis relancer `verifier-environnement.ps1` et me renvoyer le `.txt`. Détail : [05-ANALYSE-ENVIRONNEMENT-POSTE.md](05-ANALYSE-ENVIRONNEMENT-POSTE.md) §0 et §3-B. **DEC-06 sera close favorablement dès que la RAM est re-vérifiée suffisante.** Le « Virtualisation firmware = False » est normal (hyperviseur actif masque l'indicateur BIOS) : rien à faire dans le BIOS.
+**🔄 MISE À JOUR du 04-11 — Round 2 (rapports 10:26 et 10:32 analysés) :** l'option A (votre ProBook) est **confirmée côté logiciels** (Docker v29.8.0 + Compose v5.5.1, Node v24.14.0, Java Temurin 25, WSL2 actif). **Progrès :** ✅ **disque résolu** (18,24 Go libres ≥ 15 Go cible) ; ✅ **moteur Docker résolu** (opérationnel, Server 29.8.0) ; `.wslconfig` créé (6 Go). **🔴 Blocage RAM (round 2)** — 1,56 Go libres, car Brave ~4,84 Go ; action : fermer Brave. **✅ ROUND 3 (10:56) : RAM remontée à 5,94 Go libres → tous les critères sont bons. DEC-06 est CLOSE favorablement** (machine = votre ProBook, option A). Détail : [05-ANALYSE-ENVIRONNEMENT-POSTE.md](05-ANALYSE-ENVIRONNEMENT-POSTE.md) §0bis. Le « Virtualisation firmware = False » est normal (hyperviseur actif masque l'indicateur BIOS) : rien à faire dans le BIOS.
 
 ---
 
