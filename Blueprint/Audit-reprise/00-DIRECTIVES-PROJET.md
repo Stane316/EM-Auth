@@ -54,6 +54,19 @@ L'utilisateur **décide** ; je **recommande**. Une recommandation n'est pas une 
 3. **Scripts → `.txt` :** lorsqu'un résultat doit m'être renvoyé, je **génère un fichier script** que l'utilisateur exécute et qui produit un **fichier `.txt`** (pas JSON) ; l'utilisateur me renvoie ce `.txt` pour analyse. Les scripts sont en lecture seule autant que possible (aucune installation/modification sans autorisation).
 4. **Double vérification d'environnement :** comparer en continu l'environnement de l'agent (sandbox) et celui de l'utilisateur (poste réel) via ces rapports `.txt`, et ne franchir chaque étape que si les deux environnements sont confirmés compatibles. La sandbox agent n'est pas le banc de l'utilisateur.
 
+## Directive n° 6 — Décisions blocantes : expliquer en détail, rechercher + recommander + mettre en œuvre, ou demander précisément (OBLIGATOIRE)
+
+**Source :** instruction utilisateur du 04-11-2026 (« si une décision ou un point est bloquant… il faut explicitement me dire où il se trouve… ne me donne pas uniquement le nom de la décision… explique ce que c'est… si c'est un test, fournis le script ; si c'est une vérification hors terminal, fournis un guide »). **Portée :** toute la durée du projet.
+
+Pour **tout point ou toute décision qui bloque** le passage au sprint suivant ou à une implémentation :
+
+1. **Localiser et nommer clairement** : dire où se trouve le blocage et ce qu'il est, en langage clair — **pas seulement un identifiant** (ex. pas « DEC-06 bloque », mais « la décision sur la machine bloque parce que le disque n'a que 6,3 Go libres »).
+2. **Si je peux le résoudre par recherche** : faire la recherche, **mettre en évidence ma recommandation, ET la mettre en œuvre** (script, guide, action concrète) — ne pas laisser l'utilisateur seul.
+3. **Si cela exige un apport de l'utilisateur** : le **demander dans le chat en expliquant** ce que la décision couvre, ce dont il s'agit, quel est le rôle de l'utilisateur et ce qu'il doit faire lui-même.
+4. **Si c'est un test à exécuter** : fournir directement le **script** (directive n°5, sortie `.txt`).
+5. **Si c'est une vérification à faire hors terminal** : fournir un **guide** pas-à-pas.
+6. Rester **précis et détaillé** ; ne jamais renvoyer un simple nom de décision sans explication.
+
 ## Journal d'application de la directive n° 1
 
 | Date | Livrable | Commit | Push |
@@ -74,4 +87,7 @@ L'utilisateur **décide** ; je **recommande**. Une recommandation n'est pas une 
 | 04-11-2026 | Reprise — UC-02 : addendum SS-02.5 (réconciliation préparation/dépôt, preuve machine partielle, droits Git, grille références + D1–D4) + index SS-02 | `adb52cb` | poussé, local == distant vérifié |
 | 04-11-2026 | Reprise — UC-03 : dossier de 16 décisions avec recommandations (DEC-01→16) + script `verifier-environnement.ps1` (directive n°5) | `838dd2a` | poussé, local == distant vérifié |
 | 04-11-2026 | Reprise — journal des directives complété (clôture UC-01/02/03 ; S03 en attente de feu vert) | `ed8526b` | poussé, local == distant |
-| 04-11-2026 | Correctif — `verifier-environnement.ps1` réécrit en ASCII pur (supprime le mojibage UTF-8/Windows-1252 qui cassait le parsing PowerShell 5.1 : tiret cadratin → guillemet intelligent) | présent commit | poussé, local == distant |
+| 04-11-2026 | Correctif — `verifier-environnement.ps1` réécrit en ASCII pur (supprime le mojibage UTF-8/Windows-1252 qui cassait le parsing PowerShell 5.1 : tiret cadratin → guillemet intelligent) | `8dd1483` | poussé, local == distant |
+| 04-11-2026 | Analyse environnement poste — rapport `.txt` du 04-11 analysé (4 inconnues levées), preuve sanitée, guide de préparation, script `diagnostic-disque.ps1` | `59a029b` | poussé, local == distant vérifié |
+| 04-11-2026 | Directive permanente n°6 (décisions blocantes expliquées/détaillées) + registre à jour (DR-17 satisfait, DR-33, 33 entrées) + DEC-06 mise à jour | `99b2c9e` | poussé, local == distant vérifié |
+| 04-11-2026 | Journal des directives complété (analyse environnement ; S03 en attente de feu vert) | présent commit | poussé, local == distant |
