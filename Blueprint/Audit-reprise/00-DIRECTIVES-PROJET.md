@@ -42,3 +42,9 @@ Le push est **indéniable et couplé au commit** : aucune implémentation ne res
 | 04-11-2026 | S01 — livrable SS-01.2 revue cahier/écarts | `b0ed4bc` | poussé, local == distant |
 | 04-11-2026 | S01 — livrable SS-01.3 matrice 36 exigences | `3f49f9f` | poussé, local == distant |
 | 04-11-2026 | S01 — livrable SS-01.4 paquet/bilan/transmission + index | `0b5847c` | poussé, local == distant |
+| 04-11-2026 | S01 — journal des directives complété (clôture S01) | `5aa2878` | poussé, local == distant |
+| 04-11-2026 | S02 — livrable SS-02.1 contraintes/ressources | `9204253` | poussé, local == distant |
+| 04-11-2026 | S02 — livrable SS-02.2 données/flux/frontières | `42951ae` | poussé, local == distant |
+| 04-11-2026 | S02 — livrable SS-02.3 risques/exigences/preuves | `0366ff1` | poussé, local == distant |
+| 04-11-2026 | S02 — livrable SS-02.4 arbitrage/bilan/transmission + index | `173ffe0` | poussé, local == distant |
+| 04-11-2026 | S02 — journal des directives complété (clôture S02 documentaire) | présent commit | poussé, local == distant |
