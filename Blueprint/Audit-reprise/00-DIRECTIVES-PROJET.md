@@ -87,4 +87,7 @@ Pour **tout point ou toute décision qui bloque** le passage au sprint suivant o
 | 04-11-2026 | Reprise — UC-02 : addendum SS-02.5 (réconciliation préparation/dépôt, preuve machine partielle, droits Git, grille références + D1–D4) + index SS-02 | `adb52cb` | poussé, local == distant vérifié |
 | 04-11-2026 | Reprise — UC-03 : dossier de 16 décisions avec recommandations (DEC-01→16) + script `verifier-environnement.ps1` (directive n°5) | `838dd2a` | poussé, local == distant vérifié |
 | 04-11-2026 | Reprise — journal des directives complété (clôture UC-01/02/03 ; S03 en attente de feu vert) | `ed8526b` | poussé, local == distant |
-| 04-11-2026 | Correctif — `verifier-environnement.ps1` réécrit en ASCII pur (supprime le mojibage UTF-8/Windows-1252 qui cassait le parsing PowerShell 5.1 : tiret cadratin → guillemet intelligent) | présent commit | poussé, local == distant |
+| 04-11-2026 | Correctif — `verifier-environnement.ps1` réécrit en ASCII pur (supprime le mojibage UTF-8/Windows-1252 qui cassait le parsing PowerShell 5.1 : tiret cadratin → guillemet intelligent) | `8dd1483` | poussé, local == distant |
+| 04-11-2026 | Analyse environnement poste — rapport `.txt` du 04-11 analysé (4 inconnues levées), preuve sanitée, guide de préparation, script `diagnostic-disque.ps1` | `59a029b` | poussé, local == distant vérifié |
+| 04-11-2026 | Directive permanente n°6 (décisions blocantes expliquées/détaillées) + registre à jour (DR-17 satisfait, DR-33, 33 entrées) + DEC-06 mise à jour | `99b2c9e` | poussé, local == distant vérifié |
+| 04-11-2026 | Journal des directives complété (analyse environnement ; S03 en attente de feu vert) | présent commit | poussé, local == distant |
