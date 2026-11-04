@@ -7,6 +7,24 @@
 
 ---
 
+## 0. MISE À JOUR — Round 2 (rapports du 04-11, 10:26 et 10:32)
+
+L'utilisateur a libéré du disque, créé `.wslconfig` (6 Go) et démarré Docker Desktop. Nouveaux rapports analysés : [EM-AUTH-DISK-CHECK-20261104-102621.txt](preuves/EM-AUTH-DISK-CHECK-20261104-102621.txt) et [EM-AUTH-ENV-CHECK-20261104-103246.txt](preuves/EM-AUTH-ENV-CHECK-20261104-103246.txt).
+
+| Point | Round 1 (10:02) | Round 2 (10:32) | Verdict |
+|---|---|---|---|
+| **Disque C: libre** | 6,31 Go | **18,24 Go** | ✅ **RÉSOLU** (≥ 15 Go cible) |
+| **Moteur Docker** | non démarré | **OPÉRATIONNEL** (Server 29.8.0) | ✅ **RÉSOLU** |
+| **RAM disponible** | 2,2 Go | **1,56 Go** | 🔴 **TOUJOURS BLOQUANT** |
+
+**Pourquoi la RAM a baissé alors que tout le reste s'améliore :** en démarrant Docker, la machine virtuelle WSL2 (`vmmemWSL`) consomme désormais **2,65 Go** — c'est normal et nécessaire. Mais le navigateur **Brave consomme à lui seul ~4,84 Go** (6 processus), et Edge ~1,67 Go, VS Code ~1,36 Go. Résultat : il ne reste que 1,56 Go libres.
+
+**La solution est simple et ciblée : fermer le navigateur Brave** (le plus gros consommateur). Cela libère ~4,84 Go → on passe d'environ **1,56 Go à ~6,4 Go libres**, suffisamment pour le banc. Voir §3-B ci-dessous pour le détail chiffré.
+
+**Diagnostic disque (ce qui consomme) :** Téléchargements **21,77 Go** (le plus gros), cache npm **2,77 Go**, Temp **1,26 Go**, Docker local 1,7 Go. Le disque virtuel Docker (`docker_data.vhdx`) ne fait que **1,58 Go** — il n'est pas le problème. Docker n'a qu'une minuscule image (37 Ko) : rien à purger côté conteneurs. **Le disque étant déjà ≥ 15 Go, aucun nettoyage supplémentaire n'est requis** ; nettoyer Téléchargements/cache npm est optionnel pour plus de marge.
+
+---
+
 ## 1. Verdict global en une phrase
 
 **Votre poste a tous les logiciels nécessaires (Docker, Node 24, Java, virtualisation WSL2) — aucune installation manquante — mais deux ressources sont insuffisantes en l'état : le disque (6,31 Go libres) et la RAM disponible (2,2 Go), et le moteur Docker n'est pas démarré.** Ce sont trois actions concrètes, pas des installations.
@@ -39,11 +57,17 @@ Le rapport affiche deux lignes qui semblent se contredire :
 - **Cible recommandée :** **au moins 15 Go libres** avant de lancer le banc.
 - **Ce que je mets en œuvre :** un script de diagnostic disque en lecture seule (`scripts/diagnostic-disque.ps1`) pour identifier ce qui consomme, + un guide de nettoyage ([GUIDE-PREPARATION-POSTE.md](GUIDE-PREPARATION-POSTE.md)). **Le nettoyage lui-même (suppressions) exige votre accord** — je ne supprime rien automatiquement.
 
-### 🔴 Blocage B — RAM : seulement 2,2 Go disponibles
+### 🔴 Blocage B — RAM : seulement 1,56 Go disponibles (round 2) — SEUL BLOCAGE RESTANT
 
-- **Où :** sur 23,86 Go de RAM totale, **2,2 Go seulement sont libres** au moment de la mesure (contre 3,11 Go le 03-11). Beaucoup d'applications sont ouvertes.
-- **Pourquoi ça bloque :** Keycloak + PostgreSQL demandent ~2 Go libres **plus** la marge pour Windows, le build Node et Docker. 2,2 Go est trop juste.
-- **Ce que je mets en œuvre :** (1) guide « fermer les applications gourmandes » ; (2) recommandation d'un fichier `.wslconfig` pour **plafonner la RAM de WSL2** (ex. 6 Go) afin qu'il ne monopolise pas la mémoire ; (3) le script de diagnostic liste aussi les processus les plus gourmands. **Là encore, fermer des applications ou créer `.wslconfig` est une action de votre côté, guidée.**
+- **Où :** sur 23,86 Go de RAM totale, **1,56 Go seulement sont libres** (round 2). Le disque et Docker sont résolus ; la RAM est le dernier point.
+- **Qui consomme (chiffré, du diagnostic disque) :**
+  - **Brave : ~4,84 Go** (6 processus : 1842+870+762+567+509+409 Mo) → **le plus gros consommateur, à fermer**
+  - **vmmemWSL (Docker/WSL) : 2,65 Go** → normal et nécessaire (ne pas fermer, c'est le moteur du banc)
+  - Edge + webview : ~1,67 Go → optionnel à fermer
+  - VS Code : ~1,36 Go → à garder si vous travaillez avec
+- **Pourquoi ça bloque :** Keycloak + PostgreSQL demandent ~2 Go libres **plus** la marge pour Windows et le build. 1,56 Go est insuffisant.
+- **✅ Action ciblée recommandée : fermer le navigateur Brave** (toutes ses fenêtres/onglets). Cela libère ~4,84 Go → **~6,4 Go libres**, suffisant pour le banc. Fermer Edge en plus donne encore plus de marge (optionnel). `.wslconfig` est déjà créé (6 Go) : il plafonne WSL2, c'est bien.
+- **Ce que je mets en œuvre :** cette recommandation ciblée + la re-vérification via `verifier-environnement.ps1`. **Fermer Brave est une action de votre côté** (je ne ferme pas vos applications à votre place).
 
 ### 🟠 Blocage C — Moteur Docker non démarré
 
