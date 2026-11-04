@@ -1,0 +1,194 @@
+EM AUTH - S03.3 - PREUVE D'EXECUTION DES TESTS (TEST-FIRST, ROUGE ATTENDU)
+==========================================================================
+Genere le : 2026-11-04 11:06:01 +0000
+Schema    : em-auth-s033-tests-v1
+Environnement : SANDBOX agent (pas le poste reel utilisateur)
+Node      : v22.22.3
+npm       : 10.9.8
+Docker    : ABSENT
+Commande  : node --test   (runner node:test, decouverte auto)
+Attendu   : ROUGE fonctionnel = configuration du banc absente (S03.4 la produira).
+            BLOQUE = precondition infrastructure (Docker), pas un rouge fonctionnel.
+==========================================================================
+
+✖ T-01 — le manifeste Compose du banc existe (1.264627ms)
+✖ T-02 — service keycloak avec image epinglee 26.8.1 (0.267976ms)
+✖ T-03 — service postgres avec image epinglee 18.6 (0.187773ms)
+✖ T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif) (1.101959ms)
+✖ T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique (0.304239ms)
+✖ T-06 — aucun tag flottant latest (0.229651ms)
+✖ T-07 — le dossier de fixtures synthetiques existe et est non vide (1.313976ms)
+✖ T-08 — fixtures marquees synthetiques et domaines reserves uniquement (0.250312ms)
+✔ T-08neg — cas negatif : le controle refuse un domaine non reserve (0.261876ms)
+✖ T-09 — aucun secret reel dans la configuration du banc (1.19062ms)
+✔ T-09neg — cas negatif : le detecteur rejette un faux secret synthetique (0.45093ms)
+﹣ T-10 — disponibilite des composants reels (precondition) (3.627653ms) # BLOQUE : Docker absent dans cet environnement (sandbox). Preconditions a executer sur le poste autorise avec Docker (S03.4) — pas un rouge fonctionnel.
+ℹ tests 12
+ℹ suites 0
+ℹ pass 2
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 236.072497
+
+✖ failing tests:
+
+test at tests/01-compose.test.mjs:18:1
+✖ T-01 — le manifeste Compose du banc existe (1.264627ms)
+  AssertionError [ERR_ASSERTION]: bench/compose.yaml absent : la configuration du banc n est pas encore produite (attendu en S03.3, sera fournie en S03.4)
+      at TestContext.<anonymous> (file://<depot>/bench/tests/01-compose.test.mjs:19:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-compose.test.mjs:25:1
+✖ T-02 — service keycloak avec image epinglee 26.8.1 (0.267976ms)
+  AssertionError [ERR_ASSERTION]: compose.yaml manquant
+      at TestContext.<anonymous> (file://<depot>/bench/tests/01-compose.test.mjs:27:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-compose.test.mjs:32:1
+✖ T-03 — service postgres avec image epinglee 18.6 (0.187773ms)
+  AssertionError [ERR_ASSERTION]: compose.yaml manquant
+      at TestContext.<anonymous> (file://<depot>/bench/tests/01-compose.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-compose.test.mjs:39:1
+✖ T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif) (1.101959ms)
+  AssertionError [ERR_ASSERTION]: compose.yaml manquant
+      at TestContext.<anonymous> (file://<depot>/bench/tests/01-compose.test.mjs:41:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-compose.test.mjs:46:1
+✖ T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique (0.304239ms)
+  AssertionError [ERR_ASSERTION]: compose.yaml manquant
+      at TestContext.<anonymous> (file://<depot>/bench/tests/01-compose.test.mjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/01-compose.test.mjs:53:1
+✖ T-06 — aucun tag flottant latest (0.229651ms)
+  AssertionError [ERR_ASSERTION]: compose.yaml manquant
+      at TestContext.<anonymous> (file://<depot>/bench/tests/01-compose.test.mjs:55:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-fixtures.test.mjs:27:1
+✖ T-07 — le dossier de fixtures synthetiques existe et est non vide (1.313976ms)
+  AssertionError [ERR_ASSERTION]: bench/fixtures/ absent : jeux fictifs non encore produits (attendu en S03.3, seront fournis en S03.4)
+      at TestContext.<anonymous> (file://<depot>/bench/tests/02-fixtures.test.mjs:28:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/02-fixtures.test.mjs:35:1
+✖ T-08 — fixtures marquees synthetiques et domaines reserves uniquement (0.250312ms)
+  AssertionError [ERR_ASSERTION]: bench/fixtures/ manquant
+      at TestContext.<anonymous> (file://<depot>/bench/tests/02-fixtures.test.mjs:36:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/03-secrets.test.mjs:29:1
+✖ T-09 — aucun secret reel dans la configuration du banc (1.19062ms)
+  AssertionError [ERR_ASSERTION]: compose.yaml manquant : le controle d exclusion des secrets ne peut pas encore s executer (configuration absente, attendu en S03.3)
+      at TestContext.<anonymous> (file://<depot>/bench/tests/03-secrets.test.mjs:30:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.start (node:internal/test_runner/test:944:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+==========================================================================
+Resume attendu : 9 rouges fonctionnels, 2 verts (controles negatifs), 1 bloque.
