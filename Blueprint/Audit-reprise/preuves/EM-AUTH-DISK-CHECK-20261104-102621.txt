@@ -1,0 +1,77 @@
+EM AUTH - DIAGNOSTIC DISQUE ET MEMOIRE (lecture seule)
+Genere le : 2026-11-04 10:26:21 +01:00
+Schema    : em-auth-disk-check-v1
+Objet     : localiser ce qui consomme disque/RAM avant de liberer de la place
+Important : ce script ne SUPPRIME rien et ne MODIFIE rien.
+
+======================================================================
+ESPACE DISQUE (tous les lecteurs fixes)
+======================================================================
+C: total 237.62 GiB | utilise 219.81 GiB | LIBRE 17.82 GiB (NTFS)
+Cible recommandee pour le banc : au moins 15 GiB libres sur C:.
+
+======================================================================
+DISQUES VIRTUELS DOCKER / WSL (.vhdx)
+======================================================================
+1,58 GiB  %USERPROFILE%\AppData\Local\Docker\wsl\disk\docker_data.vhdx
+0,09 GiB  %USERPROFILE%\AppData\Local\Docker\wsl\main\ext4.vhdx
+Note : ces .vhdx grossissent mais ne retrecissent pas seuls. Le guide explique comment les compacter APRES nettoyage.
+
+======================================================================
+UTILISATION DOCKER (si le moteur est demarre)
+======================================================================
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          1         1         36.94kB   0B (0%)
+Containers      1         0         4.096kB   4.096kB (100%)
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+
+======================================================================
+DOSSIERS UTILISATEUR (tailles, lecture seule)
+======================================================================
+Documents : 0.36 GiB  (%USERPROFILE%\Documents)
+Docker (local) : 1.7 GiB  (%USERPROFILE%\AppData\Local\Docker)
+Temp utilisateur : 1.26 GiB  (%USERPROFILE%\AppData\Local\Temp)
+Bureau : 0.01 GiB  (%USERPROFILE%\Desktop)
+Images : 0.03 GiB  (%USERPROFILE%\Pictures)
+Videos : 0.23 GiB  (%USERPROFILE%\Videos)
+Cache npm : 2.77 GiB  (%USERPROFILE%\AppData\Local\npm-cache)
+Telechargements : 21.77 GiB  (%USERPROFILE%\Downloads)
+
+======================================================================
+CORBEILLE
+======================================================================
+Elements dans la corbeille : 0
+Vider la corbeille peut liberer de la place (action manuelle, voir guide).
+
+======================================================================
+PROCESSUS LES PLUS GOURMANDS EN RAM (top 15)
+======================================================================
+2711 MiB  vmmemWSL
+1842 MiB  brave
+870 MiB  brave
+762 MiB  brave
+608 MiB  msedge
+567 MiB  brave
+544 MiB  msedge
+523 MiB  msedgewebview2
+509 MiB  brave
+462 MiB  Code
+456 MiB  Code
+452 MiB  explorer
+442 MiB  Code
+409 MiB  brave
+380 MiB  TextInputHost
+Fermer les applications gourmandes non necessaires libere de la RAM (voir guide).
+
+======================================================================
+RAM DISPONIBLE (instantane)
+======================================================================
+RAM disponible : 1.49 GiB
+Repere : Keycloak + PostgreSQL demandent ~2 GiB libres + marge OS/build.
+
+======================================================================
+SYNTHESE POUR L AGENT
+======================================================================
+Comparer l espace libre a la cible de 15 GiB ; identifier les plus gros consommateurs.
+Aucune suppression effectuee par ce script. Le nettoyage est propose dans le guide, sur accord.

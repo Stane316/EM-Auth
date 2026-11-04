@@ -90,4 +90,6 @@ Pour **tout point ou toute décision qui bloque** le passage au sprint suivant o
 | 04-11-2026 | Correctif — `verifier-environnement.ps1` réécrit en ASCII pur (supprime le mojibage UTF-8/Windows-1252 qui cassait le parsing PowerShell 5.1 : tiret cadratin → guillemet intelligent) | `8dd1483` | poussé, local == distant |
 | 04-11-2026 | Analyse environnement poste — rapport `.txt` du 04-11 analysé (4 inconnues levées), preuve sanitée, guide de préparation, script `diagnostic-disque.ps1` | `59a029b` | poussé, local == distant vérifié |
 | 04-11-2026 | Directive permanente n°6 (décisions blocantes expliquées/détaillées) + registre à jour (DR-17 satisfait, DR-33, 33 entrées) + DEC-06 mise à jour | `99b2c9e` | poussé, local == distant vérifié |
-| 04-11-2026 | Journal des directives complété (analyse environnement ; S03 en attente de feu vert) | présent commit | poussé, local == distant |
+| 04-11-2026 | Journal des directives complété (analyse environnement ; S03 en attente de feu vert) | `6f41a68` | poussé, local == distant |
+| 04-11-2026 | Analyse environnement round 2 — disque ✅ (18,24 Go), Docker ✅ opérationnel, `.wslconfig` créé ; seul restant RAM (Brave ~4,84 Go à fermer) ; 2 preuves sanitées + DEC-06/registre à jour | `10cc4ed` | poussé, local == distant vérifié |
+| 04-11-2026 | Journal des directives complété (round 2 ; S03 en attente de feu vert) | présent commit | poussé, local == distant |
