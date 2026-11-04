@@ -30,7 +30,7 @@
 - **Point saillant :** PostgreSQL **natif** détecté sur le poste (10 proc + pg_ctl) → proposition de port **5433** pour le PostgreSQL du banc afin d'éviter un conflit 5432 (non invasif).
 - **Aucun acte technique :** pas de pull, pas de conteneur, pas de test, pas de diagnostic supplémentaire sur le poste. Exécution technique **EN ATTENTE** des autorisations précises (§2) et des sous-sprints 03.2/03.3.
 - **Checkpoint :** soumis à l'utilisateur — confirmation du périmètre technique précis (§2) et feu vert pour S03.2.
-- **Git :** travail sur `arena/b6e9d1a0-em-auth` ; commit + push couplés, local == distant vérifié (voir hash en fin de tour).
+- **Git :** travail sur `arena/b6e9d1a0-em-auth` ; livrables S03.1 commités **`12300ac`**, push vérifié **local == distant** (après erreurs GitHub 500 transitoires, retry réussi).
 
 ---
 
