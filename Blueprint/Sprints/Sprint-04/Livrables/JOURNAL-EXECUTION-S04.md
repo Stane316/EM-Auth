@@ -92,6 +92,13 @@
 - **Vérification agent :** `gh` accès lecture fonctionnel (runs/jobs/annotations lus) ; suite bench sandbox rejouée **17 : 16V/0R/1B** ; HEAD `075d634` = origin avant édition, arbre propre.
 - **Checkpoint :** clôture labo S04 validée ; CI diagnostiquée (facturation, décision A/B/C/D en attente) ; guide T-10 rendu. **Arrêt après cette unité.** J'attends : (1) choix CI A/B/C/D ; (2) la capture `EM-AUTH-T10-VERT.txt` ; (3) un éventuel feu vert S05 distinct.
 
+### 04-11-2026 — Suites S04 : CI désactivée (option D choisie) ; preuve T-10 reçue et archivée (Q4 levée) ; ouverture S05
+
+- **Décision utilisateur CI : option D** (« pour le CI je choisis l'option D »). **Appliquée :** `.github/workflows/ci.yml` passé en **`workflow_dispatch` seul** (déclencheurs push/PR retirés et commentés pour réactivation ; jobs intacts). YAML validé → plus de checks automatiques rouges ; tests toujours joués en local. Réactivation = régulariser la facturation puis restaurer les déclencheurs (voir [diagnostic](S04-CI-DIAGNOSTIC-FACTURATION.md)).
+- **Preuve T-10 reçue (Q4 levée) :** `EM-AUTH-T10-VERT.txt` → **T-10 VERT** sur le poste (`pass 1 / fail 0 / skipped 0`), **encodage UTF-8 propre** (le guide a été suivi, aucun artefact CP437). Archivée : [S04-PREUVE-T10-POSTE.txt](S04-PREUVE-T10-POSTE.txt). **Le banc est réellement opérationnel ; réserve Q4 close.**
+- **Ouverture S05 :** feu vert sprint 05 reçu → traité dans le [journal S05](../../Sprint-05/Livrables/JOURNAL-EXECUTION-S05.md) (05.1 documentaire rendu, exécution technique BLOCKED en attente d'extension G2 + Q1–Q4).
+- **Checkpoint S04 :** toutes les réserves S04 sont closes ou transférées (CI = option D appliquée ; T-10 = reçu). **S04 labo clos.** Relais S05 actif (documentaire).
+
 ---
 
 ## Règles rappelées (tronc commun + directives permanentes)
