@@ -2,7 +2,9 @@
 
 **Version :** 1.0 · **Date :** 4 novembre 2026 · **Auteur :** agent Arena · **Destinataire / autorité :** ANIAMBOSSOU Stane
 **Sous-sprint :** [SS-05-1-MANDAT-PREREQUIS](../SS-05-1-MANDAT-PREREQUIS.md) · **Sprint :** [Sprint-05](../README.md) · **Amont :** [bilan S04](../../Sprint-04/Livrables/S04-5-BILAN-RELAIS-S05.md)
-**Statut : DOCUMENTAIRE RENDU — exécution technique S05 BLOCKED (mandat G2 spécifique S05 + prérequis à confirmer). Aucun code, facteur, navigateur, appareil ni test créé/exécuté.**
+**Statut : DOCUMENTAIRE RENDU — Q1–Q4 RÉPONDUES (04-11, voir §8). Mandat G2 S05 ÉTENDU (Q1 approuvée). 05.2 documentaire engagé sur feu vert. Aucun code, facteur, navigateur, appareil ni test créé/exécuté à ce stade.**
+
+> **Mise à jour 04-11 :** l'utilisateur a répondu Q1–Q4 et donné le feu vert 05.2. La présente fiche conserve l'état du checkpoint initial (§1–§7) ; les décisions effectives sont consignées en **§8** et dans le [journal S05](JOURNAL-EXECUTION-S05.md). L'exécution technique (05.3/05.4) s'inscrit désormais dans le **périmètre synthétique autorisé** (Q1), avec authentificateurs **virtuels d'abord** (Q2), **simulation de rôles** (Q3, voir [guide séparation humaine](S05-GUIDE-SEPARATION-HUMAINE.md)) et **localhost** (Q4) ; elle reste subordonnée à un environnement valide et à la couverture de chaque action.
 
 > **Mandat reçu :** « je t'accorde mon feu vert pour le sprint 05 » + Tronc commun + Prompt 05.1. Ce feu vert **ouvre le sous-sprint documentaire 05.1**. Conformément au tronc commun, une **étude documentaire** est possible sans G2, mais **toute configuration/écriture/test exige un mandat G2 couvrant explicitement S05 et chaque action**. Ce livrable vérifie les preuves S04, qualifie la portée G2 pour S05, recense les inconnues et **marque l'exécution BLOCKED** en l'état.
 
@@ -69,6 +71,19 @@ Arrêt immédiat si : **donnée réelle ou secret détecté** (mot de passe, OTP
 ## 7. Transmission à 05.2
 
 Relais vers [SS-05-2-POLITIQUE-PARCOURS](../SS-05-2-POLITIQUE-PARCOURS.md) : preuves S04 disponibles (§1), portée G2 à étendre (§2, Q1), moyens à confirmer (§3, Q2/Q4), rôles fictifs (§4, Q3), règles d'arrêt (§5). **05.2 (politique MFA/récupération, documentaire) peut être engagé après votre feu vert**, sans présumer l'exécution technique. Aucun scénario S05 exécuté ; tous **NON EXÉCUTÉS / BLOCKED** en l'état.
+
+---
+
+## 8. Décisions effectives Q1–Q4 (04-11, ANIAMBOSSOU Stane)
+
+| # | Décision utilisateur | Portée / conséquence |
+|---|---|---|
+| **Q1** | **Extension G2 à S05 : APPROUVÉE** — portée synthétique : WebAuthn fictif, facteurs/identités fictifs, récupération simulée, réseau local, 0 €, arrêt non destructif. | Lève le BLOCKED « mandat » pour le **périmètre synthétique S05**. Chaque action technique doit rester dans cette portée ; hors périmètre = arrêt/demande. |
+| **Q2** | **Authentificateurs : VIRTUELS D'ABORD** (0 €) ; physique testé seulement si existant + autorisé, sinon **limite documentée**. | Aucun achat. Compatibilité physique = NON DÉMONTRÉE tant que non testée ; absence = limite, pas un échec. |
+| **Q3** | **Deux opérateurs : SIMULATION DE RÔLES au labo** en attendant 2 humains habilités ; **guide demandé** pour mettre en évidence la séparation humaine + réponses/constats attendus. | Guide rendu : [S05-GUIDE-SEPARATION-HUMAINE.md](S05-GUIDE-SEPARATION-HUMAINE.md). Séparation humaine réelle **NON DÉMONTRÉE** ; pilote réel bloqué sur ce point. |
+| **Q4** | **Navigateurs + contexte sécurisé : LOCALHOST** (contexte sécurisé, cohérent S04). | Origine `http://localhost`, RP ID `localhost` pour le labo. Liste exacte des navigateurs du poste **à recenser** avant 05.4. |
+
+**Feu vert 05.2 reçu (04-11)** → politique et parcours candidats rendus dans [S05-2-POLITIQUE-ET-PARCOURS.md](S05-2-POLITIQUE-ET-PARCOURS.md). **Arrêt après 05.2** ; 05.3 (tests d'abord) en attente d'un feu vert distinct.
 
 ---
 
