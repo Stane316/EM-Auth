@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "comment": "5 comptes fictifs confirmes par R1 (04-11-2026). Aucun compte reel, aucun secret. Ils NE SONT PAS crees : creation = 05.4 sur feu vert.",
+  "accounts": [
+    {
+      "id": "alice.lab",
+      "profile": "P1",
+      "role": "demandeuse",
+      "canInitiateRecovery": false,
+      "canApproveRecovery": false
+    },
+    {
+      "id": "admin.lab",
+      "profile": "P2",
+      "role": "privileges",
+      "canInitiateRecovery": false,
+      "canApproveRecovery": false
+    },
+    {
+      "id": "support-init.lab",
+      "profile": "P3",
+      "role": "initiateur",
+      "canInitiateRecovery": true,
+      "canApproveRecovery": false
+    },
+    {
+      "id": "support-appro.lab",
+      "profile": "P3",
+      "role": "approbateur",
+      "canInitiateRecovery": false,
+      "canApproveRecovery": true
+    },
+    {
+      "id": "mallory.lab",
+      "profile": "P1",
+      "role": "usurpateur",
+      "canInitiateRecovery": false,
+      "canApproveRecovery": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+===========================================================================
+EM AUTH - S05.3 - PREUVE DE TESTS (niveau DOUBLES / logique pure)
+===========================================================================
+Date de capture (UTC) : 2026-11-05T22:15:47.583Z
+Node                  : v22.22.3
+Plateforme            : linux x64
+Repertoire            : app/
+Niveau de preuve      : DOUBLES uniquement (aucun navigateur, aucun authentificateur, aucun IdP)
+Mandat                : G2 etendue S05 (Q1, 04-11-2026) - synthetique, fictif, 0 EUR
+
+--- RAPPEL DE METHODE -----------------------------------------------------
+Tests ecrits AVANT le comportement (05.4). Un echec portant le motif
+"comportement S05 manquant" est le ROUGE FONCTIONNEL ATTENDU : le parcours
+n'existe pas encore. Les memes assertions seront rejouees en 05.4, sans
+affaiblissement. Un crash de harness (MODULE_NOT_FOUND) ou une panne d IdP,
+de navigateur ou d authentificateur serait BLOCKED, pas un rouge.
+
+--- SUITE S04 : NON REGRESSION --------------------------------------------
+Commande : node --test "tests/*.test.mjs"
+Resultat : tests 22 / pass 20 / fail 0 / skipped 2 / duration_ms 331.438846
+Crash de harness : non
+Verdict  : VERT - les refus surs S04 ne sont pas affaiblis
+
+--- SUITE S05 : TESTS-FIRST -----------------------------------------------
+Commande : node --test "tests-s05/*.test.mjs"
+Resultat : tests 51 / pass 15 / fail 30 / skipped 6 / duration_ms 416.014023
+Crash de harness : non => environnement valide
+Echecs portant le motif "comportement S05 manquant" : 30
+Verdict  : ROUGE FONCTIONNEL ATTENDU et correctement attribue (comportement 05.4 absent)
+
+--- DETAIL S05 : TESTS PASS (contrat + refus surs herites) ------------------
+  PASS  S05-PRE-01 — environnement DOUBLES valide : Node present, contrat S05 lisible et fictif
+  PASS  S05-PRE-02 — aucun secret requis : le contrat ne contient ni mot de passe ni jeton
+  PASS  S05-CTR-01 — D1 : categories P1/P2/P3 et liste d actions sensibles validees en l etat
+  PASS  S05-CTR-02 — D2 : fraicheur 5 min, reauthentification a chaque operation critique, refresh silencieux refuse
+  PASS  S05-CTR-03 — D3 : UV required pour enrolement/P2/action sensible, preferred en P1
+  PASS  S05-CTR-04 — D4 : challenge >= 32 octets, usage unique, TTL 2 min, attestation none
+  PASS  S05-CTR-05 — Q4 : origine http://localhost:3000 et RP ID localhost (sans schema ni port)
+  PASS  S05-CTR-06 — R1 : 5 comptes fictifs, habilitations initiateur et approbateur mutuellement exclusives
+  PASS  S05-CTR-07 — garde-fous : aucun AAL automatique, aucune degradation OTP, R5 deux sessions du meme compte
+  PASS  S05-CTR-08 — R2/R4 : preuve simulee par fiche fictive et notification en journal local, sans canal reel
+  PASS  S05-CTR-09 — perimetre : sessions globales, copies synchronisees et acces d urgence explicitement hors S05
+  PASS  S05-CTR-10 — guide pas-a-pas : chaque ecran a une route et chaque message du catalogue est non vide
+  PASS  S05-HERIT-01 — S04 authz : authentifie ne veut pas dire autorise (refus sur conserve en PASS)
+  PASS  S05-HERIT-02 — S04 CSRF : jeton absent, vide ou errone = refus (conserve en PASS)
+  PASS  S05-HERIT-03 — S04 session : cookie opaque HttpOnly/SameSite et rotation anti-fixation (conserve en PASS)
+
+--- DETAIL S05 : TESTS SKIP (niveaux de preuve NON EXECUTES) ----------------
+  SKIP  S05-PRE-03 — banc reel (Keycloak + PostgreSQL) : niveau INTEGRATION, non requis au niveau DOUBLES
+  SKIP  S05-NIV-01 — vrai navigateur + authentificateur VIRTUEL (ceremonie WebAuthn reelle, origine/RP ID, drapeau UV)
+  SKIP  S05-NIV-02 — authentificateur PHYSIQUE reel autorise (cle ou telephone existant)
+  SKIP  S05-NIV-03 — SEPARATION HUMAINE : deux personnes habilitees distinctes
+  SKIP  S05-NIV-04 — IdP REEL (Keycloak) sur le banc : integration WebAuthn
+  SKIP  S05-NIV-05 — revocation globale des sessions et copies de passkey synchronisees
+
+--- DETAIL S05 : TESTS EN ROUGE (comportement a realiser en 05.4) -----------
+  ROUGE S05-T01 — NOMINAL : enrolement fictif autorise, facteur lie au seul bon compte, UV obtenue
+  ROUGE S05-T02a — REFUS : invitation expiree => aucun facteur lie
+  ROUGE S05-T02b — REFUS : invitation rejouee (deja utilisee) => aucun facteur lie
+  ROUGE S05-T02c — REFUS : mauvais destinataire (session != destinataire de l invitation)
+  ROUGE S05-T02d — REFUS : UV non obtenue a l enrolement (D3 = required)
+  ROUGE S05-T02e — REFUS : session absente ou non authentifiee => aucun enrolement
+  ROUGE S05-T03 — NOMINAL : action sensible autorisee avec preuve forte, UV et fraiche
+  ROUGE S05-T04a — REFUS : origine non conforme
+  ROUGE S05-T04b — REFUS : RP ID non conforme
+  ROUGE S05-T04c — REFUS : challenge invalide, expire ou rejoue (D4)
+  ROUGE S05-T03b — REFUS : UV absente pour une action sensible (D3 = required)
+  ROUGE S05-T03c — REFUS (REQ-13-20) : preuve trop ancienne ; un refresh silencieux n est pas une preuve
+  ROUGE S05-T03d — REFUS (D2) : operation critique exige une preuve produite pour cette operation
+  ROUGE S05-T05a — REFUS : facteur absent ou incompatible => assistance sure, aucune bascule OTP/SMS
+  ROUGE S05-T05b — REFUS (REQ-13-05) : OTP seul ne satisfait jamais une action sensible
+  ROUGE S05-T06a — REFUS : preuve independante manquante => dossier suspendu
+  ROUGE S05-T06b — REFUS : un nouveau contact fourni par le demandeur n est PAS une preuve independante
+  ROUGE S05-T07a — REFUS : l initiateur approuve son propre dossier (meme compte, meme session)
+  ROUGE S05-T07b — REFUS (R5) : meme compte, DEUX SESSIONS distinctes => toujours refuse
+  ROUGE S05-T07c — REFUS : approbateur non habilite (alice, admin ou mallory)
+  ROUGE S05-T07d — NOMINAL : approbateur distinct et habilite + preuve independante => reprise autorisee
+  ROUGE S05-T07e — REFUS : approbateur distinct mais preuve independante absente => pas de reprise
+  ROUGE S05-T07f — INVALIDATION : la cible ou le canal change en cours de dossier
+  ROUGE S05-T08 — perte legitime + notification impossible : reprise seulement apres preuve et double controle, echec trace et escalade
+  ROUGE S05-T07g — REFUS : aucun approbateur disponible => attente, action sensible refusee (pas d approuveur de complaisance)
+  ROUGE S05-T09a — NOMINAL du retrait : le facteur retire est refuse par le service de test
+  ROUGE S05-T09b — LIMITE OBLIGATOIRE : le retrait ne doit PAS pretendre revoquer sessions et copies synchronisees
+  ROUGE S05-T10a — NOMINAL poste partage : apres fermeture, aucune donnee du compte precedent n est accessible
+  ROUGE S05-T10b — REFUS : donnees residuelles du compte precedent => echec signale, pas de succes implicite
+  ROUGE S05-T10c — assistance accessible : MFA maintenue, aucune desactivation generale (REQ-13-30)
+
+--- LIMITES ---------------------------------------------------------------
+- Aucun navigateur reel, aucun authentificateur virtuel ou physique teste ici.
+- Aucune separation humaine demontree (simulation de roles seulement).
+- Aucun IdP reel sollicite : le niveau integration est reserve a 05.4.
+- Les tests PASS de contrat verifient des DONNEES (decisions D1-D4/R1),
+  pas un controle de securite en fonctionnement.
+- Aucun secret, biometrie ni justificatif reel dans cette preuve.
+===========================================================================

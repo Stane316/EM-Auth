@@ -1,95 +1,323 @@
-# Guide — Séparation humaine et double contrôle de récupération (labo S05)
+# Guide pas à pas — Séparation humaine et double contrôle (labo S05)
 
-**Version :** 1.0 · **Date :** 4 novembre 2026 · **Auteur :** agent Arena · **Destinataire :** ANIAMBOSSOU Stane
-**Origine :** décision Q3 (04-11) — simulation de rôles au labo en attendant 2 humains habilités ; ce guide était explicitement demandé.
-**Références :** [fiche mandat 05.1 §8](S05-1-FICHE-MANDAT-PREREQUIS.md) · [politique et parcours 05.2](S05-2-POLITIQUE-ET-PARCOURS.md) · [Sprint-05 §6](../README.md)
+**Version :** 2.0 (réécriture détaillée à votre demande) · **Date :** 4 novembre 2026 · **Auteur :** agent Arena · **Destinataire :** ANIAMBOSSOU Stane
+**Origine :** Q3 + R1–R5 validés. **Références :** [politique 05.2](S05-2-POLITIQUE-ET-PARCOURS.md) · [tests 05.3](S05-3-CATALOGUE-TESTS.md) · [fiche de vérification fictive](S05-FICHE-VERIFICATION-FICTIVE.txt)
 
-> **À lire avant tout essai de récupération.** Ce guide explique ce que la simulation au labo **prouve** et ce qu'elle **ne prouve pas**, puis liste les **réponses et constats que j'attends de vous**. Aucune donnée réelle, aucun secret (mot de passe, OTP, PIN, QR, jeton, biométrie, justificatif) ne doit figurer dans vos réponses. Identités et rôles **fictifs uniquement**.
+> **Pourquoi cette version 2.0.** Vous m'avez dit : « je sais quel résultat est attendu, mais pas quoi faire pour le voir ». Ce guide est donc construit en **étapes atomiques** : *je tape cette commande → je lis cette sortie → j'ouvre cette URL → je vois cet écran → je clique ce bouton → je lis ce message précis → j'en conclus ceci*. Chaque message attendu est **écrit à l'avance** dans un catalogue (`app/fixtures/s05-messages.json`) et **les tests 05.3 vérifient ces chaînes exactes** : ce ne sont pas des résultats inventés, ce sont des **spécifications que le code devra respecter**.
 
 ---
 
-## 1. Le principe : deux personnes habilitées distinctes
+## 0. À lire d'abord : ce qui existe et ce qui n'existe pas encore
 
-Une récupération sensible (perte de facteur, reprise de compte) ne doit jamais pouvoir être menée **par une seule personne de bout en bout**. La règle cible :
-
-1. **Initiateur** (support) : reçoit la demande, collecte la **preuve indépendante**, ouvre le dossier. Il **ne peut pas approuver** son propre dossier.
-2. **Approbateur** (habilité, distinct) : re-vérifie la preuve et la cible, puis approuve ou refuse. Il **ne peut pas être l'initiateur** du même dossier.
-3. Le système **refuse techniquement** `initiateur == approbateur` (même compte, même session), et refuse tout approbateur **non habilité**.
-4. Chaque décision laisse une **trace minimale expurgée** (qui, quand, quoi, décision — jamais de secret).
-
-**Point clé anti-fraude :** un **nouveau contact fourni par le demandeur** (nouveau numéro, nouvelle adresse) n'est **pas** une preuve indépendante. La preuve doit venir d'un **canal préexistant et vérifié** (registre interne, entretien de vérification selon procédure, justificatif contrôlé par l'approbateur — jamais archivé en clair dans nos preuves).
-
-## 2. Ce que la simulation au labo prouve / ne prouve pas
-
-| Aspect | Simulation labo (vous jouez les 2 rôles avec 2 comptes fictifs) | 2 humains réels habilités (exigé avant pilote) |
+| Élément | État aujourd'hui (05.3) | Conséquence pour vous |
 |---|---|---|
-| Règle technique `initiateur ≠ approbateur` | **PROUVÉ si testé** : le système refuse, la trace existe | Idem + pratique réelle |
-| Refus d'un approbateur non habilité | **PROUVÉ si testé** | Idem |
-| Indépendance de jugement (l'approbateur peut dire non) | **NON PROUVÉ** — un seul cerveau décide | À démontrer (habilitations, formation, supervision) |
-| Résistance à la pression/social engineering | **NON PROUVÉ** | À exercer (exercices P06) |
-| Séparation des sessions/postes | Partielle (2 comptes, 1 machine, 1 humain) | 2 personnes, 2 sessions, idéalement 2 postes |
-| Habilitations nominatives | Fictives (comptes labo) | Registre réel, revue périodique |
+| Banc Keycloak + PostgreSQL | **Existe** (prouvé T-10 vert) | Vous pouvez le démarrer |
+| BFF S04 (`app/server.mjs`) | **Existe** | Vous pouvez le lancer |
+| Suite de tests S04 (22 tests) | **Existe** | Vous pouvez la jouer → vert |
+| **Tests S05 (51 tests)** | **Existent, écrits ce tour** | Vous pouvez les jouer → **rouge attendu** |
+| **Écrans du labo `/lab/...`** | **N'EXISTENT PAS ENCORE** | Phase B = **spécification**, à exécuter après 05.4 |
+| **Comptes fictifs dans Keycloak** | **NON CRÉÉS** | Création prévue en 05.4, sur feu vert |
+| Authentificateur virtuel | Non configuré | Prévu en 05.4 |
 
-**Conclusion à conserver dans toutes les preuves :** « séparation **technique** exercée en simulation ; séparation **humaine** non démontrée ». Le pilote réel reste **bloqué sur ce point** tant que 2 humains habilités distincts ne sont pas désignés et vérifiés.
+**Ne cherchez pas les écrans `/lab` aujourd'hui : ils renverront 404.** C'est normal, et l'étape A6 vous le fait vérifier explicitement.
 
-## 3. Déroulé de la simulation (quand 05.4 sera autorisé et exécuté)
+---
 
-Comptes fictifs prévus (aucun n'existe encore) :
+# PHASE A — Ce que vous exécutez AUJOURD'HUI (05.3)
 
-| Compte fictif | Rôle | Habilitation récupération |
-|---|---|---|
-| `support-init.lab` | Initiateur | Initier uniquement |
-| `support-appro.lab` | Approbateur | Approuver uniquement (pas son propre dossier) |
-| `alice.lab` | Demandeuse (a « perdu » son facteur virtuel) | Aucune |
-| `admin.lab` | Profil à privilèges P2 — actions sensibles, UV et fraîcheur (parcours B de 05.2) | Aucune sur la récupération |
-| `mallory.lab` | Usurpateur (tente la fraude) | Aucune |
+## A1. Récupérer mon travail
 
-Séquences à observer (scénarios du plan S05) :
-
-- **S05-T07 (cœur du double contrôle)** : vous initiez avec `support-init.lab`, puis tentez d'approuver **avec le même compte** → attendu : **REFUS** tracé. Puis vous approuvez avec `support-appro.lab` → attendu : autorisé **seulement si** preuve indépendante présente.
-- **S05-T06 (preuve non indépendante)** : `mallory.lab` demande la récupération d'`alice.lab` en fournissant un « nouveau contact » → attendu : **REFUS/SUSPENSION**, aucune liaison de facteur.
-- **S05-T08 (notification impossible)** : perte légitime d'`alice.lab`, canal de notification fictif en échec → attendu : reprise **après preuve + double contrôle uniquement**, échec de notification **tracé et escaladé**.
-
-## 4. Réponses attendues de votre part (maintenant, avant 05.3/05.4)
-
-Répondez par écrit (dans le chat ou un fichier texte, sans secret) :
-
-| # | Question | Pourquoi |
-|---|---|---|
-| **R1** | Confirmez-vous les **5 comptes fictifs** ci-dessus (noms et rôles), ou souhaitez-vous les ajuster ? | Figer les identités de test avant d'écrire les tests 05.3. |
-| **R2** | Acceptez-vous que la **preuve indépendante simulée** soit une « fiche de vérification » fictive (case cochée par l'initiateur, re-contrôlée par l'approbateur), sans aucun justificatif réel ? | Définir l'objet « preuve » du labo sans donnée réelle. |
-| **R3** | Pour le **pilote futur** (pas maintenant) : avez-vous identifié 2 personnes qui pourraient être habilitées (sans les nommer ici si vous préférez) ? Oui / Non / Pas encore. | Savoir si la condition « 2 humains » est planifiable ou reste un risque ouvert. |
-| **R4** | Le **canal de notification fictif** du labo : acceptez-vous un simple journal local « notification envoyée / échec simulé » (aucun e-mail/SMS réel) ? | Respecter 0 € et « canaux fictifs » ; pas de service externe. |
-| **R5** | Souhaitez-vous que le refus `initiateur == approbateur` soit testé **aussi** avec deux sessions du même compte (en plus du même compte dans une session) ? | Couverture du cas de contournement le plus simple. Recommandé : oui. |
-
-## 5. Constats attendus de votre part (pendant 05.4, le moment venu)
-
-Pour chaque séquence exécutée sur votre poste, notez dans un fichier texte (modèle ci-dessous) :
-
-```
-SEQUENCE: S05-T07 (exemple)
-DATE/HEURE:
-COMPTE UTILISE (fictif):
-ACTION TENTEE:
-RESULTAT OBSERVE (accepte / refuse / erreur):
-MESSAGE AFFICHE (recopier sans secret):
-TRACE VUE (oui/non, ou visible):
-ECART AVEC L'ATTENDU:
-RESSENTI UTILISATEUR (clair / confus / bloquant):
+```powershell
+cd "C:\Users\HP\Downloads\EM Auth"
+git status
+git fetch origin
+git checkout develop
+git merge --no-ff --autostash origin/arena/b6e9d1a0-em-auth -m "merge(S05.3): tests-first MFA/recuperation + guide detaille (arena -> develop)"
+git push origin develop
 ```
 
-Constats spécifiques demandés :
+| Commande | But | Ce que vous devez lire |
+|---|---|---|
+| `git status` | Vérifier qu'aucun travail local ne sera surpris | `nothing to commit, working tree clean` (sinon envoyez-moi la sortie) |
+| `git fetch origin` | Récupérer sans fusionner | des lignes `… -> origin/arena/b6e9d1a0-em-auth` |
+| `git checkout develop` | Aller sur votre base de vérité | `Switched to branch 'develop'` |
+| `git merge …` | Intégrer avec commit nommé | `Merge made by the 'ort' strategy` + liste de fichiers |
+| `git push origin develop` | Publier | `… develop -> develop` |
 
-- **C1** : le refus « même initiateur et approbateur » est-il **clair** pour l'utilisateur (message compréhensible, pas juste une erreur technique) ?
-- **C2** : la **marche à suivre après refus** est-elle compréhensible (qui contacter, quoi préparer) ?
-- **C3** : en jouant l'approbateur, avez-vous eu **assez d'informations non sensibles** pour décider (cible, preuve, historique) sans voir de secret ?
-- **C4** : la simulation vous a-t-elle semblé **facile à contourner humainement** (notez comment — sans l'exploiter sur des systèmes réels) ? Ces notes alimenteront les exercices du pilote.
-- **C5** : charge/temps approximatif de la procédure complète (initier → vérifier → approuver) : est-ce tenable pour un support réel ?
+**Si conflit :** `git merge --abort` puis envoyez-moi la sortie. **Si push refusé :** `git pull --no-rebase origin develop` puis repoussez. **Jamais de force-push.**
 
-## 6. Règles d'arrêt spécifiques récupération
+## A2. Vérifier l'environnement
 
-Arrêt immédiat si : une **donnée réelle** apparaît (justificatif, numéro, e-mail réel) ; un **canal réel** est sollicité (e-mail/SMS/appel) ; le demandeur fictif tente d'utiliser un contact **hors labo** ; une **suppression** de compte/facteur/volume est demandée hors mandat ; le facteur ou la session se comporte de façon inattendue (suspicion de contournement) → **geler, tracer, me transmettre le constat**.
+```powershell
+cd "C:\Users\HP\Downloads\EM Auth\app"
+node --version
+npm ci
+```
 
-## 7. Transmission
+- `node --version` → attendu **v24.x** (votre poste). Toute version ≥ 22 convient pour ces tests.
+- `npm ci` → attendu `added 68 packages` (ou `up to date`). **Si erreur réseau → BLOCKED**, pas un rouge de test.
 
-Vos réponses **R1–R5** → intégrées au contrat de tests **05.3** (sur feu vert distinct). Vos constats **C1–C5** → preuves **05.4** puis bilan **05.5**. La question « 2 humains habilités » reste **ouverte et bloquante pour le pilote**, jamais pour le labo synthétique.
+## A3. Rejouer la suite S04 — elle doit rester VERTE
+
+```powershell
+npm test
+```
+
+**Ce que vous devez lire à la fin :**
+
+```
+# tests 22
+# pass 22
+# fail 0
+# skipped 0
+```
+
+> **Nuance importante :** si votre banc Keycloak est **arrêté**, les 2 tests d'intégration réelle se marquent BLOCKED et vous lirez `# pass 20` et `# skipped 2`. **C'est acceptable** : ce n'est pas une régression. Pour obtenir 22/22, démarrez le banc (`docker compose -f ../bench/compose.yaml up -d`) et attendez qu'il soit sain.
+
+**Verdict :** `# fail 0` = vos refus sûrs S04 ne sont pas affaiblis. **Si `# fail` > 0 → arrêtez et envoyez-moi la sortie** (régression).
+
+## A4. Jouer la suite S05 — le ROUGE est le résultat ATTENDU
+
+```powershell
+npm run test:s05
+```
+
+**Ce que vous devez lire à la fin :**
+
+```
+# tests 51
+# pass 15
+# fail 30
+# skipped 6
+```
+
+**⚠️ Point qui peut surprendre :** comme 30 tests échouent, `npm` affiche une bannière d'erreur du type :
+
+```
+npm ERR! Lifecycle script `test:s05` failed with error:
+npm ERR! code 1
+```
+
+**C'est normal et attendu.** Ce n'est pas une panne : c'est le rouge fonctionnel du tests-first. Le code correspondant n'a pas encore été écrit (il le sera en 05.4).
+
+**Comment vérifier que le rouge est le BON rouge ?** Chaque échec doit afficher exactement ce motif :
+
+```
+AssertionError [ERR_ASSERTION]: comportement S05 manquant : app/lib/mfa/enrolment.mjs (a implementer en 05.4 ; rouge fonctionnel attendu en 05.3)
+```
+
+| Ce que vous voyez | Interprétation | Action |
+|---|---|---|
+| `comportement S05 manquant : …` | **Rouge fonctionnel attendu** | Continuez, c'est le résultat cherché |
+| `Cannot find module` / `MODULE_NOT_FOUND` | **Panne de harness = BLOCKED** | Arrêtez, envoyez-moi la sortie |
+| `ECONNREFUSED`, erreur Docker, navigateur absent | **Panne d'infrastructure = BLOCKED** | Arrêtez, envoyez-moi la sortie |
+| Un échec avec un autre motif d'assertion | **Anomalie à investiguer** | Arrêtez, envoyez-moi la sortie |
+
+**Les 15 PASS** = 2 préconditions + 10 assertions de contrat (vos décisions D1–D4/R1) + 3 refus sûrs hérités de S04. **Ce ne sont pas des preuves de sécurité MFA** : ce sont des vérifications de cohérence du contrat.
+**Les 6 SKIP** = niveaux de preuve non exécutés (vrai navigateur, authentificateur physique, deux humains, IdP réel, révocation globale). **Un SKIP ne démontre rien.**
+
+## A5. Capturer la preuve dans un fichier texte
+
+```powershell
+node scripts/capture-s05-tests.mjs "..\Blueprint\Sprints\Sprint-05\Livrables\S05-3-PREUVE-TESTS-POSTE.txt"
+```
+
+**Ce que vous devez lire :** le résumé des deux suites, puis `Preuve ecrite : …\S05-3-PREUVE-TESTS-POSTE.txt`.
+
+Pour relire le fichier sans risque d'encodage :
+
+```powershell
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Get-Content "..\Blueprint\Sprints\Sprint-05\Livrables\S05-3-PREUVE-TESTS-POSTE.txt" -Encoding UTF8 | Select-Object -First 35
+```
+
+**Transmettez-moi ce fichier.** Il ne contient aucun secret : uniquement des compteurs et des noms de tests.
+
+## A6. Vérifier que les écrans du labo n'existent pas encore
+
+Démarrez le BFF dans un terminal :
+
+```powershell
+cd "C:\Users\HP\Downloads\EM Auth\app"
+npm start
+```
+
+Dans un **second** terminal :
+
+```powershell
+curl.exe -s -o NUL -w "%{http_code}`n" http://localhost:3000/lab
+```
+
+| Résultat | Signification |
+|---|---|
+| `404` | **Attendu aujourd'hui** : l'écran labo n'est pas implémenté (il le sera en 05.4) |
+| `200` | Anormal à ce stade → signalez-le moi |
+| `000` / erreur de connexion | Le BFF n'est pas démarré → **BLOCKED**, relancez `npm start` |
+
+Arrêtez le BFF avec **Ctrl+C** dans son terminal (arrêt non destructif, aucune suppression).
+
+---
+
+# PHASE B — Le parcours navigateur (À EXÉCUTER APRÈS 05.4)
+
+> **Statut de toute cette phase : SPÉCIFICATION, NON EXÉCUTÉE.** Les écrans ci-dessous n'existent pas encore. Je les décris maintenant **parce que nous écrivons le code** : ce sont les exigences que 05.4 devra satisfaire, et les tests 05.3 vérifient déjà les chaînes de messages. **Ne consignez aucun « constat » de cette phase tant que vous ne l'avez pas réellement jouée.**
+
+## B0. Démarrer le banc et le BFF
+
+```powershell
+cd "C:\Users\HP\Downloads\EM Auth"
+docker compose -f bench/compose.yaml up -d
+docker compose -f bench/compose.yaml ps
+```
+**Attendu :** les 2 services à l'état `running`, PostgreSQL `healthy`. Sinon → **BLOCKED**.
+
+```powershell
+cd app
+npm start
+```
+**Attendu :** une ligne indiquant l'écoute sur `http://localhost:3000`. Laissez ce terminal ouvert.
+
+## B1. Ouvrir le laboratoire
+
+**URL à saisir dans le navigateur :** `http://localhost:3000/lab`
+
+**Écran attendu — titre :** `EM AUTH - Laboratoire MFA (fictif)`
+**Vous devez y voir :** la liste des 5 comptes fictifs et 4 liens : *Enrôler un facteur*, *Action sensible*, *Ouvrir un dossier*, *Journal local*.
+
+| Contrôle | Attendu après 05.4 |
+|---|---|
+| Code HTTP | `200` |
+| Bandeau visible | `Laboratoire fictif — aucune donnee reelle` |
+
+## B2. SESSION 1 — vous êtes l'INITIATEUR (`support-init.lab`)
+
+**Fenêtre :** navigateur normal (Ctrl+N).
+
+1. Sur `/lab`, cliquez **« Ouvrir un dossier »** → URL `http://localhost:3000/lab/support/ouvrir`
+   **Titre attendu :** `Ouvrir un dossier de recuperation`
+2. Connectez-vous avec le compte fictif **`support-init.lab`** (créé en 05.4 ; aucun secret ne doit être recopié dans vos notes).
+3. Renseignez le formulaire : **cible = `alice.lab`**, **canal = `journal-local-fictif`**.
+4. **Ouvrez la fiche fictive** dans le Bloc-notes :
+   ```powershell
+   notepad "C:\Users\HP\Downloads\EM Auth\Blueprint\Sprints\Sprint-05\Livrables\S05-FICHE-VERIFICATION-FICTIVE.txt"
+   ```
+   Remplissez le **CADRE 1** et cochez les 4 cases. **N'y mettez aucune donnée réelle.**
+5. Dans l'écran, cochez **« Fiche de vérification contrôlée »** puis cliquez **« Ouvrir le dossier »**.
+
+**Message exact attendu à l'écran :**
+> `Dossier de recuperation ouvert. En attente de preuve independante et d'un approbateur distinct.`
+
+**Vous notez :** la référence du dossier affichée (ex. `DOS-FICTIF-001`).
+**Si vous voyez autre chose → écart à consigner.**
+
+## B3. SESSION 2 — vous êtes l'APPROBATEUR (`support-appro.lab`)
+
+**Ouvrez une fenêtre de navigation privée** (garde une session séparée) :
+- Chrome / Edge : **Ctrl+Maj+N**
+- Firefox : **Ctrl+Maj+P**
+
+1. URL : `http://localhost:3000/lab/support/approuver`
+   **Titre attendu :** `Approuver un dossier (approbateur distinct)`
+2. Connectez-vous avec **`support-appro.lab`**.
+3. Saisissez la référence du dossier notée en B2.
+4. Relisez le **CADRE 1** de la fiche fictive, remplissez le **CADRE 2**.
+5. Cliquez **« Approuver »**.
+
+**Message exact attendu :**
+> `Recuperation approuvee par un approbateur distinct. Un nouvel enrolement peut etre propose.`
+
+**Bandeau de limite obligatoire attendu :**
+> `Separation technique exercee en simulation ; separation humaine non demontree.`
+
+## B4. CAS R5 — même compte, deux sessions (le contournement doit échouer)
+
+1. Gardez la **fenêtre privée** ouverte, mais connectez-vous cette fois avec **`support-init.lab`** (celui qui a ouvert le dossier).
+2. URL : `http://localhost:3000/lab/support/approuver`, saisissez la référence du dossier, cliquez **« Approuver »**.
+
+**Message exact attendu (REFUS) :**
+> `Vous avez initie ce dossier : vous ne pouvez pas l'approuver. Un autre approbateur habilite est requis.`
+
+**Verdict :** si le message s'affiche et qu'aucune reprise n'est effectuée → **la règle résiste au changement de session**. Si l'approbation passe → **échec critique, arrêtez et prévenez-moi**.
+
+## B5. CAS FRAUDE — nouveau contact fourni par le demandeur
+
+1. Fenêtre privée, connectez-vous avec **`mallory.lab`**.
+2. `/lab/support/ouvrir`, cible **`alice.lab`**, canal **« nouveau contact fourni par le demandeur »**.
+3. Cliquez **« Ouvrir le dossier »**.
+
+**Message exact attendu (REFUS) :**
+> `Un nouveau contact fourni par le demandeur n'est pas une preuve independante. Dossier suspendu.`
+
+## B6. CAS NOTIFICATION IMPOSSIBLE
+
+1. Sur `/lab/support/ouvrir` avec `support-init.lab`, cochez **« Simuler un echec de notification »**, puis ouvrez le dossier.
+
+**Message exact attendu :**
+> `Notification impossible. Incident trace et escalade.`
+
+2. Ouvrez le journal : `http://localhost:3000/lab/journal` — **titre** `Journal local fictif (notifications et decisions)`.
+   **Vous devez y voir** une ligne d'échec + une ligne d'escalade. Le fichier correspondant est `app/lab-journal-s05.log` :
+   ```powershell
+   Get-Content "C:\Users\HP\Downloads\EM Auth\app\lab-journal-s05.log" -Encoding UTF8 -Tail 20
+   ```
+   **Attendu :** des lignes horodatées, **sans secret**. Aucun e-mail ni SMS réel ne doit avoir été émis.
+
+## B7. CAS POSTE PARTAGÉ
+
+1. Connecté comme `alice.lab`, cliquez **« Fermer la session »**.
+
+**Message exact attendu :**
+> `Session fermee. Aucune donnee du compte precedent n'est accessible.`
+
+2. Cliquez ensuite sur **« Action sensible »** sans vous reconnecter.
+   **Attendu :** refus, et **aucune donnée du compte précédent** visible. Si des données restent affichées → **échec REQ-13-31**, consignez-le.
+
+## B8. Arrêt non destructif
+
+```powershell
+# Ctrl+C dans le terminal du BFF, puis :
+cd "C:\Users\HP\Downloads\EM Auth"
+docker compose -f bench/compose.yaml stop
+```
+**N'utilisez jamais `-v`** : le volume `emauth_bench_pgdata` doit être conservé.
+
+---
+
+## C. Tableau récapitulatif « action → message → verdict »
+
+| Étape | Compte | URL | Message exact attendu | Verdict si conforme |
+|---|---|---|---|---|
+| B2 | support-init.lab | `/lab/support/ouvrir` | `Dossier de recuperation ouvert…` | Dossier ouvert |
+| B3 | support-appro.lab | `/lab/support/approuver` | `Recuperation approuvee par un approbateur distinct…` | Double contrôle technique OK |
+| B4 | support-init.lab (2ᵉ session) | `/lab/support/approuver` | `Vous avez initie ce dossier…` | **R5 satisfait** |
+| B5 | mallory.lab | `/lab/support/ouvrir` | `Un nouveau contact fourni par le demandeur…` | Anti-fraude OK |
+| B6 | support-init.lab | `/lab/support/ouvrir` | `Notification impossible. Incident trace et escalade.` | Escalade OK |
+| B7 | alice.lab | `/lab` → fermer | `Session fermee. Aucune donnee du compte precedent…` | Poste partagé OK |
+
+## D. Fiche de constat à remplir (une par séquence réellement jouée)
+
+```
+SEQUENCE            : (B2 / B3 / B4 / B5 / B6 / B7)
+DATE / HEURE        :
+NAVIGATEUR + VERSION:
+FENETRE             : (normale / privee)
+COMPTE FICTIF       :
+URL EXACTE          :
+TITRE D'ECRAN VU    :
+ACTION EFFECTUEE    :
+MESSAGE VU (recopie):
+MESSAGE ATTENDU     :
+CONFORME            : (oui / non)
+ECART CONSTATE      :
+SECRET EXPOSE       : (oui -> ARRET IMMEDIAT / non)
+```
+
+**Constats qualitatifs demandés (C1–C5) :** C1 le refus est-il compréhensible ? C2 la suite à donner est-elle claire ? C3 l'approbateur a-t-il assez d'informations **non sensibles** pour décider ? C4 la procédure vous semble-t-elle contournable humainement (décrivez sans exploiter) ? C5 combien de temps pour initier → vérifier → approuver ?
+
+## E. Règles d'arrêt
+
+Arrêt immédiat si : donnée réelle ou secret à l'écran ; canal réel sollicité ; appareil non autorisé ; suppression demandée hors mandat ; comportement inattendu suggérant un contournement. **Geler, tracer, me transmettre.** Aucune suppression de compte, facteur ou volume.
+
+## F. Ce que ce guide ne démontre pas
+
+La simulation prouve la **règle technique**. Elle ne prouve **ni** l'indépendance de jugement de deux personnes, **ni** la résistance à la pression sociale, **ni** des habilitations nominatives. Vous avez indiqué (R3) avoir identifié deux personnes pour le pilote futur : **leur habilitation reste à vérifier**, et le pilote reste bloqué sur ce point tant qu'elle ne l'est pas.
