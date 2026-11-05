@@ -163,7 +163,11 @@ Entrées prêtes pour [SS-05-3](../SS-05-3-TEST-FIRST.md) : catégories de profi
 
 **Ce qui manque encore pour écrire les tests :** validation des paramètres **D1–D4** (§10) et réponses **R1–R5** du guide. **Aucun test n'est écrit à ce stade** ; 05.3 attend un **feu vert distinct**.
 
-## 10. Décisions à prendre (avec mes recommandations mises en évidence)
+## 10. Décisions D1–D4 : VALIDÉES par l'utilisateur (04-11-2026)
+
+> **Mise à jour :** vous avez validé **D1** (catégories P1/P2/P3 et liste d'actions sensibles en l'état, ajustable ensuite), **D2** (fraîcheur 5 min + réauthentification à chaque opération critique), **D3** (UV `required` pour enrôlement/P2/action sensible, `preferred` en P1), **D4** (challenge ≥ 32 octets, TTL 2 min, attestation `none`). Ces valeurs sont désormais encodées dans `app/fixtures/s05-policy.json` et **assertées par les tests 05.3** (`S05-CTR-01` à `S05-CTR-05`). Le tableau ci-dessous est conservé pour trace de la décision.
+
+### 10bis. Décisions à prendre (historique, avec recommandations)
 
 | # | Question | Options | **Ma recommandation** |
 |---|---|---|---|
@@ -180,7 +184,7 @@ Entrées prêtes pour [SS-05-3](../SS-05-3-TEST-FIRST.md) : catégories de profi
 
 **Risques maîtrisés par conception :** AAL non démontré → aucun niveau déclaré ; canal compromis considéré comme preuve → refus ; auto-approbation → refus y compris multi-sessions ; dégradation silencieuse → interdite ; panne infra → classée BLOCKED et non comme résultat fonctionnel.
 
-**Décisions consignées ce tour :** Q1–Q4 (05.1 §8) ; feu vert 05.2. **Décisions en attente :** D1–D4 et R1–R5.
+**Décisions consignées ce tour :** Q1–Q4 (05.1 §8) ; feu vert 05.2. **Décisions consignées depuis :** D1–D4 et R1–R5 validées le 04-11-2026 (voir §10 et [journal S05](JOURNAL-EXECUTION-S05.md)). **En attente : feu vert 05.4.**
 
 **Note export — liens hors Blueprint :** les sources `EM-AUTH/…` citées par les fiches de sprint (P05, P06, P13, UX) **n'existent pas dans ce dépôt** ; ce sont des **absences volontaires hors Blueprint**, signalées, non corrigées. Les équivalents présents sous `Blueprint/Documentation/` ont été utilisés et liés.
 

@@ -1,1 +1,18 @@
-{"name": "em-auth-app-synthetique", "version": "0.0.0", "private": true, "type": "module", "description": "BFF + application synthetique EM AUTH (S04). 04.4 : BFF implemente (lib logique pure + serveur reel openid-client). Donnees 100% fictives, laboratoire isole, 0 EUR.", "scripts": {"test": "node --test", "start": "node server.mjs", "setup:keycloak": "node scripts/setup-keycloak-client.mjs"}, "dependencies": {"express": "^5.3.0", "openid-client": "^6.8.9"}}
+{
+  "name": "em-auth-app-synthetique",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BFF + application synthetique EM AUTH (S04). 04.4 : BFF implemente (lib logique pure + serveur reel openid-client). S05.3 : tests-first MFA/recuperation dans tests-s05 (rouge attendu). Donnees 100% fictives, laboratoire isole, 0 EUR.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "start": "node server.mjs",
+    "setup:keycloak": "node scripts/setup-keycloak-client.mjs",
+    "test:s05": "node --test \"tests-s05/*.test.mjs\"",
+    "test:all": "node --test \"tests/*.test.mjs\" \"tests-s05/*.test.mjs\""
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "openid-client": "^6.8.9"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "comment": "Carte des ecrans du labo S05. SPECIFICATION du guide pas-a-pas. Ces routes NE SONT PAS implementees en 05.3 (attendu : 404). Implementation = 05.4.",
+  "baseUrl": "http://localhost:3000",
+  "screens": [
+    {
+      "key": "index",
+      "method": "GET",
+      "path": "/lab",
+      "title": "EM AUTH - Laboratoire MFA (fictif)"
+    },
+    {
+      "key": "enrolment",
+      "method": "GET",
+      "path": "/lab/enrolement",
+      "title": "Enroler un facteur (fictif)"
+    },
+    {
+      "key": "sensitive",
+      "method": "GET",
+      "path": "/lab/action-sensible",
+      "title": "Action sensible (fictif)"
+    },
+    {
+      "key": "recoveryOpen",
+      "method": "GET",
+      "path": "/lab/support/ouvrir",
+      "title": "Ouvrir un dossier de recuperation"
+    },
+    {
+      "key": "recoveryApprove",
+      "method": "GET",
+      "path": "/lab/support/approuver",
+      "title": "Approuver un dossier (approbateur distinct)"
+    },
+    {
+      "key": "journal",
+      "method": "GET",
+      "path": "/lab/journal",
+      "title": "Journal local fictif (notifications et decisions)"
+    },
+    {
+      "key": "logout",
+      "method": "POST",
+      "path": "/lab/session/fermer",
+      "title": "Fermer la session (poste partage)"
+    }
+  ]
+}

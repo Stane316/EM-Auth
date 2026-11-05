@@ -1,0 +1,70 @@
+===========================================================================
+EM AUTH - LABORATOIRE S05 - FICHE DE VERIFICATION FICTIVE
+===========================================================================
+Objet : jouer le role de "preuve independante" accepte par R2 (04-11-2026).
+Nature : 100% FICTIF. Aucun justificatif reel, aucune donnee personnelle.
+Usage : parcours de recuperation du guide (phase B), apres realisation 05.4.
+NE PAS remplir avec des donnees reelles. NE PAS joindre de piece d'identite.
+
+---------------------------------------------------------------------------
+REGLE ABSOLUE
+---------------------------------------------------------------------------
+Cette fiche n'est une "preuve independante" QUE parce que le canal qui la
+porte preexistait a la demande et n'a pas ete choisi par le demandeur.
+Un contact (numero, e-mail) nouvellement fourni par le demandeur n'est PAS une
+preuve independante : le systeme doit refuser (RECOVERY_NEW_CONTACT_NOT_PROOF).
+
+---------------------------------------------------------------------------
+CADRE 1 - RENSEIGNE PAR L'INITIATEUR (support-init.lab)
+---------------------------------------------------------------------------
+Reference du dossier fictif ...... : ____________________  (ex. DOS-FICTIF-001)
+Compte cible fictif .............. : ____________________  (ex. alice.lab)
+Canal preexistant fictif ......... : ____________________  (ex. journal-local-fictif)
+Date / heure ..................... : ____________________
+
+Cochez apres controle effectif :
+ [ ] La cible correspond sans ambiguite au compte fictif du dossier
+ [ ] Le canal est celui enregistre AVANT la demande (pas un nouveau contact)
+ [ ] Aucune piece justificative reelle n'a ete collectee ni stockee
+ [ ] Aucun secret (mot de passe, OTP, PIN, QR, jeton, biometrie) n'est note ici
+
+Observations fictives (texte libre, sans donnee reelle) :
+_______________________________________________________________________
+_______________________________________________________________________
+
+Initiateur (compte fictif) ....... : ____________________
+Signature fictive (initiales) .... : ____________________
+
+---------------------------------------------------------------------------
+CADRE 2 - RE-CONTROLE PAR L'APPROBATEUR (support-appro.lab)
+---------------------------------------------------------------------------
+L'approbateur DOIT etre un compte distinct de l'initiateur. Le systeme doit
+refuser sinon (RECOVERY_SELF_APPROVAL), y compris depuis une autre session.
+
+Date / heure du re-controle ...... : ____________________
+ [ ] Je ne suis PAS l'initiateur de ce dossier
+ [ ] J'ai relu le cadre 1 et la cible est inchanged
+ [ ] Le canal est inchanged depuis l'ouverture du dossier
+ [ ] La preuve est independante du demandeur
+ [ ] Je décide en mon ame et conscience (pas de consigne de l'initiateur)
+
+Decision fictive :   [ ] APPROUVER     [ ] REFUSER     [ ] SUSPENDRE
+Motif (sans secret) .............. : ________________________________
+
+Approbateur (compte fictif) ...... : ____________________
+Signature fictive (initiales) .... : ____________________
+
+---------------------------------------------------------------------------
+CADRE 3 - NOTIFICATION FICTIVE (R4 : journal local uniquement)
+---------------------------------------------------------------------------
+ [ ] Notification consignee dans app/lab-journal-s05.log
+ [ ] Echec simule provoke et observe
+ [ ] Escalade tracee
+Aucun e-mail, aucun SMS, aucun appel reel n'a ete emis.
+
+---------------------------------------------------------------------------
+RAPPEL DE LIMITE (a recopier dans toute preuve)
+---------------------------------------------------------------------------
+"Separation TECHNIQUE exercee en simulation ; separation HUMAINE non
+demontree." Deux personnes reelles habilitees restent requises avant pilote.
+===========================================================================
