@@ -75,8 +75,17 @@ L.push(`Commande : node --test "tests-s05/*.test.mjs"`);
 L.push(`Resultat : tests ${s05.tests} / pass ${s05.pass} / fail ${s05.fail} / skipped ${s05.skip} / duration_ms ${s05.durationMs}`);
 L.push(`Crash de harness : ${s05.harness ? 'OUI => BLOCKED, ne pas interpreter les rouges' : 'non => environnement valide'}`);
 L.push(`Echecs portant le motif "comportement S05 manquant" : ${s05.missingBehaviour}`);
-const tousAttendus = !s05.harness && s05.fail !== null && s05.missingBehaviour >= s05.fail;
-L.push(`Verdict  : ${tousAttendus ? 'ROUGE FONCTIONNEL ATTENDU et correctement attribue (comportement 05.4 absent)' : 'ANOMALIE - au moins un echec n est pas attribuable au comportement manquant'}`);
+let verdictS05;
+if (s05.harness) {
+  verdictS05 = 'BLOCKED - crash de harness : ne pas interpreter les resultats';
+} else if (s05.fail === 0) {
+  verdictS05 = 'VERT - comportement realise ; memes assertions rejouees sans affaiblissement (voir git : tests inchanges)';
+} else if (s05.missingBehaviour >= s05.fail) {
+  verdictS05 = 'ROUGE FONCTIONNEL ATTENDU et correctement attribue (comportement 05.4 absent)';
+} else {
+  verdictS05 = 'ANOMALIE - au moins un echec n est pas attribuable au comportement manquant';
+}
+L.push(`Verdict  : ${verdictS05}`);
 L.push('');
 L.push('--- DETAIL S05 : TESTS PASS (contrat + refus surs herites) ------------------');
 for (const t of s05.passed) L.push(`  PASS  ${t}`);

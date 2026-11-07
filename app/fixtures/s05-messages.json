@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "comment": "Catalogue des messages EXACTS que le comportement 05.4 devra produire. Les tests 05.3 assertent ces chaines ; le guide les cite. Specification, pas observation.",
+  "comment": "Catalogue des messages EXACTS que le comportement 05.4 devra produire. Les tests 05.3 assertent ces chaines ; le guide les cite. Specification, pas observation. Ajout 05.4 : RECOVERY_INITIATOR_NOT_AUTHORIZED (initiateur non habilite), ajoute sans modifier ni affaiblir aucune assertion 05.3.",
   "messages": {
     "ENROL_OK": "Facteur enrole pour ce compte. Aucune autre identite n'a ete modifiee.",
     "INVITE_EXPIRED": "Invitation expiree. Aucun facteur n'a ete lie.",
@@ -29,6 +29,7 @@
     "SESSIONS_NOT_REVOKED": "Facteur retire. Les sessions deja ouvertes ne sont pas revoquees par cette operation (voir S06).",
     "SHARED_WORKSTATION_SAFE": "Session fermee. Aucune donnee du compte precedent n'est accessible.",
     "SHARED_WORKSTATION_LEAK": "Donnees du compte precedent encore accessibles : echec.",
-    "ASSISTANCE_SAFE": "Assistance sure proposee. La MFA reste exigee ; aucune bascule vers un code par SMS ou e-mail."
+    "ASSISTANCE_SAFE": "Assistance sure proposee. La MFA reste exigee ; aucune bascule vers un code par SMS ou e-mail.",
+    "RECOVERY_INITIATOR_NOT_AUTHORIZED": "Ce compte n'est pas habilite a ouvrir un dossier de recuperation. Demande refusee."
   }
 }

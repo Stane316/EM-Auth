@@ -1,0 +1,54 @@
+===========================================================================
+EM AUTH - S05.4 - PREUVE ESSAIS HTTP (niveau SIMULATION DE ROLES)
+===========================================================================
+Date (UTC)   : 2026-11-07T17:51:22.422Z
+Node         : v22.22.3
+Plateforme   : linux x64
+Cible        : BFF demarre en processus, requetes HTTP reelles, pots a cookies distincts
+
+NIVEAU DE PREUVE — A LIRE AVANT TOUTE INTERPRETATION
+  * Requetes HTTP REELLES contre le serveur, mais AUCUN navigateur.
+  * Operateurs = SELECTEUR DE ROLE FICTIF : pas une authentification reelle.
+  * AUCUNE ceremonie WebAuthn jouee ici (T01..T05 = NON EXECUTES, poste requis).
+  * AUCUNE separation humaine demontree : un seul operateur joue les roles.
+  * AUCUNE revocation globale de sessions ni effacement de copies synchronisees.
+
+RESULTAT : 10/10 conformes
+
+CONFORME | S05-HTTP-00
+         attendu : 200 + titre du laboratoire
+         observe : 200
+CONFORME | S05-T07d-1 (ouverture)
+         attendu : RECOVERY_OPENED
+         observe : RECOVERY_OPENED
+         note    : reference fictive : DOS-FICTIF-1794073882382
+CONFORME | S05-T07b (R5 : 2 sessions, meme compte)
+         attendu : RECOVERY_SELF_APPROVAL
+         observe : RECOVERY_SELF_APPROVAL
+CONFORME | S05-T07c (approbateur non habilite)
+         attendu : RECOVERY_APPROVER_NOT_AUTHORIZED
+         observe : RECOVERY_APPROVER_NOT_AUTHORIZED
+CONFORME | S05-T07d-2 (approbateur distinct)
+         attendu : RECOVERY_APPROVED
+         observe : RECOVERY_APPROVED
+         note    : bandeau de limite present : true
+CONFORME | S05-T06b (nouveau contact != preuve)
+         attendu : RECOVERY_NEW_CONTACT_NOT_PROOF
+         observe : RECOVERY_NEW_CONTACT_NOT_PROOF
+CONFORME | S05-T08 (notification impossible)
+         attendu : NOTIFY_FAILED
+         observe : NOTIFY_FAILED
+CONFORME | S05-T05b (OTP seul)
+         attendu : OTP_INSUFFICIENT
+         observe : OTP_INSUFFICIENT
+CONFORME | S05-T10a (fermeture poste partage)
+         attendu : SHARED_WORKSTATION_SAFE
+         observe : SHARED_WORKSTATION_SAFE
+CONFORME | S05-HTTP-JOURNAL
+         attendu : journal sans secret
+         observe : aucun secret
+
+LIMITES : ce fichier ne prouve ni la resistance au phishing en navigateur,
+ni la compatibilite d un authentificateur physique, ni le double controle humain.
+Aucun secret, biometrie, OTP, PIN, QR ni justificatif reel n y figure.
+===========================================================================
