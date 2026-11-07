@@ -1,0 +1,77 @@
+===========================================================================
+EM AUTH - S05.3 - PREUVE D'EXECUTION SUR LE POSTE UTILISATEUR
+===========================================================================
+Nature de ce fichier : TRANSCRIPTION FIDELE de la sortie transmise par
+l'utilisateur (ANIAMBOSSOU Stane) dans la conversation. Ce n'est pas une
+execution realisee par l'agent sur le poste : l'agent n'a pas acces au poste.
+Le fichier complet produit par le script reste sur le poste, a :
+  C:\Users\HP\Downloads\EM Auth\Blueprint\Sprints\Sprint-05\Livrables\S05-3-PREUVE-TESTS-POSTE.txt
+
+--- METADONNEES REELEMENT OBSERVEES (extraites de la sortie transmise) -------
+Date de capture (UTC) : 2026-11-07T17:38:11.568Z
+Node                  : v24.14.0
+Plateforme            : win32 x64
+Installation          : added 68 packages, audited 69 packages, found 0 vulnerabilities
+Niveau de preuve      : S04 = REEL (banc Keycloak operationnel) ; S05 = DOUBLES
+Operateur             : ANIAMBOSSOU Stane (poste personnel, laboratoire fictif)
+
+--- SUITE S04 : NON REGRESSION + INTEGRATION REELLE -------------------------
+Commande : npm test  ->  node --test "tests/*.test.mjs"
+Resultat : tests 22 / suites 0 / pass 22 / fail 0 / cancelled 0 / skipped 0
+           duration_ms 3652.2643
+Verdict  : VERT TOTAL. Les 2 tests d'integration REELLE ont joue (banc actif) :
+  ✔ S04-T01-reel — connexion nominale Code+PKCE S256 sur Keycloak reel (2641.6819ms)
+  ✔ S04-T09 — journaux sans secret/jeton + arret/conservation conformes (517.7591ms)
+Conclusion : le banc et le BFF S04 sont REELLEMENT operationnels sur le poste.
+Aucun skip : contrairement au sandbox (20 pass / 2 skip), tout a joue ici.
+
+--- SUITE S05 : TESTS-FIRST, ROUGE FONCTIONNEL ATTENDU ----------------------
+Commande : npm run test:s05  ->  node --test "tests-s05/*.test.mjs"
+Resultat : tests 51 / suites 0 / pass 15 / fail 30 / cancelled 0 / skipped 6
+           duration_ms 685.7645
+Crash de harness : NON (aucun MODULE_NOT_FOUND)
+Echecs portant le motif "comportement S05 manquant" : 30 sur 30
+Verdict  : ROUGE FONCTIONNEL ATTENDU, correctement attribue au comportement
+           05.4 absent. Environnement valide (les 15 PASS et 6 SKIP le prouvent).
+
+Les 30 rouges, par module manquant :
+  app/lib/mfa/enrolment.mjs ........ 6 (T01, T02a, T02b, T02c, T02d, T02e)
+  app/lib/mfa/sensitive-action.mjs . 9 (T03, T03b, T03c, T03d, T04a, T04b, T04c, T05a, T05b)
+  app/lib/mfa/recovery.mjs ........ 10 (T06a, T06b, T07a, T07b, T07c, T07d, T07e, T07f, T07g, T08)
+  app/lib/mfa/lifecycle.mjs ....... 5 (T09a, T09b, T10a, T10b, T10c)
+
+Exemple de motif exact observe (identique pour les 30) :
+  AssertionError [ERR_ASSERTION]: comportement S05 manquant :
+  app/lib/mfa/enrolment.mjs (a implementer en 05.4 ; rouge fonctionnel attendu en 05.3)
+  actual: null, expected: true, operator: '=='
+
+Les 15 PASS observes :
+  S05-PRE-01, S05-PRE-02 (environnement et absence de secret)
+  S05-CTR-01 a S05-CTR-10 (contrat : D1, D2, D3, D4, Q4, R1, garde-fous, R2/R4,
+                           perimetre, ecrans/messages)
+  S05-HERIT-01, S05-HERIT-02, S05-HERIT-03 (refus surs S04 CONSERVES en PASS)
+
+Les 6 SKIP observes (niveaux de preuve NON EXECUTES, jamais des PASS) :
+  S05-PRE-03 : banc reel, niveau integration reserve a 05.4
+  S05-NIV-01 : vrai navigateur + authentificateur VIRTUEL
+  S05-NIV-02 : authentificateur PHYSIQUE (aucun materiel autorise)
+  S05-NIV-03 : SEPARATION HUMAINE (deux personnes habilitees)
+  S05-NIV-04 : IdP REEL pour WebAuthn
+  S05-NIV-05 : revocation globale / copies synchronisees (S06)
+
+--- COMPARAISON SANDBOX / POSTE --------------------------------------------
+                        SANDBOX (agent)        POSTE (utilisateur)
+  Node                  v22.22.3               v24.14.0
+  Plateforme            linux x64              win32 x64
+  S04                   22 / 20 pass / 2 skip  22 / 22 pass / 0 skip
+  S05                   51 / 15 / 30 / 6       51 / 15 / 30 / 6   (IDENTIQUES)
+Conclusion : la suite S05 est portable et deterministe ; l'ecart S04 s'explique
+uniquement par la presence du banc reel sur le poste (Docker absent en sandbox).
+
+--- LIMITES DE CETTE PREUVE -------------------------------------------------
+- Aucune ceremonie WebAuthn reelle, aucun navigateur, aucun authentificateur.
+- Aucune separation humaine demontree (simulation de roles seulement).
+- Les PASS de contrat verifient des DONNEES (decisions), pas un controle de
+  securite en fonctionnement.
+- Aucun secret, biométrie, OTP, PIN, QR ni justificatif reel dans ce fichier.
+===========================================================================

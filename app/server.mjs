@@ -25,6 +25,7 @@ import { newSession, sessionCookieOptions } from './lib/session.mjs';
 import { issueCsrfToken, checkCsrfToken } from './lib/csrf.mjs';
 import { canAccess } from './lib/authz.mjs';
 import { createTransactionStore } from './lib/oidc.mjs';
+import { createLabRouter } from './lab/s05-lab.mjs'; // S05.4 : ecrans du laboratoire MFA (fictif)
 
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(readFileSync(path.join(APP_DIR, 'fixtures/lab-config.json'), 'utf8'));
@@ -72,6 +73,13 @@ export function createApp({ clientSecret, cookieProfile = 'labo-localhost' }) {
   const app = express();
   app.use(express.json());
   app.use(express.urlencoded({ extended: false }));
+
+  // --- S05.4 : laboratoire MFA (identites fictives, deux niveaux de preuve) ----
+  // Enrolement et action sensible = VRAIE ceremonie WebAuthn (bibliotheque
+  // maintenue). Recuperation = SIMULATION de roles, affichee comme telle.
+  // Routes /lab uniquement : aucune modification du flux OIDC S04 existant.
+  const lab = createLabRouter();
+  app.use(lab.router);
 
   // --- Page d'accueil : statut de connexion (aucun jeton cote navigateur) ------
   app.get('/', (req, res) => {

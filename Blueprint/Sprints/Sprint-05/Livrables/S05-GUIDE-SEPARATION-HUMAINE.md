@@ -1,6 +1,6 @@
 # Guide pas à pas — Séparation humaine et double contrôle (labo S05)
 
-**Version :** 2.0 (réécriture détaillée à votre demande) · **Date :** 4 novembre 2026 · **Auteur :** agent Arena · **Destinataire :** ANIAMBOSSOU Stane
+**Version :** 3.0 (écrans désormais implémentés en 05.4) · **Date :** 7 novembre 2026 · **Auteur :** agent Arena · **Destinataire :** ANIAMBOSSOU Stane
 **Origine :** Q3 + R1–R5 validés. **Références :** [politique 05.2](S05-2-POLITIQUE-ET-PARCOURS.md) · [tests 05.3](S05-3-CATALOGUE-TESTS.md) · [fiche de vérification fictive](S05-FICHE-VERIFICATION-FICTIVE.txt)
 
 > **Pourquoi cette version 2.0.** Vous m'avez dit : « je sais quel résultat est attendu, mais pas quoi faire pour le voir ». Ce guide est donc construit en **étapes atomiques** : *je tape cette commande → je lis cette sortie → j'ouvre cette URL → je vois cet écran → je clique ce bouton → je lis ce message précis → j'en conclus ceci*. Chaque message attendu est **écrit à l'avance** dans un catalogue (`app/fixtures/s05-messages.json`) et **les tests 05.3 vérifient ces chaînes exactes** : ce ne sont pas des résultats inventés, ce sont des **spécifications que le code devra respecter**.
@@ -15,11 +15,11 @@
 | BFF S04 (`app/server.mjs`) | **Existe** | Vous pouvez le lancer |
 | Suite de tests S04 (22 tests) | **Existe** | Vous pouvez la jouer → vert |
 | **Tests S05 (51 tests)** | **Existent, écrits ce tour** | Vous pouvez les jouer → **rouge attendu** |
-| **Écrans du labo `/lab/...`** | **N'EXISTENT PAS ENCORE** | Phase B = **spécification**, à exécuter après 05.4 |
-| **Comptes fictifs dans Keycloak** | **NON CRÉÉS** | Création prévue en 05.4, sur feu vert |
-| Authentificateur virtuel | Non configuré | Prévu en 05.4 |
+| **Écrans du labo `/lab/...`** | **IMPLÉMENTÉS en 05.4** | Phase B = **exécutable sur votre poste** |
+| Comptes fictifs | **Sélecteur de rôle** (pas de compte Keycloak) | Aucune création de compte nécessaire ; **ce n'est pas une authentification réelle** |
+| Authentificateur virtuel | À activer dans votre navigateur | Voir **B0bis** (aucun achat) |
 
-**Ne cherchez pas les écrans `/lab` aujourd'hui : ils renverront 404.** C'est normal, et l'étape A6 vous le fait vérifier explicitement.
+**Les écrans `/lab` existent depuis 05.4.** L'étape A6 vous fait vérifier qu'ils répondent bien `200`.
 
 ---
 
@@ -150,8 +150,8 @@ curl.exe -s -o NUL -w "%{http_code}`n" http://localhost:3000/lab
 
 | Résultat | Signification |
 |---|---|
-| `404` | **Attendu aujourd'hui** : l'écran labo n'est pas implémenté (il le sera en 05.4) |
-| `200` | Anormal à ce stade → signalez-le moi |
+| `200` | **Attendu depuis 05.4** : l'écran labo est implémenté |
+| `404` | Vous n'avez pas récupéré le commit 05.4 → refaites A1 |
 | `000` / erreur de connexion | Le BFF n'est pas démarré → **BLOCKED**, relancez `npm start` |
 
 Arrêtez le BFF avec **Ctrl+C** dans son terminal (arrêt non destructif, aucune suppression).
@@ -160,7 +160,7 @@ Arrêtez le BFF avec **Ctrl+C** dans son terminal (arrêt non destructif, aucune
 
 # PHASE B — Le parcours navigateur (À EXÉCUTER APRÈS 05.4)
 
-> **Statut de toute cette phase : SPÉCIFICATION, NON EXÉCUTÉE.** Les écrans ci-dessous n'existent pas encore. Je les décris maintenant **parce que nous écrivons le code** : ce sont les exigences que 05.4 devra satisfaire, et les tests 05.3 vérifient déjà les chaînes de messages. **Ne consignez aucun « constat » de cette phase tant que vous ne l'avez pas réellement jouée.**
+> **Statut : IMPLÉMENTÉ en 05.4, NON EXÉCUTÉ sur votre poste.** Les écrans existent et répondent ; les essais HTTP de récupération ont été joués en sandbox (10/10). **La cérémonie WebAuthn, elle, n'a jamais été jouée** : elle exige votre navigateur et votre authentificateur. **Ne consignez un constat qu'après l'avoir réellement vu à l'écran.**
 
 ## B0. Démarrer le banc et le BFF
 
@@ -176,6 +176,39 @@ cd app
 npm start
 ```
 **Attendu :** une ligne indiquant l'écoute sur `http://localhost:3000`. Laissez ce terminal ouvert.
+
+## B0bis. Activer un authentificateur VIRTUEL (aucun achat)
+
+Dans **Chrome ou Edge** :
+
+1. Ouvrez `http://localhost:3000/lab`, puis **F12** (outils de développement).
+2. Menu **⋮** des outils → **More tools** → **WebAuthn** (ou `Ctrl+Maj+P`, tapez `WebAuthn`, Entrée).
+3. Cochez **Enable virtual authenticator environment**.
+4. Cliquez **Add** et choisissez : **Protocol `ctap2`**, **Transport `internal`**, cochez **Supports resident keys** et **Supports user verification**.
+
+**Vous devez voir** un authentificateur apparaître dans la liste, avec un compteur de credentials à 0.
+**Si le panneau diffère selon votre version**, décrivez-moi ce que vous voyez : je m'adapte, je n'invente pas.
+
+> **UV est exigée** (D3). Si « Supports user verification » n'est pas coché, l'enrôlement sera **refusé** — c'est le comportement attendu, pas une panne.
+
+## B0ter. Enrôler un facteur (VRAIE cérémonie WebAuthn)
+
+1. Sur `/lab`, sélectionnez **`alice.lab`** → **Selectionner ce role**.
+2. Cliquez **Enroler un facteur** → URL `http://localhost:3000/lab/enrolement`.
+3. Cliquez **Enroler mon facteur**. Votre navigateur interroge l'authentificateur virtuel.
+
+**Message exact attendu :**
+> `Facteur enrole pour ce compte. Aucune autre identite n'a ete modifiee.`
+
+**Vous devez aussi lire** : `UV obtenue : true`, le type d'appareil, l'état de sauvegarde, et la mention `Aucun AAL n est attribue automatiquement.`
+
+4. Puis **Action sensible** → **Executer l'action sensible** → attendu :
+> `Action sensible autorisee : preuve forte et fraiche verifiee.`
+
+5. Cliquez **Tenter avec un OTP seul** → attendu (refus) :
+> `Un code a usage unique seul ne suffit pas pour cette action. Action refusee.`
+
+**Si la cérémonie est interrompue** (fenêtre fermée, authentificateur absent), l'écran affiche `NAVIGATEUR_OU_AUTHENTIFICATEUR` : c'est **BLOCKED**, pas un refus fonctionnel. Signalez-le moi.
 
 ## B1. Ouvrir le laboratoire
 
@@ -195,7 +228,7 @@ npm start
 
 1. Sur `/lab`, cliquez **« Ouvrir un dossier »** → URL `http://localhost:3000/lab/support/ouvrir`
    **Titre attendu :** `Ouvrir un dossier de recuperation`
-2. Connectez-vous avec le compte fictif **`support-init.lab`** (créé en 05.4 ; aucun secret ne doit être recopié dans vos notes).
+2. Sélectionnez le rôle fictif **`support-init.lab`** sur `/lab` (**sélecteur de rôle : ce n'est pas une authentification réelle**, aucun mot de passe n'est demandé).
 3. Renseignez le formulaire : **cible = `alice.lab`**, **canal = `journal-local-fictif`**.
 4. **Ouvrez la fiche fictive** dans le Bloc-notes :
    ```powershell
@@ -218,7 +251,7 @@ npm start
 
 1. URL : `http://localhost:3000/lab/support/approuver`
    **Titre attendu :** `Approuver un dossier (approbateur distinct)`
-2. Connectez-vous avec **`support-appro.lab`**.
+2. Sélectionnez le rôle fictif **`support-appro.lab`** sur `/lab`.
 3. Saisissez la référence du dossier notée en B2.
 4. Relisez le **CADRE 1** de la fiche fictive, remplissez le **CADRE 2**.
 5. Cliquez **« Approuver »**.
@@ -231,7 +264,7 @@ npm start
 
 ## B4. CAS R5 — même compte, deux sessions (le contournement doit échouer)
 
-1. Gardez la **fenêtre privée** ouverte, mais connectez-vous cette fois avec **`support-init.lab`** (celui qui a ouvert le dossier).
+1. Gardez la **fenêtre privée** ouverte, mais sélectionnez cette fois le rôle **`support-init.lab`** (celui qui a ouvert le dossier).
 2. URL : `http://localhost:3000/lab/support/approuver`, saisissez la référence du dossier, cliquez **« Approuver »**.
 
 **Message exact attendu (REFUS) :**
@@ -241,7 +274,7 @@ npm start
 
 ## B5. CAS FRAUDE — nouveau contact fourni par le demandeur
 
-1. Fenêtre privée, connectez-vous avec **`mallory.lab`**.
+1. Fenêtre privée, sélectionnez **`support-init.lab`** (seul un initiateur peut ouvrir un dossier ; `mallory.lab` serait refusé comme initiateur non habilité).
 2. `/lab/support/ouvrir`, cible **`alice.lab`**, canal **« nouveau contact fourni par le demandeur »**.
 3. Cliquez **« Ouvrir le dossier »**.
 
@@ -264,7 +297,7 @@ npm start
 
 ## B7. CAS POSTE PARTAGÉ
 
-1. Connecté comme `alice.lab`, cliquez **« Fermer la session »**.
+1. Avec le rôle `alice.lab` sélectionné, cliquez **« Fermer la session »** sur `/lab`.
 
 **Message exact attendu :**
 > `Session fermee. Aucune donnee du compte precedent n'est accessible.`
