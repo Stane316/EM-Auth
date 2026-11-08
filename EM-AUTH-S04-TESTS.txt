@@ -1,0 +1,30 @@
+﻿Ô£ö S04-T01 ÔÇö transaction nominale Code+PKCE S256 (state/nonce/verifier imprevisibles, challenge et URL conformes) (29.7733ms)
+Ô£ö S04-T02 ÔÇö state erron├® ou absent refus├® ; transaction ├á usage unique (rejeu refus├®) (2.3409ms)
+Ô£ö S04-T05a ÔÇö redirect URI : correspondance exacte uniquement (pas de pr├®fixe/wildcard/open redirect) (1.1413ms)
+Ô£ö S04-T05b ÔÇö PKCE S256 : bon code_verifier accept├®, mauvais v├®rificateur refus├® (1.3388ms)
+Ô£ö S04-T04e ÔÇö jeton valide (claims conformes + signature valide) accept├® (86.9313ms)
+Ô£ö S04-T03 ÔÇö nonce absent ou erron├® refus├® (1.3403ms)
+Ô£ö S04-T04a ÔÇö mauvais issuer (iss) refus├® (20.1364ms)
+Ô£ö S04-T04b ÔÇö mauvaise audience (aud) refus├®e (5.2076ms)
+Ô£ö S04-T04c ÔÇö jeton expir├® (exp) refus├® ; pas encore valide (nbf) refus├® (4.0876ms)
+Ô£ö S04-T04d ÔÇö signature invalide refus├®e (double contr├┤l├®, pas Keycloak r├®el) (1.0655ms)
+Ô£ö S04-T04f ÔÇö algorithme non autoris├® (ex. none/HS256) refus├® (1.2307ms)
+Ô£ö S04-T06a ÔÇö cookie de session : HttpOnly, SameSite, et Secure en profil production (51.9288ms)
+Ô£ö S04-T06b ÔÇö fixation de session : ID renouvel├® ├á l authentification, impr├®visible et diff├®rent (7.5711ms)
+Ô£ö S04-T06c ÔÇö CSRF : jeton exig├® pour une mutation ; absent/erron├® refus├®, valide accept├® (41.866ms)
+Ô£ö S04-T07 ÔÇö ressource fictive : refus sans droit / sans session ; acc├¿s avec le r├┤le requis uniquement (61.6156ms)
+Ô£ö S04-T08 ÔÇö IdP indisponible (├®chec inject├®) : ├®chec contr├┤l├®, aucune session/identit├® attribu├®e (25.2228ms)
+Ô£ö CONTROLE-01 ÔÇö fixtures marqu├®es synth├®tiques et domaines r├®serv├®s uniquement (19.7385ms)
+Ô£ö CONTROLE-02 ÔÇö aucun secret r├®el dans les fixtures de laboratoire (16.172ms)
+Ô£ö CONTROLE-03neg ÔÇö le d├®tecteur rejette un faux secret synth├®tique (cas n├®gatif) (0.4991ms)
+Ô£ö CONTROLE-04neg ÔÇö le contr├┤le de domaine refuse un domaine non r├®serv├® (cas n├®gatif) (0.4269ms)
+Ô£ö S04-T01-reel ÔÇö connexion nominale Code+PKCE S256 sur Keycloak reel (integration reelle) (2289.7926ms)
+Ô£ö S04-T09 ÔÇö journaux sans secret/jeton + arret/conservation conformes (apres flux reel) (811.7483ms)
+Ôä╣ tests 22
+Ôä╣ suites 0
+Ôä╣ pass 22
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 3853.9824
