@@ -4,6 +4,13 @@
 **Objet :** deux captures transmises par l'opérateur contredisent partiellement la déclaration du 08-11.
 **Document rectifié :** [S05-6](S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md) — conservé en l'état, non réécrit.
 
+> **✅ BLOCAGE LEVÉ LE 09-11-2026 — voir [S05-8](S05-8-LEVEE-BLOCAGE-ENROLEMENT.md).**
+> Après application du runbook §6, la cérémonie a réussi : `ENROL_OK`, **`UV obtenue : true`**,
+> authentificateur virtuel `ctap2`/`internal` actif, compteur de signature 0 → 1, **aucune boîte
+> Sécurité Windows**. **B0bis et B0ter sont désormais CONFORMES CAPTURÉS.** Le diagnostic de cause
+> (§4) est confirmé a posteriori, sans aucune modification de code. Ce document est conservé comme
+> trace du blocage et de son diagnostic. Restent à capturer : action sensible positive et refus OTP seul.
+
 ---
 
 ## 1. Pièces archivées

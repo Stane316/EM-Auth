@@ -40,6 +40,23 @@ non destructif. **Ni pilote, ni G3+, ni production.** Travaux sur la **logique**
 - **Aucun code, aucun test, aucun essai, aucune mesure, aucun compte créé.**
 - **Checkpoint : arrêt.** En attente de l'**autorisation d'engager 06.3** (tests d'abord). Silence ≠ accord.
 
+### 09-11-2026 (suite) — Bilan d'étape rendu sur demande ; arrêt explicite de S06
+
+- **Consigne de l'opérateur** : « fais-moi un bilan du sprint 06 déjà entamé, **ne poursuis pas encore le
+  sprint 06** avant que je ne t'aie donné mon feu vert ».
+- **Bilan d'étape rendu** : [S06-POINT-AVANCEMENT](S06-POINT-AVANCEMENT.md). Il ne s'agit **pas** du
+  livrable 06.5 : les sous-sprints **06.3, 06.4 et 06.5 restent NON ENGAGÉS**.
+- **État vérifié dans le dépôt** : **0 fichier de code S06**, **0 test S06**, compte `revoke-target.lab`
+  **absent des fixtures**, **0 mesure**, **0 essai**. Planification `Sprint-06/` intacte.
+- **Comptage énoncé avec sa méthode** : **2 des 5 sous-sprints** disposent d'un livrable, **tous deux
+  documentaires**. **Aucun pourcentage** n'est avancé : les sous-sprints restants portent
+  l'implémentation, les essais et les mesures.
+- **Réserve amont levée** : la cérémonie WebAuthn de S05 est **réussie et capturée**
+  ([S05-8](../../Sprint-05/Livrables/S05-8-LEVEE-BLOCAGE-ENROLEMENT.md)) — `ENROL_OK`, `UV obtenue : true`,
+  compteur 0 → 1, aucune boîte système. Deux captures S05 restent attendues ; elles ne bloquent pas S06.
+- **Aucune action technique.** Aucun test, aucun code, aucun essai, aucune mesure, aucun compte créé.
+- **Checkpoint : arrêt strict.** Reprise de **06.3** subordonnée à un **feu vert explicite**. Silence ≠ accord.
+
 ---
 
 ## Règles permanentes rappelées
