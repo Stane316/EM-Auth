@@ -5,6 +5,13 @@
 **Référentiel :** [guide v3.0](S05-GUIDE-SEPARATION-HUMAINE.md), étapes B0bis à B8
 **Autorisation associée :** l'utilisateur déclare les validations prêtes et donne son feu vert pour la suite.
 
+> **⚠ RECTIFIÉ LE 09-11-2026 — lire [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md) avant ce document.**
+> Deux captures transmises contredisent partiellement la déclaration ci-dessous : **B0ter est BLOCKED**
+> (cérémonie WebAuthn interrompue, `NotAllowedError`, boîte Sécurité Windows visible) et **B0bis non
+> effectif**. À l'inverse, **B2 et B6 passent au niveau capturé**. B5 est confirmé sur `support-init.lab`
+> et B8 confirmé par l'opérateur. **Ce document est conservé en l'état comme trace de la déclaration
+> initiale ; les verdicts qui font foi sont ceux de S05-7.**
+
 ---
 
 ## 1. Niveau de preuve — à lire avant le tableau

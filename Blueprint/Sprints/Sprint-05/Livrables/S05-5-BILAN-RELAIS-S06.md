@@ -3,7 +3,8 @@
 **Version :** 1.0 · **Date :** 7 novembre 2026 · **Auteur :** agent Arena · **Destinataire / autorité :** ANIAMBOSSOU Stane
 **Sous-sprint :** [SS-05-5-BILAN-TRANSITION](../SS-05-5-BILAN-TRANSITION.md) · **Sprint :** [Sprint-05](../README.md)
 **Statut au 07-11-2026 : BILAN PARTIEL — sprint non clos, preuves navigateur manquantes.**
-**Mise à jour au 08-11-2026 : S05 CLOS sur validation navigateur DÉCLARÉE par l'opérateur (niveau P3, non capturée par script). La séparation humaine reste NON DÉMONTRÉE. Ouverture documentaire de S06 autorisée ; aucune implémentation S06. Voir §8, §8bis et [S05-6](S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md).**
+**Mise à jour au 08-11-2026 : S05 clos sur validation navigateur DÉCLARÉE par l'opérateur (niveau P3).**
+**Mise à jour au 09-11-2026 — RECTIFICATION : S05 PARTIELLEMENT CLOS, réserve bloquante ouverte. Les captures reçues établissent que la cérémonie WebAuthn est BLOCKED (`NotAllowedError`) : l'attestation « MFA éprouvée en navigateur » N'EST PAS ACQUISE. En revanche B2 et B6 sont désormais CAPTURÉS, B5 et B8 confirmés. Les niveaux P1 (51 tests) et P2 (HTTP 10/10) restent acquis et non affectés. La séparation humaine reste NON DÉMONTRÉE. S06.2 autorisé et non bloqué — voir [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md) §7.**
 
 > Ce bilan ne rassemble **que ce qui est effectif**. Une fiche de plan, un test vert en sandbox ou une simulation ne valent pas une preuve matérielle ou humaine. Toute approbation non documentée reste **EN ATTENTE**.
 
@@ -103,7 +104,7 @@ Besoins à instruire **sur mandat distinct** :
 
 | Objet | État |
 |---|---|
-| Clôture du sprint S05 | **PRONONCÉE PAR L'OPÉRATEUR le 08-11-2026**, sur la base d'une validation navigateur **déclarée** (niveau P3). Réserves tracées en §8bis. |
+| Clôture du sprint S05 | **PARTIELLEMENT CLOSE au 09-11-2026.** Récupération et double contrôle éprouvés en navigateur (B2/B6 capturés). **Réserve bloquante : cérémonie WebAuthn BLOCKED.** Voir [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md). |
 | Séparation humaine (pilote) | **NON DÉMONTRÉE — inchangé.** Un seul opérateur a joué les deux rôles (DEC-04). Habilitation des 2 personnes non vérifiée. |
 | Compatibilité physique | **NON EXÉCUTÉE** — limite documentée, aucun achat autorisé |
 | Lancement de S06 | **AUTORISÉ le 08-11-2026** pour le périmètre laboratoire synthétique. **S06.1 = ouverture documentaire seule**, aucune implémentation. |

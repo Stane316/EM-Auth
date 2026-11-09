@@ -189,6 +189,25 @@ Dans **Chrome ou Edge** :
 **Vous devez voir** un authentificateur apparaître dans la liste, avec un compteur de credentials à 0.
 **Si le panneau diffère selon votre version**, décrivez-moi ce que vous voyez : je m'adapte, je n'invente pas.
 
+> **⚠ Correctif du 09-11-2026 — cause du BLOCKED observé sur le poste.**
+> L'environnement virtuel est **rattaché à l'onglet inspecté et à la session des outils de
+> développement**. Il cesse d'agir si vous fermez les outils, changez d'onglet ou décochez la case.
+> **Gardez F12 ouvert sur l'onglet `/lab/enrolement` pendant toute la cérémonie.**
+>
+> **Signal d'échec immédiat :** si une boîte **« Sécurité Windows — Choisissez où enregistrer votre
+> clé d'accès »** apparaît, l'authentificateur virtuel **n'est pas actif**. Cliquez **Annuler** et
+> reprenez au point 1. **Ne scannez aucun QR code, n'insérez aucune clé physique** : ces voies créeraient
+> une clé d'accès **réelle** sur un appareil **réel**, hors du périmètre autorisé (Q2 : virtuel d'abord,
+> aucun achat). Preuve et diagnostic : [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md).
+>
+> **Ordre correct :** `/lab` → sélectionner `alice.lab` → **dans le même onglet** aller sur
+> `/lab/enrolement` → **F12** → activer l'environnement virtuel → **Add** → puis seulement cliquer
+> **Enroler mon facteur**.
+>
+> **Repli :** si le transport `internal` échoue, ajoutez un authentificateur virtuel avec
+> **Transport `usb`** (clé de sécurité **virtuelle**, aucun matériel). Si les deux échouent : **BLOCKED**,
+> arrêt et signalement.
+
 > **UV est exigée** (D3). Si « Supports user verification » n'est pas coché, l'enrôlement sera **refusé** — c'est le comportement attendu, pas une panne.
 
 ## B0ter. Enrôler un facteur (VRAIE cérémonie WebAuthn)
@@ -201,6 +220,11 @@ Dans **Chrome ou Edge** :
 > `Facteur enrole pour ce compte. Aucune autre identite n'a ete modifiee.`
 
 **Vous devez aussi lire** : `UV obtenue : true`, le type d'appareil, l'état de sauvegarde, et la mention `Aucun AAL n est attribue automatiquement.`
+
+**Contrôle visuel décisif (ajout du 09-11-2026) :** le **compteur de credentials** du panneau WebAuthn
+doit passer de **0 à 1**, et **aucune boîte Sécurité Windows ne doit apparaître**. Si la boîte système
+apparaît, l'authentificateur virtuel n'a pas servi : verdict **BLOCKED**, pas conforme. **Capturez
+l'écran montrant `UV obtenue : true`** — c'est la pièce qui trace l'exigence D3.
 
 4. Puis **Action sensible** → **Executer l'action sensible** → attendu :
 > `Action sensible autorisee : preuve forte et fraiche verifiee.`
