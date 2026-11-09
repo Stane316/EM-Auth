@@ -69,6 +69,21 @@
 
 ---
 
+### 08-11-2026 — Validation navigateur déclarée par l'opérateur ; défaut du guide corrigé ; ouverture documentaire S06
+
+- **Récupération du sandbox après réinitialisation** : HEAD était revenu à `219b91a` avec tout le travail non suivi. `git fetch` + `reset --mixed origin/arena/b6e9d1a0-em-auth` → HEAD `d5a8614`, fichiers préservés. **Aucune fusion.** Distant vérifié : `develop` passé à `4ab1309`, le merge du rapport par l'utilisateur a bien eu lieu ; `arena` intégralement contenu dans `develop`.
+- **Intégrité binaire réparée** : le PDF du rapport avait été altéré dans l'arbre (60 227 octets au lieu de 60 219 ; Git le traitait comme du texte et convertissait les fins de ligne). Restauré depuis Git → empreinte `281bb353…` conforme. **Ajout de `.gitattributes`** (`*.pdf`, `*.docx`, `*.png`, `*.jpg` en `-text -diff`) pour empêcher la récidive. Le CDC PDF et le DOCX étaient intacts.
+- **Validation navigateur reçue sous forme de déclaration opérateur** : [S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md](S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md). L'opérateur a joué la phase B du guide v3 sur son poste et rapporte des réponses conformes pour **B0bis, B1, B2, B3, B4, B5, B6, B7**. **Niveau de preuve = P3 déclaré**, distinct de P1/P2 archivés : aucune sortie horodatée par script n'a accompagné cette session. Les verdicts sont enregistrés « déclaré conforme », jamais « PASS archivé ».
+- **B6 contrôlé deux fois par l'opérateur** : message d'escalade à l'écran **et** lignes horodatées dans le journal, sans secret, aucun e-mail réel ; logs relus dans un second terminal.
+- **Écart documentaire trouvé et corrigé** : le tableau récapitulatif C du guide attribuait B5 à `mallory.lab`, alors que le texte de B5 prescrivait `support-init.lab`. Le contrat est sans ambiguïté — `mallory.lab` a `canInitiateRecovery=false` et aurait produit `RECOVERY_INITIATOR_NOT_AUTHORIZED`, pas le message anti-fraude cité mot pour mot par l'opérateur. **Tableau C corrigé ; étape B5bis créée** pour le refus d'habilitation. **Aucun code, aucun test, aucune assertion modifiés.**
+- **Six points restent non renseignés** et ne sont pas déclarés acquis : libellé exact d'enrôlement + valeur `UV obtenue`, action sensible positive après enrôlement, refus de l'OTP seul, bandeau de limite en B3, arrêt non destructif B8, compte réellement utilisé en B5.
+- **Séparation humaine : NON DÉMONTRÉE, inchangé.** Un seul opérateur a joué les deux rôles via le sélecteur fictif (DEC-04). Le pilote réel reste soumis à deux personnes habilitées distinctes.
+- **Autorisation reçue** : poursuite accordée, portant sur **l'ouverture de S06 dans le périmètre laboratoire synthétique** (réseau local, données fictives, 0 €, arrêt non destructif). **Ni pilote, ni G3+, ni production.**
+- **Décision de périmètre de l'utilisateur** : les travaux portent sur la **logique** ; le visuel n'est pas prêt et n'est pas engagé. Cohérent avec le plan (interface cible et MVP en S09). Aucun travail d'interface en S06.
+- **Checkpoint** : S05 clos sur déclaration opérateur, réserves tracées. **S06.1 = ouverture documentaire seule**, aucune implémentation. **Arrêt** en attente des réponses aux décisions S06 et des six points de confirmation.
+
+---
+
 ## Règles rappelées (tronc commun S05 + directives permanentes)
 
 - Préserver les documents existants ; nouveaux livrables dans `Sprint-05/Livrables/` ; liens hors Blueprint signalés.

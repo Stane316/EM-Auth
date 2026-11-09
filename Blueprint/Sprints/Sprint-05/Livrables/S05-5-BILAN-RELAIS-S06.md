@@ -2,7 +2,8 @@
 
 **Version :** 1.0 · **Date :** 7 novembre 2026 · **Auteur :** agent Arena · **Destinataire / autorité :** ANIAMBOSSOU Stane
 **Sous-sprint :** [SS-05-5-BILAN-TRANSITION](../SS-05-5-BILAN-TRANSITION.md) · **Sprint :** [Sprint-05](../README.md)
-**Statut : BILAN PARTIEL — le sprint n'est PAS clos. Les preuves navigateur/authentificateur et la séparation humaine restent NON EXÉCUTÉES / NON DÉMONTRÉES. S06 n'est pas lancé.**
+**Statut au 07-11-2026 : BILAN PARTIEL — sprint non clos, preuves navigateur manquantes.**
+**Mise à jour au 08-11-2026 : S05 CLOS sur validation navigateur DÉCLARÉE par l'opérateur (niveau P3, non capturée par script). La séparation humaine reste NON DÉMONTRÉE. Ouverture documentaire de S06 autorisée ; aucune implémentation S06. Voir §8, §8bis et [S05-6](S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md).**
 
 > Ce bilan ne rassemble **que ce qui est effectif**. Une fiche de plan, un test vert en sandbox ou une simulation ne valent pas une preuve matérielle ou humaine. Toute approbation non documentée reste **EN ATTENTE**.
 
@@ -98,22 +99,34 @@ Besoins à instruire **sur mandat distinct** :
 
 **Arrêt non destructif :** Ctrl+C sur le BFF ; `docker compose -f bench/compose.yaml stop`. **Jamais `-v`.**
 
-## 8. Décision — EN ATTENTE
+## 8. Décision — mise à jour du 08-11-2026
 
 | Objet | État |
 |---|---|
-| Clôture du sprint S05 | **EN ATTENTE** — preuves navigateur/authentificateur manquantes |
-| Séparation humaine (pilote) | **EN ATTENTE** — habilitation des 2 personnes non vérifiée |
-| Compatibilité physique | **NON EXÉCUTÉE** — limite documentée |
-| Lancement de S06 | **EN ATTENTE** — mandat distinct requis |
+| Clôture du sprint S05 | **PRONONCÉE PAR L'OPÉRATEUR le 08-11-2026**, sur la base d'une validation navigateur **déclarée** (niveau P3). Réserves tracées en §8bis. |
+| Séparation humaine (pilote) | **NON DÉMONTRÉE — inchangé.** Un seul opérateur a joué les deux rôles (DEC-04). Habilitation des 2 personnes non vérifiée. |
+| Compatibilité physique | **NON EXÉCUTÉE** — limite documentée, aucun achat autorisé |
+| Lancement de S06 | **AUTORISÉ le 08-11-2026** pour le périmètre laboratoire synthétique. **S06.1 = ouverture documentaire seule**, aucune implémentation. |
 | Pilote réel / G3+ / production | **NON AUTORISÉ** |
+| Interface visuelle | **NON ENGAGÉE** — décision de l'utilisateur du 08-11 : travaux sur la logique ; interface cible et MVP en S09 |
 
-**Aucune approbation n'est présumée.** Auteur habilité pour décider : ANIAMBOSSOU Stane. Date, version et périmètre seront consignés si l'accord est réellement donné.
+**Aucune approbation n'est présumée au-delà de ce qui est écrit ci-dessus.** Déclaration reçue de l'opérateur le 08-11-2026 ; consignation dans [S05-6](S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md).
+
+## 8bis. Réserves attachées à la clôture
+
+La clôture est prononcée sur une **déclaration opérateur**, non sur une capture horodatée par script.
+Six points ne sont pas renseignés et ne sont pas déclarés acquis : libellé exact d'enrôlement et valeur
+`UV obtenue` ; action sensible positive après enrôlement ; refus de l'OTP seul ; bandeau de limite en
+B3 ; arrêt non destructif B8 ; compte réellement utilisé en B5. Détail et script de consolidation :
+[S05-6 §4 et §5](S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md).
+
+Ces réserves **ne rouvrent pas** le périmètre S05 et **n'autorisent rien de nouveau**. Elles restent
+opposables à toute relecture qui présenterait S05 comme entièrement prouvé au niveau archivé.
 
 ## 9. Prochaine action concrète attendue
 
-1. Récupérer le commit 05.4, `npm ci` dans `app/`, rejouer `npm test` et `npm run test:s05` → attendu **45 PASS / 0 FAIL / 6 SKIP**.
-2. Jouer la **phase B du [guide v3](S05-GUIDE-SEPARATION-HUMAINE.md)** sur votre poste : authentificateur virtuel, enrôlement, action sensible, puis les cas de récupération.
-3. Transmettre les captures et la fiche de constat. **C'est cette preuve qui manque pour clore S05.**
+1. **Confirmer les six points** de [S05-6 §4](S05-6-VALIDATION-NAVIGATEUR-OPERATEUR.md) — quelques lignes suffisent.
+2. Exécuter le **script de consolidation** fourni avec la livraison : il archive le journal local et rejoue les suites, produisant un `.txt` versionnable.
+3. Répondre aux **décisions S06** de la fiche [S06-1](../../Sprint-06/Livrables/S06-1-FICHE-MANDAT-PREREQUIS.md). Aucune implémentation S06 ne démarre avant ces réponses.
 
 **Contrôles effectués pour ce bilan :** relecture des fiches SS-05-4 et SS-05-5 ; consolidation des seules preuves disponibles ; vérification que `Sprint-06/` reste sans livrable ; scan de secrets ; liens relatifs vérifiés. **Limites :** bilan partiel, aucune exécution navigateur, aucune mesure de révocation. **Transmission :** S06 préparé, **non lancé**.
