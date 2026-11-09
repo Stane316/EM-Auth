@@ -1,0 +1,127 @@
+{
+  "_objet": "Contrat CANDIDAT S06 pour tests-first (06.3). Definit ce que les tests attendent AVANT toute implementation. Les codes de decision sont PROPOSES, derives des decisions Q1-Q5 et du README S06 section 6 ; ils ne sont pas une approbation utilisateur de libelles.",
+  "_statut": "PROPOSE — a confirmer ou amender en 06.4 ; aucun comportement n'existe encore",
+  "synthetic": true,
+  "sprint": "S06",
+  "subSprint": "06.3",
+  "scope": {
+    "reseau": "local",
+    "donnees": "fictives",
+    "depense": 0,
+    "arret": "non destructif",
+    "pilote": false,
+    "production": false,
+    "interfaceVisuelle": false
+  },
+  "decisions": {
+    "Q1": "A",
+    "Q2": "A",
+    "Q3": "A",
+    "Q4": "A",
+    "Q5": "A"
+  },
+  "cibles": {
+    "mesurees": [
+      { "id": "C1", "nom": "session BFF", "source": "app/server.mjs:64", "independante": true },
+      { "id": "C3", "nom": "IdP Keycloak", "source": "bench/compose.yaml", "independante": true }
+    ],
+    "consequence": [
+      { "id": "C4", "nom": "API de test /api/notes", "source": "app/lib/authz.mjs", "independante": false, "dependDe": "C1" }
+    ],
+    "absentes": [
+      { "id": "C5", "nom": "second RP ou client separe", "traitement": "INCONNU — non couvert par defaut" },
+      { "id": "C6", "nom": "cache applicatif ou replique", "traitement": "INCONNU — non couvert par defaut" },
+      { "id": "C7", "nom": "revocation RFC 7009 / back-channel / introspection", "traitement": "INCONNU — a construire en 06.4" }
+    ]
+  },
+  "compteCible": {
+    "id": "revoke-target.lab",
+    "fictif": true,
+    "cree": false,
+    "rolesInitiaux": ["reader", "writer"],
+    "canInitiateRecovery": false,
+    "canApproveRecovery": false,
+    "facteurMfa": false,
+    "suspension": "enabled=false",
+    "reversible": true,
+    "suppressionAutorisee": false
+  },
+  "comptesInterdits": [
+    "alice.lab",
+    "admin.lab",
+    "support-init.lab",
+    "support-appro.lab",
+    "mallory.lab"
+  ],
+  "porteeRevocation": {
+    "refreshToken": "revoquer aupres de l IdP",
+    "sessionBff": "supprimer",
+    "accessTokenDejaEmis": "laisser expirer et MESURER la fenetre residuelle",
+    "backChannelLogout": false,
+    "introspection": false
+  },
+  "protocoleMesure": {
+    "reperes": ["t0", "t1", "t2", "t3", "t4"],
+    "definitions": {
+      "t0": "ordre de retrait autorise, horodate cote serveur",
+      "t1": "traitement a la source",
+      "t2": "effet observe cote IdP",
+      "t3": "derniere acceptation observee ET premier refus stable",
+      "t4": "confirmation"
+    },
+    "horloge": "serveur, unique",
+    "cadenceMs": 5000,
+    "fenetre": "jusqu a exp du jeton d acces + 60000 ms",
+    "plafondMs": 900000,
+    "stabilite": "aucun succes ulterieur dans la fenetre apres le refus",
+    "cibleNonObservee": "INCONNU",
+    "panne": "BLOCKED",
+    "_note": "cadence, fenetre et plafond sont des PARAMETRES de protocole ajustables, jamais des seuils d acceptation (Q4)."
+  },
+  "seuils": {
+    "seuilLaboratoire": null,
+    "seuilClient": null,
+    "seuilMetier": null,
+    "acceptationMetier": "INCONNU",
+    "_note": "Q4 : aucun seuil a priori. Un test de laboratoire passant ne vaut pas acceptation metier."
+  },
+  "codesDecisionProposes": [
+    "ORDER_UNAUTHORIZED",
+    "SUSPENSION_ACCEPTED",
+    "NEW_AUTH_REFUSED",
+    "SESSION_BFF_ACTIVE",
+    "SESSION_BFF_REVOKED",
+    "ROLE_WITHDRAWN_AT_SOURCE",
+    "RESOURCE_ACCESS_STILL_GRANTED",
+    "RESOURCE_ACCESS_REFUSED",
+    "REFRESH_REVOKED",
+    "REFRESH_REFUSED",
+    "ACCESS_TOKEN_STILL_VALID",
+    "COOKIE_REPLAY_REFUSED",
+    "STATE_UNVERIFIABLE_REFUSED",
+    "TARGET_UNOBSERVED",
+    "TARGET_BLOCKED",
+    "MEASURE_RECORDED",
+    "MEASURE_UNKNOWN"
+  ],
+  "modulesAttendus": [
+    "lifecycle/order",
+    "lifecycle/suspension",
+    "lifecycle/withdrawal",
+    "lifecycle/revocation",
+    "lifecycle/measure"
+  ],
+  "champsInterditsDansPreuves": [
+    "cookie",
+    "set-cookie",
+    "authorization",
+    "access_token",
+    "id_token",
+    "refresh_token",
+    "password",
+    "client_secret",
+    "otp",
+    "pin",
+    "code"
+  ]
+}

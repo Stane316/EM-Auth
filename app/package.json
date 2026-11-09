@@ -9,7 +9,8 @@
     "start": "node server.mjs",
     "setup:keycloak": "node scripts/setup-keycloak-client.mjs",
     "test:s05": "node --test \"tests-s05/*.test.mjs\"",
-    "test:all": "node --test \"tests/*.test.mjs\" \"tests-s05/*.test.mjs\""
+    "test:s06": "node --test \"tests-s06/*.test.mjs\"",
+    "test:all": "node --test \"tests/*.test.mjs\" \"tests-s05/*.test.mjs\" \"tests-s06/*.test.mjs\""
   },
   "dependencies": {
     "@simplewebauthn/browser": "^14.0.0",

@@ -1,0 +1,125 @@
+{
+  "_objet": "Catalogue des scenarios S06-T01 a T10 du README Sprint-06 section 9, detailles pour 06.3. Les scenarios du plan officiel font foi ; les identifiants M01-M06 de S06-2 sont mappes dessus, ils ne les remplacent pas.",
+  "_statut": "TOUS NON EXECUTES a la remise de 06.3. Le rouge initial attendu est consigne separement.",
+  "scenarios": [
+    {
+      "id": "S06-T01",
+      "titre": "Creation et suspension d'un compte fictif mandatees",
+      "mapping06_2": [],
+      "req": ["REQ-13-11"],
+      "niveau": "DOUBLES",
+      "cibles": ["C3"],
+      "preconditions": "ordre fictif autorise, identifie et horodate ; compte cible dedie ; mandat Q2",
+      "attendu": "seules les demandes autorisees sont traitees ; etat de chaque operation trace",
+      "negatifDejaPassant": false
+    },
+    {
+      "id": "S06-T02",
+      "titre": "Nouvelle connexion apres suspension",
+      "mapping06_2": ["M03"],
+      "req": ["REQ-13-11"],
+      "niveau": "DOUBLES+REEL",
+      "cibles": ["C3"],
+      "preconditions": "suspension observee a la source ; IdP de laboratoire demarre pour le niveau REEL",
+      "attendu": "nouvelle connexion refusee ; ne prouve pas la fermeture des sessions existantes",
+      "negatifDejaPassant": false
+    },
+    {
+      "id": "S06-T03",
+      "titre": "Deux sessions et cibles apres retrait",
+      "mapping06_2": ["M05"],
+      "req": ["REQ-13-12", "REQ-13-18"],
+      "niveau": "DOUBLES",
+      "cibles": ["C1", "C3", "C4"],
+      "preconditions": "deux contextes fictifs distincts ; rejeu controle autorise",
+      "attendu": "refus observe par session et par cible ; tout element non observe = INCONNU",
+      "negatifDejaPassant": false
+    },
+    {
+      "id": "S06-T04",
+      "titre": "Jeton d'acces encore valide, role retire",
+      "mapping06_2": ["M02"],
+      "req": ["REQ-13-13"],
+      "niveau": "DOUBLES+REEL",
+      "cibles": ["C3", "C4"],
+      "preconditions": "session vivante ; instantane de roles non relu ; API de test pour le niveau REEL",
+      "attendu": "ECART ATTENDU : l acces persiste ; fenetre residuelle mesuree ; acceptation metier INCONNUE",
+      "negatifDejaPassant": false,
+      "central": true
+    },
+    {
+      "id": "S06-T05",
+      "titre": "Jeton de renouvellement apres suspension ou retrait",
+      "mapping06_2": ["M04"],
+      "req": ["REQ-13-12"],
+      "niveau": "DOUBLES+REEL",
+      "cibles": ["C3"],
+      "preconditions": "portee Q3 : refresh revoque, session BFF supprimee",
+      "attendu": "renouvellement refuse ; jeton d acces deja emis reste valide jusqu a exp, fenetre MESUREE",
+      "negatifDejaPassant": false
+    },
+    {
+      "id": "S06-T06",
+      "titre": "Cible ou controle d'etat indisponible",
+      "mapping06_2": [],
+      "req": ["REQ-13-21"],
+      "niveau": "DOUBLES",
+      "cibles": ["C1", "C3", "C4"],
+      "preconditions": "etat necessaire invérifiable simule, sans panne reelle non autorisee",
+      "attendu": "action sensible refusee si l etat est invérifiable ; cible non joignable = INCONNU ; panne = BLOCKED",
+      "negatifDejaPassant": false
+    },
+    {
+      "id": "S06-T07",
+      "titre": "Deconnexion et poste partage",
+      "mapping06_2": ["M01", "M05"],
+      "req": ["REQ-13-19", "REQ-13-31"],
+      "niveau": "DOUBLES+REEL",
+      "cibles": ["C1", "C4"],
+      "preconditions": "session fictive authentifiee ; cookie opaque fictif",
+      "attendu": "cookie rejoue refuse apres fermeture locale ; les autres sessions examinees separement",
+      "negatifDejaPassant": true
+    },
+    {
+      "id": "S06-T08",
+      "titre": "Repliques, cache et evenement retarde",
+      "mapping06_2": [],
+      "req": ["REQ-13-12"],
+      "niveau": "INCONNU",
+      "cibles": ["C6"],
+      "preconditions": "repliques ou cache absents du depot",
+      "attendu": "INCONNU : aucune replique ni cache dans le perimetre ; ne pas declarer de couverture",
+      "negatifDejaPassant": false
+    },
+    {
+      "id": "S06-T09",
+      "titre": "Retrait pendant une action en cours",
+      "mapping06_2": ["M02"],
+      "req": ["REQ-13-13"],
+      "niveau": "DOUBLES",
+      "cibles": ["C1", "C4"],
+      "preconditions": "action fictive en cours au moment de l ordre",
+      "attendu": "comportement avant/apres l ordre observe ; aucune interruption instantanee presumee",
+      "negatifDejaPassant": false
+    },
+    {
+      "id": "S06-T10",
+      "titre": "Non-regression API, journaux et arret",
+      "mapping06_2": ["M06"],
+      "req": ["REQ-13-14", "REQ-13-36"],
+      "niveau": "DOUBLES+REEL",
+      "cibles": ["C1", "C4"],
+      "preconditions": "cas autorise et non autorise ; collecte sans secret",
+      "attendu": "refus surs preserves ; aucune valeur de cookie, code, jeton ou secret dans les preuves",
+      "negatifDejaPassant": true
+    }
+  ],
+  "mappingInverse": {
+    "M01": ["S06-T07"],
+    "M02": ["S06-T04", "S06-T09"],
+    "M03": ["S06-T02"],
+    "M04": ["S06-T05"],
+    "M05": ["S06-T03", "S06-T07"],
+    "M06": ["S06-T10"]
+  }
+}
