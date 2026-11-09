@@ -99,6 +99,18 @@
 
 ---
 
+### 09-11-2026 (après reprise) — Blocage d'enrôlement levé, cérémonie capturée ; bilan d'étape S06 rendu
+
+- **Capture reçue et archivée** : [S05-8-CAPTURE-B0TER-ENROL-OK.png](S05-8-CAPTURE-B0TER-ENROL-OK.png), copie octet pour octet, SHA-256 `77786a9fa8a3a91f…`. Elle montre **l'écran du labo et le panneau WebAuthn côte à côte**, ce qui lie le résultat à l'authentificateur qui l'a produit.
+- **B0bis et B0ter CONFORMES CAPTURÉS** : verdict `ENROL_OK`, message exact du contrat, **`UV obtenue : true`** (D3 tracée), type `singleDevice`, sauvegarde `false`, « Aucun AAL n est attribue automatiquement » ; panneau : case virtuelle **cochée**, authentificateur **Active**, `ctap2`/`internal`, resident keys **Yes**, UV **Yes**, **1 credential**, RP ID `localhost`, **compteur de signature = 1**. **Aucune boîte Sécurité Windows.**
+- **Diagnostic confirmé a posteriori** : la réussite après application du runbook, **sans aucune modification de code**, valide la cause retenue en S05-7 (environnement virtuel inactif sur l'onglet de la cérémonie).
+- **Évaluation d'exposition champ par champ** ([S05-8](S05-8-LEVEE-BLOCAGE-ENROLEMENT.md) §3) : invitation `inv-…` fictive, TTL 2 min, usage unique, **consommée et expirée** (rejeu refusé par `enrolment.mjs:32`, expiration l.29, destinataire l.33) ; ID de credential et UUID = identifiants publics/éphémères, clé privée jamais exposée ; user handle = base64 d'un nom fictif. **Aucun mot de passe, PIN, OTP valide, jeton OIDC, QR, biométrie ni justificatif réel.** Pièce conservée sans retouche pour préserver sa valeur de preuve.
+- **Statut S05 révisé** : **CLOS sur preuve navigateur capturée pour l'enrôlement**, avec **deux réserves non bloquantes** (action sensible positive et refus OTP seul en navigateur) et le bandeau B3 non cité. P1 (51 tests 45/0/6) et P2 (HTTP 10/10) inchangés. **Séparation humaine, authentificateur physique, anti-hameçonnage, WCAG, AAL : toujours non démontrés.**
+- **Bilan d'étape S06 rendu à la demande** : [S06-POINT-AVANCEMENT](../../Sprint-06/Livrables/S06-POINT-AVANCEMENT.md). **Consigne explicite de l'opérateur : ne pas poursuivre S06 sans feu vert.** 06.3, 06.4 et 06.5 **non engagés** ; aucun test, code, essai, mesure ni compte créé.
+- **Checkpoint : arrêt.** En attente : 2 captures S05 restantes (facultatives pour la clôture, nécessaires pour la couverture complète) et **feu vert explicite pour 06.3**. Silence ≠ accord.
+
+---
+
 ## Règles rappelées (tronc commun S05 + directives permanentes)
 
 - Préserver les documents existants ; nouveaux livrables dans `Sprint-05/Livrables/` ; liens hors Blueprint signalés.

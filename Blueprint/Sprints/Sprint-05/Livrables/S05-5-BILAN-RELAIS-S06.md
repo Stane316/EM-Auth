@@ -4,7 +4,8 @@
 **Sous-sprint :** [SS-05-5-BILAN-TRANSITION](../SS-05-5-BILAN-TRANSITION.md) · **Sprint :** [Sprint-05](../README.md)
 **Statut au 07-11-2026 : BILAN PARTIEL — sprint non clos, preuves navigateur manquantes.**
 **Mise à jour au 08-11-2026 : S05 clos sur validation navigateur DÉCLARÉE par l'opérateur (niveau P3).**
-**Mise à jour au 09-11-2026 — RECTIFICATION : S05 PARTIELLEMENT CLOS, réserve bloquante ouverte. Les captures reçues établissent que la cérémonie WebAuthn est BLOCKED (`NotAllowedError`) : l'attestation « MFA éprouvée en navigateur » N'EST PAS ACQUISE. En revanche B2 et B6 sont désormais CAPTURÉS, B5 et B8 confirmés. Les niveaux P1 (51 tests) et P2 (HTTP 10/10) restent acquis et non affectés. La séparation humaine reste NON DÉMONTRÉE. S06.2 autorisé et non bloqué — voir [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md) §7.**
+**Mise à jour au 09-11-2026 (matin) — RECTIFICATION : S05 partiellement clos, réserve bloquante ouverte. Les captures reçues établissent que la cérémonie WebAuthn est BLOCKED (`NotAllowedError`) : l'attestation « MFA éprouvée en navigateur » N'EST PAS ACQUISE. En revanche B2 et B6 sont désormais CAPTURÉS, B5 et B8 confirmés. Les niveaux P1 (51 tests) et P2 (HTTP 10/10) restent acquis et non affectés. La séparation humaine reste NON DÉMONTRÉE. S06.2 autorisé et non bloqué — voir [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md) §7.**
+**Mise à jour au 09-11-2026 (après reprise) — BLOCAGE LEVÉ : cérémonie WebAuthn réussie et capturée (`ENROL_OK`, `UV obtenue : true`). S05 CLOS sur preuve capturée, avec deux réserves non bloquantes (action sensible et OTP seul en navigateur). Voir [S05-8](S05-8-LEVEE-BLOCAGE-ENROLEMENT.md).**
 
 > Ce bilan ne rassemble **que ce qui est effectif**. Une fiche de plan, un test vert en sandbox ou une simulation ne valent pas une preuve matérielle ou humaine. Toute approbation non documentée reste **EN ATTENTE**.
 
@@ -104,7 +105,7 @@ Besoins à instruire **sur mandat distinct** :
 
 | Objet | État |
 |---|---|
-| Clôture du sprint S05 | **PARTIELLEMENT CLOSE au 09-11-2026.** Récupération et double contrôle éprouvés en navigateur (B2/B6 capturés). **Réserve bloquante : cérémonie WebAuthn BLOCKED.** Voir [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md). |
+| Clôture du sprint S05 | **CLOS au 09-11-2026 sur preuve navigateur capturée.** Enrôlement WebAuthn réussi et capturé (`ENROL_OK`, `UV obtenue : true`), B2/B6 capturés. **Réserves non bloquantes :** action sensible et OTP seul en navigateur à capturer, bandeau B3 non cité. Voir [S05-8](S05-8-LEVEE-BLOCAGE-ENROLEMENT.md). |
 | Séparation humaine (pilote) | **NON DÉMONTRÉE — inchangé.** Un seul opérateur a joué les deux rôles (DEC-04). Habilitation des 2 personnes non vérifiée. |
 | Compatibilité physique | **NON EXÉCUTÉE** — limite documentée, aucun achat autorisé |
 | Lancement de S06 | **AUTORISÉ le 08-11-2026** pour le périmètre laboratoire synthétique. **S06.1 = ouverture documentaire seule**, aucune implémentation. |
