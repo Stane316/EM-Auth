@@ -84,6 +84,21 @@
 
 ---
 
+### 09-11-2026 — Rectification sur captures : cérémonie WebAuthn BLOCKED ; B2/B6 capturés ; B5 et B8 confirmés
+
+- **Deux captures reçues et archivées** octet pour octet : [B0TER-BLOCKED](S05-7-CAPTURE-B0TER-BLOCKED.png) et [B2-B6-CONFORMES](S05-7-CAPTURE-B2-B6-CONFORMES.png). Aucun secret, aucune donnée réelle ; référence fictive `DOS-FICTIF-1794221432681` = 2026-11-09 10:50:32 UTC, cohérente.
+- **RECTIFICATION MAJEURE** : [S05-7](S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md). La capture d'enrôlement montre **la boîte « Sécurité Windows »** et le bandeau `NAVIGATEUR_OU_AUTHENTIFICATEUR — NotAllowedError — Panne = BLOCKED`. **B0ter n'est PAS conforme : il est BLOCKED.** B0bis **non effectif** au moment de la cérémonie. La déclaration du 08-11 est contredite par la pièce visuelle ; S05-6 est **conservé en l'état** avec un bandeau de rectification, non réécrit.
+- **À l'inverse, deux étapes montent en niveau de preuve** : la capture du dossier montre `RECOVERY_OPENED` **et** `NOTIFY_FAILED` avec `support-init.lab — profil P3` → **B2 et B6 CONFORMES CAPTURÉS** (et non plus seulement déclarés).
+- **Confirmations opérateur** : **B5 = `support-init.lab`** (la rectification du guide était donc juste) ; **B8 effectué, volume conservé**. Point 4 (bandeau de limite B3) toujours non cité.
+- **Diagnostic établi dans le code** : l'apparition de la boîte système prouve que le **chemin de l'authentificateur réel** a été emprunté, pas celui du virtuel. `rpId=localhost` et `origin=http://localhost:3000` corrects ; liens sans `target` donc même onglet ; `authenticatorAttachment` **non fixé** → le navigateur propose plateforme/téléphone/clé ; `catch` → BLOCKED fonctionne. **Cause retenue : environnement virtuel inactif sur l'onglet de la cérémonie** (outils fermés, autre onglet, case décochée ou autre navigateur). **Aucun défaut fonctionnel identifié ; aucun code modifié pour « faire passer » la cérémonie.**
+- **Précaution consignée** : les voies *QR téléphone* et *clé physique* essayées par l'opérateur sont **hors périmètre** (Q2 : virtuel d'abord, aucun achat). Aucune clé réelle n'est présumée créée ; vérification et suppression éventuelle appartiennent à l'opérateur, non ordonnées ici.
+- **Guide corrigé** : B0bis impose de **garder F12 ouvert sur l'onglet `/lab/enrolement`**, ordre exact des actions, **absence de boîte Windows** comme critère, compteur de credentials **0 → 1**, repli transport `usb` **virtuel**, interdiction de scanner un QR ou d'insérer une clé. B0ter ajoute la capture obligatoire de `UV obtenue : true`.
+- **Statut S05 révisé** : **PARTIELLEMENT CLOS, réserve bloquante ouverte** sur la cérémonie WebAuthn. **P1 (51 tests, 45/0/6) et P2 (HTTP 10/10) restent acquis et non affectés.** Séparation humaine **non démontrée**, inchangé. BLOCKED ≠ échec.
+- **S06 non bloqué** : les cibles Q1 (session BFF, IdP) proviennent de S04 prouvé 22/22 ; la mesure du retrait ne dépend pas de l'enrôlement d'un facteur. Justification en S05-7 §7.2.
+- **Checkpoint** : rectification actée, runbook de reprise fourni. **Arrêt** sur le volet WebAuthn en attente des 3 captures (enrôlement avec UV, action sensible autorisée, OTP seul refusé).
+
+---
+
 ## Règles rappelées (tronc commun S05 + directives permanentes)
 
 - Préserver les documents existants ; nouveaux livrables dans `Sprint-05/Livrables/` ; liens hors Blueprint signalés.
