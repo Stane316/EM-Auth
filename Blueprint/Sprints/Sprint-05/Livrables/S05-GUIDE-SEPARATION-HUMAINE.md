@@ -281,6 +281,27 @@ Dans **Chrome ou Edge** :
 **Message exact attendu (REFUS) :**
 > `Un nouveau contact fourni par le demandeur n'est pas une preuve independante. Dossier suspendu.`
 
+> **Correctif du 08-11-2026.** Le tableau récapitulatif C indiquait à tort `mallory.lab` pour cette
+> étape, alors que le texte de B5 prescrivait `support-init.lab`. Le code exige `canInitiateRecovery`
+> à `true` : seuls `support-init.lab` l'ont. Avec `mallory.lab`, le refus obtenu est celui de
+> l'habilitation, pas celui de la preuve. Le tableau a été corrigé et le cas `mallory.lab` est
+> devenu une vérification distincte (B5bis). **Aucun comportement du code n'a été modifié.**
+
+## B5bis. CAS HABILITATION — initiateur non habilité (`mallory.lab`)
+
+1. Fenêtre privée, sélectionnez le rôle **`mallory.lab`** sur `/lab`.
+2. URL : `http://localhost:3000/lab/support/ouvrir`, cible **`alice.lab`**, canal
+   **`journal-local-fictif`**, cochez « Fiche de vérification contrôlée ».
+3. Cliquez **« Ouvrir le dossier »**.
+
+**Message exact attendu (REFUS) :**
+> `Ce compte n'est pas habilite a ouvrir un dossier de recuperation. Demande refusee.`
+
+**Pourquoi cette étape est séparée :** B5 et B5bis testent deux refus différents. En B5, un
+initiateur **habilité** présente une preuve **non indépendante** → refus de la preuve. En B5bis, un
+compte **non habilité** présente une preuve valide → refus de l'habilitation. Confondre les deux
+ferait passer un refus pour un autre.
+
 ## B6. CAS NOTIFICATION IMPOSSIBLE
 
 1. Sur `/lab/support/ouvrir` avec `support-init.lab`, cochez **« Simuler un echec de notification »**, puis ouvrez le dossier.
@@ -323,7 +344,8 @@ docker compose -f bench/compose.yaml stop
 | B2 | support-init.lab | `/lab/support/ouvrir` | `Dossier de recuperation ouvert…` | Dossier ouvert |
 | B3 | support-appro.lab | `/lab/support/approuver` | `Recuperation approuvee par un approbateur distinct…` | Double contrôle technique OK |
 | B4 | support-init.lab (2ᵉ session) | `/lab/support/approuver` | `Vous avez initie ce dossier…` | **R5 satisfait** |
-| B5 | mallory.lab | `/lab/support/ouvrir` | `Un nouveau contact fourni par le demandeur…` | Anti-fraude OK |
+| B5 | **support-init.lab** | `/lab/support/ouvrir` | `Un nouveau contact fourni par le demandeur…` | Anti-fraude OK |
+| B5bis | mallory.lab | `/lab/support/ouvrir` | `Ce compte n'est pas habilite a ouvrir un dossier…` | Habilitation OK |
 | B6 | support-init.lab | `/lab/support/ouvrir` | `Notification impossible. Incident trace et escalade.` | Escalade OK |
 | B7 | alice.lab | `/lab` → fermer | `Session fermee. Aucune donnee du compte precedent…` | Poste partagé OK |
 

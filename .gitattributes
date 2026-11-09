@@ -1,0 +1,6 @@
+# EM AUTH - integrity des fichiers binaires
+# Sans cette regle, Git peut convertir les fins de ligne et alterer un PDF/DOCX.
+*.pdf  -text -diff
+*.docx -text -diff
+*.png  -text -diff
+*.jpg  -text -diff
