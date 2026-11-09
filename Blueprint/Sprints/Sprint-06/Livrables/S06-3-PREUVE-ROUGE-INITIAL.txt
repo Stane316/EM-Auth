@@ -1,0 +1,51 @@
+EM AUTH - S06.3 - PREUVE DU ROUGE INITIAL (tests-first)
+Date de capture (UTC) : 2026-11-09T12:43:18Z
+Node                  : v22.22.3
+Plateforme            : linux x64
+Git HEAD              : 1345656
+Branche               : arena/b6e9d1a0-em-auth
+Commande              : node --test "tests-s06/*.test.mjs"   (depuis app/)
+Niveau                : DOUBLES / logique pure. Aucun composant reel demarre.
+Moteur de conteneurs  : ABSENT
+
+=== SUITE S06 : COMPTEURS ===
+# tests 67
+# pass 26
+# fail 31
+# skipped 10
+# duration_ms 697.860388
+
+=== ATTRIBUTION DES ROUGES (motif exact) ===
+     12 comportement S06 manquant : app/lib/lifecycle/measure.mjs
+      3 comportement S06 manquant : app/lib/lifecycle/order.mjs
+      8 comportement S06 manquant : app/lib/lifecycle/revocation.mjs
+      3 comportement S06 manquant : app/lib/lifecycle/suspension.mjs
+      5 comportement S06 manquant : app/lib/lifecycle/withdrawal.mjs
+
+=== CRASH / MODULE_NOT_FOUND (si >0 => BLOCKED, pas rouge fonctionnel) ===
+occurrences : 0
+
+=== VERDICT S06.3 ===
+ROUGE FONCTIONNEL ATTENDU et correctement attribue : les 5 modules app/lib/lifecycle/*.mjs
+n'existent pas encore (a implementer en 06.4). Aucun crash de harness. Aucune assertion
+affaiblie pour provoquer un rouge. Les refus surs deja effectifs restent PASS.
+
+=== NON-REGRESSION : SUITES ANTERIEURES REJOUEES ===
+--- S04 (app/tests) ---
+# tests 22
+# pass 20
+# fail 0
+# skipped 2
+--- S05 (app/tests-s05) ---
+# tests 51
+# pass 45
+# fail 0
+# skipped 6
+--- BANC (bench/tests) ---
+# tests 17
+# pass 16
+# fail 0
+# skipped 1
+
+=== CONTROLE DE SECRETS SUR CETTE PREUVE ===
+AUCUN motif de secret detecte. Preuve transmissible.
