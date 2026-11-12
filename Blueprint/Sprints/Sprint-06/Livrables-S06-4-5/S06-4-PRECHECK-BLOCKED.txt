@@ -1,0 +1,32 @@
+EM AUTH — S06.4 — PRECHECK, EXÉCUTION TECHNIQUE BLOCKED
+
+Date de session faisant autorité : 2026-11-03 (UTC)
+Portée : laboratoire local synthétique uniquement ; aucun test réel exécuté.
+
+1. MANDAT
+- L'utilisateur a confirmé l'extension G2 limitée aux opérations S06 énumérées : compte fictif dédié revoke-target.lab, suspension réversible, retrait de rôle, sessions BFF, access/refresh tokens et API de laboratoire locale.
+- Frontière : localhost uniquement ; arrêt non destructif ; aucune cible réelle/tiers/production.
+- Panne provoquée / simulation d'indisponibilité : NON AUTORISÉE par cette extension ; ne pas exécuter.
+- Les décisions Q1–Q5 archivées restent : cibles indépendantes C1/C3, C4 conséquence ; compte dédié et autres comptes intouchables ; refresh révoqué + session BFF supprimée ; aucun seuil a priori ; non observée = INCONNU.
+
+2. PRÉREQUIS OBSERVÉS EN LECTURE SEULE
+- Tests-first S06-3 présents dans le workspace (fixtures et app/tests-s06/).
+- La preuve S06-3-PREUVE-ROUGE-INITIAL.txt existe et indique 67 tests, 26 pass, 31 fail, 10 skip ; son horodatage déclaré est 2026-11-09T12:43:18Z.
+- La date de session faisant autorité est 2026-11-03. L'horodatage de preuve est donc FUTUR et chronologiquement incohérent ; le résultat archivé est conservé comme artefact, mais n'est PAS validé comme preuve temporelle dans cette passe.
+- Node observé : v22.22.3. app/node_modules : ABSENT.
+- Docker : ABSENT. Podman : ABSENT.
+- Aucun service n'écoute sur 127.0.0.1:5433 (PostgreSQL), 127.0.0.1:8080 (Keycloak), 127.0.0.1:3000 ou 127.0.0.1:3001 (API candidate).
+- Les cinq modules app/lib/lifecycle attendus par les tests sont absents.
+- Aucun compte revoke-target.lab n'est créé dans cet environnement ; état du banc et volume réel non vérifiables ici.
+
+3. DÉCISION
+S06.4 — TESTS/OPÉRATIONS RÉELLES : BLOCKED.
+Raison : prérequis cumulatif non satisfait — aucun IdP, PostgreSQL, BFF/API réel de laboratoire n'est démarré ou accessible ; le test-first archivé a une incohérence de date ; dépendances npm absentes. La frontière G2 localhost ne permet pas d'installer des paquets depuis un registre externe sans autorisation additionnelle.
+
+4. ACTIONS NON EFFECTUÉES
+Aucun npm ci/install ; aucun test applicatif rejoué ; aucun code modifié ; aucun compte créé/suspendu ; aucun rôle retiré ; aucun jeton/session révoqué ; aucun cookie/jeton rejoué ; aucune requête API lancée ; aucun service arrêté ; aucun volume touché ; aucune mesure t0–t4 ; aucune panne provoquée.
+
+5. SUITE SÛRE
+Pour reprendre, fournir un environnement de laboratoire effectivement accessible depuis la session ou des journaux expurgés produits par l'opérateur sur la machine autorisée ; réconcilier l'horodatage de la preuve test-first ; fournir node_modules préinstallé/caché ou une autorisation explicite d'accès au registre nécessaire à npm ci ; conserver les services uniquement sur localhost. Une panne ne sera pas testée sans G2 distinct.
+
+Ce relevé ne vaut ni PASS, ni résultat d'intégration, ni approbation métier. Toute cible non observée reste INCONNU ; panne d'infrastructure = BLOCKED.
