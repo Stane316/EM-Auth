@@ -122,6 +122,8 @@ Depuis la racine du dépôt, vérifier d'abord l'existence du volume sans en aff
 
 ```powershell
 Set-Location 'C:\Users\HP\Downloads\EM Auth'
+docker info *> $null
+if ($LASTEXITCODE -ne 0) { throw 'Docker/daemon indisponible : BLOCKED, ne pas créer de configuration bootstrap.' }
 docker volume inspect emauth_bench_pgdata *> $null
 $volumeExists = ($LASTEXITCODE -eq 0)
 if ($volumeExists -and -not (Test-Path '.\bench\.env')) {
