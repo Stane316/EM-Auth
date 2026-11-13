@@ -46,8 +46,22 @@ Une mention de code vaut preuve d’existence, pas preuve de fonctionnement. Une
 11. [11 — Matrice détaillée des 32 unités S01–S06](11-MATRICE-UNITES-S01-S06.md)
 12. [12 — Références historiques, preuves et faits non affirmables](12-REFERENCES-ET-PREUVES-PHASE-1.md)
 
-## Conclusion de l’audit
+## État du second contrôle
 
-La rétro-documentation est **utile comme synthèse d’orientation et comme rappel des réserves**, mais **pas encore une référence exhaustive ou entièrement traçable**. Son principal défaut est sa compression : elle résume généralement le résultat par sprint sans retracer les séquences de sous-sprints, les décisions, les tests-first, les corrections, les fichiers et les commits. Les sections pédagogiques imposées par sprint manquent; le guide de démonstration est honnête mais ne permet pas encore de piloter une démonstration reproductible. En outre, les sources des six sprints portent 113 occurrences de liens relatifs cassés vers des chemins historiques (notamment `EM-AUTH/`), même si certains documents candidats équivalents existent ailleurs.
+Les documents 01–10 ci-dessus préservent les **constats du premier audit** et doivent être lus comme un état initial historique, non comme une évaluation actualisée après réécriture. Le plan séquentiel de correction est au document 10; les matrices 11–12, le contrôle croisé 13, le second audit 14, la matrice finale 15 et la décision de clôture 16 rendent compte des étapes ultérieures.
 
-Les risques majeurs sont détaillés dans le rapport global et les matrices. L’utilisateur a approuvé la remédiation; son plan séquentiel est au document 10. La Phase 1 du plan a ajouté les documents 11–12 : matrice des 32 unités, références historiques, statut des preuves et registre des inconnues. Cette phase de préparation n’a modifié ni les sources primaires ni les onze documents audités. Les phases de réécriture restent à commencer.
+**Second contrôle Phase 6 : partiellement conforme; clôture documentaire finale différée.** Les 32 unités sont tracées dans la matrice 11, les rubriques pédagogiques prescrites figurent dans les six fiches, les 22 vues sont mappées, la roadmap et le runbook respectent leurs limites documentaires. Restent deux décisions P0 non vérifiables sans réponse humaine : la chronologie des artefacts et la relation de lignée vers `main`. Le second contrôle a également trouvé et corrigé neuf ancres Markdown que le vérificateur Phase 5 translittérant les accents avait faussement acceptées; le détail est conservé dans 14 et l’erratum dans 13.
+
+Les absences/non-équivalences historiques, 113 liens manquants dans les documents Markdown primaires S01–S06, les questions de provenance et la non-vérifiabilité d’une consultation exhaustive restent visibles. Aucune source primaire, code, configuration, dépendance ou preuve source n’a été modifié par ces audits documentaires. Aucune validation live ou approbation humaine n’est revendiquée.
+
+## Ordre de lecture complémentaire
+
+13. [13 — Contrôle croisé Phase 5](13-CONTROLE-CROISE-PHASE-5.md)
+14. [14 — Second audit Phase 6](14-SECOND-AUDIT-PHASE-6.md)
+15. [15 — Matrice de conformité finale](15-MATRICE-CONFORMITE-FINALE.md)
+16. [16 — Décision de clôture documentaire](16-DECISION-CLOTURE-DOCUMENTAIRE.md)
+17. [17 — Inventaire et bilan des phases documentaires](17-INVENTAIRE-ET-BILAN-PHASES-DOCUMENTAIRES.md)
+
+## Conclusion du second audit
+
+Les livrables Phase 6 sont remis; **le dossier n’est pas déclaré clos comme référence historique définitive**. Le verdict proposé reste `PARTIELLEMENT CONFORME / PROVISOIRE` jusqu’à réponse aux P0 ou décision humaine explicite d’accepter ces inconnues comme réserves permanentes. Une telle décision ne rendrait pas les événements non vérifiables historiquement vérifiés.

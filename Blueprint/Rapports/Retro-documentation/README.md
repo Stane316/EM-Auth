@@ -22,11 +22,11 @@ Cette documentation reconstitue **ce qui a été demandé, conçu, réalisé, te
 
 | Étape | État documentaire |
 |---|---|
-| Audit des références, rapports, code, preuves, tests et historique consultés | **Effectué pour cette livraison** ; une anomalie de chronologie reste à réconcilier avec le responsable des pièces. Voir 00 et les fiches concernées. |
+| Audit des références, rapports, code, preuves, tests et historique consultés | **Effectué, clôture finale différée** ; les P0 de chronologie et de lignée Git restent non vérifiables. Voir 00, la matrice 12, le [contrôle croisé Phase 5](../Audit-retrospectif/13-CONTROLE-CROISE-PHASE-5.md), le [second audit Phase 6](../Audit-retrospectif/14-SECOND-AUDIT-PHASE-6.md), la [matrice finale](../Audit-retrospectif/15-MATRICE-CONFORMITE-FINALE.md) et la [décision](../Audit-retrospectif/16-DECISION-CLOTURE-DOCUMENTAIRE.md) et [inventaire/bilan](../Audit-retrospectif/17-INVENTAIRE-ET-BILAN-PHASES-DOCUMENTAIRES.md). |
 | README et fondations (00) | **Rédigés.** |
 | Documentation détaillée S01 à S06 | **Rédigée** à partir des livrables et des vérifications consignées ; les dates postérieures à la date de référence restent expressément réservées. |
 | Maquette, mapping des 22 vues, état/roadmap et runbook (07–09) | **Rédigés et reliés aux sources.** La roadmap reste proposée; les vues `/demo/...` ne sont pas des routes applicatives; le runbook privilégie le repli statique et n’autorise pas de démonstration live. |
-| Vérification des liens Markdown | **Effectuée** sur les liens locaux des documents de cette série. |
+| Vérification des liens Markdown | **Effectuée** automatiquement sur les liens relatifs des 12 fichiers de cette série (0 cible locale absente; ancres internes contrôlées). |
 
 ## Références de base
 
@@ -38,15 +38,19 @@ Cette documentation reconstitue **ce qui a été demandé, conçu, réalisé, te
 
 ## Convention sur les statuts
 
-- **Prévu / proposé** : figure dans un plan ou une recommandation.
-- **Implémenté** : le code existe ; cela ne prouve pas une exécution réussie.
-- **Testé** : un scénario a été exécuté, avec niveau et environnement précisés.
-- **Démontré / capturé** : une trace matérielle consultable établit un résultat circonscrit.
-- **Déclaré** : un opérateur rapporte le résultat sans trace suffisante pour le reproduire ou le vérifier indépendamment.
+- **CONÇU / DOCUMENTÉ** : intention, contrat ou procédure décrit; aucune implémentation déduite.
+- **Prévu / proposé / futur** : figure dans un plan ou une recommandation qui peut rester non approuvée.
+- **APPROUVÉ / VALIDÉ** : décision humaine explicitement attestée, limitée à sa portée; ne signifie pas fonctionnement prouvé ni autorisation des étapes suivantes.
+- **Implémenté** : le code existe; cela ne prouve ni démarrage ni exécution réussie.
+- **PARTIEL** : seule une partie du parcours/niveau est démontrée.
+- **Testé / PASS / FAIL** : le scénario est exécuté avec niveau, environnement et sortie précisés; PASS/FAIL ne s’étend pas au-delà des assertions nommées.
+- **Démontré / capturé** : une trace consultable établit un résultat circonscrit; provenance/rejeu explicités.
+- **Déclaré** : un opérateur rapporte le résultat sans trace indépendante de même portée.
 - **Simulé / double** : le comportement logique est exercé sans le composant ou l’acteur réel concerné.
-- **BLOCKED** : une précondition ou une autorisation manque ; ce n’est ni un échec fonctionnel ni une réussite.
+- **NON EXÉCUTÉ** : aucun essai du scénario considéré n’a eu lieu.
+- **BLOCKED** : une précondition ou une autorisation manque; ce n’est ni FAIL ni PASS.
 - **INCONNU / NON OBSERVÉ** : les éléments disponibles ne permettent pas de conclure.
-- **Validé** : décision humaine explicitement attestée, limitée à sa portée ; ce terme ne signifie pas « conforme », « en production » ou « fonctionnement prouvé ».
+- **ABSENT / NON IMPLÉMENTÉ** : l’élément recherché n’est pas présent dans le périmètre inspecté; cela ne prouve pas son absence hors de ce périmètre.
 
 ## Avertissements essentiels
 

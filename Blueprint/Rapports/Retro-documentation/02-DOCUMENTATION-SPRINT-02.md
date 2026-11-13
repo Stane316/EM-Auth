@@ -26,7 +26,7 @@ La chaîne est donc : **connaître les limites → situer les données → compr
 
 ## Préparation machine entre la reprise et le banc S03
 
-Cette séquence est **une activité de préparation de l’environnement** documentée dans `Blueprint/Audit-reprise/`, pas un test produit S02. Les rapports et commits portent des dates du 4 novembre 2026, postérieures à la date de référence de la présente documentation; ils sont décrits comme des dates portées et leur chronologie réelle reste à réconcilier (voir [00 §3](00-GUIDE-GENERAL-ET-FONDATIONS.md#3-chronologie--reserve-majeure-de-provenance)).
+Cette séquence est **une activité de préparation de l’environnement** documentée dans `Blueprint/Audit-reprise/`, pas un test produit S02. Les rapports et commits portent des dates du 4 novembre 2026, postérieures à la date de référence de la présente documentation; ils sont décrits comme des dates portées et leur chronologie réelle reste à réconcilier (voir [00 §3](00-GUIDE-GENERAL-ET-FONDATIONS.md#3-chronologie--réserve-majeure-de-provenance)).
 
 | État rapporté | Faits et actions consignés | Ce que cela permet de dire / limite |
 |---|---|---|

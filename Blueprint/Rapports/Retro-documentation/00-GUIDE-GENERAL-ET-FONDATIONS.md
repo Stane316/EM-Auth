@@ -63,15 +63,19 @@ La date de référence de cette session étant le **3 novembre 2026**, les horod
 
 Cette anomalie n’autorise ni à supprimer les pièces, ni à réécrire les journaux, ni à déclarer leurs résultats faux. Elle impose de qualifier la chronologie et de demander une réconciliation si une date opposable est nécessaire.
 
-## 4. État Git réellement observé pendant l’audit
+## 4. État Git et changements de la rétrospective
 
-- Branche locale : `arena/b6e9d1a0-em-auth` ; HEAD local : `219b91a1144187fe805148507ae6321127bc6e03`.
-- Pointe distante après récupération en lecture seule : `origin/arena/b6e9d1a0-em-auth` à `af107127bd01a76bf715e562a73772bd86609f84`.
-- Le checkout local n’a pas été synchronisé, réinitialisé ou écrasé. Il comporte de nombreux fichiers non suivis.
-- Vérification effectuée : les **154 fichiers non suivis** du checkout sont byte-identiques aux blobs correspondant au même chemin dans la pointe distante consultée. Ils restent néanmoins non suivis dans le HEAD local.
-- Aucun reset, clean, merge, pull, commit ou push n’a été lancé pendant cet audit. Les scripts et les tests exécutés n’ont modifié aucun fichier du dépôt ; les sorties de test temporaires ont été conservées sous `/tmp`.
+### 4.1 Snapshot de l’audit initial — historique, non état courant
 
-**Conséquence documentaire :** ce paragraphe décrit le snapshot Git au moment de l’audit, pas la tête actuelle de la branche. Après ce snapshot, la branche de travail a été avancée sans réécrire les sources : le premier commit d’audit (`a22015a`) a versionné les onze documents de rétro-documentation avec leurs contenus inchangés et les rapports d’audit; le commit de Phase 1 (`ac2636c`) a modifié uniquement les rapports d’audit. Les documents de sprint/code sont maintenant suivis dans la branche. Cette mise à jour éditoriale Phase 2 porte sur 00–03 uniquement; elle ne change pas les sources primaires. La note de branche donne `219b91a` comme base historique, mais la relation avec le `origin/main` observé reste non réconciliée (voir [rapport Git](../Audit-retrospectif/03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md)).
+Au snapshot initial documenté par l’audit, la branche locale `arena/b6e9d1a0-em-auth` était à `219b91a1144187fe805148507ae6321127bc6e03`, tandis que la pointe distante alors lue était `af107127bd01a76bf715e562a73772bd86609f84`. Le checkout avait 154 fichiers non suivis, byte-identiques aux blobs distants correspondants. Aucun reset, clean, merge, pull, commit ou push n’a été lancé **pendant cette passe initiale**; les tests et scripts de cette passe n’ont modifié aucun fichier du dépôt. Ces constats restent un relevé historique, pas une description du HEAD actuel.
+
+### 4.2 Avancement ultérieur documenté
+
+Les commits de la branche active consignent ensuite les livraisons successives : audit et Phase 1 (`a22015a`, `ac2636c`), réécriture S01–S03 (`bf8dcf5`), S04–S06 (`75ec47d`), puis maquette/roadmap/runbook (`14c0d57`). Le dernier de ces commits a ajouté le mapping dédié des 22 vues. Ces livraisons ont porté sur les documents indiqués par leurs commits; aucun changement de code/configuration ou dépendance n’est attribué à ces phases documentaires.
+
+Au début de la Phase 5, le checkout local était encore au commit de base `219b91a` et affichait 179 fichiers non suivis; chacun a été comparé au blob du même chemin dans `origin/arena/b6e9d1a0-em-auth` à `14c0d578b62b56594c2aa44d4a6109b41424d541`, avec contenus identiques et aucun conflit. Une tentative de fast-forward direct a été bloquée par Git pour protéger ces fichiers non suivis. L’index et le pointeur de la branche active ont ensuite été réconciliés avec l’arbre distant **uniquement après vérification de l’identité de l’arbre**; aucun contenu de fichier n’a été remplacé ou supprimé. Le contrôle de Phase 5 porte donc sur le snapshot `14c0d57` plus les seuls documents de consolidation explicitement listés dans son rapport.
+
+La note de branche donne `219b91a` comme base historique. La relation entre `origin/main` observé et le `main` auquel cette note se réfère reste non réconciliée; ne pas inférer une ascendance différente. Voir [rapport Git](../Audit-retrospectif/03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md) et [contrôle croisé Phase 5](../Audit-retrospectif/13-CONTROLE-CROISE-PHASE-5.md).
 
 ## 5. Architecture expliquée simplement
 
@@ -141,20 +145,25 @@ Les fichiers principaux sont [`bench/compose.yaml`](../../../bench/compose.yaml)
 | **CI** | Exécution de tests automatisés par la forge lors d’événements définis. | Un workflow configuré ou manuel n’est pas une CI automatique active. |
 | **`localhost` / `127.0.0.1`** | Adresse qui désigne la machine elle-même. | Dans le banc, elle borne l’écoute au poste ; elle ne signifie pas service exposé au public. |
 
-## 7. Échelle de preuve utilisée dans cette rétrospective
+## 7. Vocabulaire commun des statuts et niveaux de preuve
 
-Les statuts sont attribués à **un résultat précis**, pas à un sprint entier par extension.
+Les statuts s’attachent à **une affirmation ou un scénario précis**, pas à un sprint entier. Les fiches 01–09 et la matrice de preuves doivent utiliser ces distinctions :
 
-1. **Planifié / proposé** — description de ce que l’on veut faire.
-2. **Implémenté** — code ou configuration présent dans les fichiers.
-3. **Testé sur doubles / contrôles statiques** — assertions locales exécutées sans composant externe.
-4. **Testé HTTP ou en processus** — requêtes réelles au serveur de test ; cela peut encore utiliser des rôles fictifs.
-5. **Testé sur composant réel du labo** — par exemple Keycloak réel ou navigateur avec authentificateur virtuel, avec environnement indiqué.
-6. **Capturé** — trace consultable (sortie texte, journal ou capture) qui permet de vérifier un résultat délimité.
-7. **Déclaré par opérateur** — témoignage consigné sans la même force de preuve qu’une trace capturée.
-8. **BLOCKED / INCONNU / NON EXÉCUTÉ** — aucun succès ne peut en être déduit.
+- **CONÇU / DOCUMENTÉ** — idée, contrat ou procédure décrite; aucune implémentation n’est déduite.
+- **PROPOSÉ / FUTUR / PLANIFIÉ** — figure dans une recommandation/roadmap qui n’est pas nécessairement approuvée.
+- **APPROUVÉ / VALIDÉ** — décision humaine explicitement attestée, dans le mandat et la portée indiqués; ce n’est ni une preuve technique ni une approbation de l’étape suivante.
+- **IMPLÉMENTÉ** — code/configuration présent; ne signifie ni démarré ni fonctionnel.
+- **PARTIEL** — un sous-parcours ou un niveau seulement est démontré; les cas restants demeurent distincts.
+- **TESTÉ** — commande/scénario exécuté, avec assertions, environnement et sortie précisés. **PASS** signifie que les assertions nommées ont réussi; **FAIL** qu’une assertion a échoué dans un environnement valide. Ce sont des résultats limités au scénario.
+- **SIMULÉ / DOUBLE** — rôle ou composant remplacé par un état/fonction de test; cela vérifie la logique exercée, pas l’acteur ou l’infrastructure réelle.
+- **CAPTURÉ** — trace consultable (sortie texte, journal ou capture) établissant un résultat délimité; la provenance et le fait qu’elle ait été rejouée ou non doivent être nommés.
+- **DÉCLARÉ** — résultat rapporté par un opérateur, sans trace ou rejeu indépendant de même portée.
+- **NON EXÉCUTÉ** — aucune tentative pour le scénario considéré; aucun résultat positif ou négatif.
+- **BLOCKED** — précondition ou autorisation manquante avant le test; ce n’est ni FAIL ni PASS.
+- **INCONNU / NON OBSERVÉ** — les éléments disponibles ne permettent pas de conclure, y compris quand une cible ou un statut n’a pas répondu.
+- **ABSENT / NON IMPLÉMENTÉ** — code/route/composant recherché non trouvé dans le périmètre du checkout; ce constat ne prouve pas son absence hors de ce périmètre.
 
-Une preuve de niveau élevé sur un cas ne rehausse pas les autres cas : une connexion OIDC réelle ne prouve pas les cas négatifs de signature, une récupération simulée ne prouve pas deux humains distincts, et une cérémonie WebAuthn réussie n’établit pas une résistance générale au phishing.
+Une preuve de niveau élevé sur un cas ne rehausse pas les autres cas : une connexion OIDC réelle ne prouve pas les cas négatifs de signature, une récupération simulée ne prouve pas deux humains distincts, et une cérémonie WebAuthn réussie n’établit pas une résistance générale au phishing. `BLOCKED`, `NON EXÉCUTÉ` et `INCONNU` sont des statuts différents, conservés séparément.
 
 ## 8. Dépendances, outils et environnements
 
@@ -190,7 +199,7 @@ Il faut distinguer : une dépendance **mentionnée** dans une proposition, une d
 | **S03** | Banc Compose avec Keycloak 26.8.1 et PostgreSQL 18.6, fixtures synthétiques et tests du banc. Des preuves de poste rapportent un démarrage réel et une écoute locale ; une capture T-10 est identifiée comme à archiver dans certains bilans. | Configuration et tests présents. Le démarrage sur le poste est étayé par des pièces de la branche, mais n’a pas été rejoué ici : Docker absent. Test de banc actuel dans cette sandbox : **17 tests, 16 réussis, 0 échec, 1 ignoré** (précondition Docker). CI/protections ne sont pas équivalentes à ce repli local. |
 | **S04** | BFF Express, OIDC par `openid-client`, session mémoire, CSRF, API fictive. Une preuve de poste archive une connexion Keycloak et 22/22 tests sur cet environnement ; les cas négatifs fins restent des doubles. | Implémentation de laboratoire présente et preuves historiques de connexion réelle. Audit courant : **20 tests logiques exécutés, 20 réussis** ; les 2 tests d’intégration réelle n’ont pas été inclus dans ce rejeu et `node_modules` est absent. Aucune production. |
 | **S05** | Logique d’enrôlement/action/récupération, routes `/lab`, cérémonie WebAuthn avec bibliothèque, mais récupération par sélecteur de rôles simulé. Essais HTTP 10/10 et suites 51 au total dans les preuves. Capture postérieure à la déclaration montre l’enrôlement réel en navigateur avec authentificateur virtuel, `ENROL_OK` et `UV obtenue: true`. | Enrôlement circonscrit capturé ; 51 tests actuels : **45 réussis, 0 échec, 6 ignorés**. Les autres réserves restent : action sensible et refus OTP navigateur à capturer, séparation humaine, matériel physique, accessibilité, résistance en conditions adverses, conformité et révocation globale non démontrées. Dates à réconcilier (voir §3). |
-| **S06** | Fixtures, contrat candidat et tests-first présents ; aucun module `app/lib/lifecycle/` correspondant n’est présent. Le guide et précheck documentent l’environnement manquant et les limites d’autorisation. | Rejeu courant des doubles : **67 tests, 26 réussis, 31 échecs d’assertion « comportement manquant », 10 ignorés**. L’artefact S06.3 attribue les 31 échecs aux modules encore absents. S06.4 est **BLOCKED** selon le précheck ; aucun essai réel ni mesure t0–t4. La cohérence temporelle des pièces est à réconcilier. |
+| **S06** | Fixtures, contrat candidat et artefact tests-first présents; aucun module `app/lib/lifecycle/` correspondant n’est présent. L’artefact S06.3 inscrit 67 tests (26 PASS, 31 rouges attribués aux comportements manquants, 10 SKIP), mais porte `2026-11-09T12:43:18Z`, postérieur à la date faisant autorité `2026-11-03` du précheck; ses compteurs ne sont pas validés comme preuve temporelle dans cette passe. | S06.4 est **BLOCKED** selon le précheck; aucun test applicatif n’y a été rejoué, aucun essai réel ni mesure t0–t4. Les compteurs restent ceux déclarés par l’artefact à réconcilier, pas un rejeu confirmé. |
 | **S07–S12** | Plans et fiches de préparation présents pour des travaux futurs ; le code audité ne prouve pas leur réalisation. | **Planifiés / proposés**, non à décrire comme implémentés. Cette mission n’engage pas S07. |
 
 Les états ci-dessus ne constituent pas une note globale d’avancement. Un sprint contient des sous-étapes et des preuves de niveaux différents ; les documents 01–06 ci-joints explicitent leur portée respective sans agréger les statuts.
@@ -215,24 +224,24 @@ S03.5 rassemble les résultats, classe CI comme non exécutée/bloquée et les p
 
 > **À retenir :** `FAIL` veut dire que l’assertion fonctionnelle échoue dans un environnement jugé valide; `BLOCKED/SKIP` signifie qu’une précondition, telle que Docker, manque; `PASS` ne couvre que l’assertion et l’environnement nommés. En test-first, on garde les mêmes assertions avant/après la correction et on documente toute correction légitime d’un test. La porte G2 est une autorisation bornée au banc synthétique; elle n’est pas une autorisation de réaliser ou exposer le produit cible.
 
-## 10. Résultats de vérification reproduits pendant l’audit
+## 10. Résultats de vérification et réserve de rejouabilité
 
-Sans installer de dépendances, démarrer de service ou contacter de cible externe, les commandes exécutées dans l’espace de travail ont donné :
+Les lignes ci-dessous rapportent les exécutions consignées par la passe initiale d’audit, pas des tests lancés pendant les phases documentaires 2–5. Elles ont été effectuées sans installation de dépendances, démarrage de service ou contact de cible externe. La réserve chronologique propre à S06 est indiquée séparément :
 
-| Vérification | Résultat courant | Portée / limite |
+| Vérification | Résultat historique consigné | Portée / limite |
 |---|---|---|
 | `bench`: `node --test` | 17 tests : 16 PASS, 0 FAIL, 1 SKIP ; sortie 0 | Suite du banc. Docker absent ; test de disponibilité réelle ignoré. |
 | S04 logique, tests 01–05 | 20 tests : 20 PASS, 0 FAIL, 0 SKIP ; sortie 0 | Tests unitaires/doubles et contrôles. Les 2 cas d’intégration réelle n’étaient pas inclus. |
 | S05: `node --test tests-s05/*.test.mjs` | 51 tests : 45 PASS, 0 FAIL, 6 SKIP ; sortie 0 | Résultats de logique/contrat ; six niveaux de preuve demeurent explicitement ignorés. |
-| S06: `node --test 'tests-s06/*.test.mjs'` | 67 tests : 26 PASS, 31 FAIL, 10 SKIP ; sortie 1 | Rouge attendu correspondant au comportement S06 absent, non un test d’intégration. Pas de code S06 exécuté. |
+| S06 test-first — commande consignée dans S06.3 | L’artefact inscrit 67 tests (26 PASS, 31 FAIL, 10 SKIP) et une sortie 1; **non validé comme résultat temporel dans le précheck** | L’artefact porte `2026-11-09T12:43:18Z`; le précheck fait autorité pour sa passe au `2026-11-03`, constate l’incohérence et ne valide pas cette preuve. Aucun test applicatif n’est rejoué dans S06.4; ne pas compter ce résultat comme un rejeu confirmé par la rétrospective. |
 
-Ces rejeux ont été réalisés avec Node `v22.22.3` sur la sandbox Linux. Ils ne remplacent pas les preuves de poste Windows, Keycloak réel ou navigateur. Aucun `npm install`, `npm ci`, Docker, serveur, requête réseau ou opération sur volume/compte n’a été lancé.
+Les trois premiers résultats sont des rejeux consignés avec Node `v22.22.3` sur sandbox Linux; ils ne remplacent pas les preuves de poste Windows, Keycloak réel ou navigateur. La preuve S06.3 est conservée comme artefact déclaré sous réserve, pas assimilée à ces rejeux validés. Aucune des phases documentaires ultérieures (Phases 2–5) n’a lancé de test applicatif, `npm install`, `npm ci`, Docker, serveur, requête réseau ou opération sur volume/compte.
 
 ## 11. Maquette et interface : ne pas confondre
 
-Le HTML joint fait **101 460 octets et 1 785 lignes**, avec 22 fonctions de rendu, 22 vues (E01–E13 et A01–A09) et des gestionnaires intégrés. L’analyse statique relève `initialSimState`, `setPersona` et des boutons qui simulent des succès ou des états. Le document déclare un contexte de données synthétiques ; plusieurs contrôles sont indiqués comme non démontrés ou nécessitant un BFF réel. Tailwind et Lucide sont référencés par CDN. Aucun test navigateur de ce HTML n’a été exécuté.
+La pièce HTML hors Git `/tmp/arena-coding-uploads/code.html` fait **101 460 octets et 1 784 lignes**, avec 22 vues (E01–E13 et A01–A09) et des gestionnaires intégrés; son SHA-256 observé est `c743333a555052b827947744fdb99657a04662cd4eb0af499c3943018ab120b9`. L’analyse statique relève `initialSimState`, `setPersona` et des boutons qui simulent des succès ou des états. Le document déclare un contexte de données synthétiques; plusieurs contrôles sont indiqués comme non démontrés ou nécessitant un BFF réel. Tailwind et Lucide sont référencés par CDN. Aucun test navigateur de ce HTML n’a été exécuté.
 
-Le véritable laboratoire `/lab` est rendu par le serveur Express et possède un autre ensemble de routes et d’états. Il ne faut donc pas présenter les 22 vues du HTML comme 22 pages livrées dans l’application. Le document [07](07-DOCUMENTATION-MAQUETTE-ET-VISION-CIBLE.md) présente une matrice conceptuelle : **élément de maquette → code réel correspondant (ou absence) → preuve → état → travaux restants**.
+Le véritable laboratoire `/lab` est rendu par le serveur Express et possède un autre ensemble de routes et d’états. Il ne faut donc pas présenter les 22 vues du HTML comme 22 pages livrées dans l’application. Le [mapping écran par écran](07-MAPPING-22-VUES-MAQUETTE.md) indique les vues, états simulés, routes/modules présents ou absents, preuves et formulations sûres; le document [07](07-DOCUMENTATION-MAQUETTE-ET-VISION-CIBLE.md) en donne la synthèse.
 
 ## 12. Limites persistantes et langage à employer
 
@@ -253,4 +262,5 @@ Le véritable laboratoire `/lab` est rendu par le serveur Express et possède un
 - Sprint 04 : [catalogue d’intégration](../../Sprints/Sprint-04/Livrables/S04-4-CATALOGUE-INTEGRATION.md), [bilan](../../Sprints/Sprint-04/Livrables/S04-5-BILAN-RELAIS-S05.md), preuve réelle de poste et code `app/`.
 - Sprint 05 : [rapport d’essais](../../Sprints/Sprint-05/Livrables/S05-4-RAPPORT-ESSAIS.md), [rectification S05.7](../../Sprints/Sprint-05/Livrables/S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md), [capture d’enrôlement S05.8](../../Sprints/Sprint-05/Livrables/S05-8-LEVEE-BLOCAGE-ENROLEMENT.md) et tests/captures.
 - Sprint 06 : [contrat S06.2](../../Sprints/Sprint-06/Livrables/S06-2-DECISIONS-CONTRAT-MESURE.md), [catalogue S06.3](../../Sprints/Sprint-06/Livrables/S06-3-CATALOGUE-TESTS.md), [précheck S06.4](../../Sprints/Sprint-06/Livrables-S06-4-5/S06-4-PRECHECK-BLOCKED.txt), [bilan provisoire S06.5](../../Sprints/Sprint-06/Livrables-S06-4-5/S06-5-BILAN-RELAIS-PROVISOIRE.md).
-- Pièces jointes hors dépôt : cahier v3, rapport court, `code.html` et captures originales sous `/tmp/arena-coding-uploads/`.
+- Maquette hors dépôt : [`code.html` cartographiée en 07](07-MAPPING-22-VUES-MAQUETTE.md); source originale et captures sous `/tmp/arena-coding-uploads/`, provenance Git inexistante.
+- Contrôle documentaire : [rapport Phase 5](../Audit-retrospectif/13-CONTROLE-CROISE-PHASE-5.md), incluant checklist, périmètre des 12 fichiers de la série, résultats de liens, questions ouvertes et limites de la signature interne.
