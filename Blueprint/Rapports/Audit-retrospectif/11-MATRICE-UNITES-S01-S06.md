@@ -81,4 +81,4 @@ Légende d’état : `DOCUMENTAIRE` = analyse/rédaction; `IMPLÉMENTÉ` = code/
 
 ## Référence aux anomalies de couverture
 
-La comparaison unité par unité avec les onze rendus précédents et les omissions précises demeure dans la [matrice de couverture de 02, section 3](02-AUDIT-SOURCES-ET-SOUS-SPRINTS.md#3-matrice-de-tracabilite-sous-sprint--synthese-precedente). Les traces Git transversales sont développées dans [03](03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md); les statuts fonctionnels/evidence de synthèse figurent dans [08](08-MATRICES-DE-TRACABILITE.md).
+La comparaison unité par unité avec les onze rendus précédents et les omissions précises demeure dans la [matrice de couverture de 02, section 3](02-AUDIT-SOURCES-ET-SOUS-SPRINTS.md#3-matrice-de-traçabilité-sous-sprint--synthèse-précédente). Les traces Git transversales sont développées dans [03](03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md); les statuts fonctionnels/evidence de synthèse figurent dans [08](08-MATRICES-DE-TRACABILITE.md).

@@ -31,7 +31,7 @@ Les pièces S01 séparent plusieurs niveaux :
 - **Tests :** tous les T13 restent `NON EXÉCUTÉS` dans les livrables S01.
 - **À définir / inconnu :** client, budget, responsables, politique définitive, seuil de retrait par cible, fraîcheur, RTO/RPO/SLO et critères d’acceptation demeurent ouverts selon les pièces.
 
-Un livrable S02 ultérieur consigne qu’un message utilisateur validait le paquet documentaire S01 et autorisait la poursuite de l’analyse documentaire S02. Ce même dossier précise que le « Sprint 01 détaillé » n’est pas réputé exécuté et que G1/G2, client, budget et seuils demeurent en attente. Cette trace aval **ne vaut ni approbation technique du cahier ni levée rétroactive des portes**. Les dates de ces éléments sont à lire avec la réserve de provenance du [guide 00 §3](00-GUIDE-GENERAL-ET-FONDATIONS.md#3-chronologie--reserve-majeure-de-provenance).
+Un livrable S02 ultérieur consigne qu’un message utilisateur validait le paquet documentaire S01 et autorisait la poursuite de l’analyse documentaire S02. Ce même dossier précise que le « Sprint 01 détaillé » n’est pas réputé exécuté et que G1/G2, client, budget et seuils demeurent en attente. Cette trace aval **ne vaut ni approbation technique du cahier ni levée rétroactive des portes**. Les dates de ces éléments sont à lire avec la réserve de provenance du [guide 00 §3](00-GUIDE-GENERAL-ET-FONDATIONS.md#3-chronologie--réserve-majeure-de-provenance).
 
 ## Ce qui a été fait / ce qui n’a pas été fait
 

@@ -1,6 +1,6 @@
 # 08 — Matrices de traçabilité et anomalies
 
-La matrice narrative de couverture initiale est dans [02 §3](02-AUDIT-SOURCES-ET-SOUS-SPRINTS.md#3-matrice-de-tracabilite-sous-sprint--synthese-precedente); la Phase 1 la complète avec le [registre détaillé des 32 unités](11-MATRICE-UNITES-S01-S06.md), la [table des liens historiques et décisions](12-REFERENCES-ET-PREUVES-PHASE-1.md#1-résultat-du-contrôle-local-des-liens-historiques), et le [registre des preuves/inconnues](12-REFERENCES-ET-PREUVES-PHASE-1.md#2-matrice-des-preuves-et-statuts-fonctionnels). Le tableau Git détaillé et ses limites sont dans [03 §2–4](03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md). Les présentes tables donnent les états transversaux.
+La matrice narrative de couverture initiale est dans [02 §3](02-AUDIT-SOURCES-ET-SOUS-SPRINTS.md#3-matrice-de-traçabilité-sous-sprint--synthèse-précédente); la Phase 1 la complète avec le [registre détaillé des 32 unités](11-MATRICE-UNITES-S01-S06.md), la [table des liens historiques et décisions](12-REFERENCES-ET-PREUVES-PHASE-1.md#1-résultat-du-contrôle-local-des-liens-historiques), et le [registre des preuves/inconnues](12-REFERENCES-ET-PREUVES-PHASE-1.md#2-matrice-des-preuves-et-statuts-fonctionnels). Le tableau Git détaillé et ses limites sont dans [03 §2–4](03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md). Les présentes tables donnent les états transversaux.
 
 ## Matrice 1 — Couverture des sources originales (synthèse)
 
@@ -50,7 +50,7 @@ Codes : C = Conforme pour le critère circonscrit; P = Partiellement conforme; N
 | 08 État/roadmap | P | P | P | P/C | P | P | Partiellement conforme — proposition raisonnable, liens source insuffisants |
 | 09 Démo | P | P | NC | C | P/C | C | Non conforme comme runbook; partiellement conforme comme trame orale |
 
-Les statuts par document et les notes /5 sont explicités au [rapport global §3](01-RAPPORT-AUDIT-GLOBAL.md#3-evaluation-individuelle-des-documents).
+Les statuts par document et les notes /5 sont explicités au [rapport global §3](01-RAPPORT-AUDIT-GLOBAL.md#3-évaluation-individuelle-des-documents).
 
 ## Matrice 4 — Registre d’anomalies
 

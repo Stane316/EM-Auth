@@ -127,4 +127,6 @@ La remédiation vise d’abord les onze documents de `Retro-documentation/` (REA
 
 Ce plan couvre la correction documentaire et son second audit. Sont exclus : S07, toute fonctionnalité, code, configuration, dépendance, infrastructure, données utilisateur, validation en production, achat/compte externe, et rejeu de tests ou de démonstrations sur un poste ou un service. Si une conclusion dépend d’une action de cette liste, la documentation la marque `NON EXÉCUTÉ` ou `BLOCKED` jusqu’à autorisation explicite distincte.
 
-**Point d’arrêt actuel :** le plan est préparé et la synchronisation de la branche sera faite pour le publier. Les phases 0–6 de correction n’ont pas débuté. La mise en œuvre commence seulement après présentation de ce plan et confirmation que cet ordre séquentiel convient.
+**État à la publication initiale de ce plan :** le plan venait d’être préparé; les phases de correction n’étaient alors pas commencées. Cette phrase est un instantané historique, pas l’état actuel.
+
+**Suivi documentaire ultérieur :** les phases 1–6 ont depuis produit les matrices 11–12, la rétro-documentation 00–09 et le mapping 22 vues, puis les contrôles 13–16. La Phase 0 a consigné les inconnues de provenance sans les résoudre : dates et lignée Git restent P0 ouvertes. La Phase 6 a terminé le second contrôle, mais recommande de différer la clôture finale. Aucun travail fonctionnel/live n’a été lancé. Voir [17 — inventaire et bilan des phases](17-INVENTAIRE-ET-BILAN-PHASES-DOCUMENTAIRES.md) pour l’état et les emplacements détaillés.
