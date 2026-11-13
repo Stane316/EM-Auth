@@ -43,9 +43,11 @@ Une mention de code vaut preuve d’existence, pas preuve de fonctionnement. Une
 8. [08 — Matrices de traçabilité](08-MATRICES-DE-TRACABILITE.md)
 9. [09 — Plan de remédiation](09-PLAN-DE-REMEDIATION.md)
 10. [10 — Plan séquentiel d’implémentation](10-PLAN-IMPLEMENTATION-REMEDIATION.md)
+11. [11 — Matrice détaillée des 32 unités S01–S06](11-MATRICE-UNITES-S01-S06.md)
+12. [12 — Références historiques, preuves et faits non affirmables](12-REFERENCES-ET-PREUVES-PHASE-1.md)
 
 ## Conclusion de l’audit
 
 La rétro-documentation est **utile comme synthèse d’orientation et comme rappel des réserves**, mais **pas encore une référence exhaustive ou entièrement traçable**. Son principal défaut est sa compression : elle résume généralement le résultat par sprint sans retracer les séquences de sous-sprints, les décisions, les tests-first, les corrections, les fichiers et les commits. Les sections pédagogiques imposées par sprint manquent; le guide de démonstration est honnête mais ne permet pas encore de piloter une démonstration reproductible. En outre, les sources des six sprints portent 113 occurrences de liens relatifs cassés vers des chemins historiques (notamment `EM-AUTH/`), même si certains documents candidats équivalents existent ailleurs.
 
-Les risques majeurs sont détaillés dans le rapport global et les matrices. L’utilisateur a approuvé la remédiation et demandé que son exécution soit précédée d’un plan séquentiel clair. Ce plan est présenté en document 10; aucune correction des onze documents audités n’a encore commencé. Le travail s’arrête ici avant l’implémentation afin de permettre la validation de cet ordre de phases.
+Les risques majeurs sont détaillés dans le rapport global et les matrices. L’utilisateur a approuvé la remédiation; son plan séquentiel est au document 10. La Phase 1 du plan a ajouté les documents 11–12 : matrice des 32 unités, références historiques, statut des preuves et registre des inconnues. Cette phase de préparation n’a modifié ni les sources primaires ni les onze documents audités. Les phases de réécriture restent à commencer.

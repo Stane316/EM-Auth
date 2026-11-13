@@ -1,6 +1,6 @@
 # 08 — Matrices de traçabilité et anomalies
 
-Les matrices détaillées de couverture de sources par chacun des **32 sous-sprints/étapes** sont dans [02 §3](02-AUDIT-SOURCES-ET-SOUS-SPRINTS.md#3-matrice-de-tracabilite-sous-sprint--synthese-precedente). Le tableau Git détaillé est dans [03 §2–4](03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md). Les présentes tables donnent les états transversaux demandés.
+La matrice narrative de couverture initiale est dans [02 §3](02-AUDIT-SOURCES-ET-SOUS-SPRINTS.md#3-matrice-de-tracabilite-sous-sprint--synthese-precedente); la Phase 1 la complète avec le [registre détaillé des 32 unités](11-MATRICE-UNITES-S01-S06.md), la [table des liens historiques et décisions](12-REFERENCES-ET-PREUVES-PHASE-1.md#1-résultat-du-contrôle-local-des-liens-historiques), et le [registre des preuves/inconnues](12-REFERENCES-ET-PREUVES-PHASE-1.md#2-matrice-des-preuves-et-statuts-fonctionnels). Le tableau Git détaillé et ses limites sont dans [03 §2–4](03-AUDIT-HISTORIQUE-GIT-ET-COMMITS.md). Les présentes tables donnent les états transversaux.
 
 ## Matrice 1 — Couverture des sources originales (synthèse)
 
