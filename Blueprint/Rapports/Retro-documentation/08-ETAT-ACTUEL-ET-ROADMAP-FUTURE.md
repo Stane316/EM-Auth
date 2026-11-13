@@ -1,52 +1,67 @@
-# 08 — État actuel et roadmap future
+# 08 — État actuel et matrice roadmap/exigences
 
-## Photographie vérifiable du prototype
+## Résumé exécutif
 
-L’état ci-dessous est celui des fichiers consultés dans le workspace, comparés aux blobs de la pointe distante `origin/arena/b6e9d1a0-em-auth` (`af107127bd01a76bf715e562a73772bd86609f84`). Le HEAD local de l’audit était `219b91a1144187fe805148507ae6321127bc6e03`; 154 fichiers non suivis correspondaient au contenu distant sans être suivis par ce HEAD. Ne pas présenter ces deux états Git comme synchronisés.
+Ce document distingue la vision **PROPOSÉE**, le code présent, les tests/preuves archivés et les travaux qui restent bloqués ou non exécutés. Il ne convertit pas un écran de maquette, un test à double ou une exigence candidate en fonctionnalité client.
 
-| Domaine | État constaté | Limite centrale |
+La feuille de route `Blueprint/Documentation/10-ROADMAP/ROADMAP.md` porte le statut **PROPOSED, non approuvée, non exécutée**. Elle ne fixe pas de date de départ et n’autorise ni pilote, ni dépense, ni traitement réel. P12/P13 sont également des propositions : les 36 REQ-13 sont des MUST candidats, pas des exigences approuvées; les 36 tests T13 sont `NON EXÉCUTÉS`. Les portes G0–G5 sont définies dans [GOUVERNANCE](../../Documentation/10-ROADMAP/GOUVERNANCE.md), mais l’approbation d’une porte ne se déduit pas de la présence de travaux techniques.
+
+## Photographie fonctionnelle par statut
+
+| Statut | Ce que le dépôt et les preuves permettent de dire | Ce qu’ils ne permettent pas d’affirmer |
 |---|---|---|
-| Référence et cadrage | Cahier v3 et livrables S01/S02 présents. | Livrables documentaires; plusieurs décisions/portes restent distinctes. |
-| Banc | Compose Keycloak 26.8.1 / PostgreSQL 18.6 et fixtures présents. | Services non démarrés dans la sandbox; pas un environnement de production. |
-| BFF/OIDC | Express, `openid-client`, flux de laboratoire et preuve poste rapportée. | Sessions en mémoire; connexion/idP de labo. |
-| Session/CSRF/autorisation | Modules et tests présents; API de notes synthétique. | Rôle chargé à la connexion; retrait externe instantané non démontré. |
-| MFA/récupération | Code S05, tests et preuve d’enrôlement WebAuthn virtuel archivés. | Action sensible et OTP navigateur à capturer; double contrôle humain non démontré. |
-| Retrait/révocation S06 | Contrat et tests-first présents. | Modules lifecycle absents; test-first a des rouges fonctionnels; intégration BLOCKED, aucune mesure. |
-| Interface cible | Maquette conceptuelle séparée. | Pas d’interface React cible reliée au BFF dans l’état observé. |
-| Livraison | Workflow GitHub Actions manuel dans le fichier inspecté. | Pas de CI automatique active ni de contrôles de sécurité de livraison établis. |
-| Exploitation | Plans ultérieurs existent. | Sauvegardes, restauration, supervision, SLO, support et pilote non démontrés. |
+| **CONÇU / DOCUMENTÉ** | P12 décrit une cible B2B candidate; P13 décrit 36 exigences candidates et des critères de test; S04–S06 ont des contrats/rapports; les 22 écrans `code.html` sont cartographiés dans [07 mapping](07-MAPPING-22-VUES-MAQUETTE.md). | Besoin client observé, approbation finale du périmètre, architecture ou priorité métier approuvée. |
+| **IMPLÉMENTÉ (laboratoire)** | BFF Express/OIDC et ressource fictive `/api/notes`; modules de session/CSRF/autorisation; modules MFA/récupération S05 et routes `/lab/...`. | Interface cible complète, application RH/client, multi-organisation, stockage de session production, exploitation prête. |
+| **TESTÉ — niveau qualifié** | S04: sandbox 20 PASS/0 FAIL/2 intégrations bloquées; rapport poste transmis 22/22 PASS, incluant T01-reel et T09. S05: 45 PASS/0 FAIL/6 SKIP dans le rejeu, 10/10 HTTP rapportés, capture ciblée d’enrôlement virtuel. Voir [preuves et limites](../Audit-retrospectif/12-REFERENCES-ET-PREUVES-PHASE-1.md). | Que tous ces niveaux soient une exécution de la même machine/session; que les doubles soient un IdP réel; que les suites de laboratoire soient T13; que CI soit verte. |
+| **PARTIEL** | Enrôlement WebAuthn S05 capturé avec authentificateur virtuel et `UV=true`; logique action sensible et récupération testée selon rapports. | Action sensible positive et refus OTP seul capturés dans le navigateur; authentificateur physique; deux humains réellement indépendants; conformité/AAL; accessibilité validée. |
+| **BLOCKED / NON IMPLÉMENTÉ** | S06.4 est `BLOCKED`; les modules `app/lib/lifecycle/` sont absents au précheck; banc/dépendances indisponibles, aucun compte cible confirmé. | Suspension, retrait de rôle ou révocation multi-cible réussis; aucun délai t0–t4. L’artefact S06.3 porte une date incohérente avec celle du précheck et reste à réconcilier. |
+| **NON EXÉCUTÉ / INCONNU** | Tests T13; sauvegarde/restauration avec mesure RPO/RTO; tests de panne réelle; accessibilité du produit; intégration client; CI déclenchée manuellement après le passage à `workflow_dispatch`; aucune preuve dans ce lot d’une exécution CI réussie. | Résultat positif ou négatif. Sans observation, le statut n’est pas PASS. |
+| **FUTUR / À DÉCIDER** | Interface cible (React/Vite envisagée mais non décidée), durcissement/lifecycle, exploitation, pilote, offre et coûts. | Calendrier, engagement, client, budget, disponibilité, SLA ou approbation. |
 
-## Résultats de tests de l’audit
+`BLOCKED` signifie précondition absente; `NON EXÉCUTÉ` signifie qu’aucun essai n’a eu lieu; `INCONNU` signifie qu’aucune observation ne tranche; `FAIL` exige un essai exécuté qui échoue; `PASS` exige une assertion effectivement vérifiée avec environnement/provenance indiqués.
 
-- S04 logique : 20 réussis / 0 échec (les 2 cas d’intégration réelle du bilan n’étaient pas dans ce rejeu).
-- S05 : 45 réussis / 0 échec / 6 ignorés sur 51.
-- Banc : 16 réussis / 0 échec / 1 ignoré sur 17; Docker manquant bloque la disponibilité réelle.
-- S06 : 26 réussis / 31 échecs attendus car le comportement lifecycle manque / 10 ignorés sur 67.
+## État Git et provenance
 
-Ces résultats sont ceux des commandes de test de l’audit, pas une exécution CI, ni une revalidation de chaque preuve poste. Ils ne doivent pas être additionnés en un pourcentage global.
+La maquette source est une pièce hors Git (`/tmp/arena-coding-uploads/code.html`) et son empreinte est consignée en [07](07-DOCUMENTATION-MAQUETTE-ET-VISION-CIBLE.md). Les fichiers d’application et de tests sont versionnés; cela ne rend pas la pièce HTML versionnée. Les constats de Phase 4 sont établis depuis le checkout de la branche active et les pièces citées, non depuis un ancien HEAD non suivi décrit dans des rapports antérieurs.
 
-## Roadmap conditionnelle
+Les dates présentes sur les artefacts sont rapportées telles qu’écrites. En particulier, la preuve test-first S06 porte `2026-11-09T12:43:18Z`, tandis que son précheck indique `2026-11-03` comme date de session faisant autorité; la discordance est conservée sans hypothèse de chronologie.
 
-La séquence ci-dessous est une proposition de planification à partir du cahier v3 et des écarts observés; elle n’est ni un nouveau mandat, ni une date approuvée, ni une promesse de livraison.
+## Cadre de statut de la roadmap
 
-| Phase | Objectif de sortie observable | Dépendances / porte avant d’avancer |
-|---|---|---|
-| **A. Stabiliser les preuves** | Réconcilier dates/versions des artefacts; confirmer la branche et l’état source; inventorier l’environnement autorisé. | Revue humaine des divergences chronologiques; état de référence et mandat explicites. |
-| **B. Clôturer les réserves S05** | Capturer action sensible positive et refus OTP seul dans le navigateur virtuel; conserver les réserves sur tests physiques et séparation humaine. | Navigateur/environnement contrôlé et opérateur autorisé; ne pas utiliser d’authentificateur réel sans mandat. |
-| **C. Réaliser S06** | Implémenter lifecycle selon contrat, puis mesurer C1/C3 séparément et C4 comme conséquence; publier séries t0–t4 et incertitude. | Dépendances installées, services du labo disponibles, horodatage reconcilié, compte dédié vérifié; aucune panne provoquée sans mandat distinct. |
-| **D. Renforcer livraison (S07)** | CI automatique avec tests et contrôles de sécurité, preuves de réussite, protections de branche vérifiées. | Résoudre le blocage de facturation/permissions; approbation explicite et secrets maîtrisés. |
-| **E. Résilience (S08)** | Sauvegarde chiffrée, surveillance, restauration testée en environnement isolé et critères mesurés. | Architecture de stockage, rétention, clés, RPO/RTO et responsabilité décidés. |
-| **F. MVP et intégration (S09)** | UI cible reliée à API, tests intégrés, recette synthétique puis application cliente si autorisée. | Persona et client cible validés, exigences/acceptation, contrat et modèle de données établis. |
-| **G. Pilote/exploitation/coûts (S10–S12)** | Plan de pilote, support, exploitation, réversibilité et coût documentés avec autorisations. | Mandat client, financement, responsabilités juridiques, sécurité et critères d’arrêt acceptés. |
+La matrice ci-dessous relie chaque ligne S01–S12 de la feuille de route publiée aux exigences candidates, aux portes, dépendances, sorties observables et décideurs consignés. **Le statut “plan” décrit la décision de planifier; “état observé” décrit les artefacts actuels.** Ce ne sont pas des colonnes interchangeables.
 
-## Garde-fous de décision
+- `PROPOSÉ` : présent dans un document dont le statut est proposé/recommandé, sans approbation consignée.
+- `APPROUVÉ` : utilisé seulement si une approbation spécifique est explicitement consignée pour cette portée; elle ne s’étend pas aux phases suivantes.
+- `INCONNU / EN ATTENTE` : décision, responsable, preuve ou état non documenté.
+- `G0–G5` : définitions de [GOUVERNANCE §Portes](../../Documentation/10-ROADMAP/GOUVERNANCE.md#portes-transversales); les livrables et décisions humains doivent être conservés comme pièces observables.
 
-- Toute porte ou seuil doit avoir un décideur, une valeur approuvée, une source et une date ; sinon garder `À DÉFINIR`.
-- Aucun compte réel, secret, donnée réelle, dépense, service externe ou cible non autorisée ne fait partie de la roadmap par défaut.
-- Ne pas conclure « prêt au pilote » sur la seule présence de tests unitaires ou d’une maquette.
-- Le constat S06 reste `BLOCKED / INCONNU` pour les opérations réelles; le code manquant est un travail à autoriser et réaliser, pas un résultat déjà acquis.
-- Les dates des artefacts postérieures au 3 novembre 2026 restent à réconcilier avant leur usage comme jalons calendaires.
+### Matrice roadmap / exigences / portes / décision
 
-## Sources de référence
+| Étape du plan | REQ / objectif associé (candidat) | Porte et dépendances | Livrable observable attendu pour déclarer le passage | Statut du plan / état des travaux observé | Décideur et responsabilité à confirmer |
+|---|---|---|---|---|---|
+| **S01 — validation et cadrage** | M01, REQ-13-01/02; traçabilité des 36 REQ/T13 sans les déclarer passés. | G0 : roadmap acceptée et modèle du futur cahier fourni. Dépend de D03 (modèle et validation). | Décision datée/signée sur la roadmap et périmètre; cahier séparé avec exigences/critères versionnés. | Plan **PROPOSÉ**. Documents P12/P13 et matrices existent; P12/P13 restent `PROPOSED`, T13 non exécutés. G0 global non démontré/indiqué non obtenu dans la roadmap. | Directeur pour validation et périmètre; auteur du modèle à confirmer. |
+| **S02 — contraintes et risques** | M01–M13 filtrés par cas; notamment REQ-13-24/25 (M10), menaces et obligations; besoins terrain restent inconnus. | G1 avant choix cible. Dépend de client/propriétaire, ressources, équipements, P03–P11 et D04–D09. | Registre des faits/hypothèses, menaces, risques, obligations et données; inventaire de ressources et décision G1. | Plan **PROPOSÉ**. Analyse documentaire existe; aucun client, entrevue, observation ou validation d’environnement réel établi. G1 **EN ATTENTE / non démontré**. | Directeur + organisation concernée; responsable données/conseil local pour D06, opérateur à désigner. |
+| **S03 — banc synthétique** | Préconditions techniques pour REQ-13-16–23, 26–27, 34, 36; le banc ne couvre pas à lui seul ces exigences. | G2 (PoC synthétique autorisée), G1/stack et ressources avant lancement; versions, digests, portées et secrets maîtrisés. | Configuration versionnée, test de disponibilité et séparation des données, logs de versions, preuve de tests locaux/CI distinctement qualifiée. | Plan **PROPOSÉ**; des artefacts de banc existent et un T-10 sur poste est rapporté dans les livrables. Cela n’établit ni G2 global de la roadmap, ni CI verte, ni production; statut d’acceptation de la ligne de plan **INCONNU**. | Directeur pour mandat/périmètre; responsable du poste/banc à désigner. |
+| **S04 — intégration OIDC** | M07/M08/M06, REQ-13-14/16/18–21/36. | G2 limité à laboratoire; dépend du banc/IdP, du client de test et de la décision de stack D02. Pas de G3 implicite. | Code BFF, tests-first puis mêmes assertions, preuve poste/integration et limites (réel vs doubles), revue de session/CSRF/autorisation. | Plan **PROPOSÉ**; code présent. Rapports S04 qualifient sandbox et poste différemment; aucune mise en production ni CI réussie. G2 historique de labo ne vaut pas G3. | Directeur/équipe pour stack et autorisation; propriétaire applicatif pour périmètre si cible réelle. |
+| **S05 — MFA et récupération** | M02–M04/M06/M08/M12; REQ-13-03–10/15/20/30/31. | G2 limité au scénario fictif; dépend de décision politique, navigateur, authentificateur autorisé, support et rôles. D07/D08 non résolues pour exploitation réelle. | Catalogue et politique approuvés; mêmes tests rejoués; preuves navigateur par scénario; preuve d’indépendance humaine si revendiquée. | Plan **PROPOSÉ**. Code/essais de labo et enrôlement virtuel capturé; action sensible/OTP navigateur restent non capturés, rôles simulés, personne indépendante non démontrée. | Directeur pour politique et seuils; organisation et deux opérateurs désignés avant double contrôle réel. |
+| **S06 — cycle de vie et révocation** | M05/M08/M09; REQ-13-11–13/18–19/22–23/36. | G2 extension limitée consignée pour compte fictif/localhost; aucun essai de panne sans mandat distinct. Dépend des modules, services, dépendances et réconciliation de date du test-first. | Modules lifecycle; tests-first et rejeu sans affaiblissement; logs/sondes horodatés par C1/C3 et C4 en conséquence; aucune extrapolation d’un délai. | Plan **PROPOSÉ**. S06.4 `BLOCKED`; modules absents; aucune opération ni mesure. Les nombres de S06.3 restent ceux d’un artefact à date incohérente, pas un rejeu Phase 4. | Directeur pour tout mandat/critères; responsable de labo à désigner; seuil métier D08 en attente. |
+| **S07 — protection et CI** | M09/M11; REQ-13-22/23/28/29/34–36. | G2/permissions repository, dépendances et secrets; dépend de D05/D07 et du fonctionnement autorisé de GitHub Actions. | Runs CI réussis avec logs/versions; scans explicités; protections de branche observées dans les réglages distants; exceptions documentées. | Plan **PROPOSÉ**. Workflow actuel `workflow_dispatch` seulement; diagnostic rapporte précédents jobs empêchés par facturation. Aucun succès de CI ni protections établis dans cette passe. | Directeur pour coût/politique; administrateur dépôt/compte et exploitant à désigner. |
+| **S08 — fiabilité et reprise** | M11/M09/M10; REQ-13-24–29/34–35. | G4; dépend d’architecture de stockage, clés, région, budget, opérateur, RPO/RTO et hébergement décidés. | Sauvegarde isolée/chiffrée; exercice de restauration en environnement isolé; réconciliation des retraits; métriques RPO/RTO et incidents consignées. | Plan **PROPOSÉ**; aucun exercice de restauration, SLA/RPO/RTO ou environnement cible validé dans les preuves de cette Phase 4. **NON EXÉCUTÉ / INCONNU.** | Directeur + exploitant; responsable sécurité et propriétaires de données à désigner. |
+| **S09 — MVP synthétique intégré** | REQ-13-01–36/M01–M13 pour le cas sélectionné; tests T13 et tests UX pertinents. | Portes G1/G2; dépend de parcours approuvés, UI/API intégrées, S04–S08 qualifiés, accessibilité et seuils convenus. | Build identifiable, scénario E2E positif/négatif avec preuves, rapport d’écarts/accessibilité, support et restauration testés; acceptation signée. | Plan **PROPOSÉ**; maquette distincte du BFF; aucune interface cible reliée ni recette globale/ T13 exécutée. **FUTUR.** | Directeur + propriétaire applicatif et représentants utilisateurs; responsables de test/accessibilité à désigner. |
+| **S10 — pilote autorisé** | Exigences pertinentes approuvées pour une organisation/application nommées, notamment M10 et contrats; pas de généralisation à tous secteurs. | G3 : client/finalités autorisés, sécurité et gouvernance prêtes; dépend de D04–D08, revue juridique/sécurité et autorisation écrite. | Mandat/contrat, périmètre technique, finalités/données, test sur cible autorisée, plan d’incident/arrêt, acceptation des risques par responsable. | Plan **PROPOSÉ**, non autorisé par la roadmap; aucun client, application pilote, budget ou accord réel établi. **FUTUR / BLOQUÉ par décisions.** | Directeur et organisation cliente; responsable du traitement/conseil selon D06. |
+| **S11 — exploitation** | M09–M11/M13; REQ-13-22–29/34–35. | G4 : restauration, support et engagements mesurés; dépend de G3, exploitant/suppléant, coûts et objectifs réels. | Runbooks exécutés, alertes/incidents, restauration/réconciliation, couverture de support, objectifs convenus et preuve de disponibilité mesurée. | Plan **PROPOSÉ**; équipe, astreinte, engagements, budget et preuves de production **INCONNUS / NON EXÉCUTÉS**. | Directeur et exploitant mandaté; suppléant/responsables d’incident à désigner. |
+| **S12 — offre et décision commerciale** | M10/M13/M11; REQ-13-24/25/28/29/32/33/35. | G5; dépend de TCO sourcé, contrats, responsabilités, règles locales, sécurité et capacité de support, après décision de ne pas arrêter. | Offre et prix datés/sourcés, contrat, TCO complet, traitement/réversibilité, service/support et approbation formelle. | Plan **PROPOSÉ**; aucun prix, budget, offre, contrat ou validation commerciale approuvés. **FUTUR / INCONNU.** | Directeur; client et responsables juridiques/financiers concernés à désigner. |
 
-Cahier v3, matrice S01, addendum S02, bilans S03–S05, contrat et précheck S06, workflow `.github/workflows/ci.yml`, code `app/` et `bench/`. Les liens et qualifications détaillés figurent dans le [guide 00](00-GUIDE-GENERAL-ET-FONDATIONS.md) et les fiches par sprint.
+Les phases/sprints dans la roadmap sont des unités de planification. Le fait que le dépôt contienne déjà des livrables nommés S01–S06 ne vaut pas approbation ou clôture des portes de cette roadmap. Les G0–G5 et les autorisations d’exécution restent des décisions humaines distinctes.
+
+## Garde-fous de lecture et de décision
+
+1. **Ne pas annoncer de date.** La source propose des durées relatives sous hypothèses de capacité; aucun calendrier de départ ou engagement de date n’est approuvé. Les dates d’artefacts restent des dates déclarées et celles en conflit sont explicitement qualifiées.
+2. **Ne pas transformer une dépendance en fait.** Client, application, exploitant, deuxième opérateur, budget, région, stack cible, seuils, SLA/RPO/RTO et coûts sont `INCONNU` ou à décider tant qu’une pièce de décision ne les établit pas.
+3. **Ne pas additionner les PASS de suites différentes** ni les extrapoler à une exigence globale. Les tests historiques S04/S05 ne remplacent pas les T13.
+4. **Une porte n’est pas satisfaite par le nom d’un sprint.** Le passage exige livrable observable, preuve de niveau pertinent et décision du décideur mandaté.
+5. **La roadmap n’est pas un mandat d’exécution.** Aucune validation live, intégration client, dépense, compte réel ou panne ne découle de sa présence dans le dépôt.
+
+## Sources
+
+[Roadmap officielle](../../Documentation/10-ROADMAP/ROADMAP.md) · [registres/portes/décideurs](../../Documentation/10-ROADMAP/GOUVERNANCE.md) · [MVP P12](../../Documentation/04-PRODUCT-SPECIFICATION/MVP_SCOPE.md) · [exigences P13](../../Documentation/04-PRODUCT-SPECIFICATION/REQUIREMENTS.md) · [traçabilité](../../Documentation/04-PRODUCT-SPECIFICATION/REQUIREMENTS_TRACEABILITY.md) · [rapports P12/P13](../../Documentation/00-GOVERNANCE/P12_PHASE_REPORT.md) et [P13](../../Documentation/00-GOVERNANCE/P13_PHASE_REPORT.md) · [matrice de preuves historiques](../Audit-retrospectif/12-REFERENCES-ET-PREUVES-PHASE-1.md) · fiches [04](04-DOCUMENTATION-SPRINT-04.md), [05](05-DOCUMENTATION-SPRINT-05.md), [06](06-DOCUMENTATION-SPRINT-06.md).

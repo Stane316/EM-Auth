@@ -1,40 +1,59 @@
-# 07 — Maquette, vision cible et écart avec le produit réel
+# 07 — Maquette, état de la vision cible et réalité applicative
 
 ## Conclusion essentielle
 
-La maquette `code.html` est une démonstration interactive autonome, pas l’interface React du cahier des charges ni une page rendue par le BFF. Elle illustre une vision et des états; ses boutons et personas peuvent simuler des réussites. Le laboratoire applicatif réel est une application Express/SSR distincte, limitée à des données et comptes fictifs. Il ne faut pas annoncer les écrans de la maquette comme des fonctionnalités livrées.
+`code.html` est une **maquette interactive autonome**, pas l’interface de l’application Express du dépôt. Ses 22 vues et leurs adresses `/demo/...` ne sont pas des routes de `app/`; plusieurs boutons n’agissent que sur un état JavaScript local, dont des actions explicitement dites « simulées ». Les seules correspondances avec le code du laboratoire sont partielles, par exemple le flux OIDC BFF, la ressource `/api/notes`, ou la cérémonie WebAuthn S05, qui sont des composants distincts de la maquette.
 
-## Maquette observée
+Le document de mapping lié ci-dessous donne, pour chacune des 22 vues, l’événement simulé, l’exigence candidate affichée, les routes/modules réellement trouvés ou absents, la preuve disponible et une phrase sûre pour une présentation.
 
-L’analyse statique de la pièce `code.html` relève 101 460 octets, 1 785 lignes, 22 vues (E01–E13 et A01–A09), 22 fonctions de rendu et des gestionnaires intégrés. Le document contient un état initial simulé (`initialSimState`), changement de persona (`setPersona`) et des contrôles qui modifient les états pour les besoins de la démonstration. Il indique lui-même un contexte synthétique et des limites sur plusieurs contrôles. Tailwind et Lucide proviennent de CDN ; leur chargement peut échouer en environnement hors ligne. Aucun test navigateur de la maquette n’a été exécuté dans cet audit.
+## Provenance de la maquette et méthode
 
-## Application réellement présente
+La pièce a été examinée à l’emplacement temporaire hors dépôt `/tmp/arena-coding-uploads/code.html`. Empreinte SHA-256 observée : `c743333a555052b827947744fdb99657a04662cd4eb0af499c3943018ab120b9`; taille 101 460 octets, 1 784 lignes. Elle n’est pas suivie par Git : aucune révision/branche ne peut être donnée comme provenance Git. La source porte elle-même un bandeau « Démonstration frontend autonome », données/sessions/événements synthétiques et « aucun jeton ni crypto opérationnelle ».
 
-Le serveur du dépôt est [`app/server.mjs`](../../../app/server.mjs), avec des routes d’authentification, API de notes et labo MFA. Les écrans de `/lab` sont générés côté serveur et les règles sensibles résident dans les modules du BFF. Ils sont implémentés en JavaScript ESM avec Express, et non en React/Vite. Cette différence de technologie est documentée comme choix de prototype accéléré et écart à traiter lors d’une phase UI/MVP.
+L’analyse a été statique : identifiants E01–E13/A01–A09, commentaires/fonctions de rendu, gestionnaires `onclick`, état initial et catalogue/matrice HTML comparés aux routes/modules et preuves du checkout. **Aucun test navigateur de cette maquette, aucune démonstration live et aucune route `/demo/...` n’ont été exécutés.** Tailwind, Lucide et polices chargés depuis CDN introduisent en outre une dépendance réseau de présentation.
 
-## Correspondance conceptuelle — pas une équivalence fonctionnelle
+Les REQ-13/Mxx intégrés au HTML renvoient aux propositions P12/P13; P13 indique que les 36 REQ sont des MUST candidats non approuvés et que les tests T13 sont tous `NON EXÉCUTÉS`. Leur présence dans une maquette n’est ni une approbation métier ni une preuve de conformité.
 
-| Élément conceptuel de la maquette | Code/labo correspondant | Ce que l’on peut dire | Ce qui reste à faire pour l’équivalence cible |
-|---|---|---|---|
-| Connexion / identité | OIDC du BFF (`/auth/*`) | Flux de labo avec Keycloak; connexion réelle rapportée sur poste. | Parcours UI cible, intégration à une vraie application cliente, UX/accessibilité et déploiement. |
-| Tableau de bord / ressources | API synthétique `/api/notes` et routes lab | Ressource fictive protégée par session/rôle. | API métier réelle, modèle multi-organisation, contrôles et tests d’intégration autorisés. |
-| Enrôlement MFA | Routes S05 et cérémonie SimpleWebAuthn | Règle et code existent; enrôlement virtuel capturé selon la preuve S05.8. | Terminer les cas navigateur ouverts, compatibilité appareils, gestion opérationnelle, tests d’accessibilité/sécurité. |
-| Action sensible | Règle d’action sensible S05 | Tests HTTP/logiques couvrent des cas; ce n’est pas une preuve de chaque interaction UI. | Capture positive navigateur, refus OTP seul navigateur, liaison à une vraie API métier. |
-| Récupération / double contrôle | Routes lab de récupération | Parcours de labo et tests; rôle sélectionné/séparation humaine partiellement simulés. | Identités et habilitations indépendantes, canal réel, séparation physique démontrée, processus et audit. |
-| Sessions et retrait global | BFF + contrat S06 | Session mémoire et rôles copiés à la connexion. | Implémenter lifecycle S06, mesurer les cibles séparément, stockage persistant et invalidation globale. |
-| Admin / audit | États de démonstration dans la maquette | Des panneaux visuels peuvent illustrer une idée. | Backend réel, journal fiable, contrôle d’accès, rétention, revue et conformité à définir. |
+## Mapping écran par écran
 
-La table indique des correspondances de thème seulement; elle ne certifie pas une parité d’écran, de comportement ou d’accessibilité.
+**Voir le livrable détaillé :** [Mapping des 22 vues — comportement, exigence, code, preuve et formulation sûre](07-MAPPING-22-VUES-MAQUETTE.md).
 
-## Éléments à livrer avant d’appeler cela le MVP
+Repères synthétiques :
 
-1. Confirmer les parcours et rôles avec les décideurs concernés ; traduire les maquettes en exigences traçables.
-2. Concevoir et implémenter l’interface cible (React/Vite si le choix v3 est confirmé), relier chaque vue à une API réelle et supprimer les états simulés des parcours présentés comme fonctionnels.
-3. Mettre en place tests UI et accessibilité, scénarios positifs/négatifs et preuves navigateur reproductibles.
-4. Résoudre le cycle de vie S06 et les stratégies de session/jetons ; distinguer clairement effets locaux, IdP et ressources.
-5. Définir sécurité de livraison, secrets, observabilité, sauvegarde/restauration et modèle d’exploitation avant déploiement.
-6. Prévoir une recette sur une application cliente et un mandat convenu, sans réutiliser des comptes ou données du labo.
+- **A01, A02, E01** : qualification, mandat et invitation conceptuels — aucun outil applicatif de gestion de périmètre/mandats/invitations client n’est identifié.
+- **A08** : le bouton de maquette simule l’enrôlement. Le laboratoire S05 a une vraie route/cérémonie distincte; une capture d’enrôlement virtuel `ENROL_OK`, UV vraie est archivée. Cela ne valide pas la vue elle-même ni un authentificateur physique.
+- **E02–E06/E09** : quelques thèmes existent dans le BFF ou le laboratoire MFA, mais les pages et interactions de la maquette ne leur sont pas reliées. Un succès de route/test ne prouve pas une parité de vue.
+- **E07/A03/E08/A05** : les parcours de support/journal S05 existent dans le laboratoire avec comptes/roles synthétiques. La sélection de rôles n’établit pas deux contrôleurs humains indépendants ni un canal de support réel.
+- **A04/E10/E11** : S06 n’a pas d’implémentation de cycle de vie ni de mesure réelle; le précheck est `BLOCKED`. Les confirmations, délais et états de cibles préremplis dans la maquette ne sont pas des résultats.
+- **E12/E13/A06/A07/A09** : compte à rebours, indisponibilité globale, sauvegarde/restauration, export et accès d’urgence ne sont pas démontrés comme capacités de l’application par les preuves consultées.
+
+## Ce qui existe dans le laboratoire — sans assimilation à la maquette
+
+- **BFF/Express** : [`app/server.mjs`](../../../app/server.mjs) expose notamment `/`, `/auth/login`, `/auth/callback`, `/auth/logout`, `/api/csrf`, `/api/notes`. Les jetons restent côté serveur; la session est en mémoire et la ressource est fictive. Le rapport S04 du poste utilisateur déclare une connexion Keycloak de labo et un accès à `/api/notes`; la sandbox a un résultat séparé, 20 PASS et deux intégrations bloquées.
+- **MFA/récupération S05** : [`app/lab/s05-lab.mjs`](../../../app/lab/s05-lab.mjs) expose des routes `/lab/...` pour cérémonie WebAuthn, action sensible et support. L’enrôlement virtuel est capturé; action sensible positive et refus OTP seul en navigateur restent à capturer. Les rôles de support sont explicitement simulés.
+- **Cycle de vie S06** : `app/lib/lifecycle/` absent au précheck. Aucune suspension/retrait/révocation multi-cible ou mesure t0–t4 n’est rapportée comme effectuée; S06.4 `BLOCKED`.
+- **Interface cible** : les écrans existants du laboratoire sont Express/HTML SSR, pas l’application React/Vite envisagée dans les documents de vision. Les fichiers d’interface ne rendent pas la maquette `code.html` disponible via une route produit.
+
+Les comptes de tests et preuves précises, avec provenance et limites, sont dans les fiches [S04](04-DOCUMENTATION-SPRINT-04.md), [S05](05-DOCUMENTATION-SPRINT-05.md) et [S06](06-DOCUMENTATION-SPRINT-06.md), ainsi que dans la [matrice de preuves](../Audit-retrospectif/12-REFERENCES-ET-PREUVES-PHASE-1.md).
+
+## Vision cible et conditions de passage
+
+Le cahier P12 envisage un service B2B étroit et vérifiable : une organisation et une application cible au départ, en gardant les alternatives (renforcer l’existant, passerelle, service dédié ou statu quo). C’est une **proposition de recherche**, non un client, périmètre, protocole, budget ou architecture approuvés. La feuille de route formelle et son statut sont exposés en [08 — État et matrice roadmap/exigences](08-ETAT-ACTUEL-ET-ROADMAP-FUTURE.md).
+
+Avant de présenter une vue comme une fonctionnalité livrée, il faudrait, au minimum :
+
+1. décider le périmètre et les rôles avec l’autorité concernée; associer des exigences approuvées;
+2. implémenter un parcours et ses états côté serveur/API, pas uniquement une vue statique;
+3. prouver les cas positifs et négatifs dans l’environnement visé avec identifiants de build, versions, tests et captures traçables;
+4. vérifier l’accessibilité et l’expérience de récupération sans retirer un contrôle de sécurité;
+5. vérifier les dépendances, opérateurs, reprise, journaux, engagements et autorisations avant un pilote;
+6. conserver les statuts `CONÇU`, `IMPLÉMENTÉ`, `TESTÉ`, `BLOCKED`, `NON EXÉCUTÉ` et `FUTUR` distincts.
+
+Aucun de ces critères ne transforme automatiquement les vues de maquette en interface cible, et aucune validation live n’est autorisée par la présente rétrospective.
 
 ## Sources
 
-La pièce source est `code.html` transmise hors dépôt; le serveur et les modules de labo sont dans [`app/`](../../../app/). Le cahier v3 demeure la référence de la cible. Les preuves WebAuthn et S06 sont décrites dans les documents [05](05-DOCUMENTATION-SPRINT-05.md) et [06](06-DOCUMENTATION-SPRINT-06.md).
+- Source de maquette hors dépôt : `code.html` et empreinte ci-dessus; la copie n’est pas committée.
+- Code applicatif : `app/server.mjs`, `app/lab/s05-lab.mjs`, `app/lib/`.
+- Exigences proposées : [MVP P12](../../Documentation/04-PRODUCT-SPECIFICATION/MVP_SCOPE.md), [exigences P13](../../Documentation/04-PRODUCT-SPECIFICATION/REQUIREMENTS.md), [traçabilité P13](../../Documentation/04-PRODUCT-SPECIFICATION/REQUIREMENTS_TRACEABILITY.md).
+- Preuves ciblées : [S04 poste](../../Sprints/Sprint-04/Livrables/S04-4-PREUVE-REEL-POSTE.txt), [S04 sandbox](../../Sprints/Sprint-04/Livrables/S04-4-PREUVE-INTEGRATION.txt), [S05.8](../../Sprints/Sprint-05/Livrables/S05-8-LEVEE-BLOCAGE-ENROLEMENT.md), [S06.4](../../Sprints/Sprint-06/Livrables-S06-4-5/S06-4-PRECHECK-BLOCKED.txt).
