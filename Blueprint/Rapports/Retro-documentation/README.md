@@ -13,9 +13,10 @@ Cette documentation reconstitue **ce qui a été demandé, conçu, réalisé, te
 5. [04 — Sprint 04](04-DOCUMENTATION-SPRINT-04.md) — BFF, OIDC, session, CSRF et autorisation.
 6. [05 — Sprint 05](05-DOCUMENTATION-SPRINT-05.md) — WebAuthn, MFA et récupération.
 7. [06 — Sprint 06](06-DOCUMENTATION-SPRINT-06.md) — retrait, sessions, jetons et mesures ; état réellement atteint.
-8. [07 — Maquette et vision cible](07-DOCUMENTATION-MAQUETTE-ET-VISION-CIBLE.md) — comparaison explicite entre la démonstration HTML, le code réel et les travaux restants.
-9. [08 — État actuel et roadmap future](08-ETAT-ACTUEL-ET-ROADMAP-FUTURE.md) — photographie factuelle, réserves, dépendances et suite conditionnelle.
-10. [09 — Guide de démonstration et présentation](09-GUIDE-DEMONSTRATION-ET-PRESENTATION.md) — scénario de démonstration et trame orale honnête.
+8. [07 — Maquette et vision cible](07-DOCUMENTATION-MAQUETTE-ET-VISION-CIBLE.md) — comparaison explicite entre la maquette HTML, le code réel et les travaux restants.
+9. [Mapping des 22 vues](07-MAPPING-22-VUES-MAQUETTE.md) — événements simulés, exigences candidates, routes/modules, preuves et formulation sûre pour chaque écran.
+10. [08 — État actuel et roadmap future](08-ETAT-ACTUEL-ET-ROADMAP-FUTURE.md) — statuts fonctionnels et matrice des exigences, portes, dépendances, livrables et décideurs.
+11. [09 — Runbook de démonstration](09-GUIDE-DEMONSTRATION-ET-PRESENTATION.md) — parcours statique de repli, preuves et limites; procédure live NON TESTÉE sans mandat distinct.
 
 ## Avancement de cette rétrospective
 
@@ -24,7 +25,7 @@ Cette documentation reconstitue **ce qui a été demandé, conçu, réalisé, te
 | Audit des références, rapports, code, preuves, tests et historique consultés | **Effectué pour cette livraison** ; une anomalie de chronologie reste à réconcilier avec le responsable des pièces. Voir 00 et les fiches concernées. |
 | README et fondations (00) | **Rédigés.** |
 | Documentation détaillée S01 à S06 | **Rédigée** à partir des livrables et des vérifications consignées ; les dates postérieures à la date de référence restent expressément réservées. |
-| Maquette, état/roadmap et démonstration (07–09) | **Rédigés.** La roadmap reste conditionnelle, et le guide de démo ne vaut pas autorisation d’exécution. |
+| Maquette, mapping des 22 vues, état/roadmap et runbook (07–09) | **Rédigés et reliés aux sources.** La roadmap reste proposée; les vues `/demo/...` ne sont pas des routes applicatives; le runbook privilégie le repli statique et n’autorise pas de démonstration live. |
 | Vérification des liens Markdown | **Effectuée** sur les liens locaux des documents de cette série. |
 
 ## Références de base
@@ -50,7 +51,7 @@ Cette documentation reconstitue **ce qui a été demandé, conçu, réalisé, te
 ## Avertissements essentiels
 
 1. **Aucune donnée réelle, cible cliente, production ou pilote n’est revendiqué par cette rétrospective.** Le laboratoire observé est synthétique et limité à `localhost`.
-2. **Les résultats de S06 ne doivent pas être extrapolés.** Le test-first S06 est présent et s’exécute, mais le comportement de retrait/révocation n’est pas implémenté dans le code observé ; le précheck de S06.4 conclut BLOCKED et aucune mesure t0–t4 n’est disponible.
+2. **Les résultats de S06 ne doivent pas être extrapolés.** L’artefact de test-first existe et rapporte des compteurs, mais sa date portée est incohérente avec la date faisant autorité du précheck; celui-ci ne le valide pas comme preuve temporelle. Aucun test applicatif n’a été rejoué au précheck, les modules lifecycle sont absents, S06.4 est BLOCKED et aucune mesure t0–t4 n’est disponible.
 3. **La démonstration HTML n’est pas l’application du dépôt.** Elle simule des états et actions ; la correspondance détaillée est réservée au document 07.
 4. Les dates portées par certains commits et preuves vont du 4 au 12 novembre 2026, alors que la date de référence de cette session est le 3 novembre 2026. Leur chronologie ne peut donc pas être tenue pour établie sans réconciliation. Les contenus sont décrits comme des artefacts du dépôt et non comme événements datés indépendamment confirmés.
 

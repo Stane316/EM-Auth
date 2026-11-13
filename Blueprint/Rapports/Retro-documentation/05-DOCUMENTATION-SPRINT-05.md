@@ -1,42 +1,74 @@
 # 05 — Sprint 05 : MFA, WebAuthn et récupération
 
-## Synthèse
+## En bref pour le décideur
 
-S05 développe des parcours de laboratoire pour l’enrôlement par invitation, la vérification de preuve forte lors d’une action sensible, la récupération sous contrôle séparé et le retrait d’un facteur. Il combine tests à doubles, essais HTTP et une cérémonie WebAuthn en navigateur avec authentificateur virtuel. Les différents niveaux ne prouvent pas la même chose : la capture d’enrôlement réussie est circonscrite ; l’action sensible positive et le refus OTP seul en navigateur restent à capturer, et la séparation de deux personnes reste simulée.
+S05 ajoute au laboratoire des parcours fictifs d’enrôlement WebAuthn, d’action sensible, de récupération et de retrait logique de facteur. La progression est documentée : politique/contrat → tests-first rouges → implémentation → rejeu des mêmes assertions → essais HTTP et corrections → rectification de la preuve navigateur. Les doubles et les essais HTTP ont vérifié des règles logiques; une capture ultérieure rapporte une cérémonie d’enrôlement WebAuthn réussie avec authentificateur virtuel et UV obtenue. L’action sensible positive et le refus OTP seul en navigateur restent non capturés. Les rôles de support sont simulés : l’indépendance de deux humains n’est pas démontrée.
 
-## Composants et parcours
+**Conclusion circonscrite :** un parcours d’enrôlement de laboratoire est capturé; ce n’est ni une validation MFA universelle, ni une preuve d’appareil physique, ni une approbation de production.
 
-Le code se trouve dans [`app/lib/mfa/`](../../../app/lib/mfa/) et les routes d’exercice dans [`app/lab/s05-lab.mjs`](../../../app/lab/s05-lab.mjs). Le serveur utilise `@simplewebauthn/server` et sert le client navigateur nécessaire à la cérémonie. L’invitation de laboratoire est à usage unique, temporaire et liée à un compte synthétique.
+## Architecture et parcours
 
-- **Enrôlement :** invitation et identité fictive, génération puis vérification de la cérémonie WebAuthn, avec vérification utilisateur (UV) exigée dans le scénario.
-- **Action sensible :** politique de preuve fraîche ; un OTP seul est refusé par la règle testée.
-- **Récupération :** preuves et étapes de support, ouverture de dossier, examen d’une preuve indépendante et approbation distincte, notification/escalade.
-- **Retrait :** retrait logique de facteur dans le labo. Cela n’équivaut pas à une révocation globale de toutes les sessions, copies ou jetons — cette portée est hors S05 et préparée en S06.
+Les décisions de politique sont dans [`app/lib/mfa/`](../../../app/lib/mfa/); les écrans/routes dans [`app/lab/s05-lab.mjs`](../../../app/lab/s05-lab.mjs). Le serveur s’appuie sur `@simplewebauthn/server`; le navigateur utilise le client servi localement. La cryptographie WebAuthn n’est pas réimplémentée par le projet. Les parcours principaux sont :
 
-Le choix de rôle support dans l’interface de labo est simulé. Même si les tests empêchent une auto-approbation logique, les pièces n’établissent pas que deux personnes physiques distinctes ont effectué l’opération.
+1. **Enrôlement :** invitation temporaire, à usage unique et liée à un compte fictif; challenge WebAuthn; vérification de l’origine, du RP ID, du challenge et du résultat d’authentificateur.
+2. **Action sensible :** politique de preuve fraîche et de vérification utilisateur; OTP seul est insuffisant selon la règle testée.
+3. **Récupération :** ouverture de dossier, décisions de preuve et rôles d’initiateur/approbateur; changement de rôle via l’interface est un sélecteur de simulation, pas une connexion d’opérateur.
+4. **Retrait :** retrait logique du facteur dans le laboratoire. Il ne signifie pas déconnexion globale ni révocation de sessions ou de jetons.
 
-## Résultats de tests et HTTP
+Le flux OIDC/BFF S04 existe en amont; S05 n’en fait pas une preuve d’indépendance humaine ou de révocation.
 
-La suite S05 comporte **51 tests : 45 PASS, 0 FAIL, 6 SKIP** dans les pièces ; le rejeu effectué dans la sandbox donne aussi 45 réussis, aucun échec, six ignorés. Les six cas ignorés sont des niveaux de preuve non exécutés dans l’environnement correspondant (navigateur/virtuel, matériel, deux humains, IdP WebAuthn réel, révocation globale, selon le catalogue). Les essais HTTP de récupération sont rapportés **10/10 conformes** ; un défaut d’ordre de contrôle a été identifié puis corrigé, avec assertions rejouées.
+## Progression des preuves et corrections
 
-Les résultats de doubles sont des validations de logique, pas des validations d’identité réelle ou d’infrastructure tierce. Les preuves de poste et de sandbox restent étiquetées séparément dans [le rapport d’essais](../../Sprints/Sprint-05/Livrables/S05-4-RAPPORT-ESSAIS.md).
+### 1. Contrat et tests avant implémentation
 
-## Parcours navigateur : chronologie documentaire des preuves
+La politique précise les niveaux d’action, la fraîcheur, l’exigence UV, les invitations et les garde-fous ([mandat](../../Sprints/Sprint-05/Livrables/S05-1-FICHE-MANDAT-PREREQUIS.md), [politique/parcours](../../Sprints/Sprint-05/Livrables/S05-2-POLITIQUE-ET-PARCOURS.md)). Le catalogue établit **51 tests**. Avant le code, la preuve sandbox rapporte 15 PASS de préconditions/contrat/héritage S04, **30 rouges fonctionnels** car les comportements S05 manquaient, et **6 SKIP** pour des niveaux non exécutés. Aucun crash de harness n’a été constaté dans cette preuve. Un PASS de contrat vérifie ici la cohérence des décisions/fixtures, pas une cérémonie en fonctionnement. Voir [preuve tests-first](../../Sprints/Sprint-05/Livrables/S05-3-PREUVE-TESTS-SANDBOX.txt).
 
-1. Une validation opérateur initiale a déclaré des étapes navigateur conformes, sans capture automatisée.
-2. Des captures reçues ont ensuite contredit une partie de la déclaration : l’enrôlement B0ter a été classé `BLOCKED` (`NotAllowedError`), tandis que des étapes de récupération B2/B6 étaient visibles/capturées. La rectification est consignée dans [S05.7](../../Sprints/Sprint-05/Livrables/S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md).
-3. Une capture ultérieure de laboratoire/DevTools montre `ENROL_OK`, `UV obtenue : true` et l’authentificateur virtuel configuré ; le bilan S05.8 classe alors l’enrôlement comme conforme et capturé. Voir [S05.8](../../Sprints/Sprint-05/Livrables/S05-8-LEVEE-BLOCAGE-ENROLEMENT.md) et la [capture](../../Sprints/Sprint-05/Livrables/S05-8-CAPTURE-B0TER-ENROL-OK.png).
+### 2. Implémentation, rejeu et essais HTTP
 
-Cette séquence permet de parler d’un enrôlement de labo capturé après diagnostic ; elle ne justifie pas de réécrire les premières preuves comme si elles avaient déjà été concluantes. Les documents sont datés des 8–9 novembre, après la date de référence de cette session (3 novembre). Le statut de calendrier reste à réconcilier ; voir [00 §3](00-GUIDE-GENERAL-ET-FONDATIONS.md#3-chronologie--reserve-majeure-de-provenance).
+Les modules de décision, la cérémonie, les écrans du labo et le banc HTTP ont été implémentés. Les mêmes assertions ont ensuite été rejouées : **45 PASS, 0 FAIL, 6 SKIP** sur 51; les 30 rouges sont devenus verts sans modifier les tests. Les suites S04 ont également été rejouées dans la sandbox : **20 PASS, 0 FAIL, 2 SKIP/BLOCKED** (les deux vérifications d’intégration réelle restaient bloquées faute de banc dans cet environnement). Le rapport S05 consigne par ailleurs **10/10 essais HTTP de laboratoire conformes**.
 
-## Portée exacte des preuves
+Une rectification de logique concerne R5 : avec habilitations mutuellement exclusives, le contrôle d’habilitation se déclenchait avant celui d’auto-approbation et rendait inaccessible le refus plus précis attendu. Le contrôle d’auto-approbation a été placé en premier. Le refus de sécurité n’a pas été retiré; c’est son ordre/message qui a été corrigé. Un message de contrat supplémentaire a été ajouté; les assertions existantes n’ont pas été affaiblies. Sources : [rapport d’essais et rectification](../../Sprints/Sprint-05/Livrables/S05-4-RAPPORT-ESSAIS.md), [preuve HTTP](../../Sprints/Sprint-05/Livrables/S05-4-PREUVE-HTTP-SANDBOX.txt), [rejeu sandbox](../../Sprints/Sprint-05/Livrables/S05-4-PREUVE-REJEU-SANDBOX.txt).
 
-**Établi dans le scénario de labo :** une cérémonie d’enrôlement WebAuthn avec authentificateur virtuel, `RP ID localhost`, origine HTTP locale, UV requise, `ENROL_OK` et UV retournée à vrai. Des étapes de récupération sont également rapportées comme capturées. Les tests et essais HTTP vérifient d’autres règles logiques.
+### 3. Rectification des preuves navigateur
 
-**Non établi :** action sensible positive en navigateur, refus OTP seul en navigateur, authentificateur physique, couverture des appareils, résistance générale à l’hameçonnage, conformité/certification ou séparation humaine effective. L’évaluation S05.8 réserve explicitement ces limites.
+- Le rapport d’essais initial indique que le navigateur/authentificateur n’était pas encore exécuté dans la sandbox. Des premières déclarations opérateur ont ensuite été confrontées aux captures reçues.
+- La rectification S05.7 classe l’enrôlement B0ter **BLOCKED** (`NotAllowedError` / authentificateur virtuel non effectif sur l’onglet). Il s’agit d’un blocage de précondition de cérémonie, pas d’un échec métier prouvant un refus correct.
+- La capture ultérieure S05.8 montre l’écran de laboratoire et le panneau WebAuthn DevTools : `ENROL_OK`, `UV obtenue : true`, RP ID `localhost`, origine `http://localhost:3000`, UV exigée, authentificateur virtuel `ctap2/internal`, un credential et compteur de signature 1. Le bilan qualifie **l’enrôlement uniquement** de conforme/capturé. La capture est une pièce fournie par l’opérateur, non une exécution navigateur rejouée par la sandbox.
+
+Voir [rectification S05.7](../../Sprints/Sprint-05/Livrables/S05-7-RECTIFICATION-PREUVE-NAVIGATEUR.md), [levée ciblée S05.8](../../Sprints/Sprint-05/Livrables/S05-8-LEVEE-BLOCAGE-ENROLEMENT.md) et [capture](../../Sprints/Sprint-05/Livrables/S05-8-CAPTURE-B0TER-ENROL-OK.png). S05.8 laisse explicitement à capturer l’action sensible positive et le refus OTP seul en navigateur. La capture n’établit pas l’usage d’un authentificateur physique, une résistance générale au phishing, un AAL, une conformité ou l’accessibilité.
+
+## Simulation, rôles et indépendance humaine
+
+Les essais HTTP matérialisent des états/sessions de laboratoire et vérifient notamment les refus de mauvais approbateur, auto-approbation, même compte sous deux sessions, preuve indépendante manquante et OTP seul. Cela établit le comportement du code face aux cas testés. Le sélecteur de rôle de support, toutefois, n’authentifie pas la personne choisissant le rôle. Les comptes sont synthétiques; les rôles sont simulés par un opérateur unique selon les pièces. Donc : **règles logiques de double contrôle testées, deux humains distincts et indépendants non prouvés**.
+
+WebAuthn n’est pas non plus une approbation humaine indépendante : il s’agit d’une cérémonie cryptographique entre un site et un authentificateur. L’UV observée est un drapeau renvoyé par l’authentificateur; la preuve enregistrée ne révèle pas et ne permet pas de conclure une biométrie ou une identité civile.
+
+## Comprendre les mots du sprint
+
+- **OIDC** : OpenID Connect permet à une application d’obtenir du fournisseur d’identité une preuve d’authentification. En S04, le BFF échange le code et garde les jetons côté serveur. S05 réutilise l’application de labo; cela ne transforme pas les rôles simulés en identités d’opérateurs.
+- **PKCE** : protection du flux OIDC/OAuth par un vérificateur secret temporaire et son challenge dérivé. Le code d’autorisation seul ne doit pas permettre à un intercepteur de conclure l’échange. PKCE protège la transaction, pas contre toute compromission du poste ou de l’application.
+- **Cookie et CSRF** : le navigateur envoie automatiquement le cookie de session; le BFF garde l’état correspondant. `HttpOnly`, `SameSite` et `Secure` sont des attributs utiles, pas une autorisation. CSRF est la tentative d’utiliser cette envoi automatique pour provoquer une action; le serveur doit contrôler un jeton CSRF sur les mutations. Les tests S05 héritent de ces règles S04.
+- **WebAuthn** : le site émet un défi; un authentificateur produit une réponse liée au site (origine/RP ID) avec une paire de clés. L’application vérifie le défi et les données cryptographiques. Une capture de cérémonie virtuelle réussie ne démontre pas une compatibilité matérielle générale ou une certification.
+- **UV (User Verification)** : indicateur que l’authentificateur a effectué une vérification locale de l’utilisateur selon sa configuration (p. ex. PIN/biométrie). Dans la preuve S05.8, le serveur affiche `UV obtenue : true`; cela satisfait le critère de cette cérémonie, mais ne prouve pas qui est la personne, quel geste exact a été fait, ni un niveau AAL.
+- **Session et jetons** : session = état serveur associé au cookie; jeton d’accès = jeton destiné à une API; jeton d’identité OIDC = assertions d’identité pour le client; jeton de renouvellement = permet potentiellement d’obtenir de nouveaux jetons. Le retrait d’un facteur n’invalide pas automatiquement ces objets.
+- **Révocation** : opération d’invalidation d’une session ou d’un jeton; portée et délai dépendent du système. Retirer un credential WebAuthn local ne prouve pas que toutes les sessions, jetons et copies synchronisées sont invalidés. C’est pourquoi la révocation générale demeure hors S05 et non démontrée.
+
+Références : [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html), [RFC 7636 — PKCE](https://www.rfc-editor.org/rfc/rfc7636), [W3C WebAuthn](https://www.w3.org/TR/webauthn-3/), [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [RFC 7009 — révocation OAuth](https://www.rfc-editor.org/rfc/rfc7009).
+
+## Ce que je peux dire au directeur
+
+> « Le laboratoire a passé 45 tests logiques sur 51; six niveaux restent explicitement ignorés ou non exécutés dans ce rejeu. Dix essais HTTP ont été conformes. Une capture ultérieure établit un enrôlement WebAuthn avec authentificateur virtuel et UV obtenue. L’action sensible positive et le refus OTP seul restent sans capture navigateur, et les rôles d’approbation sont simulés : nous n’avons pas prouvé que deux personnes distinctes ont agi. Ce n’est ni une MFA validée sur tous les appareils ni une autorisation de production. »
+
+## Ce que je dois absolument comprendre
+
+1. **Un résultat de test n’a qu’un périmètre.** Les doubles valident des règles logiques; l’essai HTTP vérifie l’application de labo; la capture WebAuthn prouve seulement la cérémonie visible et ses champs. Aucun de ces niveaux ne remplace les autres.
+2. **`UV=true` ne signifie pas “identité humaine prouvée”.** Cela indique une vérification locale par l’authentificateur, pas l’identité civile, l’indépendance d’un approbateur ou une certification AAL.
+3. **La simulation de rôles ne vaut pas double contrôle humain.** Deux comptes/sessions ou deux rôles dans l’interface peuvent être manipulés par une seule personne.
+4. **Le retrait d’un facteur n’est pas une révocation de session/jeton.** Une session BFF, un jeton d’accès et un facteur ont des cycles de vie distincts; S05 n’a pas mesuré leur invalidation générale.
+5. **Les limites résiduelles restent visibles :** navigateur action sensible et OTP seul non capturés; matériel physique, accessibilité, conformité et résistance adverse générale non démontrés.
 
 ## Bilan S05
 
-S05 a avancé l’authentification forte et la récupération dans un laboratoire fictif, avec des tests et une preuve navigateur ciblée. Le statut approprié est « parcours de labo implémenté et testé ; enrôlement capturé ; autres limites explicitement ouvertes », et non « MFA universellement validé ».
+**Établi dans le laboratoire :** implémentation et rejeu des tests sans modification, 10/10 essais HTTP déclarés, cérémonie d’enrôlement virtuelle capturée avec UV vraie. **À ne pas affirmer :** authentificateur physique, deux humains indépendants, action sensible/OTP seul capturés dans le navigateur, révocation globale, AAL/conformité ou production.
 
-Sources : [mandat](../../Sprints/Sprint-05/Livrables/S05-1-FICHE-MANDAT-PREREQUIS.md), [politique/parcours](../../Sprints/Sprint-05/Livrables/S05-2-POLITIQUE-ET-PARCOURS.md), [catalogue de tests](../../Sprints/Sprint-05/Livrables/S05-3-CATALOGUE-TESTS.md), [bilan de relais S06](../../Sprints/Sprint-05/Livrables/S05-5-BILAN-RELAIS-S06.md) et [guide de séparation humaine](../../Sprints/Sprint-05/Livrables/S05-GUIDE-SEPARATION-HUMAINE.md).
+Les livrables portent des dates déclarées (dont 5–9 novembre); leur chronologie réelle par rapport à la date de référence de session du 3 novembre demeure à réconcilier, sans réécriture par supposition. Voir [bilan S05.5](../../Sprints/Sprint-05/Livrables/S05-5-BILAN-RELAIS-S06.md) et [réserve du guide 00](00-GUIDE-GENERAL-ET-FONDATIONS.md#3-chronologie--reserve-majeure-de-provenance).
