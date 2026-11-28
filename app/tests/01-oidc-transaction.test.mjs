@@ -82,3 +82,27 @@ test('S04-T05b — PKCE S256 : bon code_verifier accepté, mauvais vérificateur
   assert.equal(oidc.verifyPkceS256('w'.repeat(64), challenge), false, 'mauvais vérificateur refusé');
   assert.equal(oidc.verifyPkceS256('', challenge), false, 'vérificateur vide refusé');
 });
+
+test('S04-T02b — transaction OIDC liée au navigateur : liaison absente/erronée refusée sans consommation', async () => {
+  const oidc = await loadBff('oidc');
+  assert.ok(oidc, 'comportement BFF oidc manquant');
+  const binding = 'b'.repeat(43);
+  const tx = { state: 's'.repeat(43), browserBinding: binding };
+  const store = oidc.createTransactionStore();
+  store.save(tx);
+  assert.equal(store.consume(tx.state), null, 'liaison absente refusée');
+  assert.equal(store.consume(tx.state, 'x'.repeat(43)), null, 'liaison autre navigateur refusée');
+  assert.equal(store.consume(tx.state, binding), tx, 'navigateur lié accepte une fois');
+  assert.equal(store.consume(tx.state, binding), null, 'transaction consommée, aucun rejeu');
+});
+
+test('S04-T02c — transaction OIDC expirée refusée', async () => {
+  const oidc = await loadBff('oidc');
+  assert.ok(oidc, 'comportement BFF oidc manquant');
+  let now = 1000;
+  const store = oidc.createTransactionStore({ ttlMs: 50, now: () => now });
+  const tx = { state: 's'.repeat(43) };
+  store.save(tx);
+  now = 1050;
+  assert.equal(store.consume(tx.state), null, 'à l’expiration, la transaction ne peut plus être consommée');
+});

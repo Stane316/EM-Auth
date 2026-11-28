@@ -3,13 +3,17 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "BFF + application synthetique EM AUTH (S04). 04.4 : BFF implemente (lib logique pure + serveur reel openid-client). S05.3 : tests-first MFA/recuperation dans tests-s05 (rouge attendu). Donnees 100% fictives, laboratoire isole, 0 EUR.",
+  "description": "BFF OIDC synthetique EM AUTH : S04 implemente, S05 MFA/recovery teste, S06 lifecycle en test-first (comportements manquants attendus avant S06.4). Donnees fictives, laboratoire isole, 0 EUR.",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
     "start": "node server.mjs",
     "setup:keycloak": "node scripts/setup-keycloak-client.mjs",
     "test:s05": "node --test \"tests-s05/*.test.mjs\"",
     "test:s06": "node --test \"tests-s06/*.test.mjs\"",
+    "test:stable": "node --test \"tests/*.test.mjs\" \"tests-s05/*.test.mjs\"",
     "test:all": "node --test \"tests/*.test.mjs\" \"tests-s05/*.test.mjs\" \"tests-s06/*.test.mjs\""
   },
   "dependencies": {

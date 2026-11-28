@@ -1,13 +1,21 @@
 # Directives complémentaires du porteur — conduite autonome de la recherche
 
-**Identifiant :** GOV-DIR-2026-01  
-**Version :** 1.0  
-**Statut :** PROPOSED — instructions de conduite communiquées par le porteur ; ne vaut pas approbation des recommandations produit par le directeur  
-**Date de mise à jour :** 2026-10-28  
-**Objet :** conserver les informations supplémentaires, orienter les phases de recherche et éviter toute demande de validation intermédiaire non nécessaire.  
-**Périmètre :** recherche, analyse, décisions de travail et documentation ; **aucune implémentation du produit n’est autorisée par ce message**.  
-**Dépendances :** [blueprint](../references/BLUEPRINT.md), [audit](PROJECT_CONTEXT.md), [plan directeur](RESEARCH_MASTER_PLAN.md).  
-**Décisions concernées :** DEC-01 à DEC-04 ; les hypothèses et recommandations restent distinctes des décisions validées.  
+**Identifiant :** GOV-DIR-2026-01
+
+**Version :** 1.1
+
+**Statut :** ACTIVE — directives de conduite communiquées par le porteur ; ne vaut pas approbation des recommandations produit par le directeur
+
+**Date de mise à jour :** 2026-11-03
+
+**Objet :** orienter la recherche et la construction autorisée, permettre les décisions techniques ordinaires sans validation intermédiaire et définir les cas d’arbitrage.
+
+**Périmètre :** recherche, analyse, documentation et travaux/implémentations dans le périmètre expressément validé ; cette directive n’autorise pas à elle seule un nouveau sprint, la production, une dépense, des données réelles ou un accès tiers.
+
+**Dépendances :** [blueprint](../references/BLUEPRINT.md), [audit](PROJECT_CONTEXT.md), [plan directeur](RESEARCH_MASTER_PLAN.md).
+
+**Décisions concernées :** DEC-01 à DEC-04 ; les hypothèses et recommandations restent distinctes des décisions validées.
+
 **Vérification restante :** actualiser les livrables des phases à partir de recherches et d’essais réellement effectués, sans supposer une validation du directeur.
 
 ## 1. Informations et orientations rappelées
@@ -18,11 +26,11 @@ La protection doit être forte et proportionnée à la criticité, rendre l’us
 
 ## 2. Règle fondamentale : rechercher, recommander, avancer
 
-1. Les phases actuelles sont des **phases de recherche et de production documentaire**, non des phases d’implémentation du produit.
-2. Ne pas interrompre les recherches à la fin de chaque phase pour demander une validation du directeur. Rechercher, comparer, retenir une **recommandation de travail argumentée** et poursuivre les phases suivantes sur cette base.
+1. Une phase peut viser la recherche/documentation ou la construction par sprint, selon le plan et le feu vert correspondant. L’autorisation de construire suit les limites précisées en §8 et §9; elle ne transforme pas les phases restantes en approbation générale d’implémentation.
+2. Ne pas interrompre les travaux pour demander une validation sur chaque décision technique ordinaire. Rechercher, comparer, retenir une **recommandation de travail argumentée** et poursuivre les travaux dans le périmètre autorisé; appliquer les déclencheurs d’arbitrage §9 pour les décisions à conséquence importante.
 3. Chaque phase doit fournir un résultat exploitable : livrables, sources et limites, comparaisons, choix de travail motivé, impacts sécurité/qualité/coût et exploitation, risques résiduels, critères de vérification, mise à jour des registres et passage logique à la suite. Documenter au besoin une trajectoire MVP et une perspective de long terme.
 4. Ne pas transformer le manque d’information en blocage systématique de la recherche. Utiliser des hypothèses réalistes, préciser leurs conséquences et les conditions de révision. Ne pas présenter une hypothèse comme un fait, une recommandation comme une décision approuvée, ou une proposition de mesure comme un résultat de test.
-5. Le directeur sera sollicité **à la fin du programme** avec un cahier des charges et un cadre cohérent : s’il approuve le chemin proposé, préparer l’implémentation ; s’il le réoriente, actualiser les décisions et livrables concernés. Cette règle n’autorise pas à engager une dépense, traiter des données réelles, accéder à un système ou réaliser une opération externe sans l’autorisation requise.
+5. Le directeur sera sollicité **à la fin du programme** avec un cahier des charges et un cadre cohérent : s’il approuve le chemin proposé, préparer l’implémentation ; s’il le réoriente, actualiser les décisions et livrables concernés. Les consultations intermédiaires sont toutefois requises pour les déclencheurs d’arbitrage de §9. Cette règle n’autorise pas à engager une dépense, traiter des données réelles, accéder à un système ou réaliser une opération externe sans l’autorisation requise.
 6. Les étiquettes de préparation à l’implémentation décrivent le niveau de maturité du dossier et ne doivent pas servir à interrompre la recherche. Une difficulté particulière doit être documentée et contournée autant que possible, sans masquer les risques ni fabriquer une preuve.
 
 ## 3. Cas d’usage et environnement de recherche
@@ -65,3 +73,14 @@ Ne pas laisser une condition non satisfaite sans action d'étude. Pour chaque po
 ### Format obligatoire des bilans de livraison
 
 À chaque compte rendu, dresser un inventaire explicite des fichiers **modifiés, créés et supprimés**, avec chemin exact, raison du changement et synthèse de ce qui a été ajouté/retiré ou corrigé. Préciser les vérifications effectuées, leur niveau (lecture documentaire, liens, test unitaire/intégration/poste/navigateur/CI, etc.), les limites, le commit/push et les commandes PowerShell complètes pour récupérer/intégrer le travail et exécuter les tests locaux pertinents. N'omettre aucun fichier de documentation au motif qu'il s'agit seulement de documentation. Ne pas supprimer de fichier sans justification et autorisation adaptées.
+
+
+## 9. Instruction du porteur — Phase 6 : autonomie et arbitrage (2026-11-03)
+
+L’autonomie technique est importante dans tout périmètre expressément approuvé : corrections de bugs, tests, refactoring justifié, qualité, documentation, configurations, sécurité circonscrite, architecture justifiée, simplification, résolution de blocages, dépendances évaluées, recherche, choix techniques raisonnables et procédures peuvent être décidés et réalisés sans demandes d’autorisation répétitives. Justifier les décisions importantes et vérifier les changements.
+
+Consulter le porteur/directeur si plusieurs options stratégiques sont réelles ou les recherches mitigées; si la décision change significativement la vision, la cible ou le périmètre; si elle entraîne dépense importante, risque majeur ou conséquence irréversible; si elle requiert une autorisation humaine/institutionnelle; si la légitimité/cadre d’un traitement de données sensibles est incertain; ou si l’arbitrage est nécessaire pour retenir raisonnablement une recommandation. Poursuivre en parallèle les travaux indépendants et réversibles, sans contourner l’autorisation manquante.
+
+Toute demande d’arbitrage respecte obligatoirement le format **PROBLÈME, CONTEXTE, RECHERCHES, RECOMMANDATION PRINCIPALE, POURQUOI, AVANTAGES, LIMITES, ALTERNATIVES, CONSÉQUENCES, PLAN D’EXÉCUTION, DÉCISION ATTENDUE**. Si la recommandation est mitigée ou les options équivalentes, exposer les compromis franchement et demander l’arbitrage; sinon recommander clairement l’option la mieux étayée et avancer lorsqu’elle est dans le périmètre autorisé. Une approbation de phase/recommandation ne vaut pas autorisation distincte de production, accès tiers, données réelles, dépense ou action irréversible.
+
+Le protocole détaillé et son registre de traçabilité figurent dans [Phase 6 — Mode d’autonomie et d’arbitrage](../01-DISCOVERY/PHASE-6-MODE-AUTONOMIE-ARBITRAGE.md).

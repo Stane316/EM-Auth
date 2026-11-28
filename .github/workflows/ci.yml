@@ -43,9 +43,9 @@ jobs:
         working-directory: bench
         run: node --test --test-reporter=spec
 
-  # S04.4 : tests du BFF (logique pure, doubles). Desormais verts (20 pass / 0 fail).
-  # L'integration reelle (06) se marque BLOQUEE sur le runner (Docker/banc absents) :
-  # precondition, pas un rouge. Aucun secret reel ; lab-secrets.json non versionne.
+  # Tests app S04 (logique/doubles + HTTP local avec doubles); pas une preuve Keycloak réelle.
+  # Les deux tests d'intégration se marquent BLOQUÉS si Docker/banc sont absents.
+  # Aucun secret réel ; lab-secrets.json non versionné.
   tests-bff:
     runs-on: ubuntu-latest
     steps:
@@ -58,6 +58,9 @@ jobs:
       - name: Installer les dependances (lock versionne)
         working-directory: app
         run: npm ci --no-audit --no-fund
-      - name: Tests BFF (memes assertions 04.3 ; reel bloque si banc absent)
+      # npm test cible explicitement tests/*.test.mjs (suite S04).
+      # Ne pas utiliser node --test sans liste : l'auto-decouverte inclut tests-s06
+      # dont les comportements sont volontairement RED en test-first avant S06.4.
+      - name: Tests BFF S04 (suite ciblee ; integration reelle bloquee si banc absent)
         working-directory: app
-        run: node --test --test-reporter=spec
+        run: npm test
