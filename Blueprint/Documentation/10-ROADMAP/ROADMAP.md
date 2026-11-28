@@ -1,5 +1,7 @@
 # Roadmap technique, sécurité, exploitation et commercialisation
-[Accueil](README.md) · 28-10-2026 · **PROPOSED, non approuvée, non exécutée**.
+[Accueil](README.md) · version de travail datée du 28-10-2026 · **APPROUVÉE COMME GUIDE INDICATIF** selon la confirmation du responsable de projet; **non exécutée**.
+
+> **Portée du statut :** l’approbation porte sur l’usage de cette roadmap comme orientation adaptable, sans calendrier rigide. Elle ne vaut pas approbation de P12/P13, de toutes les exigences ou décisions D01–D10, ni autorisation automatique d’une phase, dépense, cible réelle, pilote ou mise en production. La date initiale d’approbation n’est pas établie ici; ne pas la déduire de la date du document.
 
 ## Résumé de décision
 Recommander une application web B2B et une organisation initiale, d'abord fictives, avec Keycloak/PostgreSQL/BFF Node/React, et non une plateforme multitenant universelle dès le départ. Les détails et alternatives sont dans [stack](STACK_ARCHITECTURE.md). P18 demeure **BLOCKED** pour l'implémentation cible et tout pilote réel. Cette roadmap n'autorise ni l'un ni l'autre. Les étapes ci-dessous ne sont pas des prompts ou dossiers de sprint ; elles décrivent le chemin estimé après les décisions appropriées.

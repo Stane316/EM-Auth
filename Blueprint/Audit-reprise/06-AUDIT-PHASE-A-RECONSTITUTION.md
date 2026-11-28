@@ -100,12 +100,12 @@ Les définitions d’autorité sont dans `Blueprint/Documentation/10-ROADMAP/GOU
 
 ### G0 et statut de roadmap
 
-La mission actuelle confirme que **la roadmap est approuvée comme guide indicatif, sans calendrier rigide**. La source `ROADMAP.md` porte toujours « PROPOSED, non approuvée »; une ancienne synthèse S01/S02 a parlé de G0 satisfaite. G0 comporte en outre la condition du modèle de futur cahier.
-**Conclusion :** appliquer la décision humaine actuelle (roadmap = guide indicatif) pour la mission, puis aligner les sources historiques et vérifier la trace du modèle afin que les dossiers ne se contredisent plus. Cela ne signifie pas que P12/P13 ou toutes leurs exigences sont approuvées, ni que G1–G5 sont levées.
+La mission confirme que **la roadmap est approuvée comme guide indicatif, sans calendrier rigide**. La date initiale de cette approbation n’est pas établie; G0 documentaire inclut aussi le modèle éditorial rapporté reçu dans S01.
+**Mise à jour Phase B :** les documents de référence actifs (`ROADMAP.md`, `README.md`, `GOUVERNANCE.md` et la matrice rétrospective) ont été réalignés. P12/P13, toutes les exigences, les portes G1–G5 et les autorisations d’exécution ne sont pas approuvés par implication.
 
 ### Dates et provenance
 
-Plusieurs livrables portent des dates du 4 au 9 novembre 2026; `S06-4-PRECHECK-BLOCKED.txt` dit que la date de session faisant autorité est le 3 novembre et signale notamment l’artefact S06-3 déclaré le 9 novembre comme futur/incohérent. Conformément à la mission, le fait que le banc ait fonctionné sur poste est retenu; **les horodatages documentaires restent à réconcilier** avant d’utiliser les dates d’artefacts comme chronologie certaine. Il faut conserver les dates telles que déclarées, sans les réécrire ni en inventer de nouvelles.
+Le présent audit est daté du 3 novembre 2026 conformément à la date système de cette session. Certaines pièces examinées portent des dates ultérieures (4–9 novembre 2026); leur chronologie vis-à-vis de la présente session doit donc rester signalée comme incohérente/non vérifiée, sans modifier leurs dates déclarées. `S06-4-PRECHECK-BLOCKED.txt` affirme que la date de session faisant autorité est le 3 novembre et signale notamment l’artefact S06-3 déclaré le 9 novembre comme futur/incohérent. Conformément à la mission, le fait que le banc ait fonctionné sur poste est retenu; **les horodatages documentaires restent à réconcilier** avant d’utiliser les dates d’artefacts comme chronologie certaine. Il faut conserver les dates telles que déclarées, sans les réécrire ni en inventer de nouvelles.
 
 ## 7. Contradictions et défauts de cohérence à traiter
 
