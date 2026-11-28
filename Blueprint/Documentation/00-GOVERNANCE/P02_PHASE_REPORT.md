@@ -30,3 +30,10 @@ Six scénarios ont été comparés qualitativement ; les solutions et licences e
 ## Transmission
 
 P03 : données d’identité, hébergement, transferts, qualification des acteurs ; P04 : comptes compromis, bypass, récupération et sessions ; P05–P07 : méthodes, cycle de vie et révocation ; P08–P11 : comparaison des fournisseurs, licences, exploitation et coûts. Prochaine phase logique : **P03 — Conformité et données**.
+
+
+## Addendum — recherche stratégique Phase 3 (2026-11-03)
+
+La recherche Phase 3 [Analyse stratégique](../01-DISCOVERY/PHASE-3-ANALYSE-STRATEGIQUE.md) complète la recommandation P02 par une lecture plus précise des preuves locales et des capacités du dépôt. La consultation a inclus le rapport ASIN annuel sur institutions étatiques/OIIC et les métadonnées de la WBES 2024, contrairement à l'étude initiale où le document ASIN n'était accessible que par extrait. Le périmètre ASIN n'établit pas une prévalence privée; la WBES n'est pas une étude IAM et le fichier de microdonnées n'a pas été analysé.
+
+**Orientation mise à jour :** priorité de découverte à un profil d'organisation privée formelle ayant une application web intégrable, un responsable et un écart d'accès mesurable; comparer d'abord le renforcement de l'IdP existant. Ce n'est ni un choix de client ni une conclusion de demande payante. L'éducation est une cible secondaire d'étude; finance, administration/OIIC et santé sont différées comme premiers pilotes en raison des exigences et risques à qualifier. Aucun entretien, devis, test client ou benchmark effectué. Voir registre des sources, section Phase 3.

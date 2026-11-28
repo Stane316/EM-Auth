@@ -15,6 +15,10 @@
 
 **Pourquoi ce scénario ?** Il correspond aux orientations du directeur, limite le nombre de systèmes à intégrer et donne un parcours de démonstration complet. Les documents publics indiquent une économie où les MPME sont nombreuses et hétérogènes, un contexte de connectivité parfois coûteuse et instable, et l’existence de solutions IAM et d’intégrateurs concurrents [M01–M08]. Ils ne prouvent toutefois pas qu’une PME béninoise précise utilise l’application ciblée ou souhaite acheter EM AUTH. La sélection d’un pilote nominal et l’approbation du directeur sont prévues lors de la revue globale ; la recherche se poursuit sans attendre.
 
+## Mise à jour Phase 3 — cadrage stratégique (2026-11-03)
+
+Cette étude P02 reste le compte rendu de recherche du 28 octobre. La réévaluation stratégique, l'état actualisé du problème et des capacités, les catégories et la cible de travail sont dans [Phase 3 — Analyse stratégique](PHASE-3-ANALYSE-STRATEGIQUE.md). Elle complète et nuance la recommandation initiale de PME structurée : le segment est une priorité de découverte seulement, pas un marché ou une demande démontrés. Le rapport ASIN consulté pour la Phase 3 porte sur les institutions étatiques/OIIC, pas sur les entreprises privées ordinaires; la WBES 2024 fournit un cadre formel, mais ses microdonnées n'ont pas été analysées et ses variables ne mesurent pas l'IAM. Aucun entretien, client, intégration ou devis n'est ajouté par cette mise à jour.
+
 ## 2. Méthode, sources et limites
 
 1. P01 et déclarations du directeur : énoncer les catégories et contraintes, sans les confondre avec une demande observée.

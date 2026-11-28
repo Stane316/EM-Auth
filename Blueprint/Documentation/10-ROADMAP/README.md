@@ -8,4 +8,4 @@
 5. [Audit / inventaire et journal](AUDIT_INVENTAIRE.md) — 82 documents antérieurs préservés.
 6. [Sources actualisées](SOURCES.md) — dates, limites et confiance.
 
-Ceci ne constitue ni approbation du directeur, ni cahier des charges, ni PRD/FRD final, ni exécution ou implémentation. Le cahier directeur antérieur existe sous statut PROPOSED mais est conservé sans modification ; la future rédaction selon modèle reste une mission distincte. Verdict P18 **BLOCKED pour le MVP cible et pilote réel**, pas pour étude ou PoC synthétique autorisée.
+La roadmap est approuvée comme guide indicatif et la construction peut progresser sprint par sprint selon l'instruction du porteur; cela ne vaut pas approbation par le directeur d'un cahier des charges/PRD/FRD final, de P12/P13, ni du cas réel. Le cahier directeur antérieur reste PROPOSED et conservé sans modification. La production n'est pas autorisée par cette mise à jour; le rapport P18 précise les critères encore à satisfaire pour cible client, pilote et service réel. La recherche et les incréments de construction ne sont pas le déploiement.
