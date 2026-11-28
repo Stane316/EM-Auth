@@ -1,5 +1,5 @@
 # Questions et portes de décision
-**Version :** 0.1 | **Statut :** RESEARCH | **Mise à jour :** 2026-10-28
+**Version :** 0.1 | **Statut :** RESEARCH | **Mise à jour :** 2026-11-03
 
 Objectif : localiser les inconnues à résoudre principalement par la recherche et des hypothèses explicites, sans sollicitation systématique du directeur ; appliquer les [directives complémentaires](DIRECTIVES_DE_RECHERCHE.md). Les échéances de décision ci-dessous concernent la revue finale ou les autorisations nécessaires, pas une suspension des recherches ; dépendances : audit, plan ; décision : DEC-01 à DEC-04 ; les éléments connus et inconnus sont différenciés ci-dessous.
 
@@ -200,3 +200,17 @@ La [comparaison](../03-TECHNOLOGY-RESEARCH/IAM_COMPARISON.md) est documentaire ;
 | Q86 | Le profil public/OIIC peut-il être servi légalement/contractuellement par le modèle EM AUTH, y compris qualification éventuelle du prestataire ? | Analyse de l'arrêté et des pratiques ASIN par juriste/autorité; le rapport Phase 3 ne tranche pas le champ d'application. |
 | Q87 | Les profils éducation, finance et santé ont-ils un cas plus favorable que la cible privée de priorité ? | Comparaisons sectorielles avec propriétaires et sources spécifiques; pas de score sans dénominateurs et données. |
 | Q88 | Quelles conditions de performance, coût, UX mobile/accessibilité et réseau le produit doit-il satisfaire pour le profil retenu ? | Mesures et essais comparables avec appareils/environnement autorisés; aucune baseline ni seuil encore établi. |
+
+
+## Questions ouvertes — Phase 4 : exploitation
+| ID | Question | Action / échéance |
+|---|---|---|
+| Q89 | Quelle application web, quel propriétaire et quels chemins d’accès/session peuvent être intégrés? | Compléter le profil d’application et tester en environnement expressément autorisé avant tout choix technique réel. |
+| Q90 | Quels opérateurs, suppléants, compétences, droits et plages de service peuvent être réellement attribués? | RACI et capacité nominative par le propriétaire client; pas de rôle ou compte fictif créé par EM AUTH. |
+| Q91 | Quelles récupérations/suspensions requièrent deux personnes réellement distinctes et quel mécanisme d’urgence est acceptable? | Approuver et exercer procédure par le propriétaire, en distinguant exigence légale, risque et choix opérationnel. |
+| Q92 | Quels seuils de session et de retrait sont acceptables sur chaque ressource et API? | BIA, baseline, protocole de mesure et approbation du propriétaire; repères NIST ne sont pas obligations locales. |
+| Q93 | Quel TCO complet est applicable aux options et quel budget est réellement disponible? | Devis comparables, tarifs contractuels, personnel, taxes/change, sécurité, support, reprise et sortie; aucune dépense sans mandat. |
+| Q94 | Quels horaires, langues, canaux, niveaux et coûts de support seront assurés? | Modèle contractuel, capacité humaine, runbook et exercice; ne pas annoncer 24/7 sans preuve. |
+| Q95 | Quels textes consolidés, décrets d’application, formalités APDP et transferts s’appliquent au traitement visé? | Conseil béninois/APDP, lecture des textes officiels complets et cartographie des données avant réel. |
+| Q96 | Quelles localisations de données, sauvegardes, support, journaux et sous-traitants sont admissibles? | Carte des flux, contrats et validation juridique selon organisation et pays; la localisation du serveur seule ne suffit pas. |
+| Q97 | Les conditions d’un pilote, de production et d’une future application mobile sont-elles réunies? | Portes de Phase 1, autorisations, sécurité, exploitation, budget et validation finale; mobile reste non développé. |
