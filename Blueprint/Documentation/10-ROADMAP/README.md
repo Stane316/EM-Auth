@@ -1,5 +1,5 @@
 # EM-AUTH — audit, stack et roadmap
-**Statut : PROPOSED / RECOMMENDATIONS NON APPROUVÉES** · 28-10-2026
+**Roadmap : APPROUVÉE COMME GUIDE INDICATIF** selon la confirmation du responsable de projet; l’analyse de stack, les recommandations et P12/P13 restent de statut propre (plusieurs sont proposées). La roadmap n’est pas exécutée et ne fixe pas de calendrier rigide. · document initial du 28-10-2026
 
 1. [Roadmap complète](ROADMAP.md) — 12 sprints, charges, coûts, jalons et critères.
 2. [Stack, sécurité et architecture](STACK_ARCHITECTURE.md) — choix principal et alternatives.

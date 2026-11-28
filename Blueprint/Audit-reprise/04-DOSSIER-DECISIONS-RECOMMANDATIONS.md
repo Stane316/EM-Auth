@@ -301,4 +301,4 @@ Conformément à la règle « chaque décision a auteur/date/portée/preuve », 
 2. **Pour la suite :** les autres décisions (DEC-01/03/05/09/10/11/12/13/15/16) peuvent être prises maintenant ou à leur sprint.
 3. **Feu vert S03 :** une fois ces décisions prises et le rapport machine reçu, je vous demanderai le **feu vert explicite** pour démarrer le Sprint 3 (aucun démarrage automatique).
 
-**Rappel :** aucune de ces recommandations n'est une décision. G1 et G2 restent NON FRANCHIES tant que vous n'avez pas donné d'accord explicite. Je reste arrêté jusqu'à votre réponse.
+**Note de statut rétrospective (mise à jour Phase B) :** cette formulation décrivait l'état au moment de la rédaction, avant l'autorisation DEC-07 et l'exécution du banc S03.4; elle ne décrit plus le statut courant de G2 pour le seul banc synthétique S03. DEC-07 a ensuite consigné l'autorisation bornée. G1 reste non franchie pour la construction cible. La permission DEC-07 ne vaut ni pilote, ni données réelles, ni exploitation/production; voir l'état consolidé dans `Blueprint/Documentation/10-ROADMAP/GOUVERNANCE.md`. Les recommandations du paragraphe demeurent distinctes de ces décisions.
