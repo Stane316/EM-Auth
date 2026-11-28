@@ -17,6 +17,7 @@
 // ============================================================================
 import express from 'express';
 import { readFileSync, existsSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -24,12 +25,29 @@ import { getOidcConfig, buildLoginRedirect, exchangeAuthorizationCode, extractLa
 import { newSession, sessionCookieOptions } from './lib/session.mjs';
 import { issueCsrfToken, checkCsrfToken } from './lib/csrf.mjs';
 import { canAccess } from './lib/authz.mjs';
-import { createTransactionStore } from './lib/oidc.mjs';
+import { createTransactionStore, OIDC_TRANSACTION_TTL_MS } from './lib/oidc.mjs';
 import { createLabRouter } from './lab/s05-lab.mjs'; // S05.4 : ecrans du laboratoire MFA (fictif)
 
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(readFileSync(path.join(APP_DIR, 'fixtures/lab-config.json'), 'utf8'));
 const COOKIE_NAME = 'emauth_sid';
+const OIDC_TRANSACTION_COOKIE_PREFIX = 'emauth_oidc_tx_';
+const OIDC_STATE_COOKIE_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
+
+function oidcTransactionCookieName(state) {
+  return typeof state === 'string' && OIDC_STATE_COOKIE_PATTERN.test(state)
+    ? OIDC_TRANSACTION_COOKIE_PREFIX + state
+    : null;
+}
+
+function oidcTransactionCookieOptions(profile) {
+  return {
+    httpOnly: true,
+    sameSite: 'lax', // retour OIDC en navigation GET de premier niveau
+    secure: profile === 'production',
+    path: '/auth/callback',
+  };
+}
 
 // Secret client : variable d'environnement prioritaire, sinon lab-secrets.json
 // (fichier IGNORE par git, produit par le script de setup). Jamais du depot.
@@ -49,7 +67,14 @@ function parseCookies(req) {
   const out = {};
   for (const part of String(req.headers.cookie || '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) continue;
+    const name = part.slice(0, i).trim();
+    const value = part.slice(i + 1).trim();
+    try {
+      out[name] = decodeURIComponent(value);
+    } catch {
+      // A malformed client cookie is treated as absent, never as a route error.
+    }
   }
   return out;
 }
@@ -58,11 +83,15 @@ function escapeHtml(x) {
 }
 
 // Fabrique l'application BFF. Le secret client est injecte (jamais code en dur).
-export function createApp({ clientSecret, cookieProfile = 'labo-localhost' }) {
+export function createApp({
+  clientSecret,
+  cookieProfile = 'labo-localhost',
+  oidc = { getOidcConfig, buildLoginRedirect, exchangeAuthorizationCode, extractLabRoles },
+}) {
   // Stockage session en memoire (LABO uniquement, mono-processus). En production :
   // stockage partage (ex. PostgreSQL via connect-pg-simple, DEC-09 a qualifier).
   const sessions = new Map();
-  // Transactions OIDC a usage unique (state -> {state, nonce, codeVerifier}).
+  // Transactions OIDC a usage unique, temporaires et lies au navigateur.
   const transactions = createTransactionStore();
 
   const getSession = (req) => {
@@ -96,12 +125,19 @@ export function createApp({ clientSecret, cookieProfile = 'labo-localhost' }) {
     }
   });
 
-  // --- Login : transaction Code+PKCE, stockage serveur, redirection Keycloak ---
+  // --- Login : transaction Code+PKCE, liee au navigateur et a duree limitee ---
   app.get('/auth/login', async (req, res) => {
     try {
-      const config = await getOidcConfig({ issuer: cfg.issuer, clientId: cfg.clientId, clientSecret });
-      const tx = await buildLoginRedirect(config, { redirectUri: cfg.redirectUri, scope: cfg.scope });
-      transactions.save(tx); // usage unique, consomme au callback
+      const config = await oidc.getOidcConfig({ issuer: cfg.issuer, clientId: cfg.clientId, clientSecret });
+      const tx = await oidc.buildLoginRedirect(config, { redirectUri: cfg.redirectUri, scope: cfg.scope });
+      const cookieName = oidcTransactionCookieName(tx.state);
+      if (!cookieName) throw new Error('state OIDC invalide');
+      const browserBinding = randomBytes(32).toString('base64url');
+      transactions.save({ ...tx, browserBinding });
+      res.cookie(cookieName, browserBinding, {
+        ...oidcTransactionCookieOptions(cookieProfile),
+        maxAge: OIDC_TRANSACTION_TTL_MS,
+      });
       res.redirect(tx.authorizationUrl);
     } catch {
       // Echec controle (IdP injoignable, secret absent...) : aucune identite attribuee.
@@ -109,22 +145,34 @@ export function createApp({ clientSecret, cookieProfile = 'labo-localhost' }) {
     }
   });
 
-  // --- Callback : verifie state (usage unique), echange le code, cree la session ---
+  // --- Callback : state + liaison au navigateur, code/PKCE et nonce a usage unique ---
   app.get('/auth/callback', async (req, res) => {
-    const currentUrl = new URL(req.protocol + '://' + req.get('host') + req.originalUrl);
-    const state = currentUrl.searchParams.get('state');
-    const tx = state ? transactions.consume(state) : null; // anti-rejeu : usage unique
-    if (!tx) {
-      res.status(400).type('text/plain').send('Transaction invalide ou rejouee (state).');
+    // Construire l URL a partir de la redirect URI configuree : ne pas faire
+    // confiance a Host/X-Forwarded-Host transmis par le client.
+    const configuredCallback = new URL(cfg.redirectUri);
+    const incoming = new URL(req.originalUrl, 'http://callback.invalid');
+    if (incoming.pathname !== configuredCallback.pathname) {
+      res.status(400).type('text/plain').send('URL de callback invalide.');
       return;
     }
+    const currentUrl = new URL(configuredCallback);
+    currentUrl.search = incoming.search;
+    const state = currentUrl.searchParams.get('state');
+    const cookieName = oidcTransactionCookieName(state);
+    const browserBinding = cookieName ? parseCookies(req)[cookieName] : null;
+    const tx = state ? transactions.consume(state, browserBinding) : null;
+    if (!tx) {
+      res.status(400).type('text/plain').send('Transaction invalide, expiree ou liee a un autre navigateur.');
+      return;
+    }
+    res.clearCookie(cookieName, oidcTransactionCookieOptions(cookieProfile));
     if (currentUrl.searchParams.get('error')) {
       res.status(400).type('text/plain').send('Autorisation refusee par l IdP.');
       return;
     }
     try {
-      const config = await getOidcConfig({ issuer: cfg.issuer, clientId: cfg.clientId, clientSecret });
-      const { tokens, claims } = await exchangeAuthorizationCode(config, currentUrl, {
+      const config = await oidc.getOidcConfig({ issuer: cfg.issuer, clientId: cfg.clientId, clientSecret });
+      const { tokens, claims } = await oidc.exchangeAuthorizationCode(config, currentUrl, {
         codeVerifier: tx.codeVerifier,
         expectedState: tx.state,
         expectedNonce: tx.nonce,
@@ -136,7 +184,7 @@ export function createApp({ clientSecret, cookieProfile = 'labo-localhost' }) {
       // Session serveur : nouvel ID imprevisible (anti-fixation), roles depuis Keycloak.
       const session = newSession(claims.sub);
       session.authenticated = true;
-      session.roles = extractLabRoles(claims);
+      session.roles = oidc.extractLabRoles(claims);
       issueCsrfToken(session);
       // Jetons gardes COTE SERVEUR uniquement (jamais dans le cookie ni le navigateur).
       session.tokens = { accessToken: tokens.access_token, idToken: tokens.id_token, refreshToken: tokens.refresh_token };

@@ -1,6 +1,8 @@
 # Application synthétique EM Auth — BFF OIDC (S04.4, implémenté)
 
-**Statut :** **04.4 EXÉCUTÉ.** Le BFF est implémenté : logique pure (`app/lib/*.mjs`, testée par doubles) + serveur réel (`server.mjs`, OIDC via `openid-client`). Les **mêmes assertions** qu'en 04.3 sont rejouées : **22 tests → 20 pass / 0 fail / 2 bloqués** (intégration réelle bloquée si banc/setup absent). Les 16 rouges test-first de 04.3 sont passés au vert **par implémentation**, aucune assertion affaiblie.
+**Statut :** le BFF de laboratoire est implémenté : logique contrôlée par doubles (`app/lib/*.mjs`) + serveur Express intégrant `openid-client`. Les suites et leur niveau de preuve sont séparés ci-dessous; une suite avec doubles ne prouve pas un échange avec Keycloak.
+
+**Environnement déclaré :** Node.js `>=22`; CI fixe Node `24.22.2`. Installer les dépendances avec `npm ci` pour respecter `package-lock.json`.
 
 ## Périmètre
 - Laboratoire **synthétique, isolé, données 100 % fictives**, **0 €**. Contexte `http://localhost` (Q3).
@@ -8,29 +10,44 @@
 - **Aucun jeton côté navigateur** (cookie de session opaque `HttpOnly`) ; aucun secret réel dans le dépôt ; jetons côté serveur.
 - **Bibliothèque OIDC maintenue :** `openid-client` 6.8.9 (pas d'IdP maison, pas de crypto réinventée).
 
-## 0. Récupérer le travail de l'agent et l'intégrer à `develop` (merge nommé)
+## Portée et statut des suites de tests
 
-> **Directive permanente :** votre branche `develop` est la base de vérité ; le travail arena s'y ajoute par commit de merge nommé, sans vous obliger à pousser vos modifs locales avant (`--autostash`).
+| Commande | Portée / niveau réel | Interprétation actuelle |
+|---|---|---|
+| `npm test` | Tests `tests/*.test.mjs` : logique BFF majoritairement testée avec doubles; les nouveaux contrôles S07 démarrent le vrai serveur HTTP local mais remplacent explicitement les appels OIDC par des doubles. | Suite S04 stable. Les tests Keycloak/fin de flux restent bloqués si Docker ou le banc n’est pas disponible. |
+| `npm run test:s05` | Tests de contrat/logique MFA, recovery et WebAuthn simulé, principalement avec doubles. | Suite de doubles; les cérémonies du navigateur, authentificateurs physiques et opérateurs réellement distincts ne sont pas prouvés. |
+| `npm run test:s06` | Tests-first de retrait de droits, suspension, révocation et mesure. | **ROUGE ATTENDU en 06.3** tant que les modules lifecycle de S06.4 ne sont pas implémentés; cela ne signifie pas que ces comportements existent. |
+| `npm run test:stable` | Combinaison des suites S04 et S05. | Commande de validation locale stable et périmètre retenu par CI. |
+| `npm run test:all` | S04 + S05 + S06. | Inclut volontairement les tests-first S06 encore rouges; son code de sortie reste non nul jusqu’à l’implémentation et la vérification S06.4. |
+
+Dans `app/`, ne pas utiliser `node --test` sans motifs ou scripts : l’auto-découverte Node inclut `tests-s06/` et fait échouer la commande avec les rouges S06 attendus. `node --test --test-reporter=spec "tests/*.test.mjs"` reproduit explicitement le périmètre `npm test`.
+
+## 0. Récupérer et examiner le travail
+
+Les changements de cette consolidation sont sur la branche de tâche `arena/b6e9d1a0-em-auth`. Ne les poussez pas vers `develop` directement. Respectez la politique de revue/merge du dépôt et n’intégrez-les qu’après autorisation explicite du propriétaire du dépôt.
 
 ```powershell
-cd "C:\Users\HP\Downloads\EM Auth"
-git status        # BUT : photo de l'état local. ATTENDU : vos fichiers/modifs.
-git fetch origin  # BUT : télécharger mes commits sans toucher vos fichiers. ATTENDU : refs à jour.
-git checkout develop   # BUT : votre branche de vérité. ATTENDU : "Switched to branch 'develop'".
-git merge --no-ff --autostash origin/arena/b6e9d1a0-em-auth -m "merge(S04.4): integration BFF OIDC (openid-client) + session/CSRF/authz, 22 tests 20V/0R/2B (arena -> develop)"
-# BUT : commit de merge NOMME ; --autostash préserve vos modifs locales. ATTENDU : merge réussi.
-git push origin develop   # BUT : publier develop. ATTENDU : push accepté.
+# Depuis la racine du dépôt, examiner la branche et les modifications locales
+git status --short --branch
+git diff --check
+git diff --stat
+# Après autorisation de publication seulement, pousser la branche de tâche courante :
+git push origin arena/b6e9d1a0-em-auth
 ```
-> Conflit → `git merge --abort` + renvoyez la sortie. Push refusé → `git pull --no-rebase origin develop` puis `git push origin develop`.
 
-## 1. Installer + rejouer les tests (doubles)
+Ne pas exécuter de `git switch`, merge ou push vers `develop` dans le cadre de la validation locale.
 
-**But :** vérifier le BFF (mêmes assertions 04.3). **Attendu :** 22 tests → 20 pass, 0 fail, 2 skipped (réel bloqué si banc/setup absent).
+## 1. Installer + rejouer les suites stables
+
+**But :** installer les versions verrouillées et rejouer les suites S04/S05 sans inclure les tests-first rouges de S06. **Attendu sur l’environnement vérifié pendant la consolidation :** S04 `npm test` = 26 tests, 24 réussis, 0 échec, 2 bloqués; S05 = 51 tests, 45 réussis, 0 échec, 6 ignorés/bloqués; stable combiné = 77 tests, 69 réussis, 0 échec, 8 ignorés/bloqués.
 ```powershell
 cd app
-npm install     # BUT : express + openid-client (lock versionné). ATTENDU : ~68 paquets, 0 erreur.
-npm test        # BUT : rejouer les assertions. ATTENDU : 20 pass / 0 fail / 2 skipped.
-# rapport détaillé : node --test --test-reporter=spec
+npm ci --no-audit --no-fund   # BUT : installer exactement package-lock.json. ATTENDU : installation propre.
+npm test                      # BUT : rejouer S04. ATTENDU : 24 pass / 0 fail / 2 skip.
+npm run test:s05              # BUT : rejouer S05. ATTENDU : 45 pass / 0 fail / 6 skip.
+npm run test:stable           # BUT : rejouer S04 + S05. ATTENDU : 69 pass / 0 fail / 8 skip.
+# Rapport détaillé S04, sans auto-découvrir S06 :
+node --test --test-reporter=spec "tests/*.test.mjs"
 ```
 
 ## 2. Configurer le client/realm labo (banc démarré requis)
@@ -59,7 +76,7 @@ node --test tests/06-real-integration.test.mjs   # BUT : login réel alice scrip
 
 ```powershell
 cd app
-node --test --test-reporter=spec 2>&1 | Out-File -Encoding utf8 ..\EM-AUTH-S04-TESTS.txt
+node --test --test-reporter=spec "tests/*.test.mjs" 2>&1 | Out-File -Encoding utf8 ..\EM-AUTH-S04-TESTS.txt
 ```
 
 ## Niveaux de preuve
@@ -69,6 +86,8 @@ node --test --test-reporter=spec 2>&1 | Out-File -Encoding utf8 ..\EM-AUTH-S04-T
 
 ## Sécurité / limites
 - Jetons côté serveur ; cookie opaque `HttpOnly`/`SameSite=Lax`. `Secure` true en production, false explicite au labo localhost (jamais exporté en production).
+- `state` OIDC est aussi lié à un cookie aléatoire `HttpOnly`, spécifique à la transaction, `SameSite=Lax`, limité à `/auth/callback` et valable 5 minutes; state erroné/rejoué ou présenté par un autre navigateur n'échange aucun code.
+- L’URI de retour OIDC part de la `redirectUri` configurée, pas de l’en-tête `Host` fourni par le client. Les cookies client mal encodés sont traités comme absents.
 - `allowInsecureRequests` limité à l'issuer `http://localhost` du labo.
 - Session en mémoire (labo) ; PostgreSQL production non implémenté (DEC-09 à qualifier).
 - Aucun pilote, aucune sécurité globale, aucune conformité. Arrêt non destructif (volume conservé).

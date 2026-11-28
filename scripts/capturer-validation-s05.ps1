@@ -71,7 +71,8 @@ if (-not (Test-Path (Join-Path $app 'node_modules'))) {
                          @{ nom = 'S05'; glob = 'tests-s05/*.test.mjs' })) {
         Section ('SUITE ' + $suite.nom + ' - rejeu des memes assertions')
         Push-Location $app
-        $brut = & node --test --test-reporter=spec $suite.glob 2>&1
+        # Le rapport TAP ci-dessous est analyse par les expressions ^# pass/fail/skipped/tests.
+        $brut = & node --test --test-reporter=tap $suite.glob 2>&1
         Pop-Location
         $brut | ForEach-Object { Ecrire ([string]$_) }
         $txt = ($brut | Out-String)
@@ -92,8 +93,8 @@ if (-not (Test-Path (Join-Path $app 'node_modules'))) {
         } else {
             Ecrire ("VERDICT " + $suite.nom + " : BLOCKED - compteurs absents, sortie non exploitable")
         }
-        Ecrire "Attendu : S04 = 22 tests / 22 pass / 0 fail / 0 skipped"
-        Ecrire "Attendu : S05 = 51 tests / 45 pass / 0 fail / 6 skipped"
+        Ecrire "Attendu sur la consolidation actuelle : S04 = 26 tests / 24 pass / 0 fail / 2 skipped (Docker absent)"
+        Ecrire "Attendu sur la consolidation actuelle : S05 = 51 tests / 45 pass / 0 fail / 6 skipped (niveaux reels non executes)"
     }
 }
 

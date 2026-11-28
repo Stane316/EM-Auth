@@ -67,17 +67,39 @@ export function isStateValid(provided, expected) {
 // --- S04-T02 : transaction a usage unique (anti-rejeu) -----------------------
 // consume() retourne la transaction une seule fois puis null (le state est
 // supprime). Un rejeu du meme state, ou un state inconnu, retourne null.
-export function createTransactionStore() {
+export const OIDC_TRANSACTION_TTL_MS = 5 * 60 * 1000;
+
+export function createTransactionStore({ ttlMs = OIDC_TRANSACTION_TTL_MS, now = Date.now } = {}) {
   const pending = new Map();
+
+  function purgeExpired() {
+    const time = now();
+    for (const [state, entry] of pending) {
+      if (entry.expiresAt <= time) pending.delete(state);
+    }
+  }
+
   return {
     save(tx) {
-      pending.set(tx.state, tx);
+      purgeExpired();
+      pending.set(tx.state, { tx, expiresAt: now() + ttlMs });
     },
-    consume(state) {
-      if (!pending.has(state)) return null;
-      const tx = pending.get(state);
+    consume(state, browserBinding) {
+      const entry = pending.get(state);
+      if (!entry) return null;
+      if (entry.expiresAt <= now()) {
+        pending.delete(state);
+        return null;
+      }
+      // Real BFF transactions are tied to an HttpOnly, state-specific browser
+      // cookie. A missing/wrong binding must not consume another browser's flow.
+      if (entry.tx.browserBinding) {
+        if (typeof browserBinding !== 'string' || !constantTimeEqual(browserBinding, entry.tx.browserBinding)) {
+          return null;
+        }
+      }
       pending.delete(state); // usage unique : anti-rejeu
-      return tx;
+      return entry.tx;
     },
   };
 }
