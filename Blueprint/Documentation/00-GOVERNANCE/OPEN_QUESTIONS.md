@@ -187,3 +187,16 @@ La [comparaison](../03-TECHNOLOGY-RESEARCH/IAM_COMPARISON.md) est documentaire ;
 | Q79 | Quelles preuves d’interopérabilité, sécurité, accessibilité, reprise et conformité seront disponibles avant pilote ? | Tests P04–P17 autorisés, B06–B13 ; aucune preuve présumée. |
 | Q80 | Quelles modifications de textes ou de guides APDP sont effectivement applicables au traitement et à la notification ? | Vérification juridique locale et auprès de l’autorité, avant données réelles. |
 
+
+
+## Questions ouvertes — Phase 3 : problème/cible/valeur
+| ID | Question | Preuve/recherche prévue |
+|---|---|---|
+| Q81 | Quelle organisation privée décrit un problème IAM récent, concret et prioritaire, et quelle conséquence métier observe-t-elle ? | Entretiens variés autorisés; exemples expurgés; distinguer observation d'hypothèse. |
+| Q82 | Quel IdP, licence, application, compte local, processus de départ et support existent vraiment dans cette organisation ? | Inventaire autorisé et documentation versionnée; baseline avant essai. |
+| Q83 | L'IdP existant répond-il aux exigences si correctement configuré, ou reste-t-il un écart mesurable ? | Comparaison contrôle par contrôle, coût marginal et preuves d'exécution. |
+| Q84 | Quelle application est intégrable (OIDC/SAML/autre), qui la possède et quels chemins directs/sessions restent actifs ? | Fiche P09 par version/édition et essai d'interop mandaté; aucune hypothèse de compatibilité. |
+| Q85 | Qui prend en charge opérateur, support, incidents, reprise et double contrôle humain, et quel coût complet en résulte ? | RACI, entretiens, devis et exercice; deux approbateurs = deux personnes distinctes si requis. |
+| Q86 | Le profil public/OIIC peut-il être servi légalement/contractuellement par le modèle EM AUTH, y compris qualification éventuelle du prestataire ? | Analyse de l'arrêté et des pratiques ASIN par juriste/autorité; le rapport Phase 3 ne tranche pas le champ d'application. |
+| Q87 | Les profils éducation, finance et santé ont-ils un cas plus favorable que la cible privée de priorité ? | Comparaisons sectorielles avec propriétaires et sources spécifiques; pas de score sans dénominateurs et données. |
+| Q88 | Quelles conditions de performance, coût, UX mobile/accessibilité et réseau le produit doit-il satisfaire pour le profil retenu ? | Mesures et essais comparables avec appareils/environnement autorisés; aucune baseline ni seuil encore établi. |

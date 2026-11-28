@@ -8,7 +8,7 @@ Objectif : suivre recommandations et portes ; dépendances : audit, recherche ; 
 | DEC-01 | Premier cas : web interne OIDC / VPN / ERP historique / banque | intégrabilité, criticité, accès pilote, coût ; [étude](../01-DISCOVERY/MARKET_AND_USE_CASES.md) | Web OIDC comme scénario de travail, **PROVISOIRE**, confiance faible : pas de preuve client | Réduit le périmètre de recherche, mais pas un choix commercial ; revoir à réception d’un environnement réel. Coût et délai non chiffrables. |
 | DEC-02 | Construire IdP / intégrer IdP existant / hybride | sécurité, coût de possession, compatibilité ; [comparaison](../03-TECHNOLOGY-RESEARCH/ARCHITECTURE_OPTIONS.md) | Examiner d’abord réutilisation IdP, **RECOMMANDÉ**, confiance modérée | Moins de protocole maison, dépendance d’exploitation et de licence ; aucun produit choisi. Réviser si intégration impossible ou coût défavorable. |
 | DEC-03 | Authentification phishing-résistante / OTP seul | NIST, [recherche](../02-SECURITY-RESEARCH/INITIAL_SECURITY.md) | Tester WebAuthn pour comptes privilégiés, **RECOMMANDÉ**, non validé ; confiance modérée | Matériel et récupération à vérifier ; pas de garantie anti-vol de session. Revoir après inventaire et tests des dispositifs. |
-| DEC-04 | Décision de démarrage | manque application, validation produit et contrats ; [rapport](../09-VALIDATION/MVP_READINESS_REPORT.md) | Implémentation cible **À VALIDER**, état BLOCKED | PoC sans données réelles autorisable ; coûts et délais non estimés. Revoir après fermeture des portes. |
+| DEC-04 | Décision de cadrage cible / pilote | application réelle, responsabilité, ressources, contrats et preuves manquent; [rapport](../09-VALIDATION/MVP_READINESS_REPORT.md) | Cible réelle, pilote et production **NON PRÊTS**; construction incrémentale sous roadmap désormais autorisée par le porteur | PoC sans données réelles autorisable ; coûts et délais non estimés. Revoir après fermeture des portes. |
 
 Aucune décision ci-dessus n’a été validée par le directeur. Les options non recommandées ne sont pas déclarées rejetées. Les responsabilités et dates de validation restent à renseigner.
 
@@ -146,5 +146,16 @@ Aucune décision ci-dessus n’a été validée par le directeur. Les options no
 ## DEC-22 — Rapport global et séquence de préparation
 - **Statut : RECOMMANDÉ**, 28-10-2026 ; [paquet directeur](../09-VALIDATION/DIRECTOR_DECISION_BRIEF.md) et [rapport](../09-VALIDATION/MVP_READINESS_REPORT.md).
 - Présenter le dossier global, retenir comme hypothèse B2B une organisation et une application web interne intégrable, comparer d’abord l’existant ; arbitrer en fin de programme et réaliser le backlog sous les mandats nécessaires.
-- **BLOCKED pour implémentation cible et pilote réel**, non pour recherche et PoC autorisées à données fictives ; aucun accord de directeur ou validation technique présumé.
+- **Mise à jour porteur 2026-11-03 :** la construction est autorisée par étapes selon la roadmap; reprise déclarée à S06, S07 après clôture S06. Cela ne vaut pas approbation du directeur sur le cadre produit complet, ne lève pas G1 pour une cible réelle, et n’autorise ni pilote, données réelles ou production. Les conditions de test/service propre à chaque sprint restent applicables.
 
+
+
+## DEC-23 — Problème, cible et valeur de travail après Phase 3
+
+- **Statut : RECOMMANDATION DE TRAVAIL**, 2026-11-03; confiance faible sur la demande et la volonté de payer. [Analyse stratégique Phase 3](../01-DISCOVERY/PHASE-3-ANALYSE-STRATEGIQUE.md).
+- **Problème à tester :** assurer et prouver l'accès des personnes habilitées à une application d'organisation sur l'ensemble du cycle (authentification, MFA/récupération, changement/désactivation et sessions), avec un opérateur et une procédure définis. Ne pas réduire la proposition à un OTP ou à un IdP neuf.
+- **Profil de découverte prioritaire :** organisation privée formelle au Bénin disposant d'une application web intégrable, d'un propriétaire métier/app, d'un responsable informatique/opérateur et d'un écart documenté par rapport à l'IdP et aux contrôles existants. Aucun secteur, effectif, client, budget, stack de production ou achat fixé.
+- **Approche :** renforcer/intégrer l'IdP déjà disponible en baseline; ne construire/fournir un nouvel IdP que si sécurité, coût complet, support, intégrabilité et réversibilité démontrent un avantage net. La pile actuelle est maintenue pour les sprints et le laboratoire, non qualifiée comme optimale/production.
+- **Preuves :** rapport ASIN officiel 2025 signale des enjeux dans son périmètre étatique/OIIC, mais ne représente pas les firmes privées; WBES 2024 couvre des établissements formels ≥5 employés mais ne mesure pas directement IAM et ses microdonnées n'ont pas été analysées. Aucune entrevue, test d'intégration ou intention d'achat démontrée.
+- **Cibles différées :** public/OIIC, finance/paiements, santé : forte criticité et besoin potentiel, mais qualification, assurance, contrats, opérateur et conformité à étudier avant un premier pilote réel. Éducation et entreprises numériques sont cibles secondaires conditionnelles.
+- **Révision :** entretiens autorisés, profil d'application, inventaire d'IdP/licences, données sur support/retrait, TCO et tests interop/UX. Si l'existant résout le problème ou si aucun opérateur n'est disponible, modifier le positionnement ou ne pas lancer.

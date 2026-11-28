@@ -12,6 +12,7 @@ Périmètre : fichiers effectivement créés ; les fichiers futurs sont listés 
 | [RISK_REGISTER](00-GOVERNANCE/RISK_REGISTER.md) | P01 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
 | [SOURCE_REGISTER](00-GOVERNANCE/SOURCE_REGISTER.md) | P01 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
 | [MARKET_AND_USE_CASES](01-DISCOVERY/MARKET_AND_USE_CASES.md) | P02 | PROPOSED | Étude documentaire, scénarios et recommandation DEC-06 ; demande et intégration réelles non vérifiées. |
+| [PHASE-3-ANALYSE-STRATEGIQUE](01-DISCOVERY/PHASE-3-ANALYSE-STRATEGIQUE.md) | Phase 3 | RESEARCH | Requalification du problème, catégories de cibles, orientation de travail et source ASIN/WBES; aucune demande privée ni cible cliente vérifiée. |
 | [INITIAL_SECURITY](02-SECURITY-RESEARCH/INITIAL_SECURITY.md) | P04–P07 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
 | [ARCHITECTURE_OPTIONS](03-TECHNOLOGY-RESEARCH/ARCHITECTURE_OPTIONS.md) | P08 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
 | [MVP_READINESS_REPORT](09-VALIDATION/MVP_READINESS_REPORT.md) | P18 | PROPOSED | Verdict BLOCKED pour MVP cible et pilote réel, décisions et preuves manquantes. |
@@ -156,4 +157,4 @@ Périmètre : fichiers effectivement créés ; les fichiers futurs sont listés 
 
 ## Roadmap et audit ultérieurs
 
-- [Audit contrôlé, stack et roadmap proposés](10-ROADMAP/README.md) — recommandations non approuvées ; préserve le verdict P18.
+- [Roadmap, stack et gouvernance](10-ROADMAP/README.md) — roadmap approuvée comme guide indicatif et construction progressive autorisée; recommandations de stack et verdict P18 restent distincts.

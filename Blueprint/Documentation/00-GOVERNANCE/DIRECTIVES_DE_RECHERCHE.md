@@ -50,3 +50,18 @@ Déduire et comparer des scénarios de criticité, de populations, d’appareils
 ## 7. Statut du travail demandé maintenant
 
 Le porteur demande ici de **documenter et mémoriser ces consignes dans le workspace**, puis d’attendre sa demande pour commencer la phase 0 ou la phase 1 conformément au plan. Ne pas lancer maintenant une nouvelle phase de recherche, une PoC, une implémentation ou une demande de validation au directeur. Le plan actuel commence par P01 — cadrage et audit : le prochain démarrage pourra reprendre P01 et la compléter en appliquant cette directive, ou utiliser une phase 0 si une réorganisation explicite du plan le justifie.
+
+
+## 8. Actualisation du porteur — construction par sprints, découverte stratégique et compte rendu
+
+**Instruction du porteur, 2026-11-03 :** la roadmap est approuvée comme guide indicatif flexible, et le porteur autorise le travail de construction selon cette roadmap, progressivement, sprint par sprint. Le Sprint 6 est le point de reprise déclaré; il doit être achevé avant de passer au Sprint 7. Les questions de configuration, tests, ressources ou profils se qualifient au moment où le sprint concerné en dépend. Cette instruction remplace la limite historique de §7 qui demandait d'attendre avant toute implémentation et ne transforme pas une recommandation en approbation de cible ou d'architecture.
+
+**Limites :** aucun déploiement en production n'est autorisé par cette instruction actuelle. La priorité de recherche est de déterminer le problème réel, les profils qui le rencontrent, la solution/alternative la plus utile, la cible et le modèle d'exploitation/stack adaptés. L'autorisation de poursuivre le travail par sprint ne vaut pas autorisation de traiter des données réelles, d'accéder à un système client/tiers, de dépenser, d'exposer un service ou de lancer une opération de service hors de son mandat précis. Les exigences de preuve, de tests par niveau, de sécurité, de revue et de retour arrière restent applicables.
+
+### Recherche déclenchée par un point bloqué
+
+Ne pas laisser une condition non satisfaite sans action d'étude. Pour chaque point qui bloque un livrable ou une décision, reformuler la question, préciser les personnes/risques touchés, chercher en priorité les sources publiques primaires au Bénin puis en Afrique de l'Ouest (CEDEAO/UEMOA/pays concernés), comparer solutions, alternatives et contraintes, qualifier les limites et données manquantes, proposer un chemin vérifiable et réversible, puis noter l'autorisation ou l'arbitrage humain nécessaire. Ne jamais combler un manque par un chiffre, une conformité, une configuration ou une décision inventés. Si l'accès terrain est impossible, poursuivre l'analyse documentaire et définir la preuve à obtenir plus tard.
+
+### Format obligatoire des bilans de livraison
+
+À chaque compte rendu, dresser un inventaire explicite des fichiers **modifiés, créés et supprimés**, avec chemin exact, raison du changement et synthèse de ce qui a été ajouté/retiré ou corrigé. Préciser les vérifications effectuées, leur niveau (lecture documentaire, liens, test unitaire/intégration/poste/navigateur/CI, etc.), les limites, le commit/push et les commandes PowerShell complètes pour récupérer/intégrer le travail et exécuter les tests locaux pertinents. N'omettre aucun fichier de documentation au motif qu'il s'agit seulement de documentation. Ne pas supprimer de fichier sans justification et autorisation adaptées.

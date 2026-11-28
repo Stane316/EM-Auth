@@ -54,3 +54,8 @@ G0 roadmap approuvée + modèle du futur cahier fourni ; G1 cadre produit, resso
 | **G3–G5** | **NON FRANCHIES / NON ÉTABLIES** | Aucun client/pilote, exploitation ou offre commerciale n'est établi par les preuves consultées. | Aucun usage réel, exploitation ou commercialisation n'en découle. |
 
 **Règle de lecture :** les mentions S02 « G1/G2 non franchies » décrivent l'état à la clôture de S02. G2 a ensuite été acquise pour le banc S03; G1 demeure distincte et ouverte pour la construction cible. Les rapports historiques conservent leur état à la date/étape qu'ils décrivent.
+
+
+### Instruction de progression (2026-11-03)
+
+Le porteur approuve la roadmap comme guide indicatif et autorise l'avancement de construction par sprint, en commençant par achever S06 puis S07 selon sa déclaration. Cette autorisation de progression ne change pas le statut **G1 non franchie pour la cible réelle** : le profil de client/application, les ressources/opérateur et l'adéquation de la pile de production restent à étudier en Phase 3 et dans les points des sprints. Elle n'autorise pas pilote, traitement réel, accès externe ou déploiement en production. La recherche des points ouverts doit continuer au lieu d'arrêter le travail.

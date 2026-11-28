@@ -11,3 +11,8 @@ Le blueprint (§15 et §20) exige des portes de validation ; le mandat plus réc
 ## Directive ultérieure prioritaire
 
 [Directives complémentaires du porteur](00-GOVERNANCE/DIRECTIVES_DE_RECHERCHE.md) : poursuivre les recherches de façon autonome par recommandations de travail, puis soumettre le cadre global au directeur en fin de programme. Le programme documentaire étant achevé sous hypothèses, soumettre le [paquet global au directeur](09-VALIDATION/DIRECTOR_DECISION_BRIEF.md). Le verdict BLOCKED pour l’implémentation cible n’interdit ni recherche ni PoC fictive autorisée.
+
+
+## Recherche stratégique actuelle
+
+La [Phase 3 — Analyse stratégique du contexte, du problème et de la cible](01-DISCOVERY/PHASE-3-ANALYSE-STRATEGIQUE.md) approfondit le problème, les pratiques et les alternatives, compare les catégories de cibles et propose une orientation de travail. Les limites des preuves locales et l’absence d’entretiens sont explicitement consignées.
