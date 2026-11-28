@@ -22,7 +22,7 @@ Q04 : analyse exploratoire et [registre hypothétique](../01-DISCOVERY/PROCESSIN
 
 | ID | Question | Recherche / échéance |
 |---|---|---|
-| Q06 | Quelle est la version applicable consolidée du Code et quels sont les numéros, textes complets et champs des décrets 2025 relatifs à cryptologie et identification ? | Veille SGG et revue d'un conseil local avant service réel ; annonce du Conseil des ministres insuffisante. |
+| Q06 | Quelle est la version applicable consolidée du Code et quelle est l’applicabilité des textes de 2025 sur cryptologie et identification à une activité EM AUTH définie ? | Textes primaires SGG 2017-20, 2020-35, 2025-364, 366 et 368 consultés; consolidation et qualification de l’activité restent ouvertes. Avis béninois/APDP avant traitement réel, contrat, importation ou offre de service concernée. Voir [Phase 5, RCH-01–03](../01-DISCOVERY/PHASE-5-RECHERCHE-OBLIGATOIRE.md). |
 | Q07 | Les connexions d'annuaires, MFA, secteur réel et transferts envisagés déclenchent-ils déclaration, autorisation, AIPD ou obligations sectorielles ? | Décrire chaque traitement à l'APDP et au conseil ; ne pas présumer une réponse universelle. |
 | Q08 | Qui accède à quoi et depuis quels pays, y compris support et sous-traitants ? | Inventaire et contrats réels avant accès ou données ; décrire également sauvegardes et télémétrie. |
 
@@ -185,7 +185,7 @@ La [comparaison](../03-TECHNOLOGY-RESEARCH/IAM_COMPARISON.md) est documentaire ;
 | Q77 | Quelle application, organisation, source d’identité et propriétaires autoriseront la qualification ? | Recherche terrain et mandats B01/B02. |
 | Q78 | Quelles ressources, budget et capacité d’exploitation peuvent être affectés au cas retenu ? | Comparaison TCO et choix des responsables B04/B11. |
 | Q79 | Quelles preuves d’interopérabilité, sécurité, accessibilité, reprise et conformité seront disponibles avant pilote ? | Tests P04–P17 autorisés, B06–B13 ; aucune preuve présumée. |
-| Q80 | Quelles modifications de textes ou de guides APDP sont effectivement applicables au traitement et à la notification ? | Vérification juridique locale et auprès de l’autorité, avant données réelles. |
+| Q80 | Quelles modifications de textes ou de guides APDP/CEDEAO sont effectivement applicables au traitement et à la notification ? | Textes SGG et communiqué d’adoption CEDEAO vérifiés; texte CEDEAO révisé non retrouvé dans l’index officiel ECODOB consulté, ce qui ne prouve pas l’absence de publication ailleurs. Suivre la publication officielle/communication APDP puis faire une comparaison juridique avant données réelles. Voir [Phase 5, RCH-04](../01-DISCOVERY/PHASE-5-RECHERCHE-OBLIGATOIRE.md). |
 
 
 
@@ -211,6 +211,6 @@ La [comparaison](../03-TECHNOLOGY-RESEARCH/IAM_COMPARISON.md) est documentaire ;
 | Q92 | Quels seuils de session et de retrait sont acceptables sur chaque ressource et API? | BIA, baseline, protocole de mesure et approbation du propriétaire; repères NIST ne sont pas obligations locales. |
 | Q93 | Quel TCO complet est applicable aux options et quel budget est réellement disponible? | Devis comparables, tarifs contractuels, personnel, taxes/change, sécurité, support, reprise et sortie; aucune dépense sans mandat. |
 | Q94 | Quels horaires, langues, canaux, niveaux et coûts de support seront assurés? | Modèle contractuel, capacité humaine, runbook et exercice; ne pas annoncer 24/7 sans preuve. |
-| Q95 | Quels textes consolidés, décrets d’application, formalités APDP et transferts s’appliquent au traitement visé? | Conseil béninois/APDP, lecture des textes officiels complets et cartographie des données avant réel. |
+| Q95 | Quels textes consolidés, décrets d’application, formalités APDP et transferts s’appliquent au traitement visé? | Lois 2017-20/2020-35 et décrets SGG 2025-364/366/368 consultés; consolidation et champ EM AUTH non tranchés. Définir le modèle et les flux, puis obtenir avis béninois/APDP avant données réelles. Voir [Phase 5, RCH-01–03](../01-DISCOVERY/PHASE-5-RECHERCHE-OBLIGATOIRE.md). |
 | Q96 | Quelles localisations de données, sauvegardes, support, journaux et sous-traitants sont admissibles? | Carte des flux, contrats et validation juridique selon organisation et pays; la localisation du serveur seule ne suffit pas. |
 | Q97 | Les conditions d’un pilote, de production et d’une future application mobile sont-elles réunies? | Portes de Phase 1, autorisations, sécurité, exploitation, budget et validation finale; mobile reste non développé. |
