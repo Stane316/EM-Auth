@@ -1,9 +1,9 @@
 ===========================================================================
 EM AUTH - S05.4 - PREUVE ESSAIS HTTP (niveau SIMULATION DE ROLES)
 ===========================================================================
-Date (UTC)   : 2026-11-07T17:51:22.422Z
-Node         : v22.22.3
-Plateforme   : linux x64
+Date (UTC)   : 2026-11-09T12:05:25.204Z
+Node         : v24.14.0
+Plateforme   : win32 x64
 Cible        : BFF demarre en processus, requetes HTTP reelles, pots a cookies distincts
 
 NIVEAU DE PREUVE — A LIRE AVANT TOUTE INTERPRETATION
@@ -21,7 +21,7 @@ CONFORME | S05-HTTP-00
 CONFORME | S05-T07d-1 (ouverture)
          attendu : RECOVERY_OPENED
          observe : RECOVERY_OPENED
-         note    : reference fictive : DOS-FICTIF-1794073882382
+         note    : reference fictive : DOS-FICTIF-1794225925124
 CONFORME | S05-T07b (R5 : 2 sessions, meme compte)
          attendu : RECOVERY_SELF_APPROVAL
          observe : RECOVERY_SELF_APPROVAL

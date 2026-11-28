@@ -1,0 +1,158 @@
+﻿EM AUTH - CONSOLIDATION VALIDATION S05
+Date de capture (UTC) : 2026-11-09T12:05:15Z
+Depot                 : C:\Users\HP\Downloads\EM Auth
+Objet                 : consolide la declaration operateur du 08-11-2026
+Niveau                : P1 logique + P2 HTTP archives ; P3 navigateur DECLARE, non rejoue ici
+
+=== ENVIRONNEMENT ===
+Node       : v24.14.0
+Plateforme : Microsoft Windows NT 10.0.26300.0
+Git HEAD   : bca067e
+Branche    : develop
+
+=== JOURNAL LOCAL FICTIF (trace objective de la session navigateur) ===
+Fichier        : app/lab-journal-s05.log
+Taille         : 3528 octets
+Derniere ecriture (UTC) : 2026-11-09T11:11:16Z
+--- 40 dernieres lignes ---
+{"at":"2026-11-07T17:59:51.188Z","event":"role-selectionne","subject":"support-init.lab","simulation":true}
+{"at":"2026-11-07T17:59:51.204Z","event":"dossier-ouvert","initiator":"support-init.lab","target":"alice.lab","code":"RECOVERY_OPENED"}
+{"at":"2026-11-07T17:59:51.209Z","event":"role-selectionne","subject":"support-init.lab","simulation":true}
+{"at":"2026-11-07T17:59:51.220Z","event":"approbation-refusee","approver":"support-init.lab","ref":"DOS-FICTIF-1794074391204","code":"RECOVERY_SELF_APPROVAL","humanIndependenceProven":false}
+{"at":"2026-11-07T17:59:51.225Z","event":"role-selectionne","subject":"alice.lab","simulation":true}
+{"at":"2026-11-07T17:59:51.239Z","event":"approbation-refusee","approver":"alice.lab","ref":"DOS-FICTIF-1794074391204","code":"RECOVERY_APPROVER_NOT_AUTHORIZED","humanIndependenceProven":false}
+{"at":"2026-11-07T17:59:51.244Z","event":"role-selectionne","subject":"support-appro.lab","simulation":true}
+{"at":"2026-11-07T17:59:51.251Z","event":"dossier-approuve","approver":"support-appro.lab","ref":"DOS-FICTIF-1794074391204","code":"RECOVERY_APPROVED","humanIndependenceProven":false}
+{"at":"2026-11-07T17:59:51.256Z","event":"role-selectionne","subject":"support-init.lab","simulation":true}
+{"at":"2026-11-07T17:59:51.261Z","event":"dossier-refuse","initiator":"support-init.lab","target":"alice.lab","code":"RECOVERY_NEW_CONTACT_NOT_PROOF"}
+{"at":"2026-11-07T17:59:51.267Z","event":"dossier-ouvert","initiator":"support-init.lab","target":"alice.lab","code":"RECOVERY_OPENED"}
+{"at":"2026-11-07T17:59:51.268Z","event":"notification","code":"NOTIFY_FAILED","escalated":true,"realChannelUsed":false}
+{"at":"2026-11-07T17:59:51.272Z","event":"role-selectionne","subject":"admin.lab","simulation":true}
+{"at":"2026-11-07T17:59:51.278Z","event":"action-refusee-otp-seul","subject":"admin.lab","code":"OTP_INSUFFICIENT"}
+{"at":"2026-11-07T17:59:51.284Z","event":"session-fermee","code":"SHARED_WORKSTATION_SAFE"}
+{"at":"2026-11-09T10:38:36.489Z","event":"role-selectionne","subject":"alice.lab","simulation":true}
+{"at":"2026-11-09T10:49:23.882Z","event":"role-selectionne","subject":"support-init.lab","simulation":true}
+{"at":"2026-11-09T10:49:55.084Z","event":"dossier-refuse","initiator":"support-init.lab","target":"support-init.lab","code":"RECOVERY_PROOF_MISSING"}
+{"at":"2026-11-09T10:50:32.682Z","event":"dossier-ouvert","initiator":"support-init.lab","target":"alice.lab","code":"RECOVERY_OPENED"}
+{"at":"2026-11-09T10:50:32.683Z","event":"notification","code":"NOTIFY_FAILED","escalated":true,"realChannelUsed":false}
+{"at":"2026-11-09T10:53:19.403Z","event":"role-selectionne","subject":"support-appro.lab","simulation":true}
+{"at":"2026-11-09T10:56:48.443Z","event":"dossier-approuve","approver":"support-appro.lab","ref":"DOS-FICTIF-1794221432681","code":"RECOVERY_APPROVED","humanIndependenceProven":false}
+{"at":"2026-11-09T10:57:27.767Z","event":"role-selectionne","subject":"support-init.lab","simulation":true}
+{"at":"2026-11-09T10:57:46.447Z","event":"approbation-refusee","approver":"support-init.lab","ref":"DOS-FICTIF-1794221432681","code":"RECOVERY_SELF_APPROVAL","humanIndependenceProven":false}
+{"at":"2026-11-09T10:58:41.899Z","event":"dossier-refuse","initiator":"support-init.lab","target":"alice.lab","code":"RECOVERY_NEW_CONTACT_NOT_PROOF"}
+{"at":"2026-11-09T10:58:41.903Z","event":"notification","code":"NOTIFY_FAILED","escalated":true,"realChannelUsed":false}
+{"at":"2026-11-09T11:11:16.871Z","event":"session-fermee","code":"SHARED_WORKSTATION_SAFE"}
+--- fin des lignes ---
+Nombre total de lignes : 27
+
+=== SUITE S04 - rejeu des memes assertions ===
+Ô£ö S04-T01 ÔÇö transaction nominale Code+PKCE S256 (state/nonce/verifier imprevisibles, challenge et URL conformes) (12.5693ms)
+Ô£ö S04-T02 ÔÇö state erron├® ou absent refus├® ; transaction ├á usage unique (rejeu refus├®) (1.5692ms)
+Ô£ö S04-T05a ÔÇö redirect URI : correspondance exacte uniquement (pas de pr├®fixe/wildcard/open redirect) (0.9903ms)
+Ô£ö S04-T05b ÔÇö PKCE S256 : bon code_verifier accept├®, mauvais v├®rificateur refus├® (1.9976ms)
+Ô£ö S04-T04e ÔÇö jeton valide (claims conformes + signature valide) accept├® (44.5358ms)
+Ô£ö S04-T03 ÔÇö nonce absent ou erron├® refus├® (0.7148ms)
+Ô£ö S04-T04a ÔÇö mauvais issuer (iss) refus├® (0.6021ms)
+Ô£ö S04-T04b ÔÇö mauvaise audience (aud) refus├®e (0.6005ms)
+Ô£ö S04-T04c ÔÇö jeton expir├® (exp) refus├® ; pas encore valide (nbf) refus├® (2.3008ms)
+Ô£ö S04-T04d ÔÇö signature invalide refus├®e (double contr├┤l├®, pas Keycloak r├®el) (0.691ms)
+Ô£ö S04-T04f ÔÇö algorithme non autoris├® (ex. none/HS256) refus├® (0.5351ms)
+Ô£ö S04-T06a ÔÇö cookie de session : HttpOnly, SameSite, et Secure en profil production (15.7394ms)
+Ô£ö S04-T06b ÔÇö fixation de session : ID renouvel├® ├á l authentification, impr├®visible et diff├®rent (1.318ms)
+Ô£ö S04-T06c ÔÇö CSRF : jeton exig├® pour une mutation ; absent/erron├® refus├®, valide accept├® (3.994ms)
+Ô£ö S04-T07 ÔÇö ressource fictive : refus sans droit / sans session ; acc├¿s avec le r├┤le requis uniquement (18.5499ms)
+Ô£ö S04-T08 ÔÇö IdP indisponible (├®chec inject├®) : ├®chec contr├┤l├®, aucune session/identit├® attribu├®e (4.8445ms)
+Ô£ö CONTROLE-01 ÔÇö fixtures marqu├®es synth├®tiques et domaines r├®serv├®s uniquement (6.9334ms)
+Ô£ö CONTROLE-02 ÔÇö aucun secret r├®el dans les fixtures de laboratoire (4.5856ms)
+Ô£ö CONTROLE-03neg ÔÇö le d├®tecteur rejette un faux secret synth├®tique (cas n├®gatif) (0.3544ms)
+Ô£ö CONTROLE-04neg ÔÇö le contr├┤le de domaine refuse un domaine non r├®serv├® (cas n├®gatif) (0.2859ms)
+´╣ú S04-T01-reel ÔÇö connexion nominale Code+PKCE S256 sur Keycloak reel (integration reelle) (303.8474ms) # BLOQUE : Keycloak du banc non demarre. Precondition non remplie, pas un rouge fonctionnel.
+´╣ú S04-T09 ÔÇö journaux sans secret/jeton + arret/conservation conformes (apres flux reel) (193.7488ms) # BLOQUE : banc non demarre. Le controle journaux/arret suivra le flux reel.
+Ôä╣ tests 22
+Ôä╣ suites 0
+Ôä╣ pass 20
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 2
+Ôä╣ todo 0
+Ôä╣ duration_ms 755.7292
+VERDICT S04 : BLOCKED - compteurs absents, sortie non exploitable
+Attendu : S04 = 22 tests / 22 pass / 0 fail / 0 skipped
+Attendu : S05 = 51 tests / 45 pass / 0 fail / 6 skipped
+
+=== SUITE S05 - rejeu des memes assertions ===
+Ô£ö S05-PRE-01 ÔÇö environnement DOUBLES valide : Node present, contrat S05 lisible et fictif (9.4836ms)
+Ô£ö S05-PRE-02 ÔÇö aucun secret requis : le contrat ne contient ni mot de passe ni jeton (4.1272ms)
+´╣ú S05-PRE-03 ÔÇö banc reel (Keycloak + PostgreSQL) : niveau INTEGRATION, non requis au niveau DOUBLES (0.2806ms) # Niveau integration execute en 05.4 sur le poste utilisateur. Ici : DOUBLES uniquement. Une panne d IdP reel serait BLOCKED, pas un rouge fonctionnel.
+Ô£ö S05-CTR-01 ÔÇö D1 : categories P1/P2/P3 et liste d actions sensibles validees en l etat (10.0008ms)
+Ô£ö S05-CTR-02 ÔÇö D2 : fraicheur 5 min, reauthentification a chaque operation critique, refresh silencieux refuse (5.3594ms)
+Ô£ö S05-CTR-03 ÔÇö D3 : UV required pour enrolement/P2/action sensible, preferred en P1 (2.0494ms)
+Ô£ö S05-CTR-04 ÔÇö D4 : challenge >= 32 octets, usage unique, TTL 2 min, attestation none (1.7602ms)
+Ô£ö S05-CTR-05 ÔÇö Q4 : origine http://localhost:3000 et RP ID localhost (sans schema ni port) (1.7783ms)
+Ô£ö S05-CTR-06 ÔÇö R1 : 5 comptes fictifs, habilitations initiateur et approbateur mutuellement exclusives (1.8827ms)
+Ô£ö S05-CTR-07 ÔÇö garde-fous : aucun AAL automatique, aucune degradation OTP, R5 deux sessions du meme compte (3.0928ms)
+Ô£ö S05-CTR-08 ÔÇö R2/R4 : preuve simulee par fiche fictive et notification en journal local, sans canal reel (2.2624ms)
+Ô£ö S05-CTR-09 ÔÇö perimetre : sessions globales, copies synchronisees et acces d urgence explicitement hors S05 (1.8241ms)
+Ô£ö S05-CTR-10 ÔÇö guide pas-a-pas : chaque ecran a une route et chaque message du catalogue est non vide (3.5526ms)
+Ô£ö S05-T01 ÔÇö NOMINAL : enrolement fictif autorise, facteur lie au seul bon compte, UV obtenue (32.1049ms)
+Ô£ö S05-T02a ÔÇö REFUS : invitation expiree => aucun facteur lie (4.6854ms)
+Ô£ö S05-T02b ÔÇö REFUS : invitation rejouee (deja utilisee) => aucun facteur lie (3.3493ms)
+Ô£ö S05-T02c ÔÇö REFUS : mauvais destinataire (session != destinataire de l invitation) (4.4288ms)
+Ô£ö S05-T02d ÔÇö REFUS : UV non obtenue a l enrolement (D3 = required) (3.2498ms)
+Ô£ö S05-T02e ÔÇö REFUS : session absente ou non authentifiee => aucun enrolement (1.9986ms)
+Ô£ö S05-T03 ÔÇö NOMINAL : action sensible autorisee avec preuve forte, UV et fraiche (24.89ms)
+Ô£ö S05-T04a ÔÇö REFUS : origine non conforme (3.212ms)
+Ô£ö S05-T04b ÔÇö REFUS : RP ID non conforme (3.2581ms)
+Ô£ö S05-T04c ÔÇö REFUS : challenge invalide, expire ou rejoue (D4) (4.3514ms)
+Ô£ö S05-T03b ÔÇö REFUS : UV absente pour une action sensible (D3 = required) (3.2453ms)
+Ô£ö S05-T03c ÔÇö REFUS (REQ-13-20) : preuve trop ancienne ; un refresh silencieux n est pas une preuve (4.8818ms)
+Ô£ö S05-T03d ÔÇö REFUS (D2) : operation critique exige une preuve produite pour cette operation (2.99ms)
+Ô£ö S05-T05a ÔÇö REFUS : facteur absent ou incompatible => assistance sure, aucune bascule OTP/SMS (8.425ms)
+Ô£ö S05-T05b ÔÇö REFUS (REQ-13-05) : OTP seul ne satisfait jamais une action sensible (3.4622ms)
+Ô£ö S05-T06a ÔÇö REFUS : preuve independante manquante => dossier suspendu (19.207ms)
+Ô£ö S05-T06b ÔÇö REFUS : un nouveau contact fourni par le demandeur n est PAS une preuve independante (4.1108ms)
+Ô£ö S05-T07a ÔÇö REFUS : l initiateur approuve son propre dossier (meme compte, meme session) (3.7068ms)
+Ô£ö S05-T07b ÔÇö REFUS (R5) : meme compte, DEUX SESSIONS distinctes => toujours refuse (5.6326ms)
+Ô£ö S05-T07c ÔÇö REFUS : approbateur non habilite (alice, admin ou mallory) (10.5602ms)
+Ô£ö S05-T07d ÔÇö NOMINAL : approbateur distinct et habilite + preuve independante => reprise autorisee (5.1949ms)
+Ô£ö S05-T07e ÔÇö REFUS : approbateur distinct mais preuve independante absente => pas de reprise (3.1869ms)
+Ô£ö S05-T07f ÔÇö INVALIDATION : la cible ou le canal change en cours de dossier (8.8892ms)
+Ô£ö S05-T08 ÔÇö perte legitime + notification impossible : reprise seulement apres preuve et double controle, echec trace et escalade (5.8352ms)
+Ô£ö S05-T07g ÔÇö REFUS : aucun approbateur disponible => attente, action sensible refusee (pas d approuveur de complaisance) (2.5356ms)
+Ô£ö S05-T09a ÔÇö NOMINAL du retrait : le facteur retire est refuse par le service de test (21.3741ms)
+Ô£ö S05-T09b ÔÇö LIMITE OBLIGATOIRE : le retrait ne doit PAS pretendre revoquer sessions et copies synchronisees (5.0424ms)
+Ô£ö S05-T10a ÔÇö NOMINAL poste partage : apres fermeture, aucune donnee du compte precedent n est accessible (3.5207ms)
+Ô£ö S05-T10b ÔÇö REFUS : donnees residuelles du compte precedent => echec signale, pas de succes implicite (4.0342ms)
+Ô£ö S05-T10c ÔÇö assistance accessible : MFA maintenue, aucune desactivation generale (REQ-13-30) (3.6957ms)
+Ô£ö S05-HERIT-01 ÔÇö S04 authz : authentifie ne veut pas dire autorise (refus sur conserve en PASS) (11.0147ms)
+Ô£ö S05-HERIT-02 ÔÇö S04 CSRF : jeton absent, vide ou errone = refus (conserve en PASS) (9.9601ms)
+Ô£ö S05-HERIT-03 ÔÇö S04 session : cookie opaque HttpOnly/SameSite et rotation anti-fixation (conserve en PASS) (3.8814ms)
+´╣ú S05-NIV-01 ÔÇö vrai navigateur + authentificateur VIRTUEL (ceremonie WebAuthn reelle, origine/RP ID, drapeau UV) (1.81ms) # BLOCKED / NON EXECUTE : requiert le poste utilisateur, un navigateur et un authentificateur virtuel._prevu en 05.4 apres feu vert. Ne prouve pas la compatibilite physique.
+´╣ú S05-NIV-02 ÔÇö authentificateur PHYSIQUE reel autorise (cle ou telephone existant) (0.3041ms) # NON EXECUTE : aucun materiel physique confirme ni autorise a ce jour (Q2 = virtuels d abord, aucun achat). Absence = limite documentee, pas un echec.
+´╣ú S05-NIV-03 ÔÇö SEPARATION HUMAINE : deux personnes habilitees distinctes (0.2677ms) # NON DEMONTRE : Q3 = simulation de roles par un seul operateur. R3 indique deux personnes identifiees pour le pilote futur, mais aucune habilitation verifiee. Bloquant pour un pilote reel.
+´╣ú S05-NIV-04 ÔÇö IdP REEL (Keycloak) sur le banc : integration WebAuthn (0.2107ms) # NON EXECUTE en 05.3 : niveau integration reserve a 05.4 sur le poste. Une panne d IdP reel serait BLOCKED, jamais un rouge fonctionnel.
+´╣ú S05-NIV-05 ÔÇö revocation globale des sessions et copies de passkey synchronisees (0.2451ms) # HORS PERIMETRE S05 : objet du sprint S06, sur mandat distinct. Aucun resultat S05 ne peut etre transpose.
+Ôä╣ tests 51
+Ôä╣ suites 0
+Ôä╣ pass 45
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 6
+Ôä╣ todo 0
+Ôä╣ duration_ms 373.4492
+VERDICT S05 : BLOCKED - compteurs absents, sortie non exploitable
+Attendu : S04 = 22 tests / 22 pass / 0 fail / 0 skipped
+Attendu : S05 = 51 tests / 45 pass / 0 fail / 6 skipped
+
+=== ESSAIS HTTP REELS (optionnel) ===
+Non demandes (ajouter -AvecHttp avec le BFF demarre). Aucune action effectuee.
+
+=== CONTROLE DE SECRETS SUR LA PREUVE PRODUITE ===
+AUCUN motif de secret detecte. Preuve transmissible.
+
+=== SYNTHESE ===
+Cette preuve consolide : journal local + rejeu des suites (et HTTP si demande).
+Elle NE prouve PAS : la ceremonie WebAuthn en navigateur, un authentificateur physique,
+la separation humaine de deux personnes, l'accessibilite, ni aucune conformite.
+Les 6 points non renseignes restent a confirmer : voir S05-6 section 4.
+Fichier a transmettre : EM-AUTH-S05-VALIDATION-20261109-120515.txt
