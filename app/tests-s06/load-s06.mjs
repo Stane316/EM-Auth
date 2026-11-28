@@ -16,7 +16,7 @@
 // Aucune valeur de jeton, cookie, code ou mot de passe n'est fabriquee ni lue.
 // ============================================================================
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const TESTS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -77,6 +77,7 @@ export function fakeSession(extra = {}) {
   return {
     id: 'session-fictive-cible',
     subject: a.id,
+    fictif: true,
     authenticated: true,
     roles: [...a.roles],
     createdAt: 0,

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "BFF OIDC synthetique EM AUTH : S04 implemente, S05 MFA/recovery teste, S06 lifecycle en test-first (comportements manquants attendus avant S06.4). Donnees fictives, laboratoire isole, 0 EUR.",
+  "description": "BFF OIDC synthetique EM AUTH : S04 implemente, S05 MFA/recovery teste, modeles logiques S06 presents; integration S06 reelle non executee. Donnees fictives, laboratoire isole, 0 EUR.",
   "engines": {
     "node": ">=22"
   },

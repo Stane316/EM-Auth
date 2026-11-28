@@ -1,0 +1,31 @@
+EM AUTH — S06.3 — RECONSTITUTION DE LA PREUVE ROUGE INITIALE
+
+Date de la session : 2026-11-03 UTC (heure exacte non conservée)
+Machine de cette capture : sandbox agent, Linux x86_64
+Node : v22.22.3
+Branche : arena/b6e9d1a0-em-auth
+HEAD pendant l'exécution : 54f33b1
+Commande : cd app ; npm run test:s06
+Niveau : tests de contrat et modèles logiques avec données fictives ; aucun service réel démarré.
+
+RÉSULTAT OBSERVÉ AVANT L'IMPLÉMENTATION PARTIELLE S06.4
+- Tests : 67
+- Réussis : 26
+- Échecs : 31
+- Ignorés : 10
+- Code de sortie : 1
+- Durée affichée par Node : 593.529259 ms
+
+ATTRIBUTION DES 31 ÉCHECS (assertions de comportement absent)
+- app/lib/lifecycle/measure.mjs : 12
+- app/lib/lifecycle/order.mjs : 3
+- app/lib/lifecycle/revocation.mjs : 8
+- app/lib/lifecycle/suspension.mjs : 3
+- app/lib/lifecycle/withdrawal.mjs : 5
+- Total : 31
+
+La sortie de test indique les modules manquants attendus. Il ne s'agit pas d'une preuve de panne de Keycloak ou d'une API réelle. Les 10 cas ignorés ne sont pas des réussites : ils couvrent intégration réelle indisponible/non exécutée, composant inconnu, panne non autorisée ou acceptation métier sans seuil.
+
+Cette capture est distincte du fichier S06-3-PREUVE-ROUGE-INITIAL.txt antérieur, qui porte un horodatage déclaré du 2026-11-09, postérieur à la date de session faisant autorité. L'ancien artefact est conservé sans réécriture. La sortie Windows fournie par l'utilisateur concorde également sur 67 / 26 / 31 / 10, mais elle ne montre pas Node, HEAD ni l'heure d'exécution.
+
+Après cette capture, la reprise a créé les modèles logiques locaux et rejoué les tests. Voir le rapport S06 Phase 8 pour l'état post-implémentation et ses limites. Aucun compte n'a été créé ou suspendu, aucun jeton réel manipulé, aucune requête à Keycloak/API, aucune panne provoquée et aucune mesure de service réel n'a eu lieu.

@@ -59,8 +59,8 @@ jobs:
         working-directory: app
         run: npm ci --no-audit --no-fund
       # npm test cible explicitement tests/*.test.mjs (suite S04).
-      # Ne pas utiliser node --test sans liste : l'auto-decouverte inclut tests-s06
-      # dont les comportements sont volontairement RED en test-first avant S06.4.
+      # Garder la portée du job explicite : les suites S05/S06 ont leurs propres
+      # niveaux et critères et ne sont pas ce job de non-régression S04.
       - name: Tests BFF S04 (suite ciblee ; integration reelle bloquee si banc absent)
         working-directory: app
         run: npm test
