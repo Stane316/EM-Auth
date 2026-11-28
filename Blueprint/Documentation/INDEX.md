@@ -20,6 +20,7 @@ Périmètre : fichiers effectivement créés ; les fichiers futurs sont listés 
 | [ARCHITECTURE_OPTIONS](03-TECHNOLOGY-RESEARCH/ARCHITECTURE_OPTIONS.md) | P08 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
 | [MVP_READINESS_REPORT](09-VALIDATION/MVP_READINESS_REPORT.md) | P18 | PROPOSED | Verdict BLOCKED pour MVP cible et pilote réel, décisions et preuves manquantes. |
 | [PHASE-7-TECHNICAL-CONSOLIDATION](09-VALIDATION/PHASE-7-TECHNICAL-CONSOLIDATION.md) | Phase 7 | CONSOLIDATED — LAB ONLY | Correctifs ciblés OIDC/HTTP, CI et reproductibilité locale; services réels, navigateur et CI GitHub non exécutés. |
+| [S06-8-RECONSTITUTION-REPRISE](../Sprints/Sprint-06/Livrables/S06-8-RECONSTITUTION-REPRISE.md) | Phase 8 | S06 EN COURS — MODÈLES LOCAUX | Reconstitution des cinq sous-sprints; point courant 06.4 logique, intégration de laboratoire non exécutée. |
 | [README](README.md) | P01 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
 | [BLUEPRINT](references/BLUEPRINT.md) | P01 | référence 1.0 | Cadrage directeur, décisions à préciser |
 

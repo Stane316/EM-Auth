@@ -87,9 +87,12 @@ test('S06-T07c — aucune valeur de cookie ou de jeton ne doit etre exposee par 
   assert.ok(rev, missing('revocation'));
   const r = rev.localLogout({ session: fakeSession() });
   const cles = Object.keys(r).map((k) => k.toLowerCase());
-  for (const interdit of ['cookie', 'set-cookie', 'authorization', 'access_token', 'id_token', 'refresh_token', 'code']) {
+  // `code` est le nom du statut enumere (verifie ci-dessous), pas un code
+  // d'autorisation OIDC. La protection porte sur les valeurs/champs sensibles.
+  for (const interdit of ['cookie', 'set-cookie', 'authorization', 'access_token', 'id_token', 'refresh_token', 'authorization_code']) {
     assert.equal(cles.includes(interdit), false, `une decision ne doit pas exposer de champ ${interdit}`);
   }
+  assert.equal(r.code, 'SESSION_BFF_REVOKED', 'le code de decision doit rester un statut enumere, sans valeur secrete');
 });
 
 test('S06-T07reg — profil de cookie et rotation anti-fixation de S04 restent effectifs', async () => {

@@ -16,11 +16,11 @@
 |---|---|---|
 | `npm test` | Tests `tests/*.test.mjs` : logique BFF majoritairement testée avec doubles; les nouveaux contrôles S07 démarrent le vrai serveur HTTP local mais remplacent explicitement les appels OIDC par des doubles. | Suite S04 stable. Les tests Keycloak/fin de flux restent bloqués si Docker ou le banc n’est pas disponible. |
 | `npm run test:s05` | Tests de contrat/logique MFA, recovery et WebAuthn simulé, principalement avec doubles. | Suite de doubles; les cérémonies du navigateur, authentificateurs physiques et opérateurs réellement distincts ne sont pas prouvés. |
-| `npm run test:s06` | Tests-first de retrait de droits, suspension, révocation et mesure. | **ROUGE ATTENDU en 06.3** tant que les modules lifecycle de S06.4 ne sont pas implémentés; cela ne signifie pas que ces comportements existent. |
-| `npm run test:stable` | Combinaison des suites S04 et S05. | Commande de validation locale stable et périmètre retenu par CI. |
-| `npm run test:all` | S04 + S05 + S06. | Inclut volontairement les tests-first S06 encore rouges; son code de sortie reste non nul jusqu’à l’implémentation et la vérification S06.4. |
+| `npm run test:s06` | Contrat et tests S06 sur modèles logiques en mémoire; les appels Keycloak/API restent hors de cette suite. | Les modules logiques candidats sont maintenant présents et la suite locale passe; cela ne clôt pas 06.4 et ne prouve aucun effet réel sur un IdP, une session ou une API. |
+| `npm run test:stable` | Combinaison des suites S04 et S05. | Commande de validation locale stable et périmètre retenu par CI; n’inclut pas S06. |
+| `npm run test:all` | S04 + S05 + S06. | La suite passe localement avec des tests d’intégration ignorés/bloqués. Un code de sortie vert ne vaut pas clôture de S06.4 ni preuve de service réel. |
 
-Dans `app/`, ne pas utiliser `node --test` sans motifs ou scripts : l’auto-découverte Node inclut `tests-s06/` et fait échouer la commande avec les rouges S06 attendus. `node --test --test-reporter=spec "tests/*.test.mjs"` reproduit explicitement le périmètre `npm test`.
+Dans `app/`, privilégier les scripts explicites : `node --test` sans motifs peut élargir le périmètre aux tests S05/S06 et à leurs cas ignorés. Il ne constitue pas, à lui seul, une commande équivalente à `npm test`. `node --test --test-reporter=spec "tests/*.test.mjs"` reproduit explicitement le périmètre S04 de `npm test`.
 
 ## 0. Récupérer et examiner le travail
 
@@ -39,7 +39,7 @@ Ne pas exécuter de `git switch`, merge ou push vers `develop` dans le cadre de 
 
 ## 1. Installer + rejouer les suites stables
 
-**But :** installer les versions verrouillées et rejouer les suites S04/S05 sans inclure les tests-first rouges de S06. **Attendu sur l’environnement vérifié pendant la consolidation :** S04 `npm test` = 26 tests, 24 réussis, 0 échec, 2 bloqués; S05 = 51 tests, 45 réussis, 0 échec, 6 ignorés/bloqués; stable combiné = 77 tests, 69 réussis, 0 échec, 8 ignorés/bloqués.
+**But :** installer les versions verrouillées et rejouer séparément S04/S05, les modèles logiques S06, puis la combinaison complète. **Résultats de référence de cette reprise :** S04 `npm test` = 26 tests, 24 réussis, 0 échec, 2 bloqués; S05 = 51 tests, 45 réussis, 0 échec, 6 ignorés/bloqués; S06 `npm run test:s06` = 71 tests, 61 réussis, 0 échec, 10 ignorés/bloqués; toutes suites `npm run test:all` = 148 tests, 130 réussis, 0 échec, 18 ignorés/bloqués. Les tests S06 restent des modèles logiques; les services réels sont bloqués ou non exécutés.
 ```powershell
 cd app
 npm ci --no-audit --no-fund   # BUT : installer exactement package-lock.json. ATTENDU : installation propre.
