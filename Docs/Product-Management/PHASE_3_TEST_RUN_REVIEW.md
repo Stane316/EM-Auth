@@ -27,9 +27,9 @@ Au commit testé, les tests marqués `skip` dans le code couvrent notamment :
 
 Cette liste provient des descriptions des cas de test du dépôt à la version indiquée; le rapport utilisateur ne ventilait pas chaque skip. Les 18 skips sont **non exécutés**, pas des réussites ni des échecs fonctionnels. Les histoires demeurent à leur état d'acceptation précédent; aucune n'est déclarée `ACCEPTÉE` par ce rapport.
 
-## 3. Chronologie à clarifier
+## 3. Chronologie et provenance
 
-Le rapport inscrit `2026-12-24T18:40:17.4026300+01:00`. Cette date est postérieure à la date de référence de la session (`2026-11-03`). Elle est conservée telle que reçue et n'est ni corrigée ni normalisée. Cette incohérence ne change pas les compteurs affichés, mais la provenance chronologique ne peut être validée avant clarification de l'horloge ou de la date du poste.
+Le rapport inscrit `2026-12-24T18:40:17.4026300+01:00`; sa date civile est le 24 décembre 2026, identique à la date de référence indiquée pour la pièce source. Il n'y a donc pas, sur ces seules dates, de postériorité établie. L'horodatage est conservé tel que reçu, sans normalisation ni explication attribuée au fuseau; l'exécution elle-même n'a pas été rejouée indépendamment dans cette revue.
 
 ## 4. Suite recommandée
 

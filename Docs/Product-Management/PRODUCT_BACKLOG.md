@@ -6,6 +6,8 @@
 **Statut des priorités :** recommandation de pilotage, non arbitrage métier supplémentaire.  
 **Statut des stories :** état d'implémentation et état de vérification sont séparés; aucune story n'est déclarée acceptée dans cette version.
 
+**Revue de conformité Phase 3 :** [rapport documentaire](PHASE_3_CONFORMITY_REVIEW.md).
+
 > Le cahier des charges v3.0 est confirmé approuvé par l'utilisateur. La roadmap est validée comme orientation indicative, sans calendrier rigide. Selon la directive actuelle, S01–S05 ne sont pas réputés exécutés ou acceptés. Les rapports, commits et tests historiques sont conservés comme éléments de traçabilité; ils ne deviennent pas automatiquement des acceptations de stories.
 
 ## 1. Comment lire ce backlog
@@ -67,6 +69,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** ne protéger et ne gérer que des identités, applications, chemins et opérations dont les responsabilités et l'autorisation sont établies.
 
 #### US-001 — Qualifier une application et son périmètre
+- **Guide de vérification Phase 3 :** [procédure US-001](PHASE_3_VERIFICATION_PLAYBOOK.md#us-001).
 - **Acteur :** propriétaire d'application / responsable métier.
 - **User story :** En tant que propriétaire d'application, je veux inventorier les points d'accès, API, propriétaires et accès directs afin de savoir exactement ce qui est inclus avant d'annoncer une protection.
 - **Description :** le périmètre qualifié inclut interfaces, routes, API, propriétaires et responsabilités; tout chemin inconnu est exclu de la promesse jusqu'à contrôle.
@@ -82,6 +85,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** modèle d'inventaire versionné; contrôle des routes et points d'entrée; preuve de revue/approbation.
 
 #### US-002 — Faire approuver une opération de gestion d'accès
+- **Guide de vérification Phase 3 :** [procédure US-002](PHASE_3_VERIFICATION_PLAYBOOK.md#us-002).
 - **Acteur :** demandeur, approbateur et opérateur mandatés.
 - **User story :** En tant qu'opérateur, je veux n'exécuter qu'une opération demandée et approuvée par les rôles habilités afin d'empêcher une mutation hors mandat.
 - **Description :** le processus conserve le sujet, l'objet, l'action et l'autorité; les rôles humains et leurs approbations ne sont pas simulés comme une séparation humaine prouvée.
@@ -97,6 +101,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** spécifier format d'ordre et validations; relier l'approbation à des rôles individuels; journaliser sans secrets; interdire toute cible hors liste.
 
 #### US-003 — Lier une identité individuelle et enrôler un compte
+- **Guide de vérification Phase 3 :** [procédure US-003](PHASE_3_VERIFICATION_PLAYBOOK.md#us-003).
 - **Acteur :** utilisateur et administrateur habilité.
 - **User story :** En tant qu'administrateur habilité, je veux rattacher une identité vérifiée à un compte individuel et l'enrôler après approbation afin d'éviter les doublons ou l'activation d'un mauvais destinataire.
 - **Description :** le rapprochement utilise un identifiant stable et une preuve autorisée, pas l'adresse e-mail seule; invitations et activation ont un cycle de vie contrôlé.
@@ -116,6 +121,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** fournir un accès protégé par un parcours de connexion adapté et faire appliquer les droits côté ressource.
 
 #### US-004 — Authentifier un utilisateur ordinaire selon le risque
+- **Guide de vérification Phase 3 :** [procédure US-004](PHASE_3_VERIFICATION_PLAYBOOK.md#us-004).
 - **Acteur :** utilisateur ordinaire.
 - **User story :** En tant qu'utilisateur, je veux m'authentifier par une méthode adaptée à mon profil afin d'accéder uniquement aux fonctions qui me sont attribuées.
 - **Description :** politique d'authentification déterminée par criticité, profil et appareil; politique inconnue n'accorde pas un accès au-delà de ce qui est vérifié.
@@ -131,6 +137,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir les profils autorisés; séparer authentification et autorisation; préparer refus uniformes et preuves réelles OIDC.
 
 #### US-005 — Protéger privilèges et actions sensibles par MFA résistante au phishing
+- **Guide de vérification Phase 3 :** [procédure US-005](PHASE_3_VERIFICATION_PLAYBOOK.md#us-005).
 - **Acteur :** utilisateur privilégié et utilisateur réalisant une action sensible.
 - **User story :** En tant qu'utilisateur privilégié, je veux produire une preuve d'authentification forte et suffisamment fraîche afin que l'accès privilégié ou l'action sensible ne repose pas sur un facteur faible.
 - **Description :** appliquer une politique de MFA forte selon le profil; pas de bascule silencieuse vers OTP/SMS comme preuve équivalente.
@@ -147,6 +154,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** intégrer le facteur au flux retenu; assurer challenge à usage unique/fraîcheur; vérifier UX et erreur de cérémonie; fournir instrumentation sans données sensibles.
 
 #### US-006 — Se connecter à un IdP par un flux OIDC lié à la transaction
+- **Guide de vérification Phase 3 :** [procédure US-006](PHASE_3_VERIFICATION_PLAYBOOK.md#us-006).
 - **Acteur :** utilisateur et propriétaire de l'application RP.
 - **User story :** En tant qu'utilisateur, je veux être redirigé vers l'IdP approuvé puis revenir à la bonne application afin d'ouvrir une session liée à ma demande de connexion.
 - **Description :** profil OIDC Code + PKCE S256 du prototype; valider l'émetteur, l'audience, la signature, l'état, le nonce, le redirect et l'expiration selon le contrat.
@@ -163,6 +171,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** conserver validation stricte; compléter tests réels sur l'IdP autorisé; documenter versions/redirect; ne pas exécuter setup sur des comptes non ciblés.
 
 #### US-007 — Autoriser chaque requête côté ressource et bloquer les contournements
+- **Guide de vérification Phase 3 :** [procédure US-007](PHASE_3_VERIFICATION_PLAYBOOK.md#us-007).
 - **Acteur :** utilisateur et propriétaire de ressource/API.
 - **User story :** En tant que propriétaire d'API, je veux que les droits soient vérifiés sur chaque requête côté serveur afin qu'une identité connectée ne puisse pas agir au-delà de ses permissions.
 - **Description :** différencier rôle, ressource et action; protéger chemins directs, en-têtes d'identité et types/audiences de jeton selon l'architecture réellement retenue.
@@ -183,6 +192,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** maîtriser la session locale du RP, les cookies, la CSRF, la déconnexion précise et la fraîcheur des actions.
 
 #### US-008 — Contrôler sa session locale et se déconnecter sans prétendre fermer toutes les sessions
+- **Guide de vérification Phase 3 :** [procédure US-008](PHASE_3_VERIFICATION_PLAYBOOK.md#us-008).
 - **Acteur :** utilisateur.
 - **User story :** En tant qu'utilisateur, je veux fermer ma session sur l'application et comprendre sa portée afin que le navigateur ne conserve pas un accès local non voulu.
 - **Description :** session opaque serveur, rotation après authentification, cookie protégé, CSRF pour mutation; déconnexion locale distincte de la session IdP/autres RP.
@@ -199,6 +209,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir durées par politique; tests de rejeu/expiration au niveau réel; préciser les messages de portée de logout.
 
 #### US-009 — Exiger une preuve fraîche pour une action sensible
+- **Guide de vérification Phase 3 :** [procédure US-009](PHASE_3_VERIFICATION_PLAYBOOK.md#us-009).
 - **Acteur :** utilisateur privilégié ou demandeur d'action sensible.
 - **User story :** En tant qu'utilisateur, je veux réauthentifier une preuve forte pour une action sensible afin qu'une ancienne session ou un rafraîchissement silencieux ne suffise pas.
 - **Description :** l'âge, le type et le lien à l'action de la preuve sont déterminés par une politique approuvée; aucune durée métier n'est inventée dans ce backlog.
@@ -218,6 +229,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** permettre une reprise contrôlée sans faciliter l'usurpation ni créer un chemin de contournement.
 
 #### US-010 — Récupérer un compte avec preuve indépendante et double contrôle
+- **Guide de vérification Phase 3 :** [procédure US-010](PHASE_3_VERIFICATION_PLAYBOOK.md#us-010).
 - **Acteur :** utilisateur ayant perdu l'accès et approbateur habilité.
 - **User story :** En tant qu'utilisateur ayant perdu un facteur, je veux une procédure de récupération vérifiée afin de retrouver l'accès sans qu'un tiers puisse usurper mon identité.
 - **Description :** preuve indépendante et approbateur distinct pour une reprise sensible; un nouveau contact fourni par le demandeur n'est pas preuve indépendante.
@@ -234,6 +246,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir preuve autorisée et canaux; distinguer rôles/personnes; journaliser transitions; essais négatifs et opérateur habilité.
 
 #### US-011 — Retirer un facteur perdu et notifier l'utilisateur
+- **Guide de vérification Phase 3 :** [procédure US-011](PHASE_3_VERIFICATION_PLAYBOOK.md#us-011).
 - **Acteur :** utilisateur et opérateur habilité.
 - **User story :** En tant qu'utilisateur ayant perdu son facteur, je veux que le facteur soit retiré et que le changement soit notifié afin d'empêcher sa réutilisation et de connaître l'état de mon compte.
 - **Description :** le retrait d'un facteur n'est pas assimilé à la fin des sessions, copies synchronisées ou jetons.
@@ -249,6 +262,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** distinguer retrait du facteur et révocation des sessions; connecter un canal uniquement après autorisation; prévoir échec/relance et trace.
 
 #### US-012 — Utiliser un accès d'urgence séparé et contrôlé
+- **Guide de vérification Phase 3 :** [procédure US-012](PHASE_3_VERIFICATION_PLAYBOOK.md#us-012).
 - **Acteur :** opérateur de secours habilité.
 - **User story :** En tant qu'opérateur, je veux un accès d'urgence séparé et fortement authentifié afin de répondre à une panne sans contourner les contrôles ordinaires.
 - **Description :** le canal d'urgence doit être indépendant de la dépendance défaillante, surveillé et gouverné; aucun accès d'urgence n'est supposé exister.
@@ -268,6 +282,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** empêcher les nouvelles connexions, mettre à jour les droits et mesurer le résultat séparément sur chaque cible autorisée.
 
 #### US-013 — Suspendre un compte fictif afin de bloquer les nouvelles connexions
+- **Guide de vérification Phase 3 :** [procédure US-013](PHASE_3_VERIFICATION_PLAYBOOK.md#us-013).
 - **Acteur :** administrateur IdP mandaté.
 - **User story :** En tant qu'administrateur habilité, je veux suspendre réversiblement un compte ciblé afin qu'il ne puisse plus démarrer de nouvelle authentification.
 - **Description :** dans les travaux S06 actuels, le seul compte de laboratoire autorisé est `revoke-target.lab`; suspension réversible; aucun compte S05/admin ne doit être touché.
@@ -284,6 +299,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** test-first d'intégration; adapter limité au compte cible; instrumentation t0/t1/t2; restauration contrôlée.
 
 #### US-014 — Mesurer le retrait d'accès séparément par cible
+- **Guide de vérification Phase 3 :** [procédure US-014](PHASE_3_VERIFICATION_PLAYBOOK.md#us-014).
 - **Acteur :** responsable de retrait / opérateur.
 - **User story :** En tant que responsable, je veux connaître le résultat du retrait sur chaque cible incluse afin de ne pas annoncer une révocation globale lorsqu'une cible n'a pas été observée.
 - **Description :** inclure les cibles réellement dans le périmètre; t0 à t4, dernière acceptation, premier refus stable, cadence et incertitude. C4 `/api/notes` est une conséquence observée de C1 (session BFF), non une cible indépendante selon Q1 documentée.
@@ -300,6 +316,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** écrire test d'intégration avant comportement; conserver horodatages redacted; fixer cadence d'observation autorisée; instrumenter chaque cible sans endpoint admin navigateur.
 
 #### US-015 — Réévaluer les droits après retrait d'un rôle
+- **Guide de vérification Phase 3 :** [procédure US-015](PHASE_3_VERIFICATION_PLAYBOOK.md#us-015).
 - **Acteur :** utilisateur et propriétaire d'une ressource.
 - **User story :** En tant que propriétaire d'une ressource, je veux que le retrait d'un rôle soit évalué avec les sessions et jetons déjà émis afin de connaître la fenêtre pendant laquelle un droit obsolète peut encore fonctionner.
 - **Description :** le résultat de démonstration attendu peut être un écart : le BFF actuel conserve un instantané des rôles dans la session; le backlog exige de mesurer et de rendre visible l'accès résiduel, non de le masquer.
@@ -316,6 +333,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** test-first réel; tracer rôle avant/après; tester session vivante et nouvelle session; ne pas modifier le contrôle en cours de mesure.
 
 #### US-016 — Administrer des comptes individuels et des rôles limités
+- **Guide de vérification Phase 3 :** [procédure US-016](PHASE_3_VERIFICATION_PLAYBOOK.md#us-016).
 - **Acteur :** administrateur habilité et approbateur.
 - **User story :** En tant que responsable sécurité, je veux des comptes d'administration individuels et des rôles limités afin que les changements sensibles nécessitent une autorité démontrable.
 - **Description :** séparation entre comptes d'administration, utilisateurs et propriétaires de droits métier; décisions d'approbation et limites documentées.
@@ -335,6 +353,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** rendre les opérations sensibles observables et permettre une exploitation/reprise encadrée.
 
 #### US-017 — Consulter une trace d'audit minimale et protégée
+- **Guide de vérification Phase 3 :** [procédure US-017](PHASE_3_VERIFICATION_PLAYBOOK.md#us-017).
 - **Acteur :** opérateur d'audit habilité.
 - **User story :** En tant qu'opérateur habilité, je veux consulter qui a effectué quelle action, sur quelle cible, quand et avec quel résultat afin de vérifier les changements sans exposer de secrets.
 - **Description :** minimiser les événements et les champs; limiter lecture/modification/rétention; horodatage et pertes de collecte visibles.
@@ -350,6 +369,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir événement/schémas minimaux; contrôler accès; tests de canaris secrets et suppression/altération; définir rétention avec responsable.
 
 #### US-018 — Qualifier et escalader un incident
+- **Guide de vérification Phase 3 :** [procédure US-018](PHASE_3_VERIFICATION_PLAYBOOK.md#us-018).
 - **Acteur :** opérateur, responsable sécurité et décideur autorisé.
 - **User story :** En tant qu'opérateur, je veux qualifier un incident et transmettre une preuve expurgée au bon responsable afin de permettre une réponse sans inventer d'obligation ni divulguer de secret.
 - **Description :** l'acteur, le canal, la conservation et les délais dépendent du contrat et des obligations effectivement applicables.
@@ -365,6 +385,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir classification autorisée; intégrer canal d'escalade seulement après attribution; exercice fictif et vérification d'expurgation.
 
 #### US-019 — Refuser une action sensible lorsque son état ne peut être vérifié
+- **Guide de vérification Phase 3 :** [procédure US-019](PHASE_3_VERIFICATION_PLAYBOOK.md#us-019).
 - **Acteur :** utilisateur et opérateur.
 - **User story :** En tant qu'utilisateur, je veux que l'action sensible soit refusée quand le système ne peut vérifier l'état nécessaire afin d'éviter qu'une panne devienne un contournement.
 - **Description :** séparer refus fonctionnel, indisponibilité technique, état INCONNU et panne BLOCKED; ne pas désactiver MFA globalement.
@@ -380,6 +401,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** traduire états techniques en résultats; tester défaut sûr avec doubles; intégrer dans une route de laboratoire sans provoquer de panne.
 
 #### US-020 — Sauvegarder et restaurer sans réactiver un accès retiré
+- **Guide de vérification Phase 3 :** [procédure US-020](PHASE_3_VERIFICATION_PLAYBOOK.md#us-020).
 - **Acteur :** opérateur de service.
 - **User story :** En tant qu'opérateur, je veux restaurer une sauvegarde isolée puis réconcilier les retraits postérieurs afin qu'une restauration ne ressuscite pas un compte, un facteur ou une session désactivés.
 - **Description :** copies protégées, accès limité, version et point de restauration connus; réconciliation avant remise en service.
@@ -395,6 +417,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** concevoir sauvegarde séparée/chiffrée; restauration isolée; générer journal de retraits; vérifier réconciliation avant ouverture.
 
 #### US-021 — Obtenir un relais de support et d'escalade
+- **Guide de vérification Phase 3 :** [procédure US-021](PHASE_3_VERIFICATION_PLAYBOOK.md#us-021).
 - **Acteur :** utilisateur et propriétaire du service.
 - **User story :** En tant qu'utilisateur bloqué, je veux une voie d'assistance et un opérateur de relais identifiés afin qu'un refus ou incident puisse être traité sans contournement.
 - **Description :** opérateur, suppléant, canaux, horaires et couverture sont établis par organisation et contrat; aucune personne ou permanence n'est supposée.
@@ -410,6 +433,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir annuaire/canaux; écrire procédures; tester un relais fictif avec acteurs autorisés.
 
 #### US-022 — Mesurer et convenir des objectifs de service
+- **Guide de vérification Phase 3 :** [procédure US-022](PHASE_3_VERIFICATION_PLAYBOOK.md#us-022).
 - **Acteur :** décideur métier et opérateur.
 - **User story :** En tant que décideur, je veux définir des indicateurs et seuils de service par fonction avant la mise en service afin d'évaluer les résultats sans supposer une garantie non convenue.
 - **Description :** SLI/SLO/SLA et RTO/RPO sont définis par périmètre et BIA; aucun seuil n'est présentement inventé.
@@ -425,6 +449,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir indicateurs et instrumentation après décision; séparer paramètre d'observation et seuil d'acceptation.
 
 #### US-029 — Maintenir les dépendances et la chaîne logicielle
+- **Guide de vérification Phase 3 :** [procédure US-029](PHASE_3_VERIFICATION_PLAYBOOK.md#us-029).
 - **Acteur :** mainteneur et responsable de livraison.
 - **User story :** En tant que mainteneur, je veux connaître les versions, licences et vulnérabilités des composants et appliquer un cycle de correction afin d'éviter de livrer un composant non pris en charge ou à risque non arbitré.
 - **Description :** inventaire et veille, traitement des avis, version corrigée, exceptions documentées et re-tests; ne pas confondre scan ponctuel et processus continu.
@@ -444,6 +469,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** maîtriser les données et proposer des parcours accessibles sans affaiblir les contrôles.
 
 #### US-023 — Qualifier les finalités et transferts avant les données réelles
+- **Guide de vérification Phase 3 :** [procédure US-023](PHASE_3_VERIFICATION_PLAYBOOK.md#us-023).
 - **Acteur :** responsable de traitement et responsable conformité habilité.
 - **User story :** En tant que responsable de traitement, je veux documenter les finalités, catégories, acteurs, lieux et transferts afin de décider si un traitement réel est autorisé.
 - **Description :** aucune conformité juridique ne découle de l'architecture; traitement réel bloqué tant que les éléments applicables restent inconnus.
@@ -459,6 +485,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** registre de flux; minimisation; revue des transferts et contrats avec responsable compétent.
 
 #### US-024 — Traiter les demandes et minimiser les données
+- **Guide de vérification Phase 3 :** [procédure US-024](PHASE_3_VERIFICATION_PLAYBOOK.md#us-024).
 - **Acteur :** personne concernée et responsable de traitement.
 - **User story :** En tant que personne concernée, je veux que seules les données nécessaires soient collectées et qu'un canal compétent reçoive ma demande afin qu'elle soit traitée sans divulgation indue.
 - **Description :** vérifier l'identité et le rôle de la personne; le système n'invente ni délai ni procédure légale.
@@ -474,6 +501,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** inventaire des champs; procédure de transmission; tests de rôle et de rétention.
 
 #### US-025 — Utiliser des parcours en français et accessibles
+- **Guide de vérification Phase 3 :** [procédure US-025](PHASE_3_VERIFICATION_PLAYBOOK.md#us-025).
 - **Acteur :** utilisateur, y compris personne utilisant une technologie d'assistance.
 - **User story :** En tant qu'utilisateur, je veux comprendre les parcours et obtenir une assistance accessible en français afin d'utiliser la sécurité sans devoir la contourner.
 - **Description :** tester clavier, lecteur d'écran, zoom/appareils et parcours sensibles; WCAG 2.2 est une cible de référence, pas une conformité annoncée.
@@ -489,6 +517,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** auditer routes et états; essais clavier/lecteur sur UI cible; vérifier pages Keycloak et aides.
 
 #### US-026 — Protéger les données sur un poste partagé
+- **Guide de vérification Phase 3 :** [procédure US-026](PHASE_3_VERIFICATION_PLAYBOOK.md#us-026).
 - **Acteur :** utilisateur d'un équipement partagé.
 - **User story :** En tant qu'utilisateur d'un poste partagé, je veux terminer ma session et ne pas exposer les informations de l'utilisateur précédent afin de réduire le risque de réutilisation ou de fuite.
 - **Description :** fermer la session locale, nettoyer les données accessibles et tester la réouverture; ne pas présumer que l'IdP/autres RP sont fermés.
@@ -508,6 +537,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 **Objectif :** rendre les coûts et la sortie visibles avant engagement, sans inventer de prix ou de transfert de facteurs.
 
 #### US-027 — Exporter et quitter sous mandat
+- **Guide de vérification Phase 3 :** [procédure US-027](PHASE_3_VERIFICATION_PLAYBOOK.md#us-027).
 - **Acteur :** propriétaire de service et opérateur mandaté.
 - **User story :** En tant que propriétaire de service, je veux exporter les éléments autorisés et planifier le ré-enrôlement des facteurs non portables afin de pouvoir sortir du service sans perdre le contrôle des identités et droits.
 - **Description :** export limité par mandat; mapping d'identité/droits, délais, dépendances, assistance et facteurs non transférables définis; un export n'est pas une migration validée.
@@ -523,6 +553,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **Tâches techniques :** définir schémas d'export; contrôler accès/intégrité; établir mapping et exercice de migration fictive.
 
 #### US-028 — Comparer le coût total de possession
+- **Guide de vérification Phase 3 :** [procédure US-028](PHASE_3_VERIFICATION_PLAYBOOK.md#us-028).
 - **Acteur :** décideur / responsable budget.
 - **User story :** En tant que décideur, je veux comparer les coûts complets et les alternatives sur un périmètre équivalent afin de prendre une décision financière documentée.
 - **Description :** inclure licences, hébergement, stockage, sauvegarde, support, connectivité, énergie, migration et sortie; chaque montant dépend d'une source/date réelle.

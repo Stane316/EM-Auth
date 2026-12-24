@@ -163,3 +163,13 @@ Périmètre : fichiers effectivement créés ; les fichiers futurs sont listés 
 ## Roadmap et audit ultérieurs
 
 - [Roadmap, stack et gouvernance](10-ROADMAP/README.md) — roadmap approuvée comme guide indicatif et construction progressive autorisée; recommandations de stack et verdict P18 restent distincts.
+
+
+## Gestion produit — backlog et vérification Phase 3
+
+| Document | Rôle | Statut et limites |
+|---|---|---|
+| [PRODUCT_BACKLOG](../../Docs/Product-Management/PRODUCT_BACKLOG.md) | 29 stories, 66 critères AC et traçabilité des 36 REQ. | Aucun story accepté par défaut; états d’implémentation et de vérification distincts. |
+| [PHASE_3_VERIFICATION_PLAYBOOK](../../Docs/Product-Management/PHASE_3_VERIFICATION_PLAYBOOK.md) | Préconditions, commandes, procédures par story/AC, preuves et verdicts. | Guide documentaire; vérifications individuelles NON EXÉCUTÉES tant qu’un rapport daté ne les établit pas. |
+| [PHASE_3_CONFORMITY_REVIEW](../../Docs/Product-Management/PHASE_3_CONFORMITY_REVIEW.md) | Audit structurel des exigences Phase 3 et écarts résiduels. | Contrôle documentaire seulement; ne vaut ni test produit ni approbation story. |
+| [PHASE_3_TEST_RUN_REVIEW](../../Docs/Product-Management/PHASE_3_TEST_RUN_REVIEW.md) | Qualification du rapport de suites locales reçu. | Preuve historique déclarée; pas de rejouement dans le contrôle documentaire courant. |
