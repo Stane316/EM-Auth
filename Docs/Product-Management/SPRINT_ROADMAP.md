@@ -1,7 +1,7 @@
 # Phase 5 — Reconstruction proposée de la roadmap et des sprints restants
 
-**Version :** proposition de planification, 2026-11-03 UTC
-**Statut :** document de Phase 5 seulement; aucun sprint de cette proposition n’est lancé ou engagé. Les portes, mandats, décisions métier et le feu vert d’exécution restent distincts.
+**Version :** référentiel de planification Phase 5, consolidé Phase 7 — 2026-11-03 UTC
+**Statut :** roadmap validée par l’utilisateur comme orientation indicative, sans calendrier rigide. Aucun sprint R01–R14 n’est lancé ou engagé par cette validation; portes, mandats, décisions métier et autorisation d’exécution restent distincts.
 **Sources de travail :** backlog (29 US/66 AC), revues Phase 3 et Phase 4, synthèse historique S01–S06, ROADMAP et dossiers proposés S07–S12.
 
 ## 1. Décision recommandée
@@ -28,7 +28,7 @@ La proposition garde les 29 stories dans le périmètre planifié. **US-012** re
 2. **US-014 ↔ US-015 : dépendance circulaire de mesure.** Proposition : définir le protocole commun « cible, ordre horodaté, sondes, session existante/nouvelle, refus, fin de fenêtre » avant les essais; R11 exerce US-015 et produit les observations horodatées; US-014 agrège et qualifie ensuite par cible. Dans le backlog, remplacer le lien US-015→complétion US-014 par une dépendance au protocole commun; US-015 reste une source d’observations pour l’agrégation US-014.
 3. **US-002 et US-017 : trace minimale vs audit complet.** US-002 nécessite une preuve de l’ordre accepté/refusé, mais ne doit pas attendre la totalité du système d’audit protégé US-017. R03 définit un événement minimal associé à l’ordre; R12 traite le journal d’audit produit, l’accès, l’intégrité et la rétention. Dans le backlog, viser ce mécanisme d’événement minimal comme dépendance d’US-002, pas la complétion d’US-017; l’événement minimal n’est pas compté comme satisfaction de US-017.
 
-Ces clarifications sont des propositions de dépendances; elles ne changent ni les AC ni leurs décisions d’acceptation. Les reporter dans le backlog après arbitrage de la roadmap.
+Ces clarifications ont été reportées dans le backlog v0.2 lors de la Phase 6, sans changer les AC ni leurs décisions d’acceptation. Elles servent au séquencement indicatif de la roadmap validée; les décisions métier et readiness restent à arbitrer avant les incréments concernés.
 
 ### Qualité des stories et raffinements nécessaires
 
@@ -277,7 +277,7 @@ Ré-estimer avec l’équipe et le propriétaire après chaque incrément. Si l�
 - Chaque sprint proposé possède identifiant, but, US/AC, dépendances, tâches techniques, prérequis, résultats et conditions de fin.
 - Les 29 stories et les 66 AC sont affectés à la proposition; l’optionnalité d’US-012 et du jalon pilote est explicite.
 - Les cycles de dépendances, la redondance S08/S11 et la largeur de S09 sont traités; les estimations historiques non démontrées ne sont pas reprises comme engagement.
-- Le livrable reste une proposition. **Aucune réalisation de sprint, pilote ou Phase ultérieure n’est autorisée par ce document.**
+- La roadmap est validée comme orientation indicative de planification; elle n’est pas un engagement calendrier. **Aucune réalisation de sprint, pilote, dépense, opération réelle ou phase ultérieure n’est automatiquement autorisée par ce document.**
 
 ## 9. Sources consultées
 
@@ -288,4 +288,4 @@ Ré-estimer avec l’équipe et le propriétaire après chaque incrément. Si l�
 
 ---
 
-**Décision attendue :** revue et arbitrage du propriétaire sur l’ordre, les dépendances et les conditions avant de lancer un quelconque sprint. La prochaine étape reste suspendue jusqu’au feu vert explicite.
+**État de gouvernance après validation de la roadmap :** orientation R01–R14 acceptée pour la planification. Avant chaque sprint, compléter sa fiche de démarrage, confirmer readiness/dépendances, obtenir l’autorisation distincte requise et consigner le bilan; aucun sprint n’est actif par cette validation. La prochaine action d’exécution demeure suspendue jusqu’au feu vert correspondant.
