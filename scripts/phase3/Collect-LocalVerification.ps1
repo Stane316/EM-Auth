@@ -60,6 +60,7 @@ $report.Add('')
 function Protect-OutputText {
     param([string]$Text)
     $safe = $Text
+    $safe = [regex]::Replace($safe, '\x1B\[[0-?]*[ -/]*[@-~]', '')
     $safe = [regex]::Replace($safe, '(?i)(authorization\s*:\s*bearer\s+)[^\s,;]+', '$1[EXPURGE]')
     $safe = [regex]::Replace($safe, '(?i)("(?:client_secret|password|refresh_token|access_token|id_token|cookie)"\s*:\s*")[^"]*(")', '$1[EXPURGE]$2')
     $safe = [regex]::Replace($safe, '(?i)(\b(?:client_secret|password|refresh_token|access_token|id_token|cookie)\b\s*[=:]\s*)[^\s,;]+', '$1[EXPURGE]')
@@ -99,10 +100,15 @@ foreach ($test in $testCommands) {
         $selected = @($safeLines | Where-Object {
             $_ -match '^\s*(ok|not ok)\s+\d+\b' -or
             $_ -match '^\s*#\s*(tests|pass|fail|cancelled|skipped|todo|duration_ms)\b' -or
+            $_ -match '^\s*[^A-Za-z0-9#]*(tests|pass|fail|cancelled|skipped|todo|duration_ms)\b' -or
             $_ -match '#\s*SKIP\b'
         })
         foreach ($line in $selected) { $report.Add($line) }
-        if ($selected.Count -eq 0) { $report.Add('Aucun resume TAP reconnu; consulter le code de sortie et rejouer la commande manuellement si necessaire.') }
+        if ($selected.Count -eq 0) {
+            $report.Add('Aucun resume TAP reconnu; extrait final expurge pour diagnostiquer le format de sortie:')
+            $fallback = @($safeLines | Select-Object -Last 40)
+            foreach ($line in $fallback) { $report.Add($line) }
+        }
     } else {
         $report.Add('Extrait diagnostique final (80 lignes max, valeurs sensibles expurgees):')
         $tail = @($safeLines | Select-Object -Last 80)
