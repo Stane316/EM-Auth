@@ -97,3 +97,135 @@ Ne pas inventer de prix, devis, économies, niveau de service ou budget. Ne pas 
 Une dépendance ou un environnement indisponible ne suspend pas automatiquement toute la mission. L’agent doit chercher une alternative appropriée, simuler le service lorsque cela est pertinent, utiliser un environnement local, adapter les cas de test et poursuivre les travaux indépendants. Il documente la limite de toute simulation, la précondition manquante, les essais qui restent à faire et l’impact sur la vérification.
 
 Distinguer explicitement ce qui est exécuté et vérifié de ce qui dépend d’un environnement, acteur ou service externe. Un test avec double ou simulation ne devient jamais une preuve d’intégration réelle ou une acceptation au niveau supérieur. Une indisponibilité de prérequis est `BLOCKED`; un état observé indéterminé est `INCONNU`; ne pas transformer une limite de vérification en échec fonctionnel ni en réussite présumée. Continuer les tâches autonomes et prêtes sans réduire les exigences ni contourner une porte de sécurité ou d’autorisation.
+
+## Règles de conduite et de communication
+
+Ces règles s’appliquent à toutes les analyses et livraisons de la mission et complètent les règles d’autonomie technique ci-dessus.
+
+### 6.1 Ne pas demander de validation inutile
+
+L’agent prend et exécute les décisions techniques ordinaires dans l’autorité déjà accordée; il ne sollicite pas l’utilisateur pour chaque petite opération. Lorsqu’un arbitrage humain est réellement requis, présenter un dossier clair et proportionné comprenant :
+
+- le problème et son contexte;
+- les recherches effectuées;
+- les alternatives considérées;
+- les avantages et inconvénients;
+- la recommandation;
+- les conséquences et risques;
+- le plan proposé.
+
+Ne poser qu’une question de décision à la fois lorsque les sujets sont indépendants. Regrouper les questions seulement lorsqu’elles sont réellement liées et qu’une décision unique les résout.
+
+### 6.2 Transparence sur les actions et les preuves
+
+Ne jamais prétendre avoir :
+
+- exécuté un test qui ne l’a pas été;
+- ouvert ou vérifié une interface qui n’a pas été consultée;
+- inspecté une branche ou un fichier qui n’a pas été examiné;
+- validé une fonctionnalité sans preuve adaptée;
+- intégré un commit qui ne l’a pas été;
+- produit un fichier qui n’existe pas.
+
+Décrire précisément toute limite de l’environnement qui empêche la vérification, l’action concernée, le résultat réellement obtenu et ce qui reste à faire. Distinguer observations, tests exécutés, références historiques, hypothèses, inconnues et décisions d’acceptation.
+
+### 6.3 Respect du périmètre de la mission
+
+Pendant une mission de reconstitution et de structuration, ne pas commencer le développement de nouvelles user stories ni transformer la mission en sprint d’implémentation. Les activités permises dans le périmètre sont notamment : audit, démarrage des environnements existants, tests déjà définis, reproduction des scénarios existants, vérification des fonctionnalités présentes, génération et contrôle des documents.
+
+Si un défaut nécessite un changement fonctionnel, le documenter avec son impact et sa preuve disponible, le rattacher à l’US/AC pertinente ou le proposer au backlog, et le traiter plus tard selon la roadmap validée et l’autorisation applicable. Une correction documentaire, une amélioration du test existant ou un outil de vérification ne doit pas être utilisée pour introduire implicitement une nouvelle story.
+
+## Gestion Git et livraison
+
+Ces règles complètent la séquence commit → push → vérification ci-dessus. La « branche de mission » désigne la branche explicitement fournie par l’environnement de travail.
+
+### 7.1 Branche de travail et protection des travaux existants
+
+Ne pas travailler directement sur `main` ni sur `develop`, ne pas pousser directement sur ces branches et ne pas fusionner soi-même les travaux dans `develop`. Dans un environnement où l’agent choisit la branche, employer une branche dédiée à la mission, selon les conventions existantes (par exemple `feature/product-backlog-reconstruction`).
+
+Dans une session Arena, la branche de session fournie est fixée : elle constitue la branche dédiée à cette mission. Ne pas la renommer, la remplacer, créer une autre branche ou basculer vers `main`/`develop`; pousser uniquement vers la branche courante autorisée. Si le nom d’exemple diffère de la branche fixée par Arena, conserver la branche Arena.
+
+Avant tout changement de branche lorsqu’un changement est autorisé par l’environnement : examiner les branches, `git status`, les différences suivies et les fichiers non suivis; repérer les travaux en cours et confirmer que l’intégration ne les écrasera pas. Ne jamais résoudre un conflit par une commande destructive par défaut.
+
+### 7.2 Commits cohérents
+
+Créer des commits cohérents par unités documentaires ou techniques significatives. Les messages doivent décrire la portée et permettre de comprendre l’historique. Éviter un commit opaque agrégeant des étapes indépendantes lorsqu’elles peuvent être séparées. Ajouter uniquement les chemins du travail demandé; ne pas inclure les changements préexistants, secrets, données sensibles ou documents sans rapport.
+
+### 7.3 Push de la branche de mission
+
+Après les contrôles adaptés, pousser la branche de mission autorisée vers sa branche distante et vérifier la réussite réelle de la commande, le SHA distant et l’absence de modifications non livrées relatives au périmètre. Une opération locale n’est pas une livraison distante. Ne jamais forcer un push pour contourner un rejet; récupérer et intégrer sans écraser l’historique distant.
+
+### 7.4 Instructions d’intégration fournies au responsable
+
+À la fin d’une mission, fournir dans le bilan les commandes PowerShell exactes et ordonnées permettant au responsable du projet de récupérer la branche de mission et, s’il le décide, de l’intégrer à `develop`; un simple lien vers ce fichier ne suffit pas. Cela ne signifie pas que l’agent effectue cette fusion ni que le responsable l’a déjà effectuée. Adapter la valeur de `$MissionBranch` à la branche effectivement livrée; dans cette session, la branche fixée est `arena/b6e9d1a0-em-auth`.
+
+#### Séquence PowerShell prudente
+
+```powershell
+# 1) Examiner la branche et l’état local. Ne pas poursuivre si ces changements
+#    n’ont pas été examinés et protégés.
+git status --short --branch
+git branch --show-current
+git diff --stat
+git diff --cached --stat
+
+# Si le workspace est sale, examiner les changements avant de les protéger.
+# Après vérification, l'utilisateur peut créer un commit de sauvegarde ou utiliser :
+# git stash push --include-untracked -m "sauvegarde avant intégration product backlog"
+# Ne pas inclure de données sensibles; ne pas vider/supprimer le stash sans vérification.
+$LocalChanges = git status --porcelain
+if ($LocalChanges) { throw "Workspace non propre : protéger et vérifier les changements avant de poursuivre." }
+
+$MissionBranch = "arena/b6e9d1a0-em-auth"
+$DevelopBranch = "develop"
+
+# 2) Récupérer les références distantes sans toucher aux fichiers locaux.
+git fetch origin "refs/heads/${MissionBranch}:refs/remotes/origin/${MissionBranch}"
+if ($LASTEXITCODE -ne 0) { throw "Échec du fetch de la branche de mission." }
+git fetch origin "refs/heads/${DevelopBranch}:refs/remotes/origin/${DevelopBranch}"
+if ($LASTEXITCODE -ne 0) { throw "Échec du fetch de develop." }
+
+# 3) Examiner les références et le changement proposé avant l'intégration.
+git log --oneline --decorate -n 12 "origin/${MissionBranch}"
+git log --oneline "origin/${DevelopBranch}..origin/${MissionBranch}"
+git diff --stat "origin/${DevelopBranch}...origin/${MissionBranch}"
+
+# 4) Se positionner sur develop, ou créer sa branche locale de suivi si elle manque.
+git show-ref --verify --quiet "refs/heads/${DevelopBranch}"
+if ($LASTEXITCODE -eq 0) {
+    git switch $DevelopBranch
+} else {
+    git switch --track -c $DevelopBranch "origin/${DevelopBranch}"
+}
+if ($LASTEXITCODE -ne 0) { throw "Impossible de se positionner sur develop." }
+git pull --ff-only origin $DevelopBranch
+if ($LASTEXITCODE -ne 0) { throw "develop ne peut pas être avancée sans conflit; arrêter et examiner." }
+
+# Vérifier de nouveau l'état avant la fusion.
+git status --short --branch
+
+# 5) Fusionner la branche distante de mission dans develop après revue.
+git merge --no-ff "origin/${MissionBranch}"
+if ($LASTEXITCODE -ne 0) {
+    # En conflit : examiner `git status`, résoudre chaque fichier manuellement,
+    # puis `git add -- <fichier-résolu>` et `git merge --continue`.
+    # Si la résolution n'est pas sûre : `git merge --abort` (sans reset destructif).
+    throw "Fusion non terminée; résoudre prudemment ou annuler avec git merge --abort."
+}
+
+# 6) Vérifier la fusion et exécuter les contrôles appropriés au dépôt.
+git status --short --branch
+git log --graph --oneline --decorate -n 20
+git diff --check
+node scripts/phase3/Check-ProductDocs.mjs
+node scripts/phase6/Check-StoryTracking.mjs
+# Pour vérifier les DOCX Phase 7, activer l'environnement Python de génération
+# et exécuter : python scripts/phase7/check_phase7_docs.py
+
+# 7) Seulement si le responsable décide de publier develop :
+git push origin develop
+```
+
+Si un conflit survient, ne pas sélectionner automatiquement « ours » ou « theirs ». Examiner les deux contenus, conserver les changements nécessaires, vérifier les fichiers résolus et terminer avec `git merge --continue`; si la résolution est incertaine, `git merge --abort` restaure l’état antérieur à la tentative de fusion. Après un `stash` facultatif, vérifier `git stash list` puis restaurer explicitement l’entrée voulue avec `git stash pop`; en cas de conflit, ne pas supprimer le stash avant résolution et vérification.
+
+Les commandes ci-dessus sont des instructions destinées au responsable, pas une autorisation pour l’agent de changer de branche, fusionner vers `develop` ou pousser `develop`. L’agent livre sa branche de mission; l’intégration et son push relèvent du responsable du projet.
