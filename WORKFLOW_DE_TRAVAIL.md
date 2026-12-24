@@ -30,4 +30,4 @@ Aucun bilan d’avancement ou bilan final présentant le travail comme terminé 
 
 ## Autorisation de phase
 
-Les commits et pushes de documentation ou d’implémentation ne constituent pas un feu vert pour la phase suivante. Respecter les portes de validation et attendre toute autorisation explicite déjà demandée; en particulier, ne pas commencer la Phase 5 sans feu vert explicite.
+Les commits et pushes de documentation ou d’implémentation ne constituent pas un feu vert pour la phase suivante. Respecter les portes de validation et attendre toute autorisation explicite déjà demandée. Une roadmap validée autorise sa planification, pas l’exécution automatique de ses sprints, dépenses, accès externes, traitement de données ou phase suivante.

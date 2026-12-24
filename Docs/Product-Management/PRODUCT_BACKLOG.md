@@ -1,12 +1,15 @@
 # PRODUCT_BACKLOG — EM AUTH
 
-**Document de Phase 2 — référentiel produit central**  
-**Version :** 0.1 — proposition issue de la reconstitution Phase 1  
+**Référentiel produit central, initié en Phase 2**
+
+**Version :** 0.2 — référentiel maintenu et suivi opérationnel (Phase 6)
 **Portée :** backlog complet des capacités présentes et attendues dans le cahier des charges officiel v3.0.  
 **Statut des priorités :** recommandation de pilotage, non arbitrage métier supplémentaire.  
 **Statut des stories :** état d'implémentation et état de vérification sont séparés; aucune story n'est déclarée acceptée dans cette version.
 
 **Revue de conformité Phase 3 :** [rapport documentaire](PHASE_3_CONFORMITY_REVIEW.md).
+
+**Suivi opérationnel Phase 6 :** [règles de suivi](PHASE_6_STORY_TRACKING_WORKFLOW.md) · [registre courant par AC](STORY_STATUS_REGISTER.csv) · [modèles de sprint](SPRINT_START_TEMPLATE.md) / [bilan](SPRINT_REVIEW_TEMPLATE.md) / [vérification AC](AC_VERIFICATION_RECORD_TEMPLATE.md).
 
 > Le cahier des charges v3.0 est confirmé approuvé par l'utilisateur. La roadmap est validée comme orientation indicative, sans calendrier rigide. Selon la directive actuelle, S01–S05 ne sont pas réputés exécutés ou acceptés. Les rapports, commits et tests historiques sont conservés comme éléments de traçabilité; ils ne deviennent pas automatiquement des acceptations de stories.
 
@@ -34,6 +37,8 @@
 - `Vérifiée et acceptée` : nécessite critères satisfaits, niveau de preuve adapté et décision documentée. **Aucune story n'a ce statut dans cette version.**
 
 Les tests à doubles, les composants locaux réels, les intégrations réelles, les contrôles CI et les preuves utilisateur Windows sont des niveaux distincts. Le backlog n'assimile pas un `PASS` avec doubles à une acceptation réelle.
+
+Depuis la Phase 6, ces champs décrivent le besoin et le bilan de référence de l'US; les états courants par AC sont mis à jour dans le [registre de suivi](STORY_STATUS_REGISTER.csv) selon le [workflow Phase 6](PHASE_6_STORY_TRACKING_WORKFLOW.md). Le registre ne remplace ni la définition d'AC ci-dessous, ni les preuves détaillées attachées à chaque sprint.
 
 ### 1.3 Priorité recommandée
 
@@ -97,7 +102,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **État de vérification :** Vérification partielle — non acceptée; tests S06 sur doubles seulement.
 - **Preuves :** `app/lib/lifecycle/order.mjs`, `app/tests-s06/02-suspension.test.mjs` (refus/acceptation d'ordre modélisés), T13-02 prévu. Aucune séparation de deux personnes démontrée.
 - **Sprint associé :** S01/S02 planifiés; cas S06 à double; usage réel conditionné au mandat.
-- **Dépendances :** US-001, rôles, mandat explicite et piste d'audit.
+- **Dépendances :** US-001, rôles et mandat explicite; événement d'ordre minimal accepté/refusé requis pour la traçabilité de cette opération. Le journal d'audit protégé complet US-017 reste requis avant la readiness opérationnelle, mais ne bloque pas le modèle d'ordre initial.
 - **Tâches techniques :** spécifier format d'ordre et validations; relier l'approbation à des rôles individuels; journaliser sans secrets; interdire toute cible hors liste.
 
 #### US-003 — Lier une identité individuelle et enrôler un compte
@@ -133,7 +138,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **État de vérification :** Vérification partielle — non acceptée; tests S04 locaux, pas d'acceptation de sprint.
 - **Preuves :** `app/server.mjs`, `app/lib/keycloak.mjs`, `app/tests/`; T13-06 prévu. L'intégration réelle a été ignorée dans la suite exécutée ici.
 - **Sprint associé :** S04 planifié/historique; non réputé exécuté selon la baseline de cette mission.
-- **Dépendances :** US-003, US-006 et profils de risque approuvés.
+- **Dépendances :** US-003, contrat de politique/profil d'authentification approuvé et US-006 pour la complétion end-to-end. La décision de profil est un prérequis à US-006; US-004 complet n'est pas un prérequis circulaire à l'intégration du protocole.
 - **Tâches techniques :** définir les profils autorisés; séparer authentification et autorisation; préparer refus uniformes et preuves réelles OIDC.
 
 #### US-005 — Protéger privilèges et actions sensibles par MFA résistante au phishing
@@ -167,7 +172,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **État de vérification :** Vérification partielle — non acceptée; tests S04 exécutés ici avec 24 pass/2 skip, intégration réelle ignorée. Preuve Windows historique 22/22 décrite mais non rejouée ici.
 - **Preuves :** `app/lib/oidc.mjs`, `app/lib/keycloak.mjs`, `app/tests/01-oidc-transaction.test.mjs`, `app/tests/02-token-validation.test.mjs`, `app/tests/06-real-integration.test.mjs`; T13-16 prévu.
 - **Sprint associé :** S04 planifié/historique; dépend de la qualification P09.
-- **Dépendances :** US-003, US-004, configuration client OIDC et secrets correctement provisionnés.
+- **Dépendances :** US-003, contrat de politique/profil d'authentification de base approuvé (prérequis extrait d'US-004), configuration client OIDC et secrets correctement provisionnés. La fermeture end-to-end d'US-004 s'appuie ensuite sur cette intégration.
 - **Tâches techniques :** conserver validation stricte; compléter tests réels sur l'IdP autorisé; documenter versions/redirect; ne pas exécuter setup sur des comptes non ciblés.
 
 #### US-007 — Autoriser chaque requête côté ressource et bloquer les contournements
@@ -312,7 +317,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **État de vérification :** Vérification partielle — non acceptée; tests S06 de modèle passent; intégration réelle absente.
 - **Preuves :** `app/lib/lifecycle/measure.mjs`, `app/tests-s06/06-mesure.test.mjs`, `app/fixtures/s06-contract.json`; T13-12 prévu.
 - **Sprint associé :** S06; bilan à transmettre à S06.5.
-- **Dépendances :** US-001, US-013, US-015, US-008.
+- **Dépendances :** US-001, US-013, US-008 et protocole commun de mesure par cible. Les observations de retrait produites par US-015 alimentent l'agrégation d'US-014; la définition du protocole ne dépend pas de la clôture d'US-015.
 - **Tâches techniques :** écrire test d'intégration avant comportement; conserver horodatages redacted; fixer cadence d'observation autorisée; instrumenter chaque cible sans endpoint admin navigateur.
 
 #### US-015 — Réévaluer les droits après retrait d'un rôle
@@ -329,7 +334,7 @@ Ces libellés sont des **recommandations** fondées sur P12 et le cahier, non de
 - **État de vérification :** Vérification partielle — non acceptée; tests modélisés codent l'accès résiduel; pas de mesure réelle.
 - **Preuves :** `app/lib/lifecycle/withdrawal.mjs`, `app/tests-s06/03-retrait-droits.test.mjs`; T13-13 prévu.
 - **Sprint associé :** S06.
-- **Dépendances :** US-007, US-008, US-014.
+- **Dépendances :** US-007, US-008 et protocole commun de mesure par cible. US-015 produit les observations session existante/nouvelle qui alimentent US-014; il n'attend pas la clôture de l'agrégation US-014.
 - **Tâches techniques :** test-first réel; tracer rôle avant/après; tester session vivante et nouvelle session; ne pas modifier le contrôle en cours de mesure.
 
 #### US-016 — Administrer des comptes individuels et des rôles limités
@@ -649,6 +654,13 @@ Ces inconnues demeurent `INCONNU`; aucune ne reçoit de valeur inventée dans le
 - **Acceptation :** 0 acceptée; 17 vérifications partielles mais non acceptées; 12 insuffisamment vérifiées/non vérifiées. Aucun échec fonctionnel réel n'est inventé.
 - **Tests et preuves :** références de preuves historiques, tests présents et exécutions Phase 1 qualifiés par niveau; aucune suite avec doubles ne devient acceptation produit.
 - **Sprints :** affectations historiques/indicatives seulement; aucun sprint déclaré exécuté ou clos dans ce backlog.
-- **Fichiers créés/modifiés/supprimés :** ce livrable est nouveau; aucun fichier existant n'est modifié ou supprimé dans cette phase.
+- **Fichiers créés/modifiés/supprimés à la livraison initiale de Phase 2 :** ce livrable était nouveau; aucun fichier existant n'était modifié ou supprimé alors. Les évolutions postérieures sont consignées dans l'historique de version ci-dessous.
 
-**Fin de Phase 2 — livrable à examiner.** Ne pas commencer la Phase 3 (guides de vérification et critères opérationnels détaillés) avant le feu vert explicite de l'utilisateur.
+**Fin de Phase 2 — baseline historique.** Les guides Phase 3 et le workflow Phase 6 ont été ajoutés depuis; les statuts courants se tiennent dans le registre lié, sans modifier les critères historiques ci-dessus.
+
+## 9. Historique des évolutions du backlog
+
+| Version / date | Modification | Justification / traçabilité |
+|---|---|---|
+| 0.1 — baseline | 29 US, 66 AC, priorité et statut initial issus de la reconstitution Phase 1/2. | Identifiants stables; aucune story acceptée par défaut. |
+| 0.2 — 2026-11-03 | Référence au workflow/registre Phase 6; dépendances US-002, US-004/US-006 et US-014/US-015 rendues acycliques selon la roadmap validée. | Dépendances corrigées sans changer IDs, AC, priorités ou scope; détails et raison consignés dans `SPRINT_ROADMAP.md` et `PHASE_6_STORY_TRACKING_WORKFLOW.md`. Aucun élément supprimé. |
