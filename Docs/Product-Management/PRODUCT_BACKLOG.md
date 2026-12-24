@@ -599,7 +599,7 @@ Aucune story n'est marquée `Remplacée` ou `Abandonnée` faute d'une décision 
 
 ## 7. Registre de vérification et décisions ouvertes
 
-Les guides opérationnels détaillés par story appartiennent à la Phase 3. Pour cette version de Phase 2, les critères AC et références T13/tests existants identifient les moyens prévus; la matrice ne prétend pas qu'un guide individuel ou une preuve non présente a été créée.
+Lors de la livraison de cette version de Phase 2, les critères AC et références T13/tests existants identifiaient les moyens prévus; la matrice ne prétendait pas qu'une preuve non présente avait été créée. Le guide opérationnel de Phase 3 est maintenant disponible dans [`PHASE_3_VERIFICATION_PLAYBOOK.md`](PHASE_3_VERIFICATION_PLAYBOOK.md). Il détaille les procédures pour les AC sans transformer les plans ou tests locaux en preuve d'acceptation.
 
 Décisions de pilotage encore ouvertes sans bloquer cette construction :
 - valider ou ajuster les priorités MUST candidates de P12 par rapport au cas produit effectivement retenu;
