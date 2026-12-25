@@ -13,7 +13,7 @@ Périmètre : fichiers effectivement créés ; les fichiers futurs sont listés 
 | [SOURCE_REGISTER](00-GOVERNANCE/SOURCE_REGISTER.md) | P01 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
 | [MARKET_AND_USE_CASES](01-DISCOVERY/MARKET_AND_USE_CASES.md) | P02 | PROPOSED | Étude documentaire, scénarios et recommandation DEC-06 ; demande et intégration réelles non vérifiées. |
 | [PHASE-3-ANALYSE-STRATEGIQUE](01-DISCOVERY/PHASE-3-ANALYSE-STRATEGIQUE.md) | Phase 3 | RESEARCH | Requalification du problème, catégories de cibles, orientation de travail et source ASIN/WBES; aucune demande privée ni cible cliente vérifiée. |
-| [PHASE-4-CONDITIONS-REALES-EXPLOITATION](01-DISCOVERY/PHASE-4-CONDITIONS-REALES-EXPLOITATION.md) | Phase 4 | RESEARCH | Conditions 06.1–06.9, profils opérateurs, procédure de récupération, seuils prudents, repères tarifaires et limites juridiques; aucune exploitation réelle ou conformité prouvée. |
+| [PHASE-4-CONDITIONS-REALES-EXPLOITATION](01-DISCOVERY/PHASE-4-CONDITIONS-REALES-EXPLOITATION.md) | Phase 4 | CLÔTURÉE DOCUMENTAIREMENT — sous réserves | Thèmes 06.1–06.9, sources et limites revus; conditions d’exploitation, actions A1–A8 et questions Q89–Q97 conservées. Aucune exploitation réelle, dépense, intégration client ou conformité n’est prouvée ou autorisée. |
 | [PHASE-5-RECHERCHE-OBLIGATOIRE](01-DISCOVERY/PHASE-5-RECHERCHE-OBLIGATOIRE.md) | Phase 5 (transversale) | RESEARCH | Déclencheurs 07.1 et protocole A–J appliqués aux incertitudes de Phase 4; textes SGG primaires vérifiés, alternatives et décisions/autorisations séparées; aucune production, dépense, donnée réelle ou qualification juridique autorisée. |
 | [PHASE-6-MODE-AUTONOMIE-ARBITRAGE](01-DISCOVERY/PHASE-6-MODE-AUTONOMIE-ARBITRAGE.md) | Phase 6 (gouvernance transversale) | ACTIVE | Décisions autonomes dans les périmètres approuvés, déclencheurs d’arbitrage, format obligatoire de consultation et limites d’autorisation. |
 | [INITIAL_SECURITY](02-SECURITY-RESEARCH/INITIAL_SECURITY.md) | P04–P07 | RESEARCH | Partiel ; décisions DEC-01 à DEC-04 ; voir liens et limites internes |
@@ -163,3 +163,13 @@ Périmètre : fichiers effectivement créés ; les fichiers futurs sont listés 
 ## Roadmap et audit ultérieurs
 
 - [Roadmap, stack et gouvernance](10-ROADMAP/README.md) — roadmap approuvée comme guide indicatif et construction progressive autorisée; recommandations de stack et verdict P18 restent distincts.
+
+
+## Gestion produit — backlog et vérification Phase 3
+
+| Document | Rôle | Statut et limites |
+|---|---|---|
+| [PRODUCT_BACKLOG](../../Docs/Product-Management/PRODUCT_BACKLOG.md) | 29 stories, 66 critères AC et traçabilité des 36 REQ. | Aucun story accepté par défaut; états d’implémentation et de vérification distincts. |
+| [PHASE_3_VERIFICATION_PLAYBOOK](../../Docs/Product-Management/PHASE_3_VERIFICATION_PLAYBOOK.md) | Préconditions, commandes, procédures par story/AC, preuves et verdicts. | Guide documentaire; vérifications individuelles NON EXÉCUTÉES tant qu’un rapport daté ne les établit pas. |
+| [PHASE_3_CONFORMITY_REVIEW](../../Docs/Product-Management/PHASE_3_CONFORMITY_REVIEW.md) | Audit structurel des exigences Phase 3 et écarts résiduels. | Contrôle documentaire seulement; ne vaut ni test produit ni approbation story. |
+| [PHASE_3_TEST_RUN_REVIEW](../../Docs/Product-Management/PHASE_3_TEST_RUN_REVIEW.md) | Qualification du rapport de suites locales reçu. | Preuve historique déclarée; pas de rejouement dans le contrôle documentaire courant. |
