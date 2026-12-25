@@ -1,9 +1,9 @@
 # Plan directeur de réorganisation des implémentations — EM AUTH
 
-**Version :** 0.1 — projet soumis à validation
+**Version :** 0.2 — plan documentaire enrichi par les Phases 1–5
 **Établi le :** 2026-11-03 UTC (date de référence de la session)
 **Branche d’élaboration :** `arena/b6e9d1a0-em-auth`
-**Statut :** PLAN DOCUMENTAIRE — aucune implémentation fonctionnelle, aucun sprint futur lancé
+**Statut :** PLAN DOCUMENTAIRE — aucun sprint futur lancé; aucune implémentation fonctionnelle autorisée par ces documents
 
 ## Objet et règle de décision
 
@@ -11,7 +11,7 @@ Ce dossier réorganise les besoins approuvés du cahier des charges v3 et le bac
 
 Le plan retient l’**option C** : chaque implémentation fonctionnelle rassemble un domaine utilisateur cohérent et se termine par une capacité opérationnelle, exercée sur un périmètre qualifié et démontrée par des preuves adaptées. La préparation documentaire et les fondations sont un enabler distinct : elles ne sont pas présentées comme une capacité produit acceptée.
 
-**Limites :** aucun AC n’est réécrit; aucun story n’est réputé accepté; aucun résultat de test historique ne devient actuel; les incréments R01–R14 demeurent l’orientation indicative déjà validée, non un calendrier ni une autorisation d’exécution. Les prompts définitifs et leur bibliothèque complète sont volontairement différés. Le dossier est remis pour revue et validation; après remise, la mission s’arrête en attente de l’utilisateur.
+**Limites :** aucun AC n’est réécrit; aucune story n’est réputée acceptée; aucun résultat de test historique ne devient actuel; les incréments R01–R14 demeurent une orientation de planification, non un calendrier ni une autorisation d’exécution. La Phase 5 détaille 14 fiches sprint et 43 sous-phases préparables. Les prompts finaux restent différés et seront propres à une unité autorisée.
 
 ## Livrables A–I
 
@@ -22,7 +22,7 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 | C | [Parcours utilisateurs](USER-JOURNEY-MAP.md) | Acteurs, surfaces, parcours nominaux et négatifs, démonstrations. |
 | D | [Plan directeur](IMPLEMENTATION-ROADMAP.md) | Ordre, dépendances, résultats de sortie et portes des implémentations. |
 | E | [Réconciliation historique](HISTORICAL-RECONCILIATION.csv) | Unité par unité : conserver, réutiliser, réaffecter, scinder, réviser ou laisser en attente. |
-| F | [Organisation des incréments](SPRINT-ORGANIZATION.md) | R01–R14, sous-phases proposées, sorties et critères de fin. |
+| F | [Organisation des incréments et Phase 5](SPRINT-ORGANIZATION.md) | Index du détail des 14 sprints et 43 sous-phases, sorties, dépendances et critères de fin. |
 | G | [Registre de réemploi des prompts](PROMPT-REUSE-REGISTER.md) | Prompts S01–S12 à réutiliser/réviser/remplacer et fiches futures à préparer; pas de prompts finaux. |
 | H | [Tests et démonstrations](TEST-AND-DEMONSTRATION-STRATEGY.md) | Niveaux de preuve, test-first, E2E, AC→vérification et démos. |
 | I | [Décisions et risques](DECISIONS-AND-RISKS.md) | Arbitrages, hypothèses, risques, portes et architecture documentaire cible. |
@@ -33,7 +33,7 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 - [`DEPENDENCY-AND-READINESS-MATRIX.csv`](DEPENDENCY-AND-READINESS-MATRIX.csv) : 14 incréments, dépendances, prérequis, état de préparation et portes de sortie.
 - [`VERIFICATION-AND-DEMONSTRATION-MATRIX.csv`](VERIFICATION-AND-DEMONSTRATION-MATRIX.csv) : 66 AC, exigences/T13, statuts conservés, preuves historiques, démos proposées et prompts de préparation.
 - [`HISTORICAL-RECONCILIATION.csv`](HISTORICAL-RECONCILIATION.csv) : 64 entrées d’audit (58 sous-phases planifiées S01–S12, addendum S02.5 et 5 snapshots/événements complémentaires S05.6–S05.8, S06.8 et S06-POINT-AVANCEMENT), avec sources et décision proposée. Les trois événements S05 sont des corrections/preuves, pas des sous-sprints originaux supplémentaires.
-- [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) : 58 références de prompts historiques liées aux sous-phases et 56 fiches de préparation futures (14 Rxx × 4 phases), soit 114 enregistrements.
+- [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) : 58 références historiques et 56 fiches génériques PP-Rxx antérieures (conservées comme trace); elles sont remplacées pour le découpage Phase 5 par les 43 fiches spécifiques de [`PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/`](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/README.md). Total historique du registre : 114 enregistrements, sans prompts finaux.
 
 ## Autorité des sources et conventions
 

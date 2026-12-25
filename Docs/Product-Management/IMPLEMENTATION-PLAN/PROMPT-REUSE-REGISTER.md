@@ -1,7 +1,7 @@
 # Registre de réemploi et de préparation des prompts
 
 **Statut :** inventaire et préparation uniquement. Les prompts historiques restent archivés; aucun prompt définitif de la nouvelle bibliothèque n’est rédigé ou autorisé par ce plan.
-**Matrice complète :** [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) (58 unités avec prompt historique repéré + 56 fiches PP proposées = 114 lignes).
+**Registre historique :** [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) (58 unités avec prompt historique repéré + 56 fiches génériques PP proposées précédemment = 114 lignes). Pour le découpage Phase 5 à jour, les 56 PP-Rxx génériques sont conservées comme trace et remplacées par les [43 sous-phases adaptées](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md) et leur [registre structuré](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv). Aucun prompt final n'est rédigé ou autorisé.
 
 ## Constat des fichiers historiques
 
@@ -22,9 +22,11 @@ Chaque `Blueprint/Sprints/Sprint-XX/PROMPTS-SOUS-SPRINTS.md` comporte un tronc c
 | S11 | Opérations, runbooks, tests/reprise, G4. | Réaffecter la préparation à R13; G4 ne précède pas les preuves d’un pilote G3 autorisé. |
 | S12 | Économie, sortie, contrats, sécurité, G5. | R14 pour capacités de sortie/TCO; avis légal, engagement et commercialisation restent hors prompt d’exécution technique automatique. |
 
-## Registre des fiches PP01–PP04 à préparer
+## Anciennes fiches PP01–PP04 génériques (conservées comme trace)
 
-Pour chacun des R01–R14, le CSV réserve quatre enregistrements :
+Le CSV réserve encore quatre enregistrements génériques pour chacun des R01–R14, soit 56 fiches historiques de préparation. Elles ne décrivent plus le découpage détaillé à utiliser. Pour la Phase 5, suivre les 43 unités métier-spécifiques du nouveau registre; ne pas reconstituer automatiquement quatre PP par sprint.
+
+Le modèle PP historique décrit :
 
 1. **PP01 readiness/mandat** — sources et état courant, cible/version, parties prenantes, porte, permissions, inconnues, condition d’arrêt.
 2. **PP02 contrat/tests** — AC couverts, cas positifs/négatifs, préconditions, environnement, niveau de preuve, test-first, résultats attendus et statut si infrastructure absente.
