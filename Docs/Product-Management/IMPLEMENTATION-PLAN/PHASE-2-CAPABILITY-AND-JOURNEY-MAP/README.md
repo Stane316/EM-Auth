@@ -2,7 +2,7 @@
 
 ## Portée et statut
 
-Ce dossier approfondit la proposition fonctionnelle E00/I01–I07, la carte des capacités et les parcours déjà présents dans `Docs/Product-Management/IMPLEMENTATION-PLAN/`. Il ne remplace pas le backlog, ne change aucun AC et ne lance aucun sprint. Les capacités et parcours sont **proposés pour structurer le futur développement**; les R01–R14 et PP-Rxx restent des associations de planification, non des engagements ou résultats.
+Ce dossier approfondit la proposition fonctionnelle E00/I01–I07, la carte des capacités et les parcours déjà présents dans `Docs/Product-Management/IMPLEMENTATION-PLAN/`. Il ne remplace pas le backlog, ne change aucun AC et ne lance aucun sprint. Les capacités et parcours sont **proposés pour structurer le futur développement**; R01–R14 et les sous-phases Phase 5 sont des associations de planification, non des engagements ou résultats. Les anciennes références PP-Rxx sont conservées uniquement dans le registre historique des prompts.
 
 La source des besoins reste [`PRODUCT_BACKLOG.md`](../../PRODUCT_BACKLOG.md). Les identifiants, titres et AC exacts sont conservés à partir du backlog/crosswalk; la ventilation en capacités et scénarios est une modélisation analytique distincte.
 
