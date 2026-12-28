@@ -1,0 +1,145 @@
+# Standard documentaire des implémentations, sprints et sous-phases
+
+**Statut :** spécification documentaire Phase 7; elle définit les livrables à préparer pour chaque unité. Elle ne crée pas de mission d’implémentation et ne vaut ni prompt de lancement approuvé ni autorisation d’exécution.
+
+## 1. Principe d’indépendance et arborescence par unité
+
+Chaque dossier d’implémentation doit pouvoir être compris depuis son `IMPLEMENTATION-MASTER.md` sans parcourir d’abord tous ses sprints. Chaque sprint doit pouvoir être compris depuis son `SPRINT-MASTER.md`. Chaque prompt de sous-phase doit être autonome quant à son identité, ses critères, ses références, ses commandes et ses preuves : aucun chemin documentaire ne doit être laissé à compléter à la main.
+
+```text
+Docs/Implementations/<ID-CANONIQUE>-<nom-court>/
+├── README.md
+├── IMPLEMENTATION-MASTER.md
+├── IMPLEMENTATION-LAUNCH-PROMPT.md
+└── Rxx-<nom-court>/
+    ├── SPRINT-MASTER.md
+    ├── SPRINT-LAUNCH-PROMPT.md
+    └── Rxx-A-<nom-court>/
+        └── PROMPT.md
+```
+
+Créer cette arborescence uniquement quand l’ID canonique et ses liens sont approuvés, qu’au moins une unité peut être préparée et qu’elle ne sera pas vide. Les identifiants planifiés R01–R14 et Rxx-A de Phase 5 sont conservés, afin de les distinguer des archives `Blueprint/Sprints/Sprint-01` à `Sprint-12`. Les répertoires d’exécution n’existent pas actuellement; le chemin ci-dessus est une convention de destination, pas un chemin à inventer pour une exécution courante.
+
+### Arbitrage préalable sur les identifiants d’implémentation
+
+Le rapprochement des deux crosswalks par `AC_ID` donne les références suivantes; elles montrent que les anciens `IMP-xx` ne sont pas des alias un-à-un des capacités E00/I01–I07 :
+
+| ID de capacité du crosswalk récent | IDs d’implémentation de la Phase 3/Phase 5 rencontrés par AC | Remarque |
+|---|---|---|
+| E00 | IMP-01 (US-001, US-023); IMP-02 (US-029) | un enabler récent couvre des AC associés à deux anciens IMP |
+| I01 | IMP-03 | relation observée sur les AC de I01 |
+| I02 | IMP-04 | relation observée sur les AC de I02 |
+| I03 | IMP-05 | relation observée sur les AC de I03 |
+| I04 | IMP-06 | relation observée sur les AC de I04 |
+| I05 | IMP-01 (US-024); IMP-07 (US-025/026) | les anciens IMP-01/07 correspondent à deux groupes AC dans I05 |
+| I06 | IMP-08 (US-018/021); IMP-09 (US-020/022) | la capacité récente réunit deux anciens groupes |
+| I07 | IMP-10 | relation observée sur les AC de I07 |
+
+**Décision non présumée :** cette relation descriptive dérivée des crosswalks n’approuve pas un renommage ni une table d’alias. Avant de créer un dossier nommé `Ixx` ou `IMP-xx`, le responsable doit désigner l’ID d’exécution canonique et confirmer la disposition des groupes scindés/réunis. Tant que ce point reste ouvert, préparer les spécifications et matrices sous `IMPLEMENTATION-PLAN/`; ne créer aucun dossier d’exécution ambigu.
+
+## 2. `IMPLEMENTATION-MASTER.md` — contrat maître de l’implémentation
+
+Un master par implémentation, lisible seul et daté/versionné. Sections obligatoires :
+
+1. **Identité** — ID canonique approuvé, éventuels anciens IDs/alias et décision les reliant, nom, version du document, propriétaire, statut et date.
+2. **Objectif et résultat** — but de l’implémentation et démonstration finale observable; séparer objectif de planification et capacité effectivement livrée.
+3. **Périmètre** — inclus, exclus, environnements/cibles autorisés et hypothèses; expliciter les opérations/risques hors mandat.
+4. **Problèmes résolus** — besoins à satisfaire reliés à leurs sources, pas des faits nouveaux.
+5. **Capacités** — IDs et noms exacts issus de la carte des capacités, limites et dépendances.
+6. **Acteurs** — utilisateurs, owners, opérateurs, approbateurs et décideurs concernés; acteurs confirmés vs à qualifier.
+7. **Epics, stories et AC** — IDs canoniques, noms/titres, nombre et pour chaque AC l’identifiant, une formulation verbatim issue du backlog avec référence/version source, responsabilité primaire/appui. Cette reprise est une copie de lecture contrôlée (jamais la source d’édition); le contrôle de cohérence doit la confronter au backlog et signaler tout écart.
+8. **Dépendances et prérequis** — unités Rxx, décisions, cibles, données, humains, accès, outils et portes; état `PRÊT`, `BLOCKED` ou `INCONNU` sourcé.
+9. **État initial** — commit/branche/version au démarrage, code/config/tests existants, environnement, données synthétiques, dettes et inconnues à revérifier; ne pas transformer une photographie antérieure en état courant.
+10. **État historique** — documents/sprints/preuves réutilisables, dates, niveaux et limites; distinguer pièce présente, résultat rapporté et résultat rejoué.
+11. **Architecture concernée** — composants et frontières confirmés; distinguer code observé, dépendance supposée et cible non identifiée; liens de composants exacts quand connus.
+12. **Organisation des sprints** — Rxx dans l’ordre proposé, objectif, AC primaires/appui, dépendances et sorties; indiquer les Rxx transversaux et ne pas présenter la liste comme calendrier.
+13. **Stratégie de tests** — lien vers la stratégie Phase 6, niveaux et scénarios applicables, test-first, régression, navigateur/UX, persistance, sécurité et preuve réelle requise; tests avec doubles explicitement limités.
+14. **Démonstrations** — scénario nominal et refus/limite, acteurs/cible/données, résultat attendu et ce que la démo ne permet pas de conclure.
+15. **Risques** — ID/description, conséquence, réponse, propriétaire ou décisionnaire et déclencheur de revue; signaler les risques non évalués comme tels.
+16. **Conditions de clôture** — critères de sortie vérifiables, preuves requises, résolution des blocages/écarts, état des AC et décision d’acceptation séparée.
+17. **État d’avancement** — valeurs contrôlées (planifié, prêt, en cours, bloqué, terminé pour vérification, accepté uniquement par décision); dates, source et lien de preuve pour tout état courant.
+18. **Références et maintenance** — chemins exacts vers backlog, crosswalk, journey, roadmap, sprints, stratégie, matrice, guides, décisions et archives pertinents; propriétaire/méthode de mise à jour.
+
+Le master résume et relie les fiches sprint. Il n’a pas à contenir le détail opérationnel complet de chaque prompt.
+
+## 3. `IMPLEMENTATION-LAUNCH-PROMPT.md` — orchestration de l’implémentation
+
+Un prompt par unité canonique approuvée. Il doit demander à l’agent de :
+
+- lire le master exact et chacun des documents de référence nommés avec chemin repository-relative exact;
+- confirmer que ces chemins existent et lire leur contenu avant de planifier; si une référence obligatoire est absente/ambiguë, arrêter et signaler `BLOCKED`, sans fabriquer un chemin ni demander au responsable de le compléter;
+- inspecter branche courante, statut Git, commit, fichiers, scripts, dépendances, architecture et état réel; respecter l’autorité de la session et préserver les travaux non liés;
+- parcourir les sprints disponibles, leurs dépendances et l’ordre approuvé; faire un preflight par sprint et ne pas sauter de porte;
+- vérifier chaque prérequis avant le travail correspondant, distinguer faits, hypothèses, résultats historiques, tests exécutés, inconnus et acceptation;
+- suivre autonomie/autorisations/escalade du dépôt; arrêter avant accès/réalisation hors mandat, opérations destructrices, production, dépenses, données réelles ou décision métier;
+- ne pas lancer automatiquement tous les sprints/sous-phases simplement parce que le prompt concerne toute l’implémentation : exécuter seulement les unités effectivement prêtes et autorisées et franchir chaque transition sur ses critères documentés;
+- produire l’état initial, journaux, rapports, résultats, preuves expurgées et mise à jour des registres prévus; ne pas écrire PASS ni ACCEPTÉ sans preuve/décision requise.
+
+Le prompt doit citer le document maître, l’index de plan, le backlog, l’état courant, les crosswalks, les fiches Rxx, la stratégie test/démonstration et les documents d’autorité pertinents par chemin exact. Pour l’implémentation, le socle de références à examiner est : `WORKFLOW_DE_TRAVAIL.md`; `Docs/Product-Management/IMPLEMENTATION-PLAN/README.md`; `Docs/Product-Management/IMPLEMENTATION-PLAN/IMPLEMENTATION-ROADMAP.md`; `Docs/Product-Management/IMPLEMENTATION-PLAN/FUNCTIONAL-CAPABILITY-MAP.md`; `Docs/Product-Management/IMPLEMENTATION-PLAN/USER-JOURNEY-MAP.md`; `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md`; `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/DECISIONS-AND-RISKS.md`; `Docs/Product-Management/PRODUCT_BACKLOG.md`; `Docs/Product-Management/ACCEPTANCE_REGISTER.md`; et `Docs/Product-Management/STORY_STATUS_REGISTER.csv`. Ajouter le master, les guides US concernés et les sources propres à chaque cible/capacité avec leur chemin vérifié. Il explique comment actualiser ses références lorsque les sources changent; il ne contient pas de chemins à remplir.
+
+## 4. `SPRINT-MASTER.md` — référence principale de Rxx
+
+Un master par sprint planifié, construit à partir de la fiche/catalogue Phase 5 et lié au master d’implémentation. Il doit présenter :
+
+- ID Rxx, titre, version, statut, lien/ID d’implémentation et rôle primaire ou transversal;
+- objectif, périmètre, capacités contributives et exclusions;
+- US/AC exacts concernés, responsabilité primaire vs soutien et liens backlog/crosswalk;
+- prérequis, dépendances amont/aval et résultat du preflight;
+- phases/sous-phases en ordre, objectifs et sortie/condition de passage;
+- documents obligatoires/complémentaires avec chemins vérifiés;
+- composants/fichiers probablement touchés, état à inspecter et limites de connaissance;
+- tests/scénarios par type et niveau, stratégie test-first, vérifications techniques/fonctionnelles/UI/UX/E2E/sécurité/session selon applicabilité;
+- commandes exactes prises de scripts/manifestes présents et procédures manuelles clairement identifiées; si commande absente, ne pas en inventer;
+- résultats attendus, preuves à conserver et états de blocage/écart;
+- conditions de clôture et transition vers le Rxx suivant, qui ne constitue pas une autorisation automatique.
+
+## 5. `SPRINT-LAUNCH-PROMPT.md` — démarrage borné de Rxx
+
+Le prompt doit lire le `SPRINT-MASTER.md`, le master d’implémentation et les références obligatoires exactes; vérifier existence de ces fichiers, branche/commit/état du dépôt, versions, prérequis, mandat, données, outils et état des preuves. Son socle de planification exact comprend `Docs/Product-Management/IMPLEMENTATION-PLAN/SPRINT-ORGANIZATION.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/README.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv` et `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`; compléter par les documents de la section 3 et par toute source spécifique vérifiée. En cas de manque, classer `BLOCKED`/`INCONNU` et s’arrêter avant l’action dépendante. Il dirige l’agent vers les sous-phases dans l’ordre, ne commence que la première sous-phase prête et autorisée, conserve assertions et preuves, demande les contrôles/compte rendu du master et s’arrête à la sortie de ce sprint. Il ne lance pas le sprint Rxx suivant.
+
+## 6. `PROMPT.md` — contrat d’un prompt exécutable autonome de sous-phase
+
+Chaque sous-phase Rxx-A possède son propre prompt. Les **24 rubriques** suivantes sont présentes dans cet ordre, chacune renseignée avec les sources exactes et les procédures de l’unité :
+
+1. Identité de mission (ID Rxx-A, implémentation canonique, version/date/statut du prompt).
+2. Contexte de l’implémentation et liens vers son master.
+3. Contexte du sprint et liens vers son `SPRINT-MASTER.md`.
+4. Objectif précis et observable de la sous-phase.
+5. Périmètre inclus/exclu et limites/mandat.
+6. User stories concernées (IDs et chemins sources).
+7. AC concernés (IDs exacts, responsabilité primaire/appui; texte source canonique).
+8. Documents obligatoires à consulter, chacun avec son **chemin exact**.
+9. Documents complémentaires utiles avec leurs **chemins exacts** et raison d’usage.
+10. Fichiers/composants concernés ou probables, chemins exacts quand confirmés et règle de revalidation.
+11. État initial à vérifier : branche/commit, statut Git, versions, fichiers, tests, cible et données.
+12. Tests à préparer avant implémentation si du comportement nouveau/modifié est dans le périmètre; cas positifs, négatifs et limite; exception test-first justifiée pour travail documentaire/inspection.
+13. Travail autorisé, borné et séquencé, avec résultats intermédiaires.
+14. Directives d’architecture, sécurité, qualité, données, secrets et réutilisation.
+15. Vérifications techniques adaptées et preuves attendues.
+16. Vérifications fonctionnelles liées aux AC.
+17. Vérifications visuelles/UX et navigateur si une interface cible est identifiable; sinon non-applicable/bloquée motivée.
+18. Commandes exactes de tests/vérification ou procédure manuelle nommée; établir depuis scripts/configs du dépôt, jamais deviner.
+19. Résultat attendu, cas d’échec et classification `BLOCKED`/`INCONNU`/`ÉCHEC`/`PASS`.
+20. Preuves à fournir et règles d’expurgation.
+21. Conditions de sortie propres à la sous-phase.
+22. Gestion des problèmes selon workflow (diagnostic, alternatives sûres, escalade, arrêt).
+23. Compte rendu requis (état initial, actions, commandes, résultats, diff, preuves, blocages, AC touchés).
+24. Condition de passage à la sous-phase suivante et déclaration explicite de non-autorisation automatique.
+
+### Règle dure sur les chemins documentaires
+
+Le rédacteur du prompt recherche et confirme les références à partir du backlog, du master, de la fiche Phase 5, des crosswalks et des indices existants. Le socle à examiner pour chaque prompt Rxx-A est constitué de `WORKFLOW_DE_TRAVAIL.md`, `Docs/Product-Management/PRODUCT_BACKLOG.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`, `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` et le guide exact `Docs/Product-Management/Verification-Guides/US-<ID>.md` pour chaque US citée (résoudre le nom depuis l’ID canonique et vérifier l’existence avant de rédiger le prompt; le chemin paramétrique n’est jamais inclus dans le prompt final). Ajouter le master d’implémentation, le master de sprint, les références « obligatoires » de la fiche de cette sous-phase et chaque document complémentaire utile, tous avec chemin depuis la racine et, lorsque nécessaire, le titre/ID exact de la section à lire. Les chemins sont vérifiés au commit de préparation. **Aucun « document pertinent », chemin placeholder, nom deviné ou champ de référence à remplir par l’utilisateur n’est admis.** Si un document nécessaire manque ou si son emplacement ne peut pas être confirmé : mentionner le besoin et le constat, marquer le lancement `BLOCKED`, ne pas livrer ce prompt comme prêt à exécuter et proposer la création/validation du document comme prérequis distinct. Vérifier les liens au moment de génération et de lancement; le chemin peut devenir périmé avec un changement de source.
+
+## 7. Séparation entre prompt, autorisation et preuve
+
+- Un prompt exécutable est un mode opératoire prêt à l’emploi, mais sa présence n’est jamais un mandat de cible réelle, une autorisation de dépense, une acceptation de risque ou un feu vert à la production.
+- Les documents indiquent « préparé / non exécuté » jusqu’à obtention des résultats. Les rapports décrivent uniquement ce qui a réellement été tenté.
+- L’agent doit conserver les changements préexistants, travailler sur la branche de session et ne faire ni merge vers `develop` ni opération externe non mandatée.
+- À chaque blocage, poursuivre les préparations indépendantes, documenter l’impact et la meilleure voie sûre; ne pas affaiblir un test, inventer une référence ou avancer silencieusement à l’unité suivante.
+- La clôture d’un prompt n’accepte pas automatiquement son AC, son sprint ou son implémentation.
+
+## 8. Contrôle qualité documentaire à appliquer à la création
+
+Pour chaque livraison d’implémentation/sprint/sous-phase : vérifier IDs et correspondances contre les sources canoniques, existence de tous les liens obligatoires, conformité des 18 rubriques Master et des 24 rubriques de `PROMPT.md`, commandes présentes dans les manifests/scripts actuels, ordre et conditions de transition, absence de placeholders de chemin, et cohérence des statuts. Un contrôle structural ne prouve pas que le prompt est sûr, que les tests couvrent l’AC ou qu’une unité est acceptée; une revue humaine du contenu demeure nécessaire.
+
+Aucune arborescence d’exécution ni prompt n’est généré par ce standard seul. Le dossier des implémentations sera créé seulement lorsque les identifiants canoniques et l’autorité auront été établis.

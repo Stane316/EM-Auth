@@ -57,6 +57,7 @@ Docs/
         ├── PROMPT-REUSE-REGISTER.md / .csv           # inventaire, pas prompts exécutables
         ├── TEST-AND-DEMONSTRATION-STRATEGY.md       # principes/niveaux/preuves Phase 6
         ├── DECISIONS-AND-RISKS.md                    # propositions, inconnues, risques, portes
+        ├── IMPLEMENTATION-DOCUMENTATION-STANDARD.md # contrats des masters et prompts par unité
         ├── PHASE-1…PHASE-5/                          # analyses et unités de planification existantes
         └── [fiches d’exécution autorisées seulement] # ajout au moment du travail, pas maintenant
 
@@ -89,13 +90,14 @@ L’arbre sous `Docs/Implementations/` est **un schéma conditionnel**, pas un o
 | `HISTORICAL-SPRINT-AUDIT.md` | fichier existant + `HISTORICAL-RECONCILIATION.csv` | Synthèse sourcée S01–S12, niveau de preuve, récupération/écart/destination et limites. Pas de réécriture du journal ou des preuves historiques. |
 | `PROMPT-REUSE-REGISTER.md` | fichier et CSV existants | Prompts historiques retrouvés, traitement, lien à Rxx/US, risques de versions obsolètes; prompts finaux séparés et différés à une unité autorisée. |
 | `TEST-AND-DEMONSTRATION-STRATEGY.md` | fichier existant Phase 6 | PDD/test-first, commandes connues, niveaux, UI réelle, preuves, verdicts et séparation des intégrations réelles/simulations. La matrice et les guides sont les références opératoires par AC/story. |
+| `IMPLEMENTATION-DOCUMENTATION-STANDARD.md` | nouveau standard Phase 7 | Contrat de contenu et d’autonomie pour Implementation Master/Launch Prompt, Sprint Master/Launch Prompt et PROMPT de chaque sous-phase; 24 rubriques, chemins exacts, préconditions, contrôles et sorties. Ne constitue pas à lui seul des prompts finaux ou un mandat. |
 | `DECISIONS-AND-RISKS.md` | fichier existant | Décisions de plan proposées, alternatives, incertitudes, risques/propriétaire/porte; ne pas y présenter une recommandation comme approbation légale, financière ou produit. |
 
 ### Traçabilité : contrat minimal par AC
 
 La future ligne consolidée conserve l’identifiant et le texte exact de l’AC puis référence (sans recopier le contenu maître) : epic/US, capability ID, implementation ID, Rxx/sous-phase primaire, exigences/tests reliés, scénario, type/niveau de preuve, chemin d’artefact et version, dernier verdict/date, décision d’acceptation et statut de préparation. Les champs de vérification courante appartiennent au workflow canonique; un plan proposé ou historique reste dans son champ distinct.
 
-**Écart à résoudre avant consolidation :** les documents de phases antérieures utilisent des espaces d’identifiants différents : carte/crosswalk et roadmap récents `E00`, `I01`–`I07`, tandis que le catalogue Phase 3 et des fiches/catalogues Phase 5 référencent `IMP-01`–`IMP-10`. Aucun nom de dossier ne sera construit sur un rapprochement supposé. Établir et faire approuver une table de correspondance, indiquer les alias historiques et mettre à jour les validations avant la création des dossiers d’implémentation. Conserver R01–R14 pour les sprints planifiés afin de ne pas les confondre avec les archives `Sprint-01`–`Sprint-12`.
+**Écart à résoudre avant consolidation :** les documents de phases antérieures utilisent des espaces d’identifiants différents : carte/crosswalk et roadmap récents `E00`, `I01`–`I07`, tandis que le catalogue Phase 3 et des fiches/catalogues Phase 5 référencent `IMP-01`–`IMP-10`. Le rapprochement des crosswalks par AC montre des relations multiples (détaillées dans [`IMPLEMENTATION-DOCUMENTATION-STANDARD.md`](IMPLEMENTATION-DOCUMENTATION-STANDARD.md)), et non des alias un-à-un. Aucun nom de dossier ne sera construit sur une équivalence supposée. Établir et faire approuver l’ID canonique d’exécution et sa table de correspondance avant la création des dossiers par implémentation. Conserver R01–R14 pour les sprints planifiés afin de ne pas les confondre avec les archives `Sprint-01`–`Sprint-12`.
 
 ## 5. Conventions de nommage, de lien et d’autorité
 

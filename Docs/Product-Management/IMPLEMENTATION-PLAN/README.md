@@ -13,9 +13,9 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 
 **Limites :** aucun AC n’est réécrit; aucune story n’est réputée acceptée; aucun résultat de test historique ne devient actuel; les incréments R01–R14 demeurent une orientation de planification, non un calendrier ni une autorisation d’exécution. La Phase 5 détaille 14 fiches sprint et 43 sous-phases préparables. Les prompts finaux restent différés et seront propres à une unité autorisée.
 
-**Architecture documentaire :** conserver `Docs/Product-Management/IMPLEMENTATION-PLAN/` comme planification unique, réutiliser les sources produit et indexer les archives `Blueprint/` sans les déplacer. L’architecture cible est détaillée dans [`TARGET-DOCUMENTATION-ARCHITECTURE.md`](TARGET-DOCUMENTATION-ARCHITECTURE.md); les répertoires d’exécution futurs n’y sont pas créés avant l’arbitrage des identifiants et une autorisation.
+**Architecture documentaire :** conserver `Docs/Product-Management/IMPLEMENTATION-PLAN/` comme planification unique, réutiliser les sources produit et indexer les archives `Blueprint/` sans les déplacer. L’architecture cible est détaillée dans [`TARGET-DOCUMENTATION-ARCHITECTURE.md`](TARGET-DOCUMENTATION-ARCHITECTURE.md); le contrat de contenu des masters et prompts par implémentation/sprint/sous-phase est dans [`IMPLEMENTATION-DOCUMENTATION-STANDARD.md`](IMPLEMENTATION-DOCUMENTATION-STANDARD.md). Les répertoires et prompts d’exécution restent conditionnels à l’arbitrage des identifiants et à l’autorisation.
 
-## Livrables A–K
+## Livrables A–L
 
 | ID | Livrable | Rôle |
 |---|---|---|
@@ -30,6 +30,7 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 | I | [Décisions et risques](DECISIONS-AND-RISKS.md) | Arbitrages, hypothèses, risques, portes et architecture documentaire cible. |
 | J | [Guides opératoires par story](../Verification-Guides/README.md) | 29 procédures à utiliser lors de chaque US, reliées aux critères et à la matrice. |
 | K | [Architecture documentaire cible](TARGET-DOCUMENTATION-ARCHITECTURE.md) | État observé, navigation, autorité des sources, emplacement futur conditionnel des implémentations et décisions à valider; aucune restructuration implicite. |
+| L | [Standard documentaire des implémentations](IMPLEMENTATION-DOCUMENTATION-STANDARD.md) | Contenu exigé des masters et prompts Implementation/Sprint/Sous-phase, chemins exacts, 24 rubriques autonomes et portes de création. |
 
 ### Matrices et preuves de contrôle
 
