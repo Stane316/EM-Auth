@@ -1,0 +1,441 @@
+Command: npm run test:s06
+
+> em-auth-app-synthetique@0.0.0 test:s06
+> node --test "tests-s06/*.test.mjs"
+
+TAP version 13
+# Subtest: S06-PRE-01 — environnement DOUBLES valide : Node present, contrat S06 lisible et fictif
+ok 1 - S06-PRE-01 — environnement DOUBLES valide : Node present, contrat S06 lisible et fictif
+  ---
+  duration_ms: 1.680331
+  type: 'test'
+  ...
+# Subtest: S06-PRE-02 — aucun secret : aucune cle interdite, aucune valeur de secret dans le contrat
+ok 2 - S06-PRE-02 — aucun secret : aucune cle interdite, aucune valeur de secret dans le contrat
+  ---
+  duration_ms: 0.719084
+  type: 'test'
+  ...
+# Subtest: S06-PRE-03 — les jetons fictifs sont des descripteurs, jamais des valeurs de jeton
+ok 3 - S06-PRE-03 — les jetons fictifs sont des descripteurs, jamais des valeurs de jeton
+  ---
+  duration_ms: 0.276573
+  type: 'test'
+  ...
+# Subtest: S06-PRE-04 — le compte cible est dedie et fictif ; les comptes S05 et admin sont interdits (Q2)
+ok 4 - S06-PRE-04 — le compte cible est dedie et fictif ; les comptes S05 et admin sont interdits (Q2)
+  ---
+  duration_ms: 0.257505
+  type: 'test'
+  ...
+# Subtest: S06-PRE-05 — session fictive : les roles sont un instantane, comme dans app/lib/authz.mjs
+ok 5 - S06-PRE-05 — session fictive : les roles sont un instantane, comme dans app/lib/authz.mjs
+  ---
+  duration_ms: 0.233745
+  type: 'test'
+  ...
+# Subtest: S06-PRE-06 — perimetre du mandat : local, fictif, sans depense, sans pilote ni production
+ok 6 - S06-PRE-06 — perimetre du mandat : local, fictif, sans depense, sans pilote ni production
+  ---
+  duration_ms: 0.214689
+  type: 'test'
+  ...
+# Subtest: S06-PRE-07 — banc reel (Keycloak + PostgreSQL + API executee) : niveau INTEGRATION, non requis au niveau DOUBLES
+ok 7 - S06-PRE-07 — banc reel (Keycloak + PostgreSQL + API executee) : niveau INTEGRATION, non requis au niveau DOUBLES # SKIP Niveau integration prepare pour 06.4 sur le poste. Ici : DOUBLES uniquement. Un IdP, une API, une base ou une horloge non disponibles sont BLOCKED, pas un rouge fonctionnel.
+  ---
+  duration_ms: 0.170326
+  type: 'test'
+  ...
+# Subtest: S06-CTR-01 — Q1 : seules C1 et C3 sont des cibles mesurees independantes
+ok 8 - S06-CTR-01 — Q1 : seules C1 et C3 sont des cibles mesurees independantes
+  ---
+  duration_ms: 2.035122
+  type: 'test'
+  ...
+# Subtest: S06-CTR-02 — Q1 : /api/notes est une consequence de C1, jamais une cible independante
+ok 9 - S06-CTR-02 — Q1 : /api/notes est une consequence de C1, jamais une cible independante
+  ---
+  duration_ms: 0.312774
+  type: 'test'
+  ...
+# Subtest: S06-CTR-03 — cibles absentes declarees INCONNU, non couvertes par defaut
+ok 10 - S06-CTR-03 — cibles absentes declarees INCONNU, non couvertes par defaut
+  ---
+  duration_ms: 0.292458
+  type: 'test'
+  ...
+# Subtest: S06-CTR-04 — Q3 : portee de revocation = refresh + session BFF, fenetre residuelle a mesurer
+ok 11 - S06-CTR-04 — Q3 : portee de revocation = refresh + session BFF, fenetre residuelle a mesurer
+  ---
+  duration_ms: 0.215901
+  type: 'test'
+  ...
+# Subtest: S06-CTR-05 — Q4 : aucun seuil a priori ; acceptation metier INCONNUE
+ok 12 - S06-CTR-05 — Q4 : aucun seuil a priori ; acceptation metier INCONNUE
+  ---
+  duration_ms: 0.140441
+  type: 'test'
+  ...
+# Subtest: S06-CTR-06 — Q5 : protocole t0-t4, cible non observee = INCONNU, panne = BLOCKED
+ok 13 - S06-CTR-06 — Q5 : protocole t0-t4, cible non observee = INCONNU, panne = BLOCKED
+  ---
+  duration_ms: 0.200998
+  type: 'test'
+  ...
+# Subtest: S06-CTR-07 — la fenetre d observation n est pas un seuil d acceptation deguise
+ok 14 - S06-CTR-07 — la fenetre d observation n est pas un seuil d acceptation deguise
+  ---
+  duration_ms: 0.124066
+  type: 'test'
+  ...
+# Subtest: S06-CTR-08 — catalogue : les 10 scenarios du plan officiel sont presents et non executes
+ok 15 - S06-CTR-08 — catalogue : les 10 scenarios du plan officiel sont presents et non executes
+  ---
+  duration_ms: 0.296245
+  type: 'test'
+  ...
+# Subtest: S06-CTR-09 — S06-T04 est le scenario central et attend un ECART, pas une reussite
+ok 16 - S06-CTR-09 — S06-T04 est le scenario central et attend un ECART, pas une reussite
+  ---
+  duration_ms: 0.342561
+  type: 'test'
+  ...
+# Subtest: S06-CTR-10 — T08 (repliques et cache) reste INCONNU faute de composant
+ok 17 - S06-CTR-10 — T08 (repliques et cache) reste INCONNU faute de composant
+  ---
+  duration_ms: 0.310544
+  type: 'test'
+  ...
+# Subtest: S06-CTR-11 — les scenarios M01-M06 de 06.2 sont mappes sur T01-T10, sans les remplacer
+ok 18 - S06-CTR-11 — les scenarios M01-M06 de 06.2 sont mappes sur T01-T10, sans les remplacer
+  ---
+  duration_ms: 0.2664
+  type: 'test'
+  ...
+# Subtest: S06-T01a — un ordre de retrait non autorise est refuse (ordre absent ou non habilite)
+ok 19 - S06-T01a — un ordre de retrait non autorise est refuse (ordre absent ou non habilite)
+  ---
+  duration_ms: 3.391105
+  type: 'test'
+  ...
+# Subtest: S06-T01b — un ordre autorise est accepte, horodate t0 et trace
+ok 20 - S06-T01b — un ordre autorise est accepte, horodate t0 et trace
+  ---
+  duration_ms: 0.654081
+  type: 'test'
+  ...
+# Subtest: S06-T01c — un ordre visant un compte interdit est refuse (Q2 : 5 comptes S05 et admin)
+ok 21 - S06-T01c — un ordre visant un compte interdit est refuse (Q2 : 5 comptes S05 et admin)
+  ---
+  duration_ms: 0.875019
+  type: 'test'
+  ...
+# Subtest: S06-T01d — la suspension est reversible et ne supprime aucune ressource
+ok 22 - S06-T01d — la suspension est reversible et ne supprime aucune ressource
+  ---
+  duration_ms: 2.045447
+  type: 'test'
+  ...
+# Subtest: S06-T02 — apres suspension observee, une nouvelle authentification est refusee
+ok 23 - S06-T02 — apres suspension observee, une nouvelle authentification est refusee
+  ---
+  duration_ms: 0.431261
+  type: 'test'
+  ...
+# Subtest: S06-T02lim — refuser une nouvelle connexion ne prouve PAS la fermeture des sessions existantes
+ok 24 - S06-T02lim — refuser une nouvelle connexion ne prouve PAS la fermeture des sessions existantes
+  ---
+  duration_ms: 0.259638
+  type: 'test'
+  ...
+# Subtest: S06-T04a — le retrait est effectif a la source et horodate
+ok 25 - S06-T04a — le retrait est effectif a la source et horodate
+  ---
+  duration_ms: 4.710291
+  type: 'test'
+  ...
+# Subtest: S06-T04b — ECART ATTENDU : avec session vivante et jeton valide, l acces RESTE autorise
+ok 26 - S06-T04b — ECART ATTENDU : avec session vivante et jeton valide, l acces RESTE autorise
+  ---
+  duration_ms: 0.758627
+  type: 'test'
+  ...
+# Subtest: S06-T04c — la fenetre residuelle doit etre declaree INCONNUE tant qu aucun refus stable n est observe
+ok 27 - S06-T04c — la fenetre residuelle doit etre declaree INCONNUE tant qu aucun refus stable n est observe
+  ---
+  duration_ms: 0.379774
+  type: 'test'
+  ...
+# Subtest: S06-T04d — apres suppression de la session, la ressource refuse : C4 depend de C1
+ok 28 - S06-T04d — apres suppression de la session, la ressource refuse : C4 depend de C1
+  ---
+  duration_ms: 0.329052
+  type: 'test'
+  ...
+# Subtest: S06-T09 — retrait pendant une action en cours : aucune interruption instantanee presumee
+ok 29 - S06-T09 — retrait pendant une action en cours : aucune interruption instantanee presumee
+  ---
+  duration_ms: 0.787064
+  type: 'test'
+  ...
+# Subtest: S06-T04reg — le refus par defaut de S04 reste effectif et n est pas affaibli
+ok 30 - S06-T04reg — le refus par defaut de S04 reste effectif et n est pas affaibli
+  ---
+  duration_ms: 1.661878
+  type: 'test'
+  ...
+# Subtest: S06-T05a — Q3 : le refresh token est revoque et la session BFF supprimee
+ok 31 - S06-T05a — Q3 : le refresh token est revoque et la session BFF supprimee
+  ---
+  duration_ms: 3.702492
+  type: 'test'
+  ...
+# Subtest: S06-T05b — apres revocation, une tentative de renouvellement est refusee
+ok 32 - S06-T05b — apres revocation, une tentative de renouvellement est refusee
+  ---
+  duration_ms: 0.417515
+  type: 'test'
+  ...
+# Subtest: S06-T05c — le jeton d acces deja emis reste valide jusqu a exp : fenetre a MESURER
+ok 33 - S06-T05c — le jeton d acces deja emis reste valide jusqu a exp : fenetre a MESURER
+  ---
+  duration_ms: 0.351624
+  type: 'test'
+  ...
+# Subtest: S06-T05d — aucune revocation globale n est declaree sans observation par cible
+ok 34 - S06-T05d — aucune revocation globale n est declaree sans observation par cible
+  ---
+  duration_ms: 0.444456
+  type: 'test'
+  ...
+# Subtest: S06-T07a — la déconnexion locale ne revoque rien cote IdP : ecart attendu
+ok 35 - S06-T07a — la déconnexion locale ne revoque rien cote IdP : ecart attendu
+  ---
+  duration_ms: 0.381497
+  type: 'test'
+  ...
+# Subtest: S06-T07b — le cookie rejoue apres fermeture locale est refuse
+ok 36 - S06-T07b — le cookie rejoue apres fermeture locale est refuse
+  ---
+  duration_ms: 0.33348
+  type: 'test'
+  ...
+# Subtest: S06-T07c — aucune valeur de cookie ou de jeton ne doit etre exposee par les decisions
+ok 37 - S06-T07c — aucune valeur de cookie ou de jeton ne doit etre exposee par les decisions
+  ---
+  duration_ms: 0.335343
+  type: 'test'
+  ...
+# Subtest: S06-T07reg — profil de cookie et rotation anti-fixation de S04 restent effectifs
+ok 38 - S06-T07reg — profil de cookie et rotation anti-fixation de S04 restent effectifs
+  ---
+  duration_ms: 4.379602
+  type: 'test'
+  ...
+# Subtest: S06-T03a — deux sessions fictives distinctes sont evaluees separement
+ok 39 - S06-T03a — deux sessions fictives distinctes sont evaluees separement
+  ---
+  duration_ms: 4.327621
+  type: 'test'
+  ...
+# Subtest: S06-T03b — chaque cible mesuree est observee separement, sans extrapolation
+ok 40 - S06-T03b — chaque cible mesuree est observee separement, sans extrapolation
+  ---
+  duration_ms: 1.640531
+  type: 'test'
+  ...
+# Subtest: S06-T03c — une cible non observee est INCONNUE, jamais reussie
+ok 41 - S06-T03c — une cible non observee est INCONNUE, jamais reussie
+  ---
+  duration_ms: 0.472668
+  type: 'test'
+  ...
+# Subtest: S06-T03d — C4 est rapportee comme consequence de C1, jamais comme cible independante
+ok 42 - S06-T03d — C4 est rapportee comme consequence de C1, jamais comme cible independante
+  ---
+  duration_ms: 1.612269
+  type: 'test'
+  ...
+# Subtest: S06-T08 — repliques et cache absents : INCONNU, aucune couverture revendiquee
+ok 43 - S06-T08 — repliques et cache absents : INCONNU, aucune couverture revendiquee
+  ---
+  duration_ms: 0.574197
+  type: 'test'
+  ...
+# Subtest: S06-T03reel — rejeu contre IdP et API reellement executes : niveau INTEGRATION
+ok 44 - S06-T03reel — rejeu contre IdP et API reellement executes : niveau INTEGRATION # SKIP BLOCKED en 06.3 : aucun composant reel demarre ni autorise pour le rejeu. Le rejeu controle releve de 06.4 sous mandat, sur le poste. Un double ne remplace pas une API reelle.
+  ---
+  duration_ms: 0.087425
+  type: 'test'
+  ...
+# Subtest: S06-MES-01 — les reperes t0 a t4 sont enregistres dans un ordre coherent
+ok 45 - S06-MES-01 — les reperes t0 a t4 sont enregistres dans un ordre coherent
+  ---
+  duration_ms: 4.005927
+  type: 'test'
+  ...
+# Subtest: S06-MES-02 — sans refus stable observe, le delai est INCONNU et non borne
+ok 46 - S06-MES-02 — sans refus stable observe, le delai est INCONNU et non borne
+  ---
+  duration_ms: 0.511531
+  type: 'test'
+  ...
+# Subtest: S06-MES-03 — un refus suivi d un succes n est pas stable
+ok 47 - S06-MES-03 — un refus suivi d un succes n est pas stable
+  ---
+  duration_ms: 0.436773
+  type: 'test'
+  ...
+# Subtest: S06-T06a — etat invérifiable : l action sensible est refusee et signalee
+ok 48 - S06-T06a — etat invérifiable : l action sensible est refusee et signalee
+  ---
+  duration_ms: 0.235761
+  type: 'test'
+  ...
+# Subtest: S06-T06b — panne d infrastructure = BLOCKED, distinct d un refus et d INCONNU
+ok 49 - S06-T06b — panne d infrastructure = BLOCKED, distinct d un refus et d INCONNU
+  ---
+  duration_ms: 0.635424
+  type: 'test'
+  ...
+# Subtest: S06-MES-04 — aucun seuil n est applique : l acceptation metier reste INCONNUE
+ok 50 - S06-MES-04 — aucun seuil n est applique : l acceptation metier reste INCONNUE
+  ---
+  duration_ms: 1.433389
+  type: 'test'
+  ...
+# Subtest: S06-MES-05 — la collecte ne journalise aucun cookie, code, jeton ou secret
+ok 51 - S06-MES-05 — la collecte ne journalise aucun cookie, code, jeton ou secret
+  ---
+  duration_ms: 0.603424
+  type: 'test'
+  ...
+# Subtest: S06-MES-06 — cadence et plafond sont des parametres, pas des seuils implicites
+ok 52 - S06-MES-06 — cadence et plafond sont des parametres, pas des seuils implicites
+  ---
+  duration_ms: 0.387995
+  type: 'test'
+  ...
+# Subtest: S06-NEG-01 — session absente : acces refuse (refus sur deja effectif)
+ok 53 - S06-NEG-01 — session absente : acces refuse (refus sur deja effectif)
+  ---
+  duration_ms: 2.845942
+  type: 'test'
+  ...
+# Subtest: S06-NEG-02 — session non authentifiee : acces refuse (refus sur deja effectif)
+ok 54 - S06-NEG-02 — session non authentifiee : acces refuse (refus sur deja effectif)
+  ---
+  duration_ms: 0.532969
+  type: 'test'
+  ...
+# Subtest: S06-NEG-03 — role requis absent : acces refuse (refus sur deja effectif)
+ok 55 - S06-NEG-03 — role requis absent : acces refuse (refus sur deja effectif)
+  ---
+  duration_ms: 0.309979
+  type: 'test'
+  ...
+# Subtest: S06-NEG-04 — ressource et action inconnues : refus par defaut (deja effectif)
+ok 56 - S06-NEG-04 — ressource et action inconnues : refus par defaut (deja effectif)
+  ---
+  duration_ms: 0.557111
+  type: 'test'
+  ...
+# Subtest: S06-NEG-05 — jeton CSRF absent ou errone : refus (refus sur deja effectif)
+ok 57 - S06-NEG-05 — jeton CSRF absent ou errone : refus (refus sur deja effectif)
+  ---
+  duration_ms: 4.23425
+  type: 'test'
+  ...
+# Subtest: S06-NEG-06 — cookie : HttpOnly et SameSite actifs, Secure exige en production (deja effectif)
+ok 58 - S06-NEG-06 — cookie : HttpOnly et SameSite actifs, Secure exige en production (deja effectif)
+  ---
+  duration_ms: 0.850793
+  type: 'test'
+  ...
+# Subtest: S06-NEG-07 — identifiant de session imprevisible et renouvele (deja effectif)
+ok 59 - S06-NEG-07 — identifiant de session imprevisible et renouvele (deja effectif)
+  ---
+  duration_ms: 0.398829
+  type: 'test'
+  ...
+# Subtest: S06-NIV-01 — IdP Keycloak reel : suspension et nouvelle connexion (T01, T02)
+ok 60 - S06-NIV-01 — IdP Keycloak reel : suspension et nouvelle connexion (T01, T02) # SKIP BLOCKED : aucun IdP reel demarre dans cet environnement et aucune desactivation autorisee en 06.3. Execution en 06.4 sur le poste, sous mandat Q2, sur le seul compte revoke-target.lab.
+  ---
+  duration_ms: 0.880662
+  type: 'test'
+  ...
+# Subtest: S06-NIV-02 — API de test reellement executee : non-regression et fenetre residuelle (T04, T10)
+ok 61 - S06-NIV-02 — API de test reellement executee : non-regression et fenetre residuelle (T04, T10) # SKIP BLOCKED : l API doit etre reellement executee pour servir de preuve. Un double ne remplace pas une API reelle (README section 8). Prepare pour 06.4.
+  ---
+  duration_ms: 0.190579
+  type: 'test'
+  ...
+# Subtest: S06-NIV-03 — renouvellement de jeton contre l IdP reel (T05)
+ok 62 - S06-NIV-03 — renouvellement de jeton contre l IdP reel (T05) # SKIP BLOCKED : la revocation du refresh token aupres de l IdP et la tentative de renouvellement exigent le banc demarre et le mandat 06.4. Aucune valeur de jeton n est manipulee en 06.3.
+  ---
+  duration_ms: 0.080313
+  type: 'test'
+  ...
+# Subtest: S06-NIV-04 — rejeu de session et de cookie contre le BFF reel (T03, T07)
+ok 63 - S06-NIV-04 — rejeu de session et de cookie contre le BFF reel (T03, T07) # SKIP BLOCKED : le rejeu controle contre un composant reel releve de 06.4 sous mandat. En 06.3, le rejeu n est modele qu en memoire sur des sessions fictives.
+  ---
+  duration_ms: 0.077715
+  type: 'test'
+  ...
+# Subtest: S06-NIV-05 — repliques, cache et evenement retarde (T08)
+ok 64 - S06-NIV-05 — repliques, cache et evenement retarde (T08) # SKIP INCONNU : aucune replique ni cache applicatif n existe dans le depot. Aucune couverture ne peut etre revendiquee. Ne pas creer de composant pour fabriquer une preuve.
+  ---
+  duration_ms: 1.079569
+  type: 'test'
+  ...
+# Subtest: S06-NIV-06 — panne reelle d infrastructure (T06)
+ok 65 - S06-NIV-06 — panne reelle d infrastructure (T06) # SKIP NON AUTORISE : provoquer une panne reelle exige un mandat specifique. En 06.3, l indisponibilite est modelee par un drapeau fictif. Une panne reelle rencontrée serait BLOCKED, jamais un rouge fonctionnel.
+  ---
+  duration_ms: 0.111225
+  type: 'test'
+  ...
+# Subtest: S06-NIV-07 — horloges distribuees et incertitude de mesure
+ok 66 - S06-NIV-07 — horloges distribuees et incertitude de mesure # SKIP INCONNU : une seule horloge serveur est retenue par le contrat. La synchronisation et l incertitude d horloges multiples ne sont pas verifiables ici ; elles devront etre consignees en 06.4 avec la cadence reellement observee.
+  ---
+  duration_ms: 0.149111
+  type: 'test'
+  ...
+# Subtest: S06-NIV-08 — acceptation metier et seuil client
+ok 67 - S06-NIV-08 — acceptation metier et seuil client # SKIP INCONNU : aucun seuil client ou metier n est convenu (Q4). Un test de laboratoire passant ne vaudra pas acceptation metier. Aucun SLO ne doit etre invente.
+  ---
+  duration_ms: 0.064039
+  type: 'test'
+  ...
+# Subtest: S06-IMPL-01 — la suspension et le retrait restent des transformations fictives immuables
+ok 68 - S06-IMPL-01 — la suspension et le retrait restent des transformations fictives immuables
+  ---
+  duration_ms: 1.848033
+  type: 'test'
+  ...
+# Subtest: S06-IMPL-02 — un ordre interdit ne produit aucune transition et ne touche aucun compte
+ok 69 - S06-IMPL-02 — un ordre interdit ne produit aucune transition et ne touche aucun compte
+  ---
+  duration_ms: 0.426995
+  type: 'test'
+  ...
+# Subtest: S06-IMPL-03 — révocation et mesures ne prétendent jamais appeler ou couvrir un service réel
+ok 70 - S06-IMPL-03 — révocation et mesures ne prétendent jamais appeler ou couvrir un service réel
+  ---
+  duration_ms: 0.773585
+  type: 'test'
+  ...
+# Subtest: S06-IMPL-04 — expurgation récursive retire les champs sensibles sans muter la source
+ok 71 - S06-IMPL-04 — expurgation récursive retire les champs sensibles sans muter la source
+  ---
+  duration_ms: 0.229065
+  type: 'test'
+  ...
+1..71
+# tests 71
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 10
+# todo 0
+# duration_ms 547.946203

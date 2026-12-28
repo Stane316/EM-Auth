@@ -1,65 +1,25 @@
-# Index des guides opérationnels par user story
+# Guides de vérification opératoires — US-001 à US-029
 
-**Identifiant stable :** `US-001` à `US-029`; chaque fichier porte l’ID de la story.
-**Source des procédures :** [playbook Phase 3](../PHASE_3_VERIFICATION_PLAYBOOK.md).
-**Avertissement :** planifier et exécuter sous mandats/prérequis; un guide ne vaut ni preuve ni acceptation.
+Ces 29 guides sont des **procédures de préparation** à exécuter avec l’équipe au moment où chaque story est autorisée et réalisée. Ils ne signalent pas que ces tests ont déjà été effectués et ne prennent aucune décision d’acceptation.
 
-## EPIC-01 — Qualification, mandat et identité
+## Utilisation par un tiers
 
-- [`US-001` — Qualifier une application et son périmètre](./US-001.md) — 2 AC.
-- [`US-002` — Faire approuver une opération de gestion d'accès](./US-002.md) — 2 AC.
-- [`US-003` — Lier une identité individuelle et enrôler un compte](./US-003.md) — 2 AC.
+1. Identifier la story et ses AC canoniques dans `../PRODUCT_BACKLOG.md`; consulter les références/tests proposés dans `../IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` et les préparations détaillées dans `../IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv`.
+2. Lire le mode opératoire Phase 6 de la fiche US : les prérequis sont à confirmer avant l’essai. Préparer seulement des comptes/données synthétiques et obtenir les mandats/acteurs prévus. Un prérequis manquant signifie `BLOCKED` ou `INCONNU`, jamais un succès présumé.
+3. Pour chaque AC, suivre le scénario, la commande exacte si un test existant est cité, l’observable attendu et le niveau de preuve. Une suite de tests ne prouve pas un AC du seul fait qu’elle passe. Revue documentaire/table-top et observation visuelle ne sont pas converties en tests automatisés fictifs.
+4. Remplir `../AC_VERIFICATION_RECORD_TEMPLATE.md` avec le commit, versions, date, environnement, scénario, commande/étapes, résultat, statut, limites et lien vers preuve expurgée.
+5. Reporter le verdict AC dans le registre approprié; l’acceptation métier est une décision séparée, référencée par son autorité.
 
-## EPIC-02 — Authentification et accès aux ressources
+## Niveaux et statuts
 
-- [`US-004` — Authentifier un utilisateur ordinaire selon le risque](./US-004.md) — 2 AC.
-- [`US-005` — Protéger privilèges et actions sensibles par MFA résistante au phishing](./US-005.md) — 3 AC.
-- [`US-006` — Se connecter à un IdP par un flux OIDC lié à la transaction](./US-006.md) — 3 AC.
-- [`US-007` — Autoriser chaque requête côté ressource et bloquer les contournements](./US-007.md) — 3 AC.
+Les niveaux sont décrits dans `../IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md`. En particulier, un double n’atteste pas un service réel, le labo MFA n’est pas l’interface cible produit, et une preuve d’un seul navigateur/cible/personne ne démontre pas la couverture générale. Distinguer `PLANIFIÉ`, `NON EXÉCUTÉ`, `BLOCKED`, `INCONNU`, `ÉCHEC`, `ÉCART ATTENDU` et `PASS`; conserver les `skip` avec leur raison.
 
-## EPIC-03 — Sessions et preuve fraîche
+## Guides
 
-- [`US-008` — Contrôler sa session locale et se déconnecter sans prétendre fermer toutes les sessions](./US-008.md) — 3 AC.
-- [`US-009` — Exiger une preuve fraîche pour une action sensible](./US-009.md) — 2 AC.
+| Story | Guide |
+|---|---|
+| US-001 à US-029 | Fichiers `US-001.md` à `US-029.md` de ce répertoire; chacun a une section **Mode opératoire Phase 6** dédiée et une ligne par AC. |
 
-## EPIC-04 — Récupération et accès d'urgence
+## Commandes générales existantes
 
-- [`US-010` — Récupérer un compte avec preuve indépendante et double contrôle](./US-010.md) — 3 AC.
-- [`US-011` — Retirer un facteur perdu et notifier l'utilisateur](./US-011.md) — 2 AC.
-- [`US-012` — Utiliser un accès d'urgence séparé et contrôlé](./US-012.md) — 2 AC.
-
-## EPIC-05 — Suspension, retrait, droits et administration
-
-- [`US-013` — Suspendre un compte fictif afin de bloquer les nouvelles connexions](./US-013.md) — 3 AC.
-- [`US-014` — Mesurer le retrait d'accès séparément par cible](./US-014.md) — 3 AC.
-- [`US-015` — Réévaluer les droits après retrait d'un rôle](./US-015.md) — 3 AC.
-- [`US-016` — Administrer des comptes individuels et des rôles limités](./US-016.md) — 2 AC.
-
-## EPIC-06 — Journaux, incidents, panne et exploitation
-
-- [`US-017` — Consulter une trace d'audit minimale et protégée](./US-017.md) — 2 AC.
-- [`US-018` — Qualifier et escalader un incident](./US-018.md) — 2 AC.
-- [`US-019` — Refuser une action sensible lorsque son état ne peut être vérifié](./US-019.md) — 2 AC.
-- [`US-020` — Sauvegarder et restaurer sans réactiver un accès retiré](./US-020.md) — 2 AC.
-- [`US-021` — Obtenir un relais de support et d'escalade](./US-021.md) — 2 AC.
-- [`US-022` — Mesurer et convenir des objectifs de service](./US-022.md) — 2 AC.
-- [`US-029` — Maintenir les dépendances et la chaîne logicielle](./US-029.md) — 2 AC.
-
-## EPIC-07 — Données, minimisation et inclusion
-
-- [`US-023` — Qualifier les finalités et transferts avant les données réelles](./US-023.md) — 2 AC.
-- [`US-024` — Traiter les demandes et minimiser les données](./US-024.md) — 2 AC.
-- [`US-025` — Utiliser des parcours en français et accessibles](./US-025.md) — 2 AC.
-- [`US-026` — Protéger les données sur un poste partagé](./US-026.md) — 2 AC.
-
-## EPIC-08 — Sortie et économie
-
-- [`US-027` — Exporter et quitter sous mandat](./US-027.md) — 2 AC.
-- [`US-028` — Comparer le coût total de possession](./US-028.md) — 2 AC.
-
-## Fiche de preuve et suivi
-
-- [Registre d’acceptation](../ACCEPTANCE_REGISTER.md)
-- [Registre courant par AC](../STORY_STATUS_REGISTER.csv)
-- [Modèle de vérification AC](../AC_VERIFICATION_RECORD_TEMPLATE.md)
-- [Workflow de suivi Phase 6](../PHASE_6_STORY_TRACKING_WORKFLOW.md)
+Depuis la racine du dépôt, l’installation/test local se fait avec `Push-Location app; npm ci --no-audit --no-fund; npm test; npm run test:s05; npm run test:s06; Pop-Location`. `bench/` utilise `npm test` sans dépendance npm. Référence détaillée et conditions d’intégration : `../IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md`. Ne pas confondre ces suites avec l’acceptation d’un AC individuel.

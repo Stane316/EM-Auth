@@ -1,64 +1,124 @@
-# Stratégie de tests, preuves et démonstrations
+# Phase 6 — stratégie de tests, qualité et démonstration
 
-**Statut :** stratégie proposée pour revue, non exécutée comme campagne de test produit. Le contrôle de ce plan a uniquement inventorié les suites et leurs résultats documentés; aucune suite applicative n’a été rejouée ici.
+**Statut du livrable :** stratégie et plan de vérification préparés; ce document ne démarre aucune story ni aucun sprint.
+**Périmètre traçable :** 66 critères `AC-USxxx-yy`, 29 guides opératoires `US-001` à `US-029`.
+**Portée des résultats consignés :** contrôles locaux rejoués le 2026-11-03 dans cette session; aucun test d’acceptation produit, test Keycloak réel, exercice humain, parcours navigateur, ni décision d’acceptation n’a été effectué.
 
-## 1. Baseline des preuves actuellement disponibles
+## 1. Sources de vérité et règles de décision
 
-| Niveau | Fait / résultat disponible | Limite et réutilisation |
+- Formulations canoniques et lien AC↔story : `Docs/Product-Management/PRODUCT_BACKLOG.md` et `ACCEPTANCE_REGISTER.md`.
+- Relation AC↔tests proposés, implémentations et état historique : `IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv`.
+- Préparation de démonstration et revue visuelle envisagées : `PHASE-2-CAPABILITY-AND-JOURNEY-MAP/AC-TO-CAPABILITY-JOURNEY-TRACE.csv`.
+- Planification des stories et sous-phases : Phase 5; elle n’est pas exécutée par le présent plan.
+- État d’exécution et acceptation restent dans `STORY_STATUS_REGISTER.csv` et `ACCEPTANCE_REGISTER.md`; les livrables Phase 6 ne les modifient pas.
+
+Un verdict ne monte jamais d’un niveau par extrapolation : un double teste seulement le comportement sous ce double; HTTP local avec OIDC simulé n’est pas une intégration IdP; un parcours UI observé ne démontre pas la conformité générale; un modèle logique ne démontre aucun effet sur un IdP, un jeton réel, une session existante, une API ou une cible non observée. `PASS` ne signifie pas « accepté » sans décision d’acceptation enregistrée.
+
+## 2. PDD : déroulement obligatoire pour chaque incrément
+
+1. **Analyser** les AC exacts du backlog, leur exigence, rôle, surface, résultat observable, cible, décision de politique requise et dépendances. Résoudre les ambiguïtés auprès de l’autorité prévue; ne pas inventer seuil, rôle ou cible.
+2. **Qualifier l’environnement** avant d’interpréter un résultat : commit/version, Node et dépendances, configuration, données fictives, service réellement disponible, horloge et mandat. Échec de précondition → `BLOCKED`, pas échec fonctionnel.
+3. **Concevoir les cas** positifs, négatifs et limites à partir du comportement demandé. Relier chaque cas à un `AC_ID`; identifier preuve attendue, testeur, observables, sécurité et voie de restauration.
+4. **Test-first quand un comportement logiciel doit être créé/modifié** : écrire assertions ciblées avant l’implémentation; exécuter une fois l’environnement valide. Un rouge est pertinent seulement si l’assertion de comportement échoue et que l’environnement est valide. Ne pas fabriquer du rouge pour un comportement sûr déjà présent; conserver le PASS initial et ajouter les cas qui manquent.
+5. **Exception explicite** : aucune implémentation n’est autorisée par cette préparation. Pour une vérification documentaire/table-top ou une inspection UX, une assertion de code n’est pas le bon test; utiliser le scénario, la checklist et le résultat observable. Si un AC est candidat à une implémentation future et n’a pas de test automatisé démontrant exactement son comportement, le test est à écrire avant ce changement. Les tests historiques déjà existants seront rejoués tels quels; les modifier pour les faire passer exige un défaut démontré et une assertion au moins aussi forte.
+6. **Exécuter par niveaux**, d’abord unité/doubles, puis service HTTP, intégration réelle, navigateur, rôle humain ou cible autorisée selon AC. Les couches sont distinguées et résultats séparés; pas de « suite verte » qui masque les `skip`.
+7. **Corriger et retester** uniquement le périmètre autorisé; comparer le même cas, config et cible avant/après; conserver les échecs, écarts attendus, `INCONNU` et preuves expurgées.
+8. **Conclure AC par AC** : résultat, niveau, limites et preuve. Aucune acceptation sans décideur/trace indépendante dans le registre.
+
+## 3. Niveaux et types de vérification
+
+| Niveau/type | Vérifie | Ne permet pas de conclure |
 |---|---|---|
-| Tests banc `bench/` | Phase 7 rapporte `npm test` : 17 au total, 16 pass, 0 fail, 1 skip T-10 faute de Docker. | Rapport source historique; pendant ce plan, `bench/node_modules` absent : aucun rejeu. Contrôles de configuration/fixtures ≠ démarrage ou produit. |
-| Tests BFF `app/tests` | Phase 7 rapporte `npm test` : 26 au total, 24 pass, 0 fail, 2 skip; contexte local avec doubles/HTTP local. | Aucun Keycloak réel; dépendances absentes maintenant, tests non rejoués dans cette mission. |
-| Tests S05 | Phase 7 rapporte 51 tests, 45 pass, 0 fail, 6 skip. | Logique/labo et doubles; navigateur/facteur humain, notification réelle et accessibilité restent distincts; non rejoué ici. |
-| Tests S06 | Phase 7 documente un snapshot test-first de 67 tests, 26 pass, 31 fail attendus, 10 skip avant l’implémentation visée; la reconstitution ultérieure dit que les modèles purs sont présents avec tests rapportés 61 pass, 0 fail, 10 skip. | Snapshots/version/commande ne sont pas réconciliés par rejeu de cette mission. Les modèles n’appellent pas IdP/RP; S06.4 réel déclaré BLOCKED. Aucune interprétation unifiée du rouge historique. |
-| Suites historiques Windows/navigateur | Captures et journaux S05, tests poste, rapports de sessions sont conservés. | Source et dates rapportées, scénarios de portée limitée et pas toujours contemporains; non rejoués sur le poste utilisateur. |
-| CI | Workflow `workflow_dispatch` déclaré dans Phase 7; pas de run CI par ce plan. | PASS local ≠ CI; les limites de facturation/accès et toute activation sont une décision séparée. |
-| Nouvelle vérification dans cette mission | Tentatives conditionnelles `npm test`, `npm run test:s05`, `npm run test:s06`, `bench/npm test` vérifiées seulement après détection de `node_modules`. Toutes ont retourné `BLOCKED: .../node_modules absent`; aucune commande de test n’a été lancée. | Aucun paquet installé. Les résultats Phase 7 restent cités comme documents, pas comme preuve courante. |
+| Statique / documentation | cohérence de fichiers, liens, couverture du backlog, règles de configuration | exécution, comportement produit ou acceptation |
+| Unitaire / modèle avec doubles | logique pure et réponse à des dépendances contrôlées | service réel, navigateur ou humain |
+| HTTP local | statuts, cookies, en-têtes, routes, CSRF et erreurs sur serveur local réellement lancé | échange OIDC réel lorsque ses adaptateurs sont doublés |
+| Intégration locale réelle | interaction des versions/services effectivement démarrés (Keycloak, BFF, base/API) | toute cible non incluse, conditions de production ou SLA |
+| Navigateur/UX/visuel | rendu, navigation, focus, erreurs, persistance visible et appareil/version exercés | accessibilité universelle, compatibilité globale ou comportement non observé |
+| E2E | chaîne d’un scénario de bout en bout et de ses dépendances réellement actives | cibles absentes, parcours non joués ou effet non observé |
+| Session/persistance | fermeture/ouverture, expiration, retour arrière, session existante, restauration selon cas | révocation globale si non mesurée dans chaque RP/API |
+| Sécurité | abus d’entrées, contrôle d’accès, rejeu, secrets, frontière et refus | audit indépendant/pentest ou garantie absolue |
+| Humain/opérations | personnes, séparation de tâches, escalade et runbook effectivement joués | opération réelle future, compétence universelle ou astreinte non déclarée |
+| CI/chaîne logicielle | workflow/commit réellement exécutés et artefacts observés | CI continue : le workflow actuel est manuel seulement |
 
-## 2. Modèle de niveaux de preuve
+## 4. Baseline réellement rejouée pour cette préparation
 
-| Niveau | Environnement / exemple | Peut conclure | Ne peut pas conclure |
-|---|---|---|---|
-| D0 — inspection documentaire/statique | Source, schéma, routes, manifestes, versions et liens. | Présence, cohérence référentielle ou lacune documentaire. | Comportement d’exécution, qualité ou acceptation produit. |
-| T1 — unité / propriétés avec doubles | Fonctions pures, erreurs/refus et modèles lifecycle. | Règles encodées sous les hypothèses du double. | IdP/RP, navigateur, latence, humain ou disponibilité. |
-| T2 — service local / HTTP | Process Express et API locale, doubles d’adaptateur isolés. | Frontières HTTP et comportement local couvert. | Service réel ou config client/proxy/exploitation. |
-| T3 — intégration synthétique réelle | Keycloak/DB/containers de test et ressources dédiées, après autorisation. | Intégration concrète dans l’environnement/versions déclarés. | Application/client/identités réelles ou SLA; extrapolation à d’autres cibles. |
-| T4 — navigateur/appareil/technologie assistive | Parcours UI, WebAuthn, clavier/lecteur d’écran et contexte partagé. | Scénarios/versions/appareils réellement exercés. | Population générale, accessibilité universelle ou authentificateur non testé. |
-| T5 — rôle humain / opération | Deux opérateurs distincts, support, incident, restauration, approbation. | Rôle et procédure observés dans l’exercice documenté. | Couverture continue, compétence générale ou disponibilité future. |
-| T6 — CI / livraison | Workflow distant, build/artifact, contrôles du commit et triggers. | Seulement le run/commit/config effectivement observé. | Exécution ou qualité de tous les changements futurs. |
-| T7 — cible réelle autorisée | Application/IdP/API de test désignés et fenêtre/mandat. | Observation limitée à chaque cible, version et période. | Autres RP/API, totalité des sessions, production, conformité ou résultat global non mesuré. |
+Les dépendances applicatives ont été installées depuis le lockfile avec `npm ci --no-audit --no-fund` dans `app/`. Versions observées : Node `v22.22.3`, npm `10.9.8`; l’application requiert Node `>=22`, la CI configure `24.22.2`. Docker est absent dans cet environnement. Résultats datés de la session, sans artefact de preuve brut conservé :
 
-## 3. Méthode test-first et verdicts
+| Commande exacte (répertoire) | Résultat exécuté | Limite interprétative |
+|---|---|---|
+| `bench: npm test` | 17 tests, 16 pass, 0 fail, 1 skip (`T-10`, Docker absent) | Contrôle de configuration/fixtures/logique; banc Keycloak/PostgreSQL non démarré. |
+| `app: npm test` | 26, 24 pass, 0 fail, 2 skip | Tests S04; doubles et HTTP local; 2 vérifications réelles bloquées (Docker). |
+| `app: npm run test:s05` | 51, 45 pass, 0 fail, 6 skip | Contrat/modèles et doubles; intégration IdP, authentificateur physique et séparation humaine non démontrés. |
+| `app: npm run test:s06` | 71, 61 pass, 0 fail, 10 skip | Modèles logiques en mémoire; tests d’IdP/API/session réels bloqués ou inconnus. |
 
-1. Relier assertion à `AC-USxxx-yy` et à l’observable/cible; vérifier l’AC et les décisions d’autorité sans les modifier.
-2. Préparer un environnement valide, les versions et données synthétiques; confirmer qu’un échec initial est **fonctionnel** (comportement manquant) plutôt qu’un crash, service absent ou accès bloqué.
-3. Pour un comportement nouveau autorisé, écrire les tests exécutables avant la réalisation. Un refus déjà sûr qui passe reste PASS; ne pas forcer un rouge artificiel.
-4. Conserver chaque assertion négative/positive. Après changement, rejouer le même test/config/version; inclure régression, security boundaries et test direct-route pertinent.
-5. Si un prérequis manque : BLOCKED; si la cible ne peut être observée : INCONNU; test non lancé : NON EXÉCUTÉ; aucun de ces états n’est FAIL produit ni PASS.
-6. Expurger preuve, ne pas conserver mot de passe, jeton, cookie, OTP, clé, donnée personnelle superflue ou capture révélant un secret.
-7. Mettre à jour `STORY_STATUS_REGISTER.csv` par AC avec date, version, commande, niveau, lien preuve, verdict et blocage; décision formelle d’acceptation reste séparée.
+Les quatre commandes ci-dessus **ont été exécutées dans cette préparation** (pas seulement référencées). Les transcriptions stdout/stderr et leurs SHA-256 sont conservés dans [`Phase6-Verification-Evidence/README.md`](../Phase6-Verification-Evidence/README.md); les nombres indiquent des compteurs de test et non 4 verdicts d’acceptation. `npm run test:stable` et `npm run test:all` figurent dans `app/package.json`, mais n’ont pas été lancés séparément pendant cette session. Le job CI reste déclenchable par `workflow_dispatch`; aucun run distant n’a été demandé ou observé. Aucune commande ne valide les 66 AC à elle seule.
 
-## 4. Couverture de vérification par implémentation
+### Commandes exactes reproductibles (PowerShell, depuis la racine du dépôt)
 
-Les 66 lignes de [`AC-IMPLEMENTATION-CROSSWALK.csv`](AC-IMPLEMENTATION-CROSSWALK.csv) sont la matrice AC→E00/Ixx→Rxx→histoire. Les familles de tests ci-dessous déterminent l’orientation; une fiche Rxx devra choisir des cas précis à partir du guide US existant, et non créer un deuxième registre parallèle.
+```powershell
+# Installer les versions verrouillées; aucune installation globale
+Push-Location app
+npm ci --no-audit --no-fund
+npm test
+npm run test:s05
+npm run test:s06
+npm run test:stable
+npm run test:all
+Pop-Location
 
-| Implémentation | Classes minimales de vérification | Démo de sortie proposée | Inconnues bloquantes fréquentes |
-|---|---|---|---|
-| I01 Identités/admin/audit | collisions identité, invitation expirée/rejouée, ordre valide/invalide, autorisation par rôle, séparation approbateur/opérateur, accès/intégrité des événements, secrets expurgés. | Parcours synthétique d’activation et opération refusée, journal consultable par rôle autorisé. | Source de vérité, autorités, approbateurs réels, audit store/rétention. |
-| I02 OIDC/ressource/session | state/nonce/PKCE/redirect/replay/issuer/audience; profil; route direct, mauvais rôle, CSRF, expiration/cookie, logout/rejeu. | Login d’un sujet fictif à travers IdP test puis accès à ressource autorisée et refus d’une route interdite. | IdP/cible absent, profils ou permissions non décidés, session partagée/IdP logout non couvert. |
-| I03 MFA/récupération | facteur fort/absent/invalide/ancien; action liée au challenge/sujet; refresh seul; auto-approbation, preuve insuffisante, retrait et notification; alternatives. | Action sensible avec preuve fraîche et refus après perte/expiration; récupération par rôles requis. | Facteur/appareil, politique, preuve indépendante, canal réel et deux personnes. |
-| I04 suspension/retrait | ordre, nouvelle connexion vs session existante, token/caches, rôle retiré, probes chaque RP/API, cible silencieuse, réactivation. | Tableau daté par cible et réconciliation de l’état initial. | Mandat, clients test, liste exhaustive des cibles, seuil métier et restauration. |
-| I05 demande/accessibilité/poste partagé | champs nécessaires/non nécessaires; rôle demande; clavier/focus/lecteur d’écran; messages français; deuxième utilisateur, cache, back/forward, cookie révoqué. | Démonstration par appareils/parcours réellement disponibles, avec écarts et exclusions. | Responsable de données, UI cible, appareils et utilisateurs assistifs. |
-| I06 opérations/continuité | incident/escalade, restauration positive/partielle, traces indépendantes, retrait après snapshot, accès après restore, support, SLI et objectifs. | Exercice isolé t0/tp/tr/tv et écarts/reconciliation; runbook suivi. | Choix persistance, RTO/RPO/BIA, personnels/canaux et autorisation d’exercice. |
-| I07 sortie/TCO | mandat/allow-list export, checksum, mapping, omis/non-portable, post-snapshot, tarifs inconnus, comparaison périmètre/horizon identiques. | Artefact de sortie fictif vérifié et comparatif avec postes manquants visibles. | Formats/propriétaire, fournisseurs/devis, conseil, contrat et autorisation. |
+# Banc : tests node:test sans dépendance npm du banc
+Push-Location bench
+npm test
+Pop-Location
 
-## 5. Tests visuels, UX, E2E et opérations
+# Test explicite d’intégration Keycloak après préparation autorisée du banc
+Push-Location app
+node --test tests/06-real-integration.test.mjs
+Pop-Location
 
-- **Visuel/usabilité :** vérifier écrans/états/erreurs, zoom/clavier, focus, langage, retour arrière et messages de récupération. Captures avant/après annotées sans PII/secrets; liste des navigateurs/versions. Ne pas faire de conformité WCAG générale à partir d’une seule passe manuelle.
-- **E2E intégré :** parcourir du sujet synthétique jusqu’à la ressource métier test, y compris refus et session partagée; tirer la preuve des services effectivement démarrés. Éviter l’E2E « tout dans une suite » si une panne rend impossible de classifier la couche.
-- **Résilience/ops :** séparée de la fonction de login; aucun arrêt réseau/service, restauration destructrice, rotation de secret, notification ou retrait réel sans mandat, procédure de retour et opérateurs.
-- **Sécurité :** tests négatifs des frontières de confiance, secrets/logs, rôles, tokens et rejeu; audit indépendant/pentest éventuel ne sont pas remplacés par les tests internes et exigent mandat/compétence.
-- **Performance :** pas de seuil inventé; benchmark après population/capacité/SLO décidés et avec environnement nommé. Aucune performance mesurée dans cette mission.
+# Démarrage applicatif local (dans un terminal dédié, après le setup Keycloak)
+Push-Location app
+npm start
+# Arrêter avec Ctrl+C; un second terminal peut exécuter les étapes navigateur prévues
+Pop-Location
+```
 
-## 6. Contenu obligatoire d’un dossier de preuve
+Ne pas lancer la suite `06-real-integration` en la présentant comme réelle si Docker/Keycloak/realm/client ne sont pas prêts : le test signale alors `skip/BLOCKED`. Le setup `npm run setup:keycloak` crée la configuration de laboratoire et secrets locaux; il ne doit être lancé que dans le cadre de la préparation du banc, secrets hors Git. Pour le banc, commandes existantes et non destructives : `Push-Location bench; docker compose up -d; docker compose ps; docker compose down; Pop-Location`; `down` ne reçoit pas `-v`. Aucun service n’a été démarré par cette préparation.
 
-`AC_ID`, but/scénario, build/commit, configuration/version, environnement/cible, rôle et type de données, préconditions/mandat, commande/étapes exactes, résultat brut expurgé, verdict et justification, niveau T1–T7, dates/heure et horloge si mesure, captures/logs avec chemins, écarts, limites et personne décisionnaire pour acceptation. Lien à un rapport ne remplace pas la pièce de preuve; un PASS par une seule cible ne devient pas global.
+## 5. Stratégie visuelle, UX, navigateur et bout en bout
+
+Les surfaces observées dans `app/server.mjs` et `app/lab/s05-lab.mjs` sont celles d’un laboratoire synthétique : `/` (connexion BFF), `/api/notes`, `/lab`, `/lab/enrolement`, `/lab/action-sensible`, `/lab/support/ouvrir`, `/lab/support/approuver`, `/lab/journal`. Le sélecteur de rôle MFA du laboratoire est explicitement simulé; les routes `/lab` ne remplacent pas une authentification réelle. Avant d’utiliser un écran comme preuve, confirmer qu’il correspond à l’AC et noter la cible/version.
+
+À chaque AC pour lequel une surface visuelle existe : ouvrir la page dans le navigateur effectivement déclaré, suivre le parcours nominal puis erreurs/refus, direct URL/back/refresh si pertinent; observer le rendu, libellés français, focus clavier, ordre de tabulation, zoom, états chargement/erreur/succès, réponse HTTP et absence d’exposition de jetons. Les captures doivent exclure secrets/PII et inclure navigateur/version/date/AC. Si aucune UI cible n’existe (gouvernance, capacité future, runbook), marquer visuel `non applicable à cette surface / revue documentaire requise`, pas « testé visuellement ».
+
+Pour un E2E réel : données fictives dédiées, versions figées et composants nommés; exercer la chaîne de l’IdP jusqu’à la ressource autorisée, puis au moins le refus demandé, fermeture/session et rejeu selon AC. Contrôler côté navigateur et serveur sans copier de cookies/jetons dans la preuve. Une exécution avec doubles reste de niveau double. L’accès direct à une cible/API, l’état pré/post, les sessions déjà émises et les rôles distincts sont vérifiés séparément lorsque l’AC le requiert.
+
+Aucune automatisation navigateur n’est déclarée présente dans le dépôt. Le guide demande une observation manuelle jusqu’à ce qu’un navigateur/outil automatisable soit effectivement identifié et configuré; ne pas inventer de commande Playwright/Selenium.
+
+## 6. Verdicts et fiche de preuve
+
+Employer ces états distincts : `PLANIFIÉ` (prévu, non lancé), `EXÉCUTÉ` (résultat rapporté avec preuve), `BLOCKED` (précondition nécessaire indisponible), `INCONNU` (observable ou décision manquante), `NON EXÉCUTÉ` (aucune tentative), `PASS`, `ÉCHEC`, et `ÉCART ATTENDU` (comportement connu à signaler, ne pas le traduire en succès). `SKIP` technique du runner doit être interprété comme son motif explicite, pas automatiquement comme `PASS`.
+
+Pour chaque exécution, utiliser `AC_VERIFICATION_RECORD_TEMPLATE.md` et enregistrer au minimum : AC exact, scénario/ID, statut/verdict/niveau, date UTC, commit/version, machine/environnement et versions, préconditions/mandat, données fictives, rôles, commande ou étapes navigateur exactes, résultat attendu et obtenu, captures/logs expurgés, fichiers de preuve, écarts, limites et décisionnaire d’acceptation. Conserver les traces brutes non sensibles; ne jamais inclure mot de passe, code, OTP, cookie, jeton, secret client, clé privée ou donnée personnelle.
+
+## 7. Guide opérationnel par US et matrice AC
+
+- `VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` est la matrice exécutable de préparation : 66 AC uniques, type/niveau, scénario opératoire, commande exacte si un test existant la couvre comme référence, résultat attendu, preuve et statut. La commande d’une suite complète ne signifie pas que chaque AC est couvert par une assertion; la colonne de limitation le précise.
+- `../Verification-Guides/README.md` indexe les 29 guides enrichis. Chaque `US-xxx.md` comporte contexte/prérequis, consignes pour exécuter les AC, commande/procédure, résultat requis, dossier de preuve, dimension interface quand pertinente et conclusion. Ces guides sont des plans, pas des résultats exécutés.
+- Les liens des critères sont conservés vers les sources canoniques. Toute modification d’AC exige une mise à jour explicite des sources et une vérification de cohérence.
+
+## 8. Contrôle de cohérence du dossier Phase 6
+
+Depuis la racine du dépôt, lancer :
+
+```powershell
+python scripts/phase6/check_phase6_verification.py
+node scripts/phase6/Check-StoryTracking.mjs
+git diff --check
+```
+
+Le premier contrôle vérifie le nombre/unicité des AC, correspondance exacte avec le backlog, couverture guides/matrice, colonnes de préparation et absence de faux statut d’exécution. Le deuxième contrôle la structure du registre de suivi, pas le produit. `git diff --check` contrôle les espaces/diff. Aucun de ces contrôles ne prouve la qualité des tests ni n’accepte un AC.
+
+## 9. Hors périmètre / portes indépendantes
+
+Pas de nouvelle story, de correction produit, de configuration d’intégration, de désactivation de compte, de destruction de données, de panne injectée réelle, d’appel vers cible réelle, d’achat matériel, de seuil SLA inventé ni de fusion vers `develop`. Toute intégration réelle, essai d’accessibilité utilisateur, opération à risque ou acceptation métier exige le mandat, les ressources, personnes, cible et autorité définis par le workflow et les US. Les écarts de couverture et préparations non faisables sont conservés comme tels.

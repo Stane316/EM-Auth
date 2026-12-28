@@ -1,0 +1,119 @@
+Command: npm test
+Working directory: bench/
+Node: v22.22.3
+
+> em-auth-bench@0.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: T-01 — le manifeste Compose du banc existe
+ok 1 - T-01 — le manifeste Compose du banc existe
+  ---
+  duration_ms: 0.716221
+  type: 'test'
+  ...
+# Subtest: T-02 — service keycloak avec image epinglee 26.8.1
+ok 2 - T-02 — service keycloak avec image epinglee 26.8.1
+  ---
+  duration_ms: 0.395942
+  type: 'test'
+  ...
+# Subtest: T-03 — service postgres avec image epinglee 18.6
+ok 3 - T-03 — service postgres avec image epinglee 18.6
+  ---
+  duration_ms: 1.199005
+  type: 'test'
+  ...
+# Subtest: T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif)
+ok 4 - T-04 — PostgreSQL du banc publie sur 5433 (pas 5432, conflit natif)
+  ---
+  duration_ms: 0.333303
+  type: 'test'
+  ...
+# Subtest: T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique
+ok 5 - T-05 — liaison locale uniquement (127.0.0.1), pas d exposition publique
+  ---
+  duration_ms: 0.285735
+  type: 'test'
+  ...
+# Subtest: T-06 — aucun tag flottant latest
+ok 6 - T-06 — aucun tag flottant latest
+  ---
+  duration_ms: 0.218418
+  type: 'test'
+  ...
+# Subtest: T-11 — volume PostgreSQL monte sur /var/lib/postgresql (convention PG18+)
+ok 7 - T-11 — volume PostgreSQL monte sur /var/lib/postgresql (convention PG18+)
+  ---
+  duration_ms: 0.269139
+  type: 'test'
+  ...
+# Subtest: T-07 — le dossier de fixtures synthetiques existe et est non vide
+ok 8 - T-07 — le dossier de fixtures synthetiques existe et est non vide
+  ---
+  duration_ms: 0.831347
+  type: 'test'
+  ...
+# Subtest: T-08 — fixtures marquees synthetiques et domaines reserves uniquement
+ok 9 - T-08 — fixtures marquees synthetiques et domaines reserves uniquement
+  ---
+  duration_ms: 0.578526
+  type: 'test'
+  ...
+# Subtest: T-08neg — cas negatif : le controle refuse un domaine non reserve
+ok 10 - T-08neg — cas negatif : le controle refuse un domaine non reserve
+  ---
+  duration_ms: 0.150438
+  type: 'test'
+  ...
+# Subtest: T-09 — aucun secret reel dans la configuration du banc
+ok 11 - T-09 — aucun secret reel dans la configuration du banc
+  ---
+  duration_ms: 0.948273
+  type: 'test'
+  ...
+# Subtest: T-09neg — cas negatif : le detecteur rejette un faux secret synthetique
+ok 12 - T-09neg — cas negatif : le detecteur rejette un faux secret synthetique
+  ---
+  duration_ms: 0.273086
+  type: 'test'
+  ...
+# Subtest: T-10 — disponibilite des composants reels (precondition)
+ok 13 - T-10 — disponibilite des composants reels (precondition) # SKIP BLOQUE : Docker absent dans cet environnement — precondition, pas un rouge fonctionnel.
+  ---
+  duration_ms: 3.56359
+  type: 'test'
+  ...
+# Subtest: T-12 — banc demarre et composants joignables => PASS (regression 04-11)
+ok 14 - T-12 — banc demarre et composants joignables => PASS (regression 04-11)
+  ---
+  duration_ms: 0.715811
+  type: 'test'
+  ...
+# Subtest: T-12neg — banc demarre mais Keycloak injoignable => rouge fonctionnel (pas bloque)
+ok 15 - T-12neg — banc demarre mais Keycloak injoignable => rouge fonctionnel (pas bloque)
+  ---
+  duration_ms: 0.189205
+  type: 'test'
+  ...
+# Subtest: T-12b — preconditions absentes => BLOQUE (Docker absent, ou banc arrete)
+ok 16 - T-12b — preconditions absentes => BLOQUE (Docker absent, ou banc arrete)
+  ---
+  duration_ms: 0.159306
+  type: 'test'
+  ...
+# Subtest: T-12c — parsing Windows CRLF de docker compose ps --services
+ok 17 - T-12c — parsing Windows CRLF de docker compose ps --services
+  ---
+  duration_ms: 0.682956
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 255.300446

@@ -1,0 +1,321 @@
+Command: npm run test:s05
+
+> em-auth-app-synthetique@0.0.0 test:s05
+> node --test "tests-s05/*.test.mjs"
+
+TAP version 13
+# Subtest: S05-PRE-01 — environnement DOUBLES valide : Node present, contrat S05 lisible et fictif
+ok 1 - S05-PRE-01 — environnement DOUBLES valide : Node present, contrat S05 lisible et fictif
+  ---
+  duration_ms: 1.066879
+  type: 'test'
+  ...
+# Subtest: S05-PRE-02 — aucun secret requis : le contrat ne contient ni mot de passe ni jeton
+ok 2 - S05-PRE-02 — aucun secret requis : le contrat ne contient ni mot de passe ni jeton
+  ---
+  duration_ms: 1.482405
+  type: 'test'
+  ...
+# Subtest: S05-PRE-03 — banc reel (Keycloak + PostgreSQL) : niveau INTEGRATION, non requis au niveau DOUBLES
+ok 3 - S05-PRE-03 — banc reel (Keycloak + PostgreSQL) : niveau INTEGRATION, non requis au niveau DOUBLES # SKIP Niveau integration execute en 05.4 sur le poste utilisateur. Ici : DOUBLES uniquement. Une panne d IdP reel serait BLOCKED, pas un rouge fonctionnel.
+  ---
+  duration_ms: 0.093807
+  type: 'test'
+  ...
+# Subtest: S05-CTR-01 — D1 : categories P1/P2/P3 et liste d actions sensibles validees en l etat
+ok 4 - S05-CTR-01 — D1 : categories P1/P2/P3 et liste d actions sensibles validees en l etat
+  ---
+  duration_ms: 1.952826
+  type: 'test'
+  ...
+# Subtest: S05-CTR-02 — D2 : fraicheur 5 min, reauthentification a chaque operation critique, refresh silencieux refuse
+ok 5 - S05-CTR-02 — D2 : fraicheur 5 min, reauthentification a chaque operation critique, refresh silencieux refuse
+  ---
+  duration_ms: 0.231883
+  type: 'test'
+  ...
+# Subtest: S05-CTR-03 — D3 : UV required pour enrolement/P2/action sensible, preferred en P1
+ok 6 - S05-CTR-03 — D3 : UV required pour enrolement/P2/action sensible, preferred en P1
+  ---
+  duration_ms: 0.112088
+  type: 'test'
+  ...
+# Subtest: S05-CTR-04 — D4 : challenge >= 32 octets, usage unique, TTL 2 min, attestation none
+ok 7 - S05-CTR-04 — D4 : challenge >= 32 octets, usage unique, TTL 2 min, attestation none
+  ---
+  duration_ms: 0.150138
+  type: 'test'
+  ...
+# Subtest: S05-CTR-05 — Q4 : origine http://localhost:3000 et RP ID localhost (sans schema ni port)
+ok 8 - S05-CTR-05 — Q4 : origine http://localhost:3000 et RP ID localhost (sans schema ni port)
+  ---
+  duration_ms: 0.109369
+  type: 'test'
+  ...
+# Subtest: S05-CTR-06 — R1 : 5 comptes fictifs, habilitations initiateur et approbateur mutuellement exclusives
+ok 9 - S05-CTR-06 — R1 : 5 comptes fictifs, habilitations initiateur et approbateur mutuellement exclusives
+  ---
+  duration_ms: 0.220971
+  type: 'test'
+  ...
+# Subtest: S05-CTR-07 — garde-fous : aucun AAL automatique, aucune degradation OTP, R5 deux sessions du meme compte
+ok 10 - S05-CTR-07 — garde-fous : aucun AAL automatique, aucune degradation OTP, R5 deux sessions du meme compte
+  ---
+  duration_ms: 0.114929
+  type: 'test'
+  ...
+# Subtest: S05-CTR-08 — R2/R4 : preuve simulee par fiche fictive et notification en journal local, sans canal reel
+ok 11 - S05-CTR-08 — R2/R4 : preuve simulee par fiche fictive et notification en journal local, sans canal reel
+  ---
+  duration_ms: 0.083752
+  type: 'test'
+  ...
+# Subtest: S05-CTR-09 — perimetre : sessions globales, copies synchronisees et acces d urgence explicitement hors S05
+ok 12 - S05-CTR-09 — perimetre : sessions globales, copies synchronisees et acces d urgence explicitement hors S05
+  ---
+  duration_ms: 0.318128
+  type: 'test'
+  ...
+# Subtest: S05-CTR-10 — guide pas-a-pas : chaque ecran a une route et chaque message du catalogue est non vide
+ok 13 - S05-CTR-10 — guide pas-a-pas : chaque ecran a une route et chaque message du catalogue est non vide
+  ---
+  duration_ms: 0.50857
+  type: 'test'
+  ...
+# Subtest: S05-T01 — NOMINAL : enrolement fictif autorise, facteur lie au seul bon compte, UV obtenue
+ok 14 - S05-T01 — NOMINAL : enrolement fictif autorise, facteur lie au seul bon compte, UV obtenue
+  ---
+  duration_ms: 2.916773
+  type: 'test'
+  ...
+# Subtest: S05-T02a — REFUS : invitation expiree => aucun facteur lie
+ok 15 - S05-T02a — REFUS : invitation expiree => aucun facteur lie
+  ---
+  duration_ms: 0.381819
+  type: 'test'
+  ...
+# Subtest: S05-T02b — REFUS : invitation rejouee (deja utilisee) => aucun facteur lie
+ok 16 - S05-T02b — REFUS : invitation rejouee (deja utilisee) => aucun facteur lie
+  ---
+  duration_ms: 0.313166
+  type: 'test'
+  ...
+# Subtest: S05-T02c — REFUS : mauvais destinataire (session != destinataire de l invitation)
+ok 17 - S05-T02c — REFUS : mauvais destinataire (session != destinataire de l invitation)
+  ---
+  duration_ms: 0.242259
+  type: 'test'
+  ...
+# Subtest: S05-T02d — REFUS : UV non obtenue a l enrolement (D3 = required)
+ok 18 - S05-T02d — REFUS : UV non obtenue a l enrolement (D3 = required)
+  ---
+  duration_ms: 0.343818
+  type: 'test'
+  ...
+# Subtest: S05-T02e — REFUS : session absente ou non authentifiee => aucun enrolement
+ok 19 - S05-T02e — REFUS : session absente ou non authentifiee => aucun enrolement
+  ---
+  duration_ms: 0.221273
+  type: 'test'
+  ...
+# Subtest: S05-T03 — NOMINAL : action sensible autorisee avec preuve forte, UV et fraiche
+ok 20 - S05-T03 — NOMINAL : action sensible autorisee avec preuve forte, UV et fraiche
+  ---
+  duration_ms: 3.556725
+  type: 'test'
+  ...
+# Subtest: S05-T04a — REFUS : origine non conforme
+ok 21 - S05-T04a — REFUS : origine non conforme
+  ---
+  duration_ms: 0.479386
+  type: 'test'
+  ...
+# Subtest: S05-T04b — REFUS : RP ID non conforme
+ok 22 - S05-T04b — REFUS : RP ID non conforme
+  ---
+  duration_ms: 0.343933
+  type: 'test'
+  ...
+# Subtest: S05-T04c — REFUS : challenge invalide, expire ou rejoue (D4)
+ok 23 - S05-T04c — REFUS : challenge invalide, expire ou rejoue (D4)
+  ---
+  duration_ms: 0.297578
+  type: 'test'
+  ...
+# Subtest: S05-T03b — REFUS : UV absente pour une action sensible (D3 = required)
+ok 24 - S05-T03b — REFUS : UV absente pour une action sensible (D3 = required)
+  ---
+  duration_ms: 0.328929
+  type: 'test'
+  ...
+# Subtest: S05-T03c — REFUS (REQ-13-20) : preuve trop ancienne ; un refresh silencieux n est pas une preuve
+ok 25 - S05-T03c — REFUS (REQ-13-20) : preuve trop ancienne ; un refresh silencieux n est pas une preuve
+  ---
+  duration_ms: 0.354391
+  type: 'test'
+  ...
+# Subtest: S05-T03d — REFUS (D2) : operation critique exige une preuve produite pour cette operation
+ok 26 - S05-T03d — REFUS (D2) : operation critique exige une preuve produite pour cette operation
+  ---
+  duration_ms: 0.235437
+  type: 'test'
+  ...
+# Subtest: S05-T05a — REFUS : facteur absent ou incompatible => assistance sure, aucune bascule OTP/SMS
+ok 27 - S05-T05a — REFUS : facteur absent ou incompatible => assistance sure, aucune bascule OTP/SMS
+  ---
+  duration_ms: 1.196163
+  type: 'test'
+  ...
+# Subtest: S05-T05b — REFUS (REQ-13-05) : OTP seul ne satisfait jamais une action sensible
+ok 28 - S05-T05b — REFUS (REQ-13-05) : OTP seul ne satisfait jamais une action sensible
+  ---
+  duration_ms: 0.96256
+  type: 'test'
+  ...
+# Subtest: S05-T06a — REFUS : preuve independante manquante => dossier suspendu
+ok 29 - S05-T06a — REFUS : preuve independante manquante => dossier suspendu
+  ---
+  duration_ms: 2.999495
+  type: 'test'
+  ...
+# Subtest: S05-T06b — REFUS : un nouveau contact fourni par le demandeur n est PAS une preuve independante
+ok 30 - S05-T06b — REFUS : un nouveau contact fourni par le demandeur n est PAS une preuve independante
+  ---
+  duration_ms: 0.31649
+  type: 'test'
+  ...
+# Subtest: S05-T07a — REFUS : l initiateur approuve son propre dossier (meme compte, meme session)
+ok 31 - S05-T07a — REFUS : l initiateur approuve son propre dossier (meme compte, meme session)
+  ---
+  duration_ms: 0.480866
+  type: 'test'
+  ...
+# Subtest: S05-T07b — REFUS (R5) : meme compte, DEUX SESSIONS distinctes => toujours refuse
+ok 32 - S05-T07b — REFUS (R5) : meme compte, DEUX SESSIONS distinctes => toujours refuse
+  ---
+  duration_ms: 0.387382
+  type: 'test'
+  ...
+# Subtest: S05-T07c — REFUS : approbateur non habilite (alice, admin ou mallory)
+ok 33 - S05-T07c — REFUS : approbateur non habilite (alice, admin ou mallory)
+  ---
+  duration_ms: 0.468349
+  type: 'test'
+  ...
+# Subtest: S05-T07d — NOMINAL : approbateur distinct et habilite + preuve independante => reprise autorisee
+ok 34 - S05-T07d — NOMINAL : approbateur distinct et habilite + preuve independante => reprise autorisee
+  ---
+  duration_ms: 0.295782
+  type: 'test'
+  ...
+# Subtest: S05-T07e — REFUS : approbateur distinct mais preuve independante absente => pas de reprise
+ok 35 - S05-T07e — REFUS : approbateur distinct mais preuve independante absente => pas de reprise
+  ---
+  duration_ms: 0.999466
+  type: 'test'
+  ...
+# Subtest: S05-T07f — INVALIDATION : la cible ou le canal change en cours de dossier
+ok 36 - S05-T07f — INVALIDATION : la cible ou le canal change en cours de dossier
+  ---
+  duration_ms: 0.666843
+  type: 'test'
+  ...
+# Subtest: S05-T08 — perte legitime + notification impossible : reprise seulement apres preuve et double controle, echec trace et escalade
+ok 37 - S05-T08 — perte legitime + notification impossible : reprise seulement apres preuve et double controle, echec trace et escalade
+  ---
+  duration_ms: 0.904503
+  type: 'test'
+  ...
+# Subtest: S05-T07g — REFUS : aucun approbateur disponible => attente, action sensible refusee (pas d approuveur de complaisance)
+ok 38 - S05-T07g — REFUS : aucun approbateur disponible => attente, action sensible refusee (pas d approuveur de complaisance)
+  ---
+  duration_ms: 0.47337
+  type: 'test'
+  ...
+# Subtest: S05-T09a — NOMINAL du retrait : le facteur retire est refuse par le service de test
+ok 39 - S05-T09a — NOMINAL du retrait : le facteur retire est refuse par le service de test
+  ---
+  duration_ms: 3.611353
+  type: 'test'
+  ...
+# Subtest: S05-T09b — LIMITE OBLIGATOIRE : le retrait ne doit PAS pretendre revoquer sessions et copies synchronisees
+ok 40 - S05-T09b — LIMITE OBLIGATOIRE : le retrait ne doit PAS pretendre revoquer sessions et copies synchronisees
+  ---
+  duration_ms: 0.464104
+  type: 'test'
+  ...
+# Subtest: S05-T10a — NOMINAL poste partage : apres fermeture, aucune donnee du compte precedent n est accessible
+ok 41 - S05-T10a — NOMINAL poste partage : apres fermeture, aucune donnee du compte precedent n est accessible
+  ---
+  duration_ms: 0.394483
+  type: 'test'
+  ...
+# Subtest: S05-T10b — REFUS : donnees residuelles du compte precedent => echec signale, pas de succes implicite
+ok 42 - S05-T10b — REFUS : donnees residuelles du compte precedent => echec signale, pas de succes implicite
+  ---
+  duration_ms: 0.326651
+  type: 'test'
+  ...
+# Subtest: S05-T10c — assistance accessible : MFA maintenue, aucune desactivation generale (REQ-13-30)
+ok 43 - S05-T10c — assistance accessible : MFA maintenue, aucune desactivation generale (REQ-13-30)
+  ---
+  duration_ms: 0.433107
+  type: 'test'
+  ...
+# Subtest: S05-HERIT-01 — S04 authz : authentifie ne veut pas dire autorise (refus sur conserve en PASS)
+ok 44 - S05-HERIT-01 — S04 authz : authentifie ne veut pas dire autorise (refus sur conserve en PASS)
+  ---
+  duration_ms: 2.88669
+  type: 'test'
+  ...
+# Subtest: S05-HERIT-02 — S04 CSRF : jeton absent, vide ou errone = refus (conserve en PASS)
+ok 45 - S05-HERIT-02 — S04 CSRF : jeton absent, vide ou errone = refus (conserve en PASS)
+  ---
+  duration_ms: 3.303868
+  type: 'test'
+  ...
+# Subtest: S05-HERIT-03 — S04 session : cookie opaque HttpOnly/SameSite et rotation anti-fixation (conserve en PASS)
+ok 46 - S05-HERIT-03 — S04 session : cookie opaque HttpOnly/SameSite et rotation anti-fixation (conserve en PASS)
+  ---
+  duration_ms: 0.956559
+  type: 'test'
+  ...
+# Subtest: S05-NIV-01 — vrai navigateur + authentificateur VIRTUEL (ceremonie WebAuthn reelle, origine/RP ID, drapeau UV)
+ok 47 - S05-NIV-01 — vrai navigateur + authentificateur VIRTUEL (ceremonie WebAuthn reelle, origine/RP ID, drapeau UV) # SKIP BLOCKED / NON EXECUTE : requiert le poste utilisateur, un navigateur et un authentificateur virtuel._prevu en 05.4 apres feu vert. Ne prouve pas la compatibilite physique.
+  ---
+  duration_ms: 0.530342
+  type: 'test'
+  ...
+# Subtest: S05-NIV-02 — authentificateur PHYSIQUE reel autorise (cle ou telephone existant)
+ok 48 - S05-NIV-02 — authentificateur PHYSIQUE reel autorise (cle ou telephone existant) # SKIP NON EXECUTE : aucun materiel physique confirme ni autorise a ce jour (Q2 = virtuels d abord, aucun achat). Absence = limite documentee, pas un echec.
+  ---
+  duration_ms: 0.084888
+  type: 'test'
+  ...
+# Subtest: S05-NIV-03 — SEPARATION HUMAINE : deux personnes habilitees distinctes
+ok 49 - S05-NIV-03 — SEPARATION HUMAINE : deux personnes habilitees distinctes # SKIP NON DEMONTRE : Q3 = simulation de roles par un seul operateur. R3 indique deux personnes identifiees pour le pilote futur, mais aucune habilitation verifiee. Bloquant pour un pilote reel.
+  ---
+  duration_ms: 0.068601
+  type: 'test'
+  ...
+# Subtest: S05-NIV-04 — IdP REEL (Keycloak) sur le banc : integration WebAuthn
+ok 50 - S05-NIV-04 — IdP REEL (Keycloak) sur le banc : integration WebAuthn # SKIP NON EXECUTE en 05.3 : niveau integration reserve a 05.4 sur le poste. Une panne d IdP reel serait BLOCKED, jamais un rouge fonctionnel.
+  ---
+  duration_ms: 0.057568
+  type: 'test'
+  ...
+# Subtest: S05-NIV-05 — revocation globale des sessions et copies de passkey synchronisees
+ok 51 - S05-NIV-05 — revocation globale des sessions et copies de passkey synchronisees # SKIP HORS PERIMETRE S05 : objet du sprint S06, sur mandat distinct. Aucun resultat S05 ne peut etre transpose.
+  ---
+  duration_ms: 0.056517
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 6
+# todo 0
+# duration_ms 384.991144
