@@ -33,7 +33,19 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 | L | [Standard documentaire des implémentations](IMPLEMENTATION-DOCUMENTATION-STANDARD.md) | Contenu exigé des masters et prompts Implementation/Sprint/Sous-phase, chemins exacts, 24 rubriques autonomes et portes de création. |
 | M | [Dossiers et brouillons documentaires](../../Implementations/README.md) | 10 masters/prompts d’implémentation, 14 masters/prompts de sprint, 43 prompts de sous-phase; inventoriés au livrable F comme brouillons non définitifs, non approuvés et non exécutés. |
 
-### Matrices et preuves de contrôle
+### Matrices de contrôle obligatoires (16.1–16.5)
+
+Ces vues de contrôle complètent les matrices détaillées des Phases 2, 3, 5 et 6. Elles sont dérivées par identifiants stables et ne remplacent pas le backlog, les registres d’état/acceptation ni les sources de Phase 5. Les mappings sont des propositions de planification; une ligne ou un fichier ne prouve ni exécution ni acceptation.
+
+| Référence | Matrice | Contrôle rendu possible |
+|---|---|---|
+| 16.1 | [`BACKLOG-COVERAGE-MATRIX.csv`](BACKLOG-COVERAGE-MATRIX.csv) | Epic → US → AC → capacité → implémentation fonctionnelle → sprint/sous-phase; une ligne par AC et couverture vérifiée contre les crosswalks sources. |
+| 16.2 | [`HISTORICAL-RECONCILIATION-CONTROL-MATRIX.csv`](HISTORICAL-RECONCILIATION-CONTROL-MATRIX.csv) | Ancien sprint/sous-phase, état réel documenté, travail récupérable, destination, décision et références; événements/addenda sont distingués des sous-phases. La source détaillée reste [`HISTORICAL-RECONCILIATION.csv`](HISTORICAL-RECONCILIATION.csv). |
+| 16.3 | [`IMPLEMENTATION-DEPENDENCY-CONTROL-MATRIX.csv`](IMPLEMENTATION-DEPENDENCY-CONTROL-MATRIX.csv) | Graphe explicite des dépendances entre E00 et I01–I07, nature (requise/conditionnelle/transverse), justification et effet d’ordre; ne crée pas de calendrier. |
+| 16.4 | [`AC-VERIFICATION-CONTROL-MATRIX.csv`](AC-VERIFICATION-CONTROL-MATRIX.csv) | Pour chaque US/AC : test ou procédure prévue, vérification technique, observation visuelle/UX, préconditions, résultat attendu et preuve; NON EXÉCUTÉ et NON ACCEPTÉ restent explicites. |
+| 16.5 | [`PROMPT-PREPARATION-CONTROL-MATRIX.csv`](PROMPT-PREPARATION-CONTROL-MATRIX.csv) | Inventaire complet des 91 masters/lancements/prompts prévus avec implémentation, sprint, sous-phase, chemin, lectures requises et dépendances; brouillons non définitifs/non approuvés/non autorisés. |
+
+**Conventions d’identifiants :** les matrices 16.1/16.3 utilisent les identifiants fonctionnels E00/I01–I07; les matrices de préparation de prompts utilisent IMP-01–IMP-10, clés documentaires de Phase 3. Les liens AC-par-AC entre ces deux nomenclatures sont conservés dans les crosswalks; elles ne sont pas des alias interchangeables.
 
 - [Transcriptions des vérifications de baseline Phase 6](../Phase6-Verification-Evidence/README.md) : sorties brutes des quatre suites locales rejouées, SHA-256 et limites de preuve; aucune acceptation produit.
 - [`AC-IMPLEMENTATION-CROSSWALK.csv`](AC-IMPLEMENTATION-CROSSWALK.csv) : 66 lignes AC, chacune liée à une capacité, une implémentation, un incrément indicatif, une contribution historique et un statut d’acceptation conservé.
@@ -54,7 +66,7 @@ Statuts distincts : **fait observé**, **rapport historique**, **recommandation*
 
 ## Vérification d’intégrité du dossier
 
-Le contrôle documentaire de livraison vérifie les 66 identifiants AC uniques, les 29 US, l’enabler E00 et les sept implémentations fonctionnelles I01–I07, les 14 Rxx, les 64 entrées de réconciliation (58 sous-phases planifiées plus six addenda/événements/snapshots), la couverture de chaque story/AC et les liens internes existants. Les relectures de détail restent nécessaires pour l’acceptation par les responsables. Aucun contrôle ne franchit une porte G1–G5 ni ne certifie le produit.
+Le contrôle documentaire de livraison vérifie les 66 identifiants AC uniques, les 29 US, l’enabler E00 et les sept implémentations fonctionnelles I01–I07, les 14 Rxx, les 64 entrées de réconciliation (58 sous-phases planifiées plus six addenda/événements/snapshots), la couverture de chaque story/AC et les liens internes existants. Le contrôle dédié des nouvelles matrices se lance par `python scripts/phase7/check_control_matrices.py`; il vérifie les jointures AC↔Epic/US/capacité/implémentation/sprint/sous-phase, l’alignement historique vers la source, la présence des dépendances fonctionnelles, 66 stratégies de vérification et les 91 lignes de préparation de prompts avec leurs chemins de documents. Ces contrôles sont structurels/documentaires uniquement. Les relectures de détail restent nécessaires pour l’acceptation par les responsables. Aucun contrôle ne franchit une porte G1–G5 ni ne certifie le produit.
 
 ## Navigation, nommage et mise à jour
 

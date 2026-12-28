@@ -7,7 +7,7 @@ Les fichiers correspondants sous `Docs/Implementations/` existent à l’état d
 
 ## Inventaire de la bibliothèque cible à finaliser ultérieurement
 
-Le CSV énumère chaque livrable avec son type, son ID d’unité, son chemin exact, ses AC associés et les chemins des sources à relire. Les entrées `TARGET-*` ne sont pas des prompts finaux : elles indiquent un fichier brouillon existant et son contrat de révision, afin de ne pas réinventer la bibliothèque lors d’une étape autorisée. L’ordre de lecture et les sources spécifiques par sous-phase sont consignés dans ces enregistrements. Les fichiers `PROMPT.md` de sous-phase doivent être revus unité par unité après décision sur cette phase; aucune approbation collective n’est déduite.
+Le CSV énumère chaque livrable avec son type, son ID d’unité, son chemin exact, ses AC associés et les chemins des sources à relire. La vue 16.5, [`PROMPT-PREPARATION-CONTROL-MATRIX.csv`](PROMPT-PREPARATION-CONTROL-MATRIX.csv), consolide les mêmes 91 entrées avec Implementation/Sprint/Sous-phase, lectures obligatoires et dépendances. Les entrées `TARGET-*` ne sont pas des prompts finaux : elles indiquent un fichier brouillon existant et son contrat de révision, afin de ne pas réinventer la bibliothèque lors d’une étape autorisée. L’ordre de lecture et les sources spécifiques par sous-phase sont consignés dans ces enregistrements. Les fichiers `PROMPT.md` de sous-phase doivent être revus unité par unité après décision sur cette phase; aucune approbation collective n’est déduite.
 
 ## Constat des fichiers historiques
 

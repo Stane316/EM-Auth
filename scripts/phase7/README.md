@@ -12,6 +12,9 @@ python3 -m venv .venv-phase7
 python3 scripts/phase7/build_reference_docs.py
 .venv-phase7/bin/python scripts/phase7/generate_word_docs.py
 python3 scripts/phase7/check_phase7_docs.py
+python3 scripts/phase7/check_control_matrices.py
 ```
+
+The control-matrix check validates the documentary joins for coverage, historical reconciliation, implementation dependencies, per-AC verification, and the 91-row prompt-preparation inventory. It does not execute product tests, authorize prompts, or accept ACs.
 
 The generated Word files are derived reading copies. Edit Markdown, rerun the generator and review both formats; never edit a `.docx` as a substitute for changing the Markdown source. The acceptance register and per-story guides derive from the canonical backlog, Phase 4 observation CSV and Phase 6 current status register. Generator output does not prove test execution or acceptance.
