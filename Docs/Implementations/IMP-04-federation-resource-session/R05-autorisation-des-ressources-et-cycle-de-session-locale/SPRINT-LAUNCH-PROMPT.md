@@ -1,6 +1,6 @@
 # SPRINT-LAUNCH-PROMPT — R05: Autorisation des ressources et cycle de session locale
 
-**Préparé / non exécuté. Aucun lancement n’est autorisé par ce fichier.**
+**Statut : BROUILLON détaillé existant — NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.**
 
 ## Avant toute action
 

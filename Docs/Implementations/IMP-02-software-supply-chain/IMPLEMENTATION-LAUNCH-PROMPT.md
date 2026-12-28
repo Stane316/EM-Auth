@@ -1,6 +1,6 @@
 # IMPLEMENTATION-LAUNCH-PROMPT — IMP-02: Établit la chaîne de livraison et le cycle de vie des dépendances
 
-**Statut de ce prompt: préparé / non exécuté. Il ne constitue pas un mandat.**
+**Statut : BROUILLON détaillé existant — NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.**
 
 ## Mission
 

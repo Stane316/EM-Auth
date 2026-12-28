@@ -3,7 +3,7 @@
 ## 1. Identité de mission
 
 - ID: **R05-B**; sprint: **R05**; implémentation(s) liées aux AC: **IMP-04**.
-- Version: 1.0; préparation: 2026-11-03; statut: préparé, non exécuté. Cette identité de préparation ne donne aucune autorisation d’action.
+- Version: 1.0; préparation: 2026-11-03; statut: BROUILLON détaillé existant, non définitif / non approuvé / non autorisé. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.
 
 ## 2. Contexte de l’implémentation
 

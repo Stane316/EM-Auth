@@ -1,7 +1,13 @@
 # Registre de réemploi et de préparation des prompts
 
-**Statut :** inventaire et préparation uniquement. Les prompts historiques restent archivés; aucun prompt définitif de la nouvelle bibliothèque n’est rédigé ou autorisé par ce plan.
-**Registre historique :** [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) (58 unités avec prompt historique repéré + 56 fiches génériques PP proposées précédemment = 114 lignes). Pour le découpage Phase 5 à jour, les 56 PP-Rxx génériques sont conservées comme trace et remplacées par les [43 sous-phases adaptées](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md) et leur [registre structuré](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv). Aucun prompt final n'est rédigé ou autorisé.
+**Statut :** registre de réemploi historique et inventaire de la bibliothèque cible; cette étape ne finalise ni n’autorise aucun prompt d’exécution.
+**Registre unifié :** [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) conserve 114 lignes historiques (58 unités avec prompt repéré + 56 propositions génériques PP-Rxx) et ajoute 91 fiches de bibliothèque cible avec IDs, chemins exacts, AC et références documentaires : 10 Implementation Masters + 10 prompts de lancement d’implémentation, 14 Sprint Masters + 14 prompts de lancement de sprint, et 43 prompts de sous-phase.
+
+Les fichiers correspondants sous `Docs/Implementations/` existent à l’état de **brouillons détaillés produits antérieurement**, marqués désormais `NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ`. La directive actuelle ne demande pas de les finaliser, d’en créer davantage ni de lancer une unité. Le CSV sert à déterminer exactement ce qui devra être revu/finalisé ultérieurement, sans convertir les brouillons en autorisation. Les 56 PP-Rxx restent conservées comme historique; le découpage actuel est celui des [43 sous-phases Phase 5](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md) et de leur [registre structuré](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv).
+
+## Inventaire de la bibliothèque cible à finaliser ultérieurement
+
+Le CSV énumère chaque livrable avec son type, son ID d’unité, son chemin exact, ses AC associés et les chemins des sources à relire. Les entrées `TARGET-*` ne sont pas des prompts finaux : elles indiquent un fichier brouillon existant et son contrat de révision, afin de ne pas réinventer la bibliothèque lors d’une étape autorisée. L’ordre de lecture et les sources spécifiques par sous-phase sont consignés dans ces enregistrements. Les fichiers `PROMPT.md` de sous-phase doivent être revus unité par unité après décision sur cette phase; aucune approbation collective n’est déduite.
 
 ## Constat des fichiers historiques
 
@@ -44,4 +50,4 @@ Ces entrées ne sont que des fiches de préparation. Elles ne contiennent pas le
 - Décrire explicitement données fictives, secrets interdits, surface autorisée, sauvegarde/restauration, arrêt et retour arrière; pas d’accès tiers, d’achat, de publication, de pilote ou de production sans décision correspondante.
 - Terminer à l’unité autorisée, avec preuves expurgées, AC mis à jour dans registre canonique, limites/décisions et transmission. Pas d’exécution du Rxx suivant.
 
-La génération complète de prompts finaux est volontairement **hors livrable de cette étape**; elle sera un travail distinct après décision de validation.
+La production de prompts finaux approuvés demeure **hors de cette étape**. Les brouillons présents sont seulement inventoriés et étiquetés non définitifs; toute finalisation/approbation future sera distincte et unité par unité après revue des sources, prérequis et autorisations.

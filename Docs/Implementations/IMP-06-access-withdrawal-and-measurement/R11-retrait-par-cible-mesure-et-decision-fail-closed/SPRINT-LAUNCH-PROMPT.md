@@ -1,6 +1,6 @@
 # SPRINT-LAUNCH-PROMPT — R11: Retrait par cible, mesure et décision fail-closed
 
-**Préparé / non exécuté. Aucun lancement n’est autorisé par ce fichier.**
+**Statut : BROUILLON détaillé existant — NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.**
 
 ## Avant toute action
 

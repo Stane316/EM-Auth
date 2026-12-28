@@ -11,7 +11,7 @@ Ce dossier réorganise les besoins approuvés du cahier des charges v3 et le bac
 
 Le plan retient l’**option C** : chaque implémentation fonctionnelle rassemble un domaine utilisateur cohérent et se termine par une capacité opérationnelle, exercée sur un périmètre qualifié et démontrée par des preuves adaptées. La préparation documentaire et les fondations sont un enabler distinct : elles ne sont pas présentées comme une capacité produit acceptée.
 
-**Limites :** aucun AC n’est réécrit; aucune story n’est réputée acceptée; aucun résultat de test historique ne devient actuel; les incréments R01–R14 demeurent une orientation de planification, non un calendrier ni une autorisation d’exécution. La Phase 5 détaille 14 fiches sprint et 43 sous-phases. Les masters et prompts Phase 7 sont maintenant préparés sous `Docs/Implementations/`; ils demeurent non exécutés et ne valent pas autorisation de lancer une unité.
+**Limites :** aucun AC n’est réécrit; aucune story n’est réputée acceptée; aucun résultat de test historique ne devient actuel; les incréments R01–R14 demeurent une orientation de planification, non un calendrier ni une autorisation d’exécution. La Phase 5 détaille 14 fiches sprint et 43 sous-phases. Des brouillons détaillés de masters et prompts Phase 7 existent sous `Docs/Implementations/`; ils sont non définitifs, non approuvés et non exécutés. Le registre F inventorie la bibliothèque à finaliser; aucun lancement n’est autorisé.
 
 **Architecture documentaire :** conserver `Docs/Product-Management/IMPLEMENTATION-PLAN/` comme source de planification, réutiliser les documents existants et indexer `Blueprint/` uniquement comme historique, sans déplacer les archives. Le modèle des masters et prompts par unité est dans [`IMPLEMENTATION-DOCUMENTATION-STANDARD.md`](IMPLEMENTATION-DOCUMENTATION-STANDARD.md); les livrables préparés et la décision de nommage AC-par-AC sont indexés dans [`Docs/Implementations/README.md`](../../Implementations/README.md). Les prompts ne valent jamais autorisation d’exécution.
 
@@ -25,13 +25,13 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 | D | [Plan directeur](IMPLEMENTATION-ROADMAP.md) | Ordre, dépendances, résultats de sortie et portes des implémentations. |
 | E | [Réconciliation historique](HISTORICAL-RECONCILIATION.csv) | Unité par unité : conserver, réutiliser, réaffecter, scinder, réviser ou laisser en attente. |
 | F | [Organisation des incréments et Phase 5](SPRINT-ORGANIZATION.md) | Index du détail des 14 sprints et 43 sous-phases, sorties, dépendances et critères de fin. |
-| G | [Registre de réemploi des prompts](PROMPT-REUSE-REGISTER.md) | Prompts S01–S12 à réutiliser/réviser/remplacer et fiches futures à préparer; pas de prompts finaux. |
+| G | [Registre de réemploi des prompts](PROMPT-REUSE-REGISTER.md) | Sources historiques et inventaire ciblé de 91 livrables (références exactes/AC); brouillons existants identifiés non définitifs, sans finalisation ni autorisation. |
 | H | [Tests et démonstrations — Phase 6](TEST-AND-DEMONSTRATION-STRATEGY.md) | PDD/test-first, commandes vérifiées, niveaux de preuve, UX/E2E, statuts et portes. |
 | I | [Décisions et risques](DECISIONS-AND-RISKS.md) | Arbitrages, hypothèses, risques, portes et architecture documentaire cible. |
 | J | [Guides opératoires par story](../Verification-Guides/README.md) | 29 procédures à utiliser lors de chaque US, reliées aux critères et à la matrice. |
 | K | [Architecture documentaire cible](TARGET-DOCUMENTATION-ARCHITECTURE.md) | État observé, navigation, autorité des sources, emplacement futur conditionnel des implémentations et décisions à valider; aucune restructuration implicite. |
 | L | [Standard documentaire des implémentations](IMPLEMENTATION-DOCUMENTATION-STANDARD.md) | Contenu exigé des masters et prompts Implementation/Sprint/Sous-phase, chemins exacts, 24 rubriques autonomes et portes de création. |
-| M | [Dossiers et prompts préparés](../../Implementations/README.md) | 10 masters/prompts d’implémentation, 14 masters/prompts de sprint, 43 prompts de sous-phase; ordre de lecture propre à chaque unité, chemins exacts, preuves et statuts réalisation/acceptation distincts; non exécutés, sans autorisation automatique. |
+| M | [Dossiers et brouillons documentaires](../../Implementations/README.md) | 10 masters/prompts d’implémentation, 14 masters/prompts de sprint, 43 prompts de sous-phase; inventoriés au livrable F comme brouillons non définitifs, non approuvés et non exécutés. |
 
 ### Matrices et preuves de contrôle
 
@@ -40,7 +40,7 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 - [`DEPENDENCY-AND-READINESS-MATRIX.csv`](DEPENDENCY-AND-READINESS-MATRIX.csv) : 14 incréments, dépendances, prérequis, état de préparation et portes de sortie.
 - [`VERIFICATION-AND-DEMONSTRATION-MATRIX.csv`](VERIFICATION-AND-DEMONSTRATION-MATRIX.csv) : 66 AC, exigences/T13, statuts historiques conservés, types/scénarios/commandes, résultats attendus, preuves à retenir, limites et statut de préparation (non exécuté).
 - [`HISTORICAL-RECONCILIATION.csv`](HISTORICAL-RECONCILIATION.csv) : 64 entrées d’audit (58 sous-phases planifiées S01–S12, addendum S02.5 et 5 snapshots/événements complémentaires S05.6–S05.8, S06.8 et S06-POINT-AVANCEMENT), avec sources et décision proposée. Les trois événements S05 sont des corrections/preuves, pas des sous-sprints originaux supplémentaires.
-- [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) : 58 références historiques et 56 fiches génériques PP-Rxx antérieures (conservées comme trace); elles sont remplacées pour le découpage Phase 5 par les 43 fiches spécifiques de [`PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/`](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/README.md). Total historique du registre : 114 enregistrements, sans prompts finaux.
+- [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) : 114 lignes historiques (58 prompts repérés et 56 fiches PP-Rxx) + 91 fiches de bibliothèque cible avec chemins exacts; elles sont complétées pour le découpage Phase 5 par les 43 fiches spécifiques de [`PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/`](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/README.md). Total du registre : 205 enregistrements (114 historiques + 91 cibles); les brouillons présents ne sont pas des prompts définitifs approuvés.
 
 ## Autorité des sources et conventions
 

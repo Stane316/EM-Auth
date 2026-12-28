@@ -1,6 +1,6 @@
 # IMPLEMENTATION-LAUNCH-PROMPT — IMP-09: Démontre la continuité et des objectifs de service convenus
 
-**Statut de ce prompt: préparé / non exécuté. Il ne constitue pas un mandat.**
+**Statut : BROUILLON détaillé existant — NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.**
 
 ## Mission
 

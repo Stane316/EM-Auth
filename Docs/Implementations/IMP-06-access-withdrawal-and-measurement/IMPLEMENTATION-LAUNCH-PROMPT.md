@@ -1,6 +1,6 @@
 # IMPLEMENTATION-LAUNCH-PROMPT — IMP-06: Retire l’accès et rend chaque cible vérifiable
 
-**Statut de ce prompt: préparé / non exécuté. Il ne constitue pas un mandat.**
+**Statut : BROUILLON détaillé existant — NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.**
 
 ## Mission
 

@@ -1,6 +1,6 @@
 # Dossiers de préparation des implémentations
 
-**État documentaire :** préparé le 2026-11-03; aucun sprint, sous-phase ou changement produit n’a été exécuté par la création de ces fichiers. Les statuts d’acceptation restent ceux des sources, sans promotion.
+**État documentaire :** brouillons détaillés préparés antérieurement et inventoriés dans `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`; ils ne sont pas les prompts d’exécution définitifs et ne sont ni approuvés ni autorisés. Aucun sprint, sous-phase ou changement produit n’a été exécuté; les statuts d’acceptation restent ceux des sources.
 
 ## Référentiel d’identifiants et règle de lecture
 
@@ -49,4 +49,6 @@ Références principales : `Docs/Product-Management/IMPLEMENTATION-PLAN/IMPLEMEN
 
 Masters, tests, commandes et prompts sont des références de préparation, pas une séquence mécanique. À l’exécution, revalider leur pertinence et comparer les alternatives en cas d’obstacle; adopter une meilleure approche vérifiée lorsque l’autorité le permet. Tracer le changement, sa justification, ses effets et les documents/tests mis à jour, sans affaiblir les exigences. Les décisions techniques ordinaires restent autonomes; les choix structurants, de périmètre, produit, à risque ou irréversibles exigent l’arbitrage compétent. Suivre `WORKFLOW_DE_TRAVAIL.md` §§5.1–5.5. Statuts contrôlés distincts par story/AC : réalisation `Non commencée` / `En cours` / `Réalisée` / `Partiellement réalisée` / `Bloquée`; acceptation `Non vérifiée` / `En vérification` / `Conforme` / `Partiellement conforme` / `Non conforme` / `Non applicable avec justification`. Rattacher chaque preuve à un AC précis, au commit/version, à l’environnement, à la méthode, à l’observable et aux limites. La clôture exige les preuves prévues, la couverture des parcours/contrôles applicables, les blocages/risques et la documentation à jour; la présence du code ne constitue pas une acceptation.
 
-**Interdiction de lancement implicite :** ces masters et prompts sont des spécifications documentaires, pas une autorisation d’implémentation, une validation produit, un feu vert de cible réelle ou une acceptation d’AC. Chaque lancement exige les autorisations et portes du workflow en vigueur.
+**Limite de cette étape :** ne pas finaliser ni exécuter systématiquement ces brouillons. Le registre F définit le périmètre exact à revoir/finaliser plus tard, unité par unité.
+
+**Interdiction de lancement implicite :** ces masters et brouillons de prompts sont des spécifications documentaires, pas une autorisation d’implémentation, une validation produit, un feu vert de cible réelle ou une acceptation d’AC. Chaque lancement exige les autorisations et portes du workflow en vigueur.

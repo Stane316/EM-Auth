@@ -1,6 +1,6 @@
 # IMPLEMENTATION-LAUNCH-PROMPT — IMP-03: Gouverne le cycle de vie des identités, opérations et traces
 
-**Statut de ce prompt: préparé / non exécuté. Il ne constitue pas un mandat.**
+**Statut : BROUILLON détaillé existant — NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.**
 
 ## Mission
 
