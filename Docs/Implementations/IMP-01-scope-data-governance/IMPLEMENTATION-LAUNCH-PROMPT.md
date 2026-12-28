@@ -38,13 +38,19 @@ Préparer, sous les autorisations de la session et du dépôt, les unités plani
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-FICHES.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md` *(présent au commit de préparation)*
 
+## Initiative technique et adaptation
+
+Ces plans, tests et commandes sont des références de préparation, pas une séquence mécanique. Réévaluer le contexte réel, les versions, outils et architecture au lancement. Face à un obstacle : décrire le symptôme, examiner les causes et les sources, consulter la documentation disponible et rechercher si nécessaire, comparer les solutions (bénéfices, limites, risques, coûts, compatibilité, maintenance, réversibilité), puis recommander et appliquer la meilleure option dans l’autorité déjà donnée. Ne pas s’arrêter au premier échec; continuer les travaux indépendants et sûrs.
+
+Si une commande, un test, une dépendance ou une organisation devient inadapté, adopter une alternative vérifiée pertinente en explicitant l’écart, le motif, les conséquences et les options comparées. Mettre à jour les documents, tests, commandes et traces touchés; garder des exigences et preuves au moins équivalentes. Aucune substitution silencieuse ni commande devinée. Les choix techniques ordinaires et réversibles se prennent sans sollicitation mineure. Pour architecture structurante, périmètre, dépendance à risque, décision produit, dépense, juridique ou action irréversible/majeure, présenter une recommandation argumentée et obtenir l’arbitrage requis avant d’agir. Justifier les outils/dépendances importants et leurs impacts de sécurité, coût et maintenance, selon `WORKFLOW_DE_TRAVAIL.md` §§5.1–5.5.
+
 ## Procédure bornée
 
 1. Vérifier existence et lire chaque référence ci-dessus; une absence ou ambiguïté rend le travail dépendant `BLOCKED`. Inspecter l’état Git réel, branche, HEAD, modifications préexistantes, outils, fichiers, manifestes, tests, architecture et cible avant tout changement.
 2. Revalider les AC et groupes récents par `AC_ID`, capacités, stories, preuves et statuts contre backlog et crosswalks. Ne jamais traiter E00/Ixx comme des alias d’IMP.
-3. Parcourir les sprints liés dans l’ordre proposé, faire un preflight séparé pour chacun et vérifier dépendances, mandat, approbateur, cible, données, outils, readiness et preuves. Pour R12/R13, utiliser leur source unique liée depuis les masters concernés; travailler seulement les AC de la tranche autorisée.
+3. Parcourir les sprints liés dans l’ordre proposé, faire un preflight séparé pour chacun et vérifier dépendances, mandat, approbateur, cible, données, outils, readiness et preuves. Réévaluer les approches et commandes au contexte réel; adapter si nécessaire avec justification, comparaison, impacts et mise à jour des documents, sans réduire les critères. Pour R12/R13, utiliser leur source unique liée depuis les masters concernés; travailler seulement les AC de la tranche autorisée.
 4. Distinguer fait observé, hypothèse, résultat historique, test réellement exécuté, inconnu et acceptation. Requalifier les références historiques; une répétition d’un résultat n’est pas acceptation.
-5. Respecter le workflow du dépôt. Arrêter avant accès externe, production, données réelles, opération destructive, dépense, changement de sécurité, ou décision métier/humaine non mandatés. N’utiliser que données synthétiques autorisées.
+5. Respecter le workflow du dépôt. Arrêter avant accès externe, production, données réelles, opération destructive, dépense, changement de sécurité, ou décision métier/humaine non mandatés. Les décisions techniques ordinaires restent autonomes; soumettre une recommandation pour les décisions structurantes ou sensibles. N’utiliser que données synthétiques autorisées.
 6. Ne préparer ou exécuter que la première sous-phase dont prérequis, autorisations et critères sont satisfaits. Chaque transition est une porte distincte; ce prompt ne lance ni les autres sous-phases ni le sprint suivant.
 7. Consigner état initial, unités traitées, commandes exactes, résultats et sorties, tests, diff, preuves expurgées, AC touchés, écarts, inconnues, blocages et approbations. Ne déclarer PASS/ACCEPTÉ qu’avec preuve et décision requises.
 

@@ -76,7 +76,7 @@ Commandes agrégées uniquement depuis les fiches Phase 5:
 - node --test app/tests/04-authz-dependency.test.mjs app/tests/07-http-security-boundaries.test.mjs
 - npm --prefix app test
 
-Vérifier que commande/config actuelle existe avant exécution; lister toute procédure manuelle comme telle. La commande ne constitue pas autorisation.
+Vérifier que la commande/config de référence existe et reste adaptée avant exécution; si absente/inadaptée, diagnostiquer, comparer et adopter au besoin une alternative vérifiée avec justification, impacts et mise à jour des références. Procédures manuelles clairement nommées; ne jamais deviner. La commande ne constitue pas autorisation.
 
 ## Preuves, blocages et clôture
 

@@ -71,7 +71,7 @@ Un prompt par unité canonique approuvée. Il doit demander à l’agent de :
 - inspecter branche courante, statut Git, commit, fichiers, scripts, dépendances, architecture et état réel; respecter l’autorité de la session et préserver les travaux non liés;
 - parcourir les sprints disponibles, leurs dépendances et l’ordre approuvé; faire un preflight par sprint et ne pas sauter de porte;
 - vérifier chaque prérequis avant le travail correspondant, distinguer faits, hypothèses, résultats historiques, tests exécutés, inconnus et acceptation;
-- suivre autonomie/autorisations/escalade du dépôt; arrêter avant accès/réalisation hors mandat, opérations destructrices, production, dépenses, données réelles ou décision métier;
+- exercer une initiative technique non mécanique : diagnostiquer un obstacle, consulter les sources/documentations et comparer des solutions; prendre les décisions techniques ordinaires dans l’autorité accordée; actualiser et tracer les directives lorsqu’une meilleure approche est justifiée; présenter les arbitrages structurants/sensibles; respecter les autorisations et arrêter avant toute action hors mandat, irréversible, production, dépense ou traitement de données réelles;
 - ne pas lancer automatiquement tous les sprints/sous-phases simplement parce que le prompt concerne toute l’implémentation : exécuter seulement les unités effectivement prêtes et autorisées et franchir chaque transition sur ses critères documentés;
 - produire l’état initial, journaux, rapports, résultats, preuves expurgées et mise à jour des registres prévus; ne pas écrire PASS ni ACCEPTÉ sans preuve/décision requise.
 
@@ -89,13 +89,13 @@ Un master par sprint planifié, construit à partir de la fiche/catalogue Phase 
 - documents obligatoires/complémentaires avec chemins vérifiés;
 - composants/fichiers probablement touchés, état à inspecter et limites de connaissance;
 - tests/scénarios par type et niveau, stratégie test-first, vérifications techniques/fonctionnelles/UI/UX/E2E/sécurité/session selon applicabilité;
-- commandes exactes prises de scripts/manifestes présents et procédures manuelles clairement identifiées; si commande absente, ne pas en inventer;
+- commandes de référence exactes issues des scripts/manifestes présents et procédures manuelles identifiées; si elles deviennent absentes ou inadaptées, diagnostiquer et comparer des options vérifiées, puis consigner et mettre à jour la référence avant adoption; ne jamais substituer une commande devinée;
 - résultats attendus, preuves à conserver et états de blocage/écart;
 - conditions de clôture et transition vers le Rxx suivant, qui ne constitue pas une autorisation automatique.
 
 ## 5. `SPRINT-LAUNCH-PROMPT.md` — démarrage borné de Rxx
 
-Le prompt doit lire le `SPRINT-MASTER.md`, le master d’implémentation et les références obligatoires exactes; vérifier existence de ces fichiers, branche/commit/état du dépôt, versions, prérequis, mandat, données, outils et état des preuves. Son socle de planification exact comprend `Docs/Product-Management/IMPLEMENTATION-PLAN/SPRINT-ORGANIZATION.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/README.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv` et `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`; compléter par les documents de la section 3 et par toute source spécifique vérifiée. En cas de manque, classer `BLOCKED`/`INCONNU` et s’arrêter avant l’action dépendante. Il dirige l’agent vers les sous-phases dans l’ordre, ne commence que la première sous-phase prête et autorisée, conserve assertions et preuves, demande les contrôles/compte rendu du master et s’arrête à la sortie de ce sprint. Il ne lance pas le sprint Rxx suivant.
+Le prompt doit lire le `SPRINT-MASTER.md`, le master d’implémentation et les références obligatoires exactes; vérifier existence de ces fichiers, branche/commit/état du dépôt, versions, prérequis, mandat, données, outils et état des preuves. Son socle de planification exact comprend `Docs/Product-Management/IMPLEMENTATION-PLAN/SPRINT-ORGANIZATION.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/README.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv` et `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`; compléter par les documents de la section 3 et par toute source spécifique vérifiée. En cas de référence obligatoire absente, classer `BLOCKED`/`INCONNU` et s’arrêter avant l’action dépendante; ne pas transformer un outil ou une commande absente en impasse avant d’avoir recherché des alternatives sûres et maintenables dans l’autorité donnée. Il dirige l’agent vers les sous-phases dans l’ordre, ne commence que la première sous-phase prête et autorisée, conserve assertions et preuves, demande les contrôles/compte rendu du master et s’arrête à la sortie de ce sprint. Il ne lance pas le sprint Rxx suivant; il peut adapter la méthode lorsque le contexte change, avec justification, effets, mise à jour documentaire et qualité au moins équivalente.
 
 ## 6. `PROMPT.md` — contrat d’un prompt exécutable autonome de sous-phase
 
@@ -118,11 +118,11 @@ Chaque sous-phase Rxx-A possède son propre prompt. Les **24 rubriques** suivant
 15. Vérifications techniques adaptées et preuves attendues.
 16. Vérifications fonctionnelles liées aux AC.
 17. Vérifications visuelles/UX et navigateur si une interface cible est identifiable; sinon non-applicable/bloquée motivée.
-18. Commandes exactes de tests/vérification ou procédure manuelle nommée; établir depuis scripts/configs du dépôt, jamais deviner.
+18. Commandes de référence exactes de tests/vérification ou procédure manuelle nommée; établir depuis scripts/configs du dépôt, jamais deviner. À l’exécution, les revalider au contexte réel et autoriser une meilleure solution vérifiée si son écart, sa justification, ses effets et les mises à jour de traçabilité sont documentés.
 19. Résultat attendu, cas d’échec et classification `BLOCKED`/`INCONNU`/`ÉCHEC`/`PASS`.
 20. Preuves à fournir et règles d’expurgation.
 21. Conditions de sortie propres à la sous-phase.
-22. Gestion des problèmes selon workflow (diagnostic, alternatives sûres, escalade, arrêt).
+22. Initiative et gestion des problèmes selon workflow : diagnostic des causes, consultation/recherche, comparaison des alternatives, décision technique autonome dans le périmètre, recommandation ou escalade des arbitrages réservés, adoption traçable d’une meilleure stratégie/commande/test, mise à jour documentaire sans baisse de qualité.
 23. Compte rendu requis (état initial, actions, commandes, résultats, diff, preuves, blocages, AC touchés).
 24. Condition de passage à la sous-phase suivante et déclaration explicite de non-autorisation automatique.
 
@@ -140,6 +140,19 @@ Le rédacteur du prompt recherche et confirme les références à partir du back
 
 ## 8. Contrôle qualité documentaire à appliquer à la création
 
-Pour chaque livraison d’implémentation/sprint/sous-phase : vérifier IDs et correspondances contre les sources canoniques, existence de tous les liens obligatoires, conformité des 18 rubriques Master et des 24 rubriques de `PROMPT.md`, commandes présentes dans les manifests/scripts actuels, ordre et conditions de transition, absence de placeholders de chemin, et cohérence des statuts. Un contrôle structural ne prouve pas que le prompt est sûr, que les tests couvrent l’AC ou qu’une unité est acceptée; une revue humaine du contenu demeure nécessaire.
+Pour chaque livraison d’implémentation/sprint/sous-phase : vérifier IDs et correspondances contre les sources canoniques, existence de tous les liens obligatoires, conformité des 18 rubriques Master et des 24 rubriques de `PROMPT.md`, commandes de référence présentes dans les manifests/scripts actuels, traitement documenté de toute adaptation ultérieure (écart, motif, alternatives, impacts et sources modifiées), ordre et conditions de transition, absence de placeholders de chemin, et cohérence des statuts. Un contrôle structural ne prouve pas que le prompt est sûr, que les tests couvrent l’AC ou qu’une unité est acceptée; une revue humaine du contenu demeure nécessaire.
 
 Aucune arborescence d’exécution ni prompt n’est généré par ce standard seul. Le dossier des implémentations sera créé seulement lorsque les identifiants canoniques et l’autorité auront été établis.
+
+
+## 9. Initiative technique et adaptation au contexte réel
+
+Les plans, tests, commandes et prompts sont des références de préparation, pas des consignes d’exécution mécanique. Au lancement, l’agent réévalue le contexte, les versions, l’architecture observée, les outils disponibles et la validité de chaque procédure. Une prescription devenue inadaptée peut être améliorée sans affaiblir les AC, la sécurité, la conformité ou le niveau de preuve.
+
+Face à un obstacle, l’agent doit en préciser les symptômes et causes probables, examiner le dépôt et ses sources, consulter la documentation technique disponible, effectuer une recherche lorsque nécessaire, identifier et comparer des alternatives (avantages, limites, risques, coûts, compatibilité, maintenance et réversibilité), puis recommander et appliquer la meilleure option dans l’autorité déjà accordée. Il ne s’arrête pas au premier échec et poursuit les tâches indépendantes et sûres.
+
+Une meilleure commande, stratégie de test, dépendance ou organisation peut être adoptée si elle est pertinente et vérifiée. L’agent explique le changement, sa justification, ses conséquences et les alternatives considérées; met à jour le master, prompt, plan de test, procédure, enregistrement de décision ou rapport concernés; et conserve la traçabilité des résultats. Toute adaptation maintient ou augmente le niveau d’exigence et de preuve. Une déviation non documentée est interdite.
+
+Les choix techniques ordinaires réversibles dans le périmètre sont pris de façon autonome sans solliciter une validation mineure. Une recommandation argumentée et l’arbitrage de l’autorité restent requis si plusieurs options structurantes existent, si l’architecture, le périmètre produit ou une dépendance importante est affecté, ou si une décision produit, financière, juridique, irréversible, destructive ou à risque majeur est en jeu.
+
+L’installation et l’usage d’outils/dépendances suivent `WORKFLOW_DE_TRAVAIL.md`, notamment les sections 5.1–5.5 : justifier les dépendances importantes, éviter les outils inutiles, privilégier une solution maintenable, respecter les contraintes du projet et rendre visibles les impacts de sécurité, coût et maintenance. Une approbation stratégique ou externe ne peut pas être remplacée par un choix technique autonome.

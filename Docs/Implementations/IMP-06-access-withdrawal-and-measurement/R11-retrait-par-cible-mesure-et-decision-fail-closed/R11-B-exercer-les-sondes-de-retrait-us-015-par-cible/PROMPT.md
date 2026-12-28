@@ -120,7 +120,7 @@ Si une surface identifiable existe, tester navigateur, clavier/AT, focus, erreur
 
 - node --test app/tests-s06/03-retrait-droits.test.mjs app/tests-s06/05-rejeu-cibles.test.mjs
 
-Commandes proposées par Phase 5; existence des scripts/configs à revérifier avant exécution. Si commande absente ou non applicable: `BLOCKED`, pas de remplacement deviné. Validate probe identity, TLS/auth, no production traffic, per-target logs and cleanup.
+Commandes Phase 5 proposées comme référence: vérifier les scripts/configs et leur adéquation au lancement. Si une commande est absente/inadaptée, analyser l’obstacle et comparer des alternatives vérifiées; adopter et documenter une meilleure option avec ses impacts, puis actualiser les références. `BLOCKED` seulement si aucune voie sûre vérifiée n’existe ou si l’arbitrage sort du mandat; jamais de commande devinée. Validate probe identity, TLS/auth, no production traffic, per-target logs and cleanup.
 
 ## 19. Résultat attendu et classification
 
@@ -138,9 +138,15 @@ No silent omission; state and timestamp preserved for every in-scope target.
 
 Sortie: résultat observé ou blocage explicite, AC séparément tracés, preuves, diff/revue et aucune revendication globale non prouvée.
 
-## 22. Gestion des problèmes
+## 22. Initiative technique et gestion des problèmes
 
-En cas d’échec ou divergence: diagnostiquer sans affaiblir contrôles; proposer alternatives sûres, évaluer régression, puis escalader au responsable/autorité établi. Si responsable/source non identifié, consigner et arrêter. Préserver le workspace; suivre `WORKFLOW_DE_TRAVAIL.md`.
+Les instructions, tests et commandes ci-dessus sont des références préparées, pas une exécution mécanique. Revalider leur pertinence face au code, aux versions, à l’architecture, aux outils et aux preuves réellement observés.
+
+En cas d’obstacle ou de première approche en échec : décrire précisément le problème, examiner les causes possibles et les éléments du dépôt, consulter la documentation disponible, rechercher des solutions si nécessaire, comparer alternatives (avantages, limites, risques, coût, compatibilité, maintenabilité et réversibilité), puis recommander la solution la plus pertinente. Ne pas abandonner la sous-phase au premier obstacle; continuer les tâches indépendantes et sûres.
+
+Si une meilleure stratégie de test, commande, dépendance ou organisation est disponible et vérifiée, l’adopter dans l’autorité accordée. Avant ou avec le changement, expliquer ce qui varie, pourquoi, les conséquences et les options considérées; mettre à jour le master, ce prompt, les tests/commandes, rapports ou registres concernés et préserver la traçabilité. Ne jamais abaisser les AC, les exigences de sécurité/conformité ou le niveau de preuve; aucune déviation silencieuse ni commande devinée.
+
+Prendre autonomement les décisions techniques ordinaires, réversibles et dans le périmètre, sans solliciter l’utilisateur pour chaque détail. Si une option structure l’architecture, change le périmètre fonctionnel, crée un risque important de dépendance, touche une décision produit ou implique une action majeure/irréversible, préparer une recommandation argumentée et obtenir l’arbitrage compétent avant l’action. Justifier les outils/dépendances importants et leurs impacts sécurité/coût/maintenance. Suivre le protocole et les autorisations de `WORKFLOW_DE_TRAVAIL.md` §§5.1–5.5; préserver le workspace. Si une source ou autorité nécessaire manque, poursuivre les tâches indépendantes et classer seulement l’action dépendante `BLOCKED`.
 
 ## 23. Compte rendu requis
 

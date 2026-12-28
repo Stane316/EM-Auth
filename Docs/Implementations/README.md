@@ -45,4 +45,8 @@ La création s’appuie sur les documents sous `Docs/Product-Management/IMPLEMEN
 
 Références principales : `Docs/Product-Management/IMPLEMENTATION-PLAN/IMPLEMENTATION-DOCUMENTATION-STANDARD.md`; `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-CATALOG.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv`.
 
+## Adaptation au contexte réel
+
+Masters, tests, commandes et prompts sont des références de préparation, pas une séquence mécanique. À l’exécution, revalider leur pertinence et comparer les alternatives en cas d’obstacle; adopter une meilleure approche vérifiée lorsque l’autorité le permet. Tracer le changement, sa justification, ses effets et les documents/tests mis à jour, sans affaiblir les exigences. Les décisions techniques ordinaires restent autonomes; les choix structurants, de périmètre, produit, à risque ou irréversibles exigent l’arbitrage compétent. Suivre `WORKFLOW_DE_TRAVAIL.md` §§5.1–5.5.
+
 **Interdiction de lancement implicite :** ces masters et prompts sont des spécifications documentaires, pas une autorisation d’implémentation, une validation produit, un feu vert de cible réelle ou une acceptation d’AC. Chaque lancement exige les autorisations et portes du workflow en vigueur.

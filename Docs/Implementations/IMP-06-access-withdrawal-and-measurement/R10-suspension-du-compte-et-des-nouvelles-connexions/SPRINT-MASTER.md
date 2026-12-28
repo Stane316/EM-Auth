@@ -69,7 +69,7 @@ Commandes agrégées uniquement depuis les fiches Phase 5:
 - node --test app/tests-s06/02-suspension.test.mjs app/tests-s06/04-sessions-jetons.test.mjs app/tests-s06/06-mesure.test.mjs
 - npm --prefix app run test:s06
 
-Vérifier que commande/config actuelle existe avant exécution; lister toute procédure manuelle comme telle. La commande ne constitue pas autorisation.
+Vérifier que la commande/config de référence existe et reste adaptée avant exécution; si absente/inadaptée, diagnostiquer, comparer et adopter au besoin une alternative vérifiée avec justification, impacts et mise à jour des références. Procédures manuelles clairement nommées; ne jamais deviner. La commande ne constitue pas autorisation.
 
 ## Preuves, blocages et clôture
 
