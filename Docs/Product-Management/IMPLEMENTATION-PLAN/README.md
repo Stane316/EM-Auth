@@ -13,7 +13,9 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 
 **Limites :** aucun AC n’est réécrit; aucune story n’est réputée acceptée; aucun résultat de test historique ne devient actuel; les incréments R01–R14 demeurent une orientation de planification, non un calendrier ni une autorisation d’exécution. La Phase 5 détaille 14 fiches sprint et 43 sous-phases préparables. Les prompts finaux restent différés et seront propres à une unité autorisée.
 
-## Livrables A–I
+**Architecture documentaire :** conserver `Docs/Product-Management/IMPLEMENTATION-PLAN/` comme planification unique, réutiliser les sources produit et indexer les archives `Blueprint/` sans les déplacer. L’architecture cible est détaillée dans [`TARGET-DOCUMENTATION-ARCHITECTURE.md`](TARGET-DOCUMENTATION-ARCHITECTURE.md); les répertoires d’exécution futurs n’y sont pas créés avant l’arbitrage des identifiants et une autorisation.
+
+## Livrables A–K
 
 | ID | Livrable | Rôle |
 |---|---|---|
@@ -27,6 +29,7 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 | H | [Tests et démonstrations — Phase 6](TEST-AND-DEMONSTRATION-STRATEGY.md) | PDD/test-first, commandes vérifiées, niveaux de preuve, UX/E2E, statuts et portes. |
 | I | [Décisions et risques](DECISIONS-AND-RISKS.md) | Arbitrages, hypothèses, risques, portes et architecture documentaire cible. |
 | J | [Guides opératoires par story](../Verification-Guides/README.md) | 29 procédures à utiliser lors de chaque US, reliées aux critères et à la matrice. |
+| K | [Architecture documentaire cible](TARGET-DOCUMENTATION-ARCHITECTURE.md) | État observé, navigation, autorité des sources, emplacement futur conditionnel des implémentations et décisions à valider; aucune restructuration implicite. |
 
 ### Matrices et preuves de contrôle
 
@@ -50,3 +53,11 @@ Statuts distincts : **fait observé**, **rapport historique**, **recommandation*
 ## Vérification d’intégrité du dossier
 
 Le contrôle documentaire de livraison vérifie les 66 identifiants AC uniques, les 29 US, l’enabler E00 et les sept implémentations fonctionnelles I01–I07, les 14 Rxx, les 64 entrées de réconciliation (58 sous-phases planifiées plus six addenda/événements/snapshots), la couverture de chaque story/AC et les liens internes existants. Les relectures de détail restent nécessaires pour l’acceptation par les responsables. Aucun contrôle ne franchit une porte G1–G5 ni ne certifie le produit.
+
+## Navigation, nommage et mise à jour
+
+- **Point d’entrée :** ce README. Pour le besoin, ouvrir `../PRODUCT_BASELINE.md` puis `../PRODUCT_BACKLOG.md`; pour le plan, suivre la carte des capacités, les parcours, la roadmap, puis les fiches Phase 5; pour vérifier un AC, suivre la stratégie Phase 6, la matrice et le guide US correspondant. Les archives historiques sont accessibles depuis l’audit historique vers `Blueprint/Sprints/` et `Blueprint/Rapports/`.
+- **Nommage :** conserver les chemins et conventions du dépôt (`IMPLEMENTATION-PLAN`, `PHASE-1…PHASE-5`, `R01–R14`, `Rxx-A`, `US-001`, `AC-US001-01`). Les nouveaux documents suivent `UPPERCASE-WITH-HYPHENS.md`/`.csv`; ne pas renommer les anciens fichiers pour uniformiser les noms.
+- **Source de vérité :** le backlog garde texte/IDs des AC; `STORY_STATUS_REGISTER.csv` garde verdicts et acceptations courants; les crosswalks/matrices portent des relations ou préparations et ne deviennent pas une copie concurrente des sources.
+- **Mise à jour :** modifier d’abord la source canonique sous son processus, actualiser les matrices dépendantes et rejouer les contrôles structurels. Distinguer en tout temps plan, référence historique, test exécuté, preuve courante et acceptation. Les décisions majeures sont inscrites dans le registre approprié et référencées ici.
+- **Archives et dossiers futurs :** garder les sources S01–S12 à leur emplacement; ne créer aucun répertoire vide. Les dossiers d’exécution d’implémentation ne seront ajoutés qu’après résolution des identifiants E00/Ixx vs IMP-xx, préparation et autorisation de l’unité.

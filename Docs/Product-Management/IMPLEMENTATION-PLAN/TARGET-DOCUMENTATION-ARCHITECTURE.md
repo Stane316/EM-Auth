@@ -1,0 +1,149 @@
+# Architecture documentaire cible — EM AUTH
+
+**Phase :** 7 — conception, après inspection du dépôt.
+**Date de référence :** 2026-11-03 UTC.
+**Statut :** proposition d’architecture documentaire, à valider; cette livraison ne réorganise pas physiquement les fichiers.
+**Règle :** conserver les chemins et liens existants, réutiliser les documents qui remplissent déjà la fonction, n’ajouter aucun répertoire vide et ne déplacer aucun historique.
+
+## 1. Décision d’architecture proposée
+
+Le dépôt possède déjà une arborescence opérationnelle sous `Docs/Product-Management/`. Son sous-répertoire `IMPLEMENTATION-PLAN/` réunit les documents directeurs qui auraient autrement été placés dans un nouveau `Docs/Implementation-Planning/`. **Le garder comme emplacement canonique** évite deux plans concurrents et les ruptures de liens. La structure de référence de la demande est donc adaptée plutôt que recopiée à l’identique.
+
+Les dossiers de produit, planification, exécution et archives doivent se distinguer par leur rôle et leur autorité :
+
+- le backlog et les registres produit actuels restent la source des besoins, AC, verdicts et acceptations;
+- `IMPLEMENTATION-PLAN/` reste le lieu des cartes, plans, décisions et répertoires de phase;
+- les dossiers d’exécution par implémentation ne seront créés que lorsqu’une unité aura été identifiée, préparée et autorisée;
+- `Blueprint/Sprints/Sprint-01` à `Sprint-12` et les rapports/archives existants restent dans leur emplacement historique; ils ne sont pas renommés « Historical » ni déplacés.
+
+Cette proposition ne lance pas de sprint, ne crée pas de prompt d’implémentation et ne change pas l’état des 29 US / 66 AC.
+
+## 2. État observé et écarts à la structure de référence
+
+| Fonction recherchée | Emplacement existant observé | Traitement proposé |
+|---|---|---|
+| Vision/baseline produit | `Docs/Product-Management/PRODUCT_BASELINE.md` et son DOCX | Garder comme baseline; ne pas créer `Product-Vision/` juste pour reproduire l’arbre exemple. |
+| Epics, stories, backlog | `PRODUCT_BACKLOG.md`, `ACCEPTANCE_REGISTER.md`, `STORY_STATUS_REGISTER.csv` directement sous `Product-Management/` | Garder les sources canoniques à leurs chemins actuels; liens depuis l’index. Pas de copies réparties dans trois dossiers. |
+| Planification d’implémentation | `Product-Management/IMPLEMENTATION-PLAN/` et ses sous-répertoires `PHASE-1` à `PHASE-5`, puis la stratégie Phase 6 et ses preuves | Réutiliser; ne pas créer un second `Docs/Implementation-Planning/`. Ajouter un document d’architecture dans ce dossier existant. |
+| Implémentations par capacité | Pas de répertoire d’exécution par Ixx/IMPxx dans `Docs/` | Réserver le modèle ci-dessous; ne créer `Docs/Implementations/` ni ses enfants qu’au démarrage autorisé de la première unité. |
+| Archives historiques | `Blueprint/Sprints/`, `Blueprint/Rapports/`, audits et preuves | Maintenir en place comme source historique. Les index de plan y pointent sans déplacer ni recopier les preuves. |
+| Traçabilité intégrée | `IMPLEMENTATION_TRACEABILITY.md` (récit de provenance/historique), plusieurs matrices AC/capacité/implémentation/sous-phase/vérification | Réutiliser le récit existant; définir un contrat de données commun et consolider le lien AC dans la matrice au prochain travail de traçabilité, après réconciliation des identifiants. Ne pas introduire un deuxième CSV « maître » dans cette étape. |
+
+Les répertoires `Product-Vision/`, `Epics/`, `User-Stories/`, `Product-Backlog/`, `Implementation-Planning/`, `Implementations/` et `Historical/` de l’exemple ne sont pas présents sous ces noms au contrôle. Leur absence n’est pas un défaut : les fonctions sont déjà couvertes ou les unités d’exécution ne sont pas encore créées.
+
+## 3. Navigation cible et emplacements
+
+```text
+Docs/
+└── Product-Management/
+    ├── PRODUCT_BASELINE.md                         # vision/baseline produit
+    ├── PRODUCT_BACKLOG.md                          # épics, US et AC canoniques
+    ├── ACCEPTANCE_REGISTER.md                      # décisions/états d’acceptation
+    ├── STORY_STATUS_REGISTER.csv                   # vérification courante par AC
+    ├── SPRINT_ROADMAP.md                           # incréments R01–R14 indicatifs
+    ├── IMPLEMENTATION_TRACEABILITY.md              # récit de traçabilité/provenance historique
+    ├── Verification-Guides/                        # guides par US, vérification opérationnelle
+    ├── Phase6-Verification-Evidence/               # traces Phase 6 déjà produites
+    └── IMPLEMENTATION-PLAN/                        # plan directeur et index de navigation
+        ├── README.md                               # point d’entrée unique du plan
+        ├── TARGET-DOCUMENTATION-ARCHITECTURE.md    # présent document
+        ├── FUNCTIONAL-CAPABILITY-MAP.md            # E00 + capacités proposées
+        ├── USER-JOURNEY-MAP.md                     # parcours et surfaces réelles/cibles
+        ├── IMPLEMENTATION-ROADMAP.md               # ordre, dépendances et portes
+        ├── AC-IMPLEMENTATION-CROSSWALK.csv          # AC → capacité/implémentation/incrément
+        ├── VERIFICATION-AND-DEMONSTRATION-MATRIX.csv # AC → test/préparation/preuve
+        ├── HISTORICAL-SPRINT-AUDIT.md               # synthèse S01–S12
+        ├── HISTORICAL-RECONCILIATION.csv             # détail historique disposition/source
+        ├── PROMPT-REUSE-REGISTER.md / .csv           # inventaire, pas prompts exécutables
+        ├── TEST-AND-DEMONSTRATION-STRATEGY.md       # principes/niveaux/preuves Phase 6
+        ├── DECISIONS-AND-RISKS.md                    # propositions, inconnues, risques, portes
+        ├── PHASE-1…PHASE-5/                          # analyses et unités de planification existantes
+        └── [fiches d’exécution autorisées seulement] # ajout au moment du travail, pas maintenant
+
+Docs/Implementations/                                # réservé, absent et non créé
+└── <ID-CANONIQUE>-<nom-court>/                      # créer après arbitrage des IDs + mandat
+    ├── README.md                                    # index de l’unité réelle
+    ├── IMPLEMENTATION-MASTER.md                     # contrat, AC liés, dépendances, clôture
+    ├── IMPLEMENTATION-LAUNCH-PROMPT.md              # seulement si approuvé pour exécution
+    └── Rxx-<nom-du-sprint>/                         # conserver les IDs R01–R14 du plan actuel
+        ├── SPRINT-MASTER.md
+        ├── SPRINT-LAUNCH-PROMPT.md                  # seulement après readiness/autorisation
+        └── Rxx-A-<nom-de-sous-phase>/                # garder l’ID exact de Phase 5
+            └── PROMPT.md                            # prompt de cette seule unité, après accord
+
+Blueprint/Sprints/Sprint-01…Sprint-12/               # archives existantes, inchangées
+Blueprint/Rapports/                                   # rapports et audits existants, inchangés
+```
+
+L’arbre sous `Docs/Implementations/` est **un schéma conditionnel**, pas un ordre de création. Pas de dossier placeholder, fichier vide, prompt générique ou archive déplacée. Les fiches Phase 5 restent les références de préparation agrégées jusqu’à ce qu’une unité commence; leur copie dans un dossier dédié ne doit intervenir qu’avec un propriétaire, une mise à jour et une justification.
+
+## 4. Rôle précis des documents directeurs
+
+| Document cible/fonction | Source réutilisée | Contenu maître et limites |
+|---|---|---|
+| `README.md` | `IMPLEMENTATION-PLAN/README.md` | Objet du plan, état « documentaire/non lancé », liens vers les sources canoniques, hiérarchie des phases, navigation par capacité/incrément, règles de nommage, mise à jour, contrôles et portes. Ne pas dupliquer l’ensemble des AC. |
+| `FUNCTIONAL-CAPABILITY-MAP.md` | `IMPLEMENTATION-PLAN/FUNCTIONAL-CAPABILITY-MAP.md` | E00 habilitant, capacités I proposées, US/AC associés, démonstration de sortie, état/réemploi/limites. La présence d’un prototype n’est pas une capacité acceptée. |
+| `USER-JOURNEY-MAP.md` | `IMPLEMENTATION-PLAN/USER-JOURNEY-MAP.md` | Acteurs et responsabilités, parcours nominaux/négatifs, surfaces connues vs cible inconnue, preuve UX/UI appropriée, limites de chaque démonstration. Un écran fictif n’est pas une UI produit. |
+| `IMPLEMENTATION-ROADMAP.md` | `IMPLEMENTATION-PLAN/IMPLEMENTATION-ROADMAP.md` et `SPRINT_ROADMAP.md` | Ordre sans calendrier, objectif/résultat de chaque incrément, dépendances, capacité, readiness/prérequis et portes de sortie. Une roadmap ne vaut pas autorisation d’exécuter. |
+| `IMPLEMENTATION-TRACEABILITY.md` | `Product-Management/IMPLEMENTATION_TRACEABILITY.md`, crosswalk AC et matrices Phase 2/5/6 | Rendre navigable la chaîne Epic → US → AC → capacité → ID d’implémentation → Rxx/sous-phase → test → preuve/verdict. À l’état actuel, les informations sont réparties : le récit `IMPLEMENTATION_TRACEABILITY.md` couvre surtout la provenance/historique, `AC-IMPLEMENTATION-CROSSWALK.csv` l’association AC/capacité/implémentation, `AC-TO-SUBPHASE-TRACE.csv` le Rxx/sous-phase, la matrice Phase 6 la préparation/test/preuve et le registre canonique l’état courant. L’index doit référencer ces sources; la future consolidation devra dériver les liens, pas maintenir des copies manuelles en parallèle. |
+| `HISTORICAL-SPRINT-AUDIT.md` | fichier existant + `HISTORICAL-RECONCILIATION.csv` | Synthèse sourcée S01–S12, niveau de preuve, récupération/écart/destination et limites. Pas de réécriture du journal ou des preuves historiques. |
+| `PROMPT-REUSE-REGISTER.md` | fichier et CSV existants | Prompts historiques retrouvés, traitement, lien à Rxx/US, risques de versions obsolètes; prompts finaux séparés et différés à une unité autorisée. |
+| `TEST-AND-DEMONSTRATION-STRATEGY.md` | fichier existant Phase 6 | PDD/test-first, commandes connues, niveaux, UI réelle, preuves, verdicts et séparation des intégrations réelles/simulations. La matrice et les guides sont les références opératoires par AC/story. |
+| `DECISIONS-AND-RISKS.md` | fichier existant | Décisions de plan proposées, alternatives, incertitudes, risques/propriétaire/porte; ne pas y présenter une recommandation comme approbation légale, financière ou produit. |
+
+### Traçabilité : contrat minimal par AC
+
+La future ligne consolidée conserve l’identifiant et le texte exact de l’AC puis référence (sans recopier le contenu maître) : epic/US, capability ID, implementation ID, Rxx/sous-phase primaire, exigences/tests reliés, scénario, type/niveau de preuve, chemin d’artefact et version, dernier verdict/date, décision d’acceptation et statut de préparation. Les champs de vérification courante appartiennent au workflow canonique; un plan proposé ou historique reste dans son champ distinct.
+
+**Écart à résoudre avant consolidation :** les documents de phases antérieures utilisent des espaces d’identifiants différents : carte/crosswalk et roadmap récents `E00`, `I01`–`I07`, tandis que le catalogue Phase 3 et des fiches/catalogues Phase 5 référencent `IMP-01`–`IMP-10`. Aucun nom de dossier ne sera construit sur un rapprochement supposé. Établir et faire approuver une table de correspondance, indiquer les alias historiques et mettre à jour les validations avant la création des dossiers d’implémentation. Conserver R01–R14 pour les sprints planifiés afin de ne pas les confondre avec les archives `Sprint-01`–`Sprint-12`.
+
+## 5. Conventions de nommage, de lien et d’autorité
+
+- **Répertoires stables existants :** respecter les noms réels `Product-Management`, `IMPLEMENTATION-PLAN`, `PHASE-1…PHASE-5`, `Verification-Guides`; ne pas en créer un second sous une casse ou un nom anglais différent.
+- **Nouveaux documents directeurs :** `UPPERCASE-WITH-HYPHENS.md` ou `.csv`, sauf convention existante/format d’outil. Ne pas renommer `IMPLEMENTATION_TRACEABILITY.md` uniquement pour faire correspondre l’exemple.
+- **IDs :** respecter les IDs existants exacts (`US-001`, `AC-US001-01`, `R01`, `R01-A`). Ixx/IMPxx sont bloqués comme noms de répertoires jusqu’à l’arbitrage décrit ci-dessus.
+- **Liens :** liens Markdown relatifs depuis le document qui les cite; les références de matrice portent le chemin et le niveau, pas une claim de réussite. Les preuves hors dépôt restent référencées de façon contrôlée, sans copier secrets ou données personnelles.
+- **Sources canoniques :** backlog pour AC et user stories; registre pour état/acceptation; crosswalk pour mapping; archives Blueprint pour faits historiques; scripts de contrôle pour conformité structurelle. Les synthèses ne remplacent pas leur source.
+- **Langue :** conserver la langue utilisée par la source et les utilisateurs; titres de fichiers anglais selon convention existante; termes et décisions en français lorsque le document l’est déjà.
+
+## 6. Règles de mise à jour et cycle de vie
+
+1. Un changement d’AC/US commence par la source backlog sous son processus autorisé; mettre à jour les matrices dépendantes et relancer leurs contrôles, sans réécriture silencieuse.
+2. Une modification de capacité, d’ordre, de dépendance ou de Rxx actualise d’abord le plan/crosswalk et le registre d’incertitudes; elle ne crée pas une date ou un mandat implicite.
+3. Avant une implémentation autorisée : confirmer l’ID canonique, la readiness, la branche/version d’entrée, le Rxx/sous-phase primaire, les prérequis, le prompt et la procédure de preuve. Créer seulement alors les répertoires non vides requis.
+4. À la clôture d’une unité : ranger son master, ses exécutions et preuves sous son identifiant; reporter le lien et le résultat aux registres canoniques; distinguer historique de la dernière vérification. Les prompts sont des directives de travail, les journaux sont des constats, les deux ne se substituent pas.
+5. Ne déplacer des artefacts existants que si une rupture fonctionnelle prouvée rend le maintien impossible; documenter les chemins de compatibilité, adapter les références et valider tous les liens. La préférence par défaut est de laisser l’archive à sa place et d’ajouter un index.
+6. Le README est mis à jour avec chaque ajout réellement créé; pas d’entrée pour un dossier futur vide. Révisions et décisions majeures sont datées et liées au registre de décision.
+
+## 7. Navigation recommandée pour le lecteur
+
+1. Commencer par `IMPLEMENTATION-PLAN/README.md` pour comprendre le statut du plan et choisir son chemin.
+2. Besoin/AC : `PRODUCT_BACKLOG.md` → `ACCEPTANCE_REGISTER.md` et `STORY_STATUS_REGISTER.csv`.
+3. Capacité/parcours : `FUNCTIONAL-CAPABILITY-MAP.md` → `USER-JOURNEY-MAP.md`.
+4. Ordre et préparation : `IMPLEMENTATION-ROADMAP.md` → Phase 5 `SPRINT-ORGANIZATION.md` et fiche Rxx/sous-phase.
+5. Vérification : `TEST-AND-DEMONSTRATION-STRATEGY.md` → matrice Phase 6 → guide de l’US → enregistrement/preuve daté.
+6. Historique : `HISTORICAL-SPRINT-AUDIT.md` → `HISTORICAL-RECONCILIATION.csv` → source originale `Blueprint/Sprints/` ou `Blueprint/Rapports/`.
+7. Travail d’implémentation futur : dossier dédié uniquement après résolution des IDs et autorisation; arrêter si la fiche ou la cible manque.
+
+## 8. Contrôles de cohérence adaptés
+
+Depuis la racine du dépôt, les contrôles documentaires existants incluent :
+
+```powershell
+node scripts/phase3/Check-ProductDocs.mjs
+python scripts/phase5/check_phase5_plan.py
+python scripts/phase6/check_phase6_verification.py
+node scripts/phase6/Check-StoryTracking.mjs
+git diff --check
+```
+
+Ils contrôlent des invariants documentaires et des liens/IDs selon leur périmètre; ils ne valident ni l’architecture métier, ni la couverture réelle des tests, ni un produit. À la suite d’une consolidation de traçabilité, ajouter un contrôle d’unicité des IDs, liens de phase et de preuve/version afin d’éviter des mappings dédoublés.
+
+## 9. Décisions encore requises
+
+1. Approuver l’usage de `Docs/Product-Management/IMPLEMENTATION-PLAN/` comme emplacement unique de la planification plutôt que créer un alias `Docs/Implementation-Planning/`.
+2. Résoudre E00/I01–I07 vs IMP-01–IMP-10 et désigner l’identifiant canonique avant création de tout répertoire par implémentation.
+3. Décider si la consolidation du contrat de trace AC sera ajoutée au crosswalk actuel ou publiée par une vue générée; ne pas maintenir un CSV maître concurrent.
+4. Valider les déclencheurs exacts de création des prompts/dossiers d’exécution et leur emplacement des artefacts.
+
+En attente de ces décisions, les chemins existants restent la référence; cette conception n’exige aucun déplacement ni répertoire additionnel vide.

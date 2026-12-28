@@ -54,41 +54,11 @@ Les niveaux de priorité sont des **indications de séquencement** de ce plan, n
 
 ## D. Architecture documentaire cible proposée
 
-### Emplacement durable
+L’architecture détaillée après inspection du dépôt est décrite dans [`TARGET-DOCUMENTATION-ARCHITECTURE.md`](TARGET-DOCUMENTATION-ARCHITECTURE.md). Elle conserve l’emplacement réel `Docs/Product-Management/IMPLEMENTATION-PLAN/`, réutilise le backlog, les registres, matrices et index existants, et garde les archives `Blueprint/` en place. Il n’est pas proposé de créer maintenant `Implementation-Planning/`, `Implementations/` ou `Historical/` en doublons/vides.
 
-Conserver le dossier directeur sous `Docs/Product-Management/IMPLEMENTATION-PLAN/` et le backlog/registre courant à leurs emplacements. Les références par incrément et les futurs prompts/test evidence doivent pointer vers ces sources canoniques, ne pas copier les 66 AC dans plusieurs documents maîtres.
+La hiérarchie d’exécution par implémentation est conditionnelle : ajouter uniquement des dossiers non vides après préparation/readiness et autorisation de l’unité. Utiliser les IDs Rxx et sous-phases de Phase 5; ne pas copier l’ensemble des AC ni les preuves historiques dans les nouveaux masters. L’écart entre les identifiants `E00`/`I01–I07` des cartes/crosswalks récents et `IMP-01–IMP-10` de Phase 3/plusieurs catalogues Phase 5 doit être résolu explicitement avant de nommer un répertoire. L’architecture de trace doit référencer les sources canoniques sans inventer un second fichier maître.
 
-```text
-Docs/Product-Management/
-├── PRODUCT_BACKLOG.md                       # besoins/AC canoniques, ne pas dupliquer
-├── STORY_STATUS_REGISTER.csv                 # verdicts/acceptation courants par AC
-├── SPRINT_ROADMAP.md                         # R01–R14 indicatifs existants
-├── IMPLEMENTATION_TRACEABILITY.md            # historique de traçabilité existant
-└── IMPLEMENTATION-PLAN/
-    ├── README.md                              # index et règles du plan
-    ├── HISTORICAL-SPRINT-AUDIT.md
-    ├── FUNCTIONAL-CAPABILITY-MAP.md
-    ├── USER-JOURNEY-MAP.md
-    ├── IMPLEMENTATION-ROADMAP.md
-    ├── AC-IMPLEMENTATION-CROSSWALK.csv
-    ├── HISTORICAL-RECONCILIATION.csv
-    ├── SPRINT-ORGANIZATION.md
-    ├── PROMPT-REUSE-REGISTER.md / .csv
-    ├── TEST-AND-DEMONSTRATION-STRATEGY.md
-    ├── DECISIONS-AND-RISKS.md
-    └── [fiches Ixx/Rxx/PPxx, ajoutées uniquement après validation]
-
-Blueprint/Sprints/Sprint-01…12/                # archives historiques immuables
-app/, bench/, scripts/                          # implémentation/tests, hors portée de ce plan
-```
-
-### Gouvernance documentaire future
-
-- Ajouter une fiche Ixx pour objectif, parcours, stories/AC référencés, dépendances, critères de démo et acceptation attendue.
-- Ajouter une fiche Rxx pour séquence/sous-phases, mandat, test-plan, preuves, risques et sortie; ne pas répéter les stories intégrales.
-- Chaque unité PPxx aura sa préparation, son prompt validé, son journal de résultat et ses preuves/lien; les documents de plan restent marqués « plan » jusqu’à exécution.
-- Les preuves volumineuses/captures ou rapports restent selon les conventions actuelles `Blueprint/Sprints`/`app`; le registre produit référence les chemins et versions, pas des copies binaires.
-- `README` et index sont mis à jour avec le travail réellement présent uniquement. Aucun dossier vide, déplacement ou réécriture historique.
+Les décisions de validation restent celles de la section E. Cette proposition ne déplace ni ne renomme aucun fichier historique et ne lance aucune story.
 
 ## E. Validation du plan à demander au responsable
 
