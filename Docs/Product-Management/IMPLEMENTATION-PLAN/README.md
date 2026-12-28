@@ -35,7 +35,7 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 
 ### Matrices de contrôle obligatoires (16.1–16.5)
 
-Ces vues de contrôle complètent les matrices détaillées des Phases 2, 3, 5 et 6. Elles sont dérivées par identifiants stables et ne remplacent pas le backlog, les registres d’état/acceptation ni les sources de Phase 5. Les mappings sont des propositions de planification; une ligne ou un fichier ne prouve ni exécution ni acceptation.
+Ces vues de contrôle complètent les matrices détaillées des Phases 2, 3, 5 et 6. Elles sont dérivées par identifiants stables et ne remplacent pas le backlog, les registres d’état/acceptation ni les sources de Phase 5. Les mappings sont des propositions de planification; une ligne ou un fichier ne prouve ni exécution ni acceptation. Le bilan critère par critère et ses limites figurent dans l’[audit des conditions de réussite](MISSION-SUCCESS-AUDIT.md).
 
 | Référence | Matrice | Contrôle rendu possible |
 |---|---|---|

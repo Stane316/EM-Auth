@@ -77,10 +77,61 @@ for r in verification:
     require(all(r[k].strip() for k in ("User_Story", "User_Story_Title", "Test", "Technical_Verification", "Visual_Verification", "Preconditions", "Expected_Observable_Result", "Evidence", "Execution_Status", "Acceptance_Status", "Source_References")), f"16.4: incomplete verification row {r['AC_ID']}")
     require("NON EXÉCUTÉ" in r["Execution_Status"] and "NON ACCEPTÉE" in r["Acceptance_Status"], f"16.4: status overstated for {r['AC_ID']}")
 
+# Mission-level documentary readiness: backlog analysis, implementation catalogue,
+# sprint ownership/order, and planned journeys/guides.
+epic_text = (PLAN / "PHASE-1-ECOSYSTEM-ANALYSIS/EPIC-ANALYSIS.md").read_text(encoding="utf-8")
+phase1_stories = rows(PLAN / "PHASE-1-ECOSYSTEM-ANALYSIS/USER-STORY-ANALYSIS.csv")
+phase1_acs = rows(PLAN / "PHASE-1-ECOSYSTEM-ANALYSIS/AC-ANALYSIS.csv")
+epic_ids = set(re.findall(r"^## (EPIC-\d{2})\s", epic_text, re.MULTILINE))
+require(len(epic_ids) == 8 and epic_ids == {r["Epic_ID"] for r in coverage}, "Mission: expected analysis and traceability of all 8 epics")
+require(len(phase1_stories) == 29 and len({r["US_ID"] for r in phase1_stories}) == 29 and {r["US_ID"] for r in phase1_stories} == {r["User_Story_ID"] for r in coverage}, "Mission: story analysis must contain the exact 29 unique US")
+require(len(phase1_acs) == 66 and {r["AC_ID"] for r in phase1_acs} == {r["AC_ID"] for r in coverage}, "Mission: AC analysis must cover the exact 66 canonical AC")
+
+implementation_catalog = rows(PLAN / "PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-CATALOG.csv")
+require(len(implementation_catalog) == 10, "Mission: expected 10 Phase 3 implementation units")
+impl_required = ("Objectif_global", "Capacites_livrees", "User_Stories_exactes", "AC_IDs_exacts", "Dependances_et_preconditions", "Demonstration_de_cloture", "Conditions_de_cloture", "Justification_ordre_valeur_risque")
+for item in implementation_catalog:
+    require(all(item[k].strip() for k in impl_required), f"Mission: incomplete implementation profile {item['Implementation_ID']}")
+impl_acs = [ac for item in implementation_catalog for ac in re.findall(r"AC-US\d{3}-\d{2}", item["AC_IDs_exacts"])]
+require(len(impl_acs) == 66 and len(set(impl_acs)) == 66 and set(impl_acs) == {r["AC_ID"] for r in coverage}, "Mission: implementation catalog must allocate each AC once")
+phase5_sprints = rows(PLAN / "PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv")
+known_impls = {r["Implementation_ID"] for r in implementation_catalog}
+require(len(phase5_sprints) == 14, "Mission: expected 14 planned sprints")
+for sprint in phase5_sprints:
+    owners = {x.strip() for x in sprint["Implementation_ID"].split("/") if x.strip()}
+    require(bool(owners) and owners <= known_impls, f"Mission: sprint without valid implementation owner {sprint['Sprint_ID']}")
+subphases = rows(PLAN / "PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv")
+require(len(subphases) == 43 and len({r["Subphase_ID"] for r in subphases}) == 43, "Mission: expected 43 unique planned sub-phases")
+sub_by_sprint: dict[str, list[dict[str, str]]] = {}
+for sub in subphases:
+    sub_by_sprint.setdefault(sub["Sprint_ID"], []).append(sub)
+for sprint in phase5_sprints:
+    ordered = sub_by_sprint.get(sprint["Sprint_ID"], [])
+    ids = [r["Subphase_ID"] for r in ordered]
+    listed = [sid for sid in ids if sid in sprint["Phases_and_Subphases"]]
+    require(listed == ids, f"Mission: sprint sub-phases out of order {sprint['Sprint_ID']}")
+    for index, sub in enumerate(ordered[:-1]):
+        require(sub["Next_Subphase"] == ordered[index + 1]["Subphase_ID"], f"Mission: broken sub-phase sequence {sub['Subphase_ID']}")
+    for field in ("Prerequisites", "Tests_to_Prepare", "Technical_Verifications", "Functional_Verifications", "Visual_and_UX_Verifications", "Proposed_Verification_Commands", "Expected_Results", "Exit_Conditions"):
+        require(all(r[field].strip() for r in ordered), f"Mission: empty {field} in {sprint['Sprint_ID']}")
+capabilities = rows(PLAN / "PHASE-2-CAPABILITY-AND-JOURNEY-MAP/CAPABILITY-CATALOG.csv")
+journeys = rows(PLAN / "PHASE-2-CAPABILITY-AND-JOURNEY-MAP/JOURNEY-CATALOG.csv")
+journey_caps = {x.strip() for j in journeys for x in j["Capability_IDs"].split(";") if x.strip()}
+journey_stories = {x.strip() for j in journeys for x in j["User_Stories"].split(";") if x.strip()}
+require(len(capabilities) == 24 and {r["Capability_ID"] for r in capabilities} <= journey_caps, "Mission: capabilities without a planned journey")
+require(len(journeys) == 19 and {r["US_ID"] for r in phase1_stories} <= journey_stories, "Mission: user stories without a planned journey")
+for journey in journeys:
+    require(all(journey[k].strip() for k in ("Preconditions_et_donnees", "Actions_etapes", "Resultat_observable", "Elements_visuels_a_observer", "Preuves_de_conclusion")), f"Mission: incomplete demonstration journey {journey['Parcours_ID']}")
+require(len(list((ROOT / "Docs/Product-Management/Verification-Guides").glob("US-*.md"))) == 29, "Mission: expected 29 per-story verification guides")
+
 # 16.5 — every inventoried target prompt is present once, has its parent
 # context, required documents, dependencies, AC links, and a non-authorizing status.
 prompts = rows(PLAN / "PROMPT-PREPARATION-CONTROL-MATRIX.csv")
-registry = [r for r in rows(PLAN / "PROMPT-REUSE-REGISTER.csv") if r["Record_ID"].startswith("TARGET-")]
+all_prompt_rows = rows(PLAN / "PROMPT-REUSE-REGISTER.csv")
+registry = [r for r in all_prompt_rows if r["Record_ID"].startswith("TARGET-")]
+legacy = [r for r in all_prompt_rows if r["Record_ID"].startswith("LEGACY-")]
+require(len(legacy) == 58 and all(Path(r["Prompt_Source"]).exists() and r["Final_Prompt_Status"].strip() and r["Disposition"].strip() for r in legacy), "Mission: historical prompts not fully inventoried/referenced")
+require(len({r["Historical_Sprint"] for r in rows(PLAN / "HISTORICAL-RECONCILIATION-CONTROL-MATRIX.csv")}) == 12, "Mission: historical reconciliation must cover S01–S12")
 require(len(prompts) == len(registry) == 91, "16.5: expected all 91 target prompt records")
 require(Counter(r["Prompt_Type"] for r in prompts) == Counter({"master implémentation": 10, "lancement implémentation": 10, "master sprint": 14, "lancement sprint": 14, "prompt sous-phase": 43}), "16.5: prompt library category counts drift")
 require({r["Prompt_Planned"] for r in prompts} == {r["Prompt_Source"] for r in registry} and {r["Prompt_Record_ID"] for r in prompts} == {r["Record_ID"] for r in registry}, "16.5: target prompt path set mismatch")
@@ -93,5 +144,6 @@ for r in prompts:
         if ref:
             require(Path(ref).exists(), f"16.5: missing required document {ref} ({r['Prompt_Planned']})")
 
-print("PASS matrices 16.1–16.5 — couverture: 8 epics / 29 US / 66 AC; réconciliation: 64 unités; dépendances: E00 + I01–I07; vérification: 66 AC; prompts: 91/91.")
+print("PASS contrôle de complétude — 8 epics / 29 US / 66 AC; 10 IMP, 14 sprints / 43 sous-phases; 24 capacités / 19 parcours / 29 guides; 64 unités historiques / 58 prompts legacy; 91 prompts cibles.")
+print("PASS matrices 16.1–16.5 — couverture backlog, réconciliation, dépendances E00/I01–I07, vérification AC et préparation des prompts.")
 print("Contrôle documentaire uniquement : aucun test produit, aucune exécution de prompt et aucune acceptation d’AC.")
