@@ -1,6 +1,6 @@
 # SPRINT-MASTER — R09: Parcours en français, accessibilité et poste partagé
 
-Version 1.0 — préparé 2026-11-03. **Statut: proposition Phase 5, non lancé.** Implementation ID(s) du catalogue: IMP-07. Hôte documentaire source unique: IMP-07. Hôte physique n’est pas une fusion/autorité supplémentaire.
+Version 1.0 — préparé 2026-11-03. **Statut: proposition Phase 5, non lancé.** Implementation ID(s) du catalogue: IMP-07. Hôte documentaire source unique: IMP-07. Hôte physique n’est pas une fusion/autorité supplémentaire. Statut de réalisation initial : `Non commencée`; statut d’acceptation initial : `Non vérifiée`. Les listes contrôlées et mises à jour par story/AC sont au master d’implémentation; les deux états ne se confondent pas. Les registres canoniques restent `NON EXÉCUTÉ` / `NON ACCEPTÉE`; aucune baseline n’est modifiée ici.
 
 Masters d’implémentation concernés: `Docs/Implementations/IMP-07-inclusive-shared-device-ux/IMPLEMENTATION-MASTER.md`.
 
@@ -10,10 +10,11 @@ Vérifier l'utilisabilité et la confidentialité contextuelle des parcours crit
 
 - Capacités Phase 5: CF-20; CF-21.
 - Stories: US-025; US-026.
-- Périmètre AC: - **AC-US025-01** (US-025, selon trace Phase 5) — Étant donné les parcours critiques, lorsque l'utilisateur navigue au clavier et avec les technologies retenues, alors les contrôles, erreurs et actions sont identifiables et utilisables. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US025-02** (US-025, selon trace Phase 5) — Étant donné un obstacle, lorsque l'utilisateur demande de l'aide, alors une alternative sûre et accessible existe sans désactiver un contrôle essentiel. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US026-01** (US-026, selon trace Phase 5) — Étant donné une session fermée, lorsque le second utilisateur ouvre un nouveau contexte, alors aucune donnée/session du premier n'est accessible via les parcours couverts. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US026-02** (US-026, selon trace Phase 5) — Étant donné un cookie rejoué après invalidation locale, lorsque l'API est sollicitée, alors l'accès est refusé; l'état des autres sessions est rapporté séparément. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
+- Périmètre AC — responsabilité primaire/appui selon la trace Phase 5:
+- **AC-US025-01** (IMP-07; primaire dans R09-A) — Étant donné les parcours critiques, lorsque l'utilisateur navigue au clavier et avec les technologies retenues, alors les contrôles, erreurs et actions sont identifiables et utilisables. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US025-02** (IMP-07; primaire dans R09-B) — Étant donné un obstacle, lorsque l'utilisateur demande de l'aide, alors une alternative sûre et accessible existe sans désactiver un contrôle essentiel. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US026-01** (IMP-07; primaire dans R09-C) — Étant donné une session fermée, lorsque le second utilisateur ouvre un nouveau contexte, alors aucune donnée/session du premier n'est accessible via les parcours couverts. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US026-02** (IMP-07; primaire dans R09-C) — Étant donné un cookie rejoué après invalidation locale, lorsque l'API est sollicitée, alors l'accès est refusé; l'état des autres sessions est rapporté séparément. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
 - Exclusions / limites: UI/parcours client et versions de navigateur/AT réels identifiés; R04/R05 et R06/R08 parcours disponibles; participants réels soumis au consentement/mandat applicable. Aucun sprint ne vaut mandat ou décision d’applicabilité.
 
 ## Dépendances, prérequis et readiness
@@ -41,7 +42,10 @@ Les sous-phases sont séquencées; commencer uniquement par la première prête 
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/PRODUCT_BASELINE.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/PRODUCT_BACKLOG.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/ACCEPTANCE_REGISTER.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/STORY_STATUS_REGISTER.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` *(présent au commit de préparation)*
 - `WORKFLOW_DE_TRAVAIL.md` *(présent au commit de préparation)*
@@ -68,16 +72,19 @@ Les fichiers probables ne sont pas une affirmation d’état actuel; inspecter l
 
 ## Commandes et procédures
 
-Commandes agrégées uniquement depuis les fiches Phase 5:
-- (commande de lancement à confirmer dans app/README.md)
-- (commandes de vérification à documenter à partir des outils réellement présents)
-- git diff --check
-- node --test app/tests/03-session-csrf.test.mjs
-- npm --prefix app test si code UI existant
-- parcours navigateur manuel si UI et browser disponibles
-- revue manuelle
+**Commandes de référence (à revalider au lancement; pas une autorisation):**
+- `npm --prefix app test`
+- `git diff --check`
+- `node --test app/tests/03-session-csrf.test.mjs`
 
-Vérifier que la commande/config de référence existe et reste adaptée avant exécution; si absente/inadaptée, diagnostiquer, comparer et adopter au besoin une alternative vérifiée avec justification, impacts et mise à jour des références. Procédures manuelles clairement nommées; ne jamais deviner. La commande ne constitue pas autorisation.
+**Conditions / procédures manuelles non exécutables comme commandes:**
+- commande de lancement à confirmer dans `app/README.md`
+- revue manuelle
+- si code UI existant
+- commandes de vérification à documenter à partir des outils réellement présents
+- parcours navigateur manuel si UI et browser disponibles
+
+Si une commande manque ou est inadaptée, analyser le besoin, consulter manifests/documentation et comparer des solutions vérifiées; n’adopter qu’une option maintenable et autorisée, avec mise à jour de ses références. S’il n’existe pas de voie vérifiée ou si l’autorité manque, classer l’action dépendante `BLOCKED`; ne pas deviner.
 
 ## Preuves, blocages et clôture
 
@@ -85,6 +92,9 @@ Vérifier que la commande/config de référence existe et reste adaptée avant e
 - Résultats attendus: Constats français/accessibilité bornés aux parcours/appareils testés; second utilisateur ne voit pas l'état précédent; défauts actionnables.
 - Conserver diff, sortie complète des commandes, environnement, cible/données synthétiques, preuve expurgée et résultat par AC; marquer chaque absence `BLOCKED` ou `INCONNU`.
 - État historique ne vaut pas preuve rejouée; acceptation exige l’autorité du registre.
+- Lier chaque preuve à son AC/story/sous-phase : ID et chemin d’artefact, version/commit, date, cible/environnement, méthode/commande, attendu/réel, résultat et limites. Types possibles selon pertinence : tests, sorties commandes, captures/vidéos, réponses API, traces, vérifications de données, rapports d’accessibilité et responsive.
+- Reporter séparément, par AC, réalisation (`Non commencée`, `En cours`, `Réalisée`, `Partiellement réalisée`, `Bloquée`) et acceptation (`Non vérifiée`, `En vérification`, `Conforme`, `Partiellement conforme`, `Non conforme`, `Non applicable avec justification`).
+- Clôturer le sprint seulement avec AC/story couverts, vérifications techniques/fonctionnelles/UX applicables, démonstrations, anomalies bloquantes résolues ou qualifiées, risques résiduels documentés et documents/rapports à jour; aucune clôture produit ne se déduit d’un test vert seul.
 - Transition: Porte de qualité transversale UI pour IMP-04/05; anomalies fonctionnelles retournent à l'IMP propriétaire, pas de sous-phase de rework indéfinie. Le passage au sprint suivant n’est jamais automatique.
 
 ## Référence source et cross-implementation

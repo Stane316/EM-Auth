@@ -78,7 +78,7 @@ Les dates et niveaux doivent être rétablis depuis chaque pièce avant réemplo
 
 ## 11. Architecture concernée
 
-Réutiliser `app/lib/lifecycle/*`, tests S06 modèles et `app/lib/authz`; intégration admin/sondes et observabilité des cibles à construire seulement après scope/mandat.
+Réutiliser `app/lib/lifecycle/*`, tests S06 modèles et `app/lib/authz.mjs`; intégration admin/sondes et observabilité des cibles à construire seulement après scope/mandat.
 
 Ces éléments sont des pistes à inspecter; code observé, dépendances supposées et cible non identifiée doivent rester distincts. Aucun composant nouveau n’est déclaré cible sans inspection.
 
@@ -110,11 +110,14 @@ Propriétaires, déclencheurs et niveau de risque nécessitent une requalificati
 
 Résultats horodatés par cible/session; restore après essai; baseline/threshold explicite; refus fail-closed et statut de preuve vérifiés séparément; ne pas déclarer opérationnel si cible inconnue.
 
-Clôture documentaire distincte de l’acceptation: chaque AC a preuve au niveau requis, écarts/blocages résolus ou explicitement acceptés par l’autorité, décision d’acceptation tracée et état final revu. Pas d’acceptation par présence de ce master.
+Clôture documentaire distincte de l’acceptation: chaque AC a preuve au niveau requis, écarts/blocages résolus ou explicitement acceptés par l’autorité, décision d’acceptation tracée et état final revu. Pas d’acceptation par présence de ce master. Pour clôturer, prouver les capacités/stories prévues; état distinct de chaque AC; parcours concernés; tests techniques et UX applicables; scénarios de démonstration; résolution des anomalies bloquantes; risques résiduels explicités; guides et documentation à jour. L’acceptation reste une décision indépendante appuyée par la preuve.
 
 ## 17. État d’avancement
 
-Valeur contrôlée actuelle: **planifié / non lancé**. Les AC conservent leur baseline; aucun test exécuté ni accepté par ce document. Date: 2026-11-03; source: livraison documentaire Phase 7. Prêt/en cours/terminé/accepté requièrent preuve fraîche et décision formelle; sinon `BLOCKED` ou `INCONNU`.
+- **Statut d’implémentation actuel : Non commencée.** Valeurs admises : `Non commencée`, `En cours`, `Réalisée`, `Partiellement réalisée`, `Bloquée`.
+- **Statut d’acceptation actuel : Non vérifiée.** Valeurs admises : `Non vérifiée`, `En vérification`, `Conforme`, `Partiellement conforme`, `Non conforme`, `Non applicable avec justification`.
+- Ces statuts se consignent séparément par US/AC et pour l’unité agrégée, avec date, source, responsable/décision et preuve lorsqu’ils changent. Les registres canoniques demeurent à `Current_Verification_Verdict = NON EXÉCUTÉ` et `Acceptance_Status = NON ACCEPTÉE`; ces valeurs sources sont conservées. « Non vérifiée » décrit la catégorie de suivi proposée, pas une modification du registre. Aucune promotion d’état ne découle de ce master. Test ou code présent ≠ AC accepté.
+- Date de cette préparation : 2026-11-03; aucune exécution ni acceptation nouvelle.
 
 ## 18. Références et maintenance
 
@@ -127,6 +130,7 @@ Valeur contrôlée actuelle: **planifié / non lancé**. Les AC conservent leur 
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/DECISIONS-AND-RISKS.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/PRODUCT_BASELINE.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/PRODUCT_BACKLOG.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/ACCEPTANCE_REGISTER.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/STORY_STATUS_REGISTER.csv` *(présent au commit de préparation)*

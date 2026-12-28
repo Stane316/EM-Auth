@@ -1,6 +1,6 @@
 # SPRINT-MASTER — R12: Administration, audit protégé et décision d'accès d'urgence
 
-Version 1.0 — préparé 2026-11-03. **Statut: proposition Phase 5, non lancé.** Implementation ID(s) du catalogue: IMP-03 / IMP-05. Hôte documentaire source unique: IMP-03. Hôte physique n’est pas une fusion/autorité supplémentaire.
+Version 1.0 — préparé 2026-11-03. **Statut: proposition Phase 5, non lancé.** Implementation ID(s) du catalogue: IMP-03 / IMP-05. Hôte documentaire source unique: IMP-03. Hôte physique n’est pas une fusion/autorité supplémentaire. Statut de réalisation initial : `Non commencée`; statut d’acceptation initial : `Non vérifiée`. Les listes contrôlées et mises à jour par story/AC sont au master d’implémentation; les deux états ne se confondent pas. Les registres canoniques restent `NON EXÉCUTÉ` / `NON ACCEPTÉE`; aucune baseline n’est modifiée ici.
 
 Masters d’implémentation concernés: `Docs/Implementations/IMP-03-identity-operations-audit/IMPLEMENTATION-MASTER.md`, `Docs/Implementations/IMP-05-recovery-and-privileged-access/IMPLEMENTATION-MASTER.md`.
 
@@ -10,12 +10,13 @@ Définir l'applicabilité de l'accès d'urgence, verrouiller les rôles administ
 
 - Capacités Phase 5: CF-02; CF-04; CF-10.
 - Stories: US-012; US-016; US-017.
-- Périmètre AC: - **AC-US012-01** (US-012, selon trace Phase 5) — Étant donné l'indisponibilité de la dépendance concernée, lorsque l'accès d'urgence est invoqué par un rôle autorisé, alors il utilise une preuve distincte et produit une trace vérifiable. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US012-02** (US-012, selon trace Phase 5) — Étant donné un rôle, une preuve ou une approbation insuffisante, lorsque l'accès d'urgence est tenté, alors il est refusé. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US016-01** (US-016, selon trace Phase 5) — Étant donné un opérateur non habilité, lorsque celui-ci tente de créer, élever ou modifier un compte, alors l'opération est refusée et tracée. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US016-02** (US-016, selon trace Phase 5) — Étant donné une opération sensible nécessitant approbation, lorsque l'approbateur est absent ou non distinct selon la politique, alors l'opération n'est pas exécutée. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US017-01** (US-017, selon trace Phase 5) — Étant donné une opération sensible, lorsque l'événement est journalisé, alors acteur, type, cible, horodatage et résultat sont conservés sans mot de passe, code, cookie, jeton ou secret. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US017-02** (US-017, selon trace Phase 5) — Étant donné un rôle non autorisé, lorsque le journal est consulté ou modifié, alors l'accès est refusé et l'essai est lui-même signalé conformément à la politique. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
+- Périmètre AC — responsabilité primaire/appui selon la trace Phase 5:
+- **AC-US012-01** (IMP-05; primaire dans R12-A) — Étant donné l'indisponibilité de la dépendance concernée, lorsque l'accès d'urgence est invoqué par un rôle autorisé, alors il utilise une preuve distincte et produit une trace vérifiable. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US012-02** (IMP-05; primaire dans R12-A) — Étant donné un rôle, une preuve ou une approbation insuffisante, lorsque l'accès d'urgence est tenté, alors il est refusé. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US016-01** (IMP-03; primaire dans R12-B) — Étant donné un opérateur non habilité, lorsque celui-ci tente de créer, élever ou modifier un compte, alors l'opération est refusée et tracée. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US016-02** (IMP-03; primaire dans R12-B) — Étant donné une opération sensible nécessitant approbation, lorsque l'approbateur est absent ou non distinct selon la politique, alors l'opération n'est pas exécutée. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US017-01** (IMP-03; primaire dans R12-C) — Étant donné une opération sensible, lorsque l'événement est journalisé, alors acteur, type, cible, horodatage et résultat sont conservés sans mot de passe, code, cookie, jeton ou secret. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US017-02** (IMP-03; primaire dans R12-C) — Étant donné un rôle non autorisé, lorsque le journal est consulté ou modifié, alors l'accès est refusé et l'essai est lui-même signalé conformément à la politique. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
 - Exclusions / limites: R03 roles/orders; R01 authority/data scope; owner risk/retention; US-012 applicability adjudicator; R10/R11 context for any emergency operational effect. Aucun sprint ne vaut mandat ou décision d’applicabilité.
 
 ## Dépendances, prérequis et readiness
@@ -43,7 +44,10 @@ Les sous-phases sont séquencées; commencer uniquement par la première prête 
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/PRODUCT_BASELINE.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/PRODUCT_BACKLOG.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/ACCEPTANCE_REGISTER.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/STORY_STATUS_REGISTER.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` *(présent au commit de préparation)*
 - `WORKFLOW_DE_TRAVAIL.md` *(présent au commit de préparation)*
@@ -71,13 +75,13 @@ Les fichiers probables ne sont pas une affirmation d’état actuel; inspecter l
 
 ## Commandes et procédures
 
-Commandes agrégées uniquement depuis les fiches Phase 5:
-- git diff --check
-- node --test app/tests/04-authz-dependency.test.mjs app/tests/07-http-security-boundaries.test.mjs
-- node --test app/tests/07-http-security-boundaries.test.mjs
-- python scripts/phase5/check_phase5_plan.py
+**Commandes de référence (à revalider au lancement; pas une autorisation):**
+- `python scripts/phase5/check_phase5_plan.py`
+- `git diff --check`
+- `node --test app/tests/04-authz-dependency.test.mjs app/tests/07-http-security-boundaries.test.mjs`
+- `node --test app/tests/07-http-security-boundaries.test.mjs`
 
-Vérifier que la commande/config de référence existe et reste adaptée avant exécution; si absente/inadaptée, diagnostiquer, comparer et adopter au besoin une alternative vérifiée avec justification, impacts et mise à jour des références. Procédures manuelles clairement nommées; ne jamais deviner. La commande ne constitue pas autorisation.
+Si une commande manque ou est inadaptée, analyser le besoin, consulter manifests/documentation et comparer des solutions vérifiées; n’adopter qu’une option maintenable et autorisée, avec mise à jour de ses références. S’il n’existe pas de voie vérifiée ou si l’autorité manque, classer l’action dépendante `BLOCKED`; ne pas deviner.
 
 ## Preuves, blocages et clôture
 
@@ -85,6 +89,9 @@ Vérifier que la commande/config de référence existe et reste adaptée avant e
 - Résultats attendus: Décision US-012 motivée; rôles admin/revocation of admin rights; audit events minimal, access controlled, secret-free, integrity/retention decided.
 - Conserver diff, sortie complète des commandes, environnement, cible/données synthétiques, preuve expurgée et résultat par AC; marquer chaque absence `BLOCKED` ou `INCONNU`.
 - État historique ne vaut pas preuve rejouée; acceptation exige l’autorité du registre.
+- Lier chaque preuve à son AC/story/sous-phase : ID et chemin d’artefact, version/commit, date, cible/environnement, méthode/commande, attendu/réel, résultat et limites. Types possibles selon pertinence : tests, sorties commandes, captures/vidéos, réponses API, traces, vérifications de données, rapports d’accessibilité et responsive.
+- Reporter séparément, par AC, réalisation (`Non commencée`, `En cours`, `Réalisée`, `Partiellement réalisée`, `Bloquée`) et acceptation (`Non vérifiée`, `En vérification`, `Conforme`, `Partiellement conforme`, `Non conforme`, `Non applicable avec justification`).
+- Clôturer le sprint seulement avec AC/story couverts, vérifications techniques/fonctionnelles/UX applicables, démonstrations, anomalies bloquantes résolues ou qualifiées, risques résiduels documentés et documents/rapports à jour; aucune clôture produit ne se déduit d’un test vert seul.
 - Transition: R13 consumes incident/audit responsibilities and independent source; any emergency path remains separate gate with explicit approval. Le passage au sprint suivant n’est jamais automatique.
 
 ## Référence source et cross-implementation

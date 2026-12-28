@@ -4,7 +4,13 @@
 
 ## Avant toute action
 
-Lire et confirmer l’existence des chemins obligatoires exacts ci-dessous; en cas d’absence, ambiguïté ou version incohérente, classer `BLOCKED` et s’arrêter avant l’action dépendante.
+Ordre de lecture documentaire — sections AC/sprint pertinentes; chemins exacts ci-dessous.
+1. `WORKFLOW_DE_TRAVAIL.md` → `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/IMPLEMENTATION-MASTER.md` → `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/SPRINT-MASTER.md`.
+2. `Docs/Product-Management/PRODUCT_BASELINE.md`; sections des stories/AC concernés dans `Docs/Product-Management/PRODUCT_BACKLOG.md`; états dans `Docs/Product-Management/ACCEPTANCE_REGISTER.md` et `Docs/Product-Management/STORY_STATUS_REGISTER.csv`; puis crosswalk exact.
+3. Sources Phase 5, dans l’ordre : `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`; chaque fiche/prompt de sous-phase se lit dans l’ordre, juste avant son preflight.
+4. Guides US exacts du sprint : `Docs/Product-Management/Verification-Guides/US-013.md`.
+5. Lire `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` et `Docs/Product-Management/IMPLEMENTATION-PLAN/DECISIONS-AND-RISKS.md` selon leur pertinence; lire les références obligatoires d’une sous-phase à son tour. Ne pas approfondir des sources sans rapport; noter `N/A` avec raison.
+6. Inspecter seulement ensuite les fichiers, manifests, code/tests actuels de l’unité prête. Les sources `Blueprint/` sont historiques, consultées en dernier et seulement si utiles.
 
 - `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/SPRINT-MASTER.md` *(présent au commit de préparation)*
 - `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/IMPLEMENTATION-MASTER.md` *(présent au commit de préparation)*
@@ -16,7 +22,10 @@ Lire et confirmer l’existence des chemins obligatoires exacts ci-dessous; en c
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/PRODUCT_BASELINE.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/PRODUCT_BACKLOG.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/ACCEPTANCE_REGISTER.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/STORY_STATUS_REGISTER.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` *(présent au commit de préparation)*
 - `WORKFLOW_DE_TRAVAIL.md` *(présent au commit de préparation)*
@@ -35,7 +44,7 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 3. Parcourir les sous-phases dans l’ordre du master. Commencer seulement la première prête et autorisée. Vérifier les conditions de sortie avant toute progression; aucun sprint suivant n’est lancé.
 4. Vérifier que les commandes de référence sont adaptées au contexte et existent dans scripts/manifestes. Si elles sont absentes ou inadaptées, diagnostiquer, rechercher et comparer des alternatives vérifiées; adopter une meilleure option si elle reste dans le mandat, documenter écart/motif/impacts et mettre à jour les références. Sans option sûre vérifiée ou en cas d’arbitrage réservé, `BLOCKED`; ne jamais deviner une commande.
 5. Distinguer planification, historique, observation courante, tests exécutés et acceptation. Ajuster les tests et la méthode aux constats réels lorsque nécessaire, tracer le changement et maintenir le niveau de preuve ou l’augmenter. Suivre workflow et limites de sécurité. Arrêter avant production, données réelles, dépenses, accès externe, action destructive ou décision non déléguée.
-6. Rapporter état initial, AC, actions, commandes, sorties, preuves expurgées, diff, blocages et décision de clôture par unité. Ne pas écrire PASS/ACCEPTÉ sans preuves/approbation correspondantes.
+6. Rapporter état initial, AC, actions, commandes, sorties, preuves expurgées, diff, blocages et décision de clôture par unité. Pour chaque story/AC, reporter séparément statut d’implémentation et d’acceptation selon les valeurs du master; lier chaque pièce au résultat précis. Ne pas écrire PASS/CONFORME/ACCEPTÉ sans preuves/approbation correspondantes.
 
 Sous-phases incluses:
 - **R10-A — Contrôler l'autorité et l'effet sur les nouvelles connexions**: `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/R10-A-controler-l-autorite-et-l-effet-sur-les-nouvelles-connexions/PROMPT.md`

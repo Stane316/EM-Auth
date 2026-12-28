@@ -1,6 +1,6 @@
 # SPRINT-MASTER — R13: Incident, support, continuité et objectifs de service
 
-Version 1.0 — préparé 2026-11-03. **Statut: proposition Phase 5, non lancé.** Implementation ID(s) du catalogue: IMP-08 / IMP-09. Hôte documentaire source unique: IMP-08. Hôte physique n’est pas une fusion/autorité supplémentaire.
+Version 1.0 — préparé 2026-11-03. **Statut: proposition Phase 5, non lancé.** Implementation ID(s) du catalogue: IMP-08 / IMP-09. Hôte documentaire source unique: IMP-08. Hôte physique n’est pas une fusion/autorité supplémentaire. Statut de réalisation initial : `Non commencée`; statut d’acceptation initial : `Non vérifiée`. Les listes contrôlées et mises à jour par story/AC sont au master d’implémentation; les deux états ne se confondent pas. Les registres canoniques restent `NON EXÉCUTÉ` / `NON ACCEPTÉE`; aucune baseline n’est modifiée ici.
 
 Masters d’implémentation concernés: `Docs/Implementations/IMP-08-incident-and-support/IMPLEMENTATION-MASTER.md`, `Docs/Implementations/IMP-09-continuity-and-service-levels/IMPLEMENTATION-MASTER.md`.
 
@@ -10,14 +10,15 @@ Séparer la réponse humaine au support/incident des mécanismes de restauration
 
 - Capacités Phase 5: CF-14; CF-15; CF-16; CF-17.
 - Stories: US-018; US-020; US-021; US-022.
-- Périmètre AC: - **AC-US018-01** (US-018, selon trace Phase 5) — Étant donné un incident fictif, lorsque l'opérateur le qualifie, alors l'événement, la cible, les éléments expurgés et la décision sont conservés avec accès limité. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US018-02** (US-018, selon trace Phase 5) — Étant donné un acteur ou délai réglementaire inconnu, lorsque l'escalade est nécessaire, alors le système n'invente aucune notification ni échéance et dirige le cas vers le responsable identifié. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US020-01** (US-020, selon trace Phase 5) — Étant donné une sauvegarde autorisée, lorsque la restauration est répétée en environnement isolé, alors l'intégrité et le résultat sont vérifiés sans modifier la production ou un système réel. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US020-02** (US-020, selon trace Phase 5) — Étant donné un retrait postérieur au point de sauvegarde, lorsque l'environnement restauré est évalué avant ouverture, alors le retrait est réconcilié et l'accès reste fermé tant que l'état est inconnu. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US021-01** (US-021, selon trace Phase 5) — Étant donné un cas nécessitant une assistance, lorsque l'utilisateur suit le canal documenté, alors le destinataire et les responsabilités sont identifiés. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US021-02** (US-021, selon trace Phase 5) — Étant donné l'absence de relais habilité, lorsque le service ne peut poursuivre sûrement, alors la capacité est signalée indisponible plutôt que de confier l'opération à un acteur non autorisé. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US022-01** (US-022, selon trace Phase 5) — Étant donné chaque fonction critique, lorsque le service est proposé pour usage réel, alors indicateur, méthode, fenêtre, responsable et seuil convenu sont documentés. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
-- **AC-US022-02** (US-022, selon trace Phase 5) — Étant donné un seuil absent, lorsque les mesures sont présentées, alors la conclusion métier reste INCONNUE et aucun SLA n'est annoncé. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
+- Périmètre AC — responsabilité primaire/appui selon la trace Phase 5:
+- **AC-US018-01** (IMP-08; primaire dans R13-A) — Étant donné un incident fictif, lorsque l'opérateur le qualifie, alors l'événement, la cible, les éléments expurgés et la décision sont conservés avec accès limité. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US018-02** (IMP-08; primaire dans R13-B) — Étant donné un acteur ou délai réglementaire inconnu, lorsque l'escalade est nécessaire, alors le système n'invente aucune notification ni échéance et dirige le cas vers le responsable identifié. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US020-01** (IMP-09; primaire dans R13-C) — Étant donné une sauvegarde autorisée, lorsque la restauration est répétée en environnement isolé, alors l'intégrité et le résultat sont vérifiés sans modifier la production ou un système réel. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US020-02** (IMP-09; primaire dans R13-C) — Étant donné un retrait postérieur au point de sauvegarde, lorsque l'environnement restauré est évalué avant ouverture, alors le retrait est réconcilié et l'accès reste fermé tant que l'état est inconnu. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US021-01** (IMP-08; primaire dans R13-B) — Étant donné un cas nécessitant une assistance, lorsque l'utilisateur suit le canal documenté, alors le destinataire et les responsabilités sont identifiés. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US021-02** (IMP-08; primaire dans R13-B) — Étant donné l'absence de relais habilité, lorsque le service ne peut poursuivre sûrement, alors la capacité est signalée indisponible plutôt que de confier l'opération à un acteur non autorisé. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US022-01** (IMP-09; primaire dans R13-D) — Étant donné chaque fonction critique, lorsque le service est proposé pour usage réel, alors indicateur, méthode, fenêtre, responsable et seuil convenu sont documentés. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+- **AC-US022-02** (IMP-09; primaire dans R13-D) — Étant donné un seuil absent, lorsque les mesures sont présentées, alors la conclusion métier reste INCONNUE et aucun SLA n'est annoncé. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md`; attribution: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
 - Exclusions / limites: R01 owners/flows, R03/R12 roles/audit, R10/R11 lifecycle/measure; persistence and independent revocation source for restore; BIA decision-maker and support actors. Aucun sprint ne vaut mandat ou décision d’applicabilité.
 
 ## Dépendances, prérequis et readiness
@@ -46,7 +47,10 @@ Les sous-phases sont séquencées; commencer uniquement par la première prête 
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/PRODUCT_BASELINE.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/PRODUCT_BACKLOG.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/ACCEPTANCE_REGISTER.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/STORY_STATUS_REGISTER.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` *(présent au commit de préparation)*
 - `WORKFLOW_DE_TRAVAIL.md` *(présent au commit de préparation)*
@@ -76,16 +80,18 @@ Les fichiers probables ne sont pas une affirmation d’état actuel; inspecter l
 
 ## Commandes et procédures
 
-Commandes agrégées uniquement depuis les fiches Phase 5:
-- (Tabletop checklist
-- (no product restore command identified)
-- docker compose -f bench/compose.yaml config only as lab config validation
-- git diff --check
-- no automated command exists until channel identified)
-- node --test app/tests-s06/06-mesure.test.mjs
-- python scripts/phase5/check_phase5_plan.py
+**Commandes de référence (à revalider au lancement; pas une autorisation):**
+- `python scripts/phase5/check_phase5_plan.py`
+- `git diff --check`
+- `docker compose -f bench/compose.yaml config`
+- `node --test app/tests-s06/06-mesure.test.mjs`
 
-Vérifier que la commande/config de référence existe et reste adaptée avant exécution; si absente/inadaptée, diagnostiquer, comparer et adopter au besoin une alternative vérifiée avec justification, impacts et mise à jour des références. Procédures manuelles clairement nommées; ne jamais deviner. La commande ne constitue pas autorisation.
+**Conditions / procédures manuelles non exécutables comme commandes:**
+- Tabletop checklist; no automated command exists until channel identified
+- no product restore command identified
+- only as lab config validation
+
+Si une commande manque ou est inadaptée, analyser le besoin, consulter manifests/documentation et comparer des solutions vérifiées; n’adopter qu’une option maintenable et autorisée, avec mise à jour de ses références. S’il n’existe pas de voie vérifiée ou si l’autorité manque, classer l’action dépendante `BLOCKED`; ne pas deviner.
 
 ## Preuves, blocages et clôture
 
@@ -93,6 +99,9 @@ Vérifier que la commande/config de référence existe et reste adaptée avant e
 - Résultats attendus: Tabletop incident/escalade sans promesse de canal; support availability/absence explicitly represented; isolated restore reconciles post-snapshot revoke; service objectives based on approved method or unknown.
 - Conserver diff, sortie complète des commandes, environnement, cible/données synthétiques, preuve expurgée et résultat par AC; marquer chaque absence `BLOCKED` ou `INCONNU`.
 - État historique ne vaut pas preuve rejouée; acceptation exige l’autorité du registre.
+- Lier chaque preuve à son AC/story/sous-phase : ID et chemin d’artefact, version/commit, date, cible/environnement, méthode/commande, attendu/réel, résultat et limites. Types possibles selon pertinence : tests, sorties commandes, captures/vidéos, réponses API, traces, vérifications de données, rapports d’accessibilité et responsive.
+- Reporter séparément, par AC, réalisation (`Non commencée`, `En cours`, `Réalisée`, `Partiellement réalisée`, `Bloquée`) et acceptation (`Non vérifiée`, `En vérification`, `Conforme`, `Partiellement conforme`, `Non conforme`, `Non applicable avec justification`).
+- Clôturer le sprint seulement avec AC/story couverts, vérifications techniques/fonctionnelles/UX applicables, démonstrations, anomalies bloquantes résolues ou qualifiées, risques résiduels documentés et documents/rapports à jour; aucune clôture produit ne se déduit d’un test vert seul.
 - Transition: R14 can consume support/service scope; deployment or G4 remains a distinct human gate. Le passage au sprint suivant n’est jamais automatique.
 
 ## Référence source et cross-implementation

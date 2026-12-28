@@ -31,7 +31,7 @@ Le plan retient l’**option C** : chaque implémentation fonctionnelle rassembl
 | J | [Guides opératoires par story](../Verification-Guides/README.md) | 29 procédures à utiliser lors de chaque US, reliées aux critères et à la matrice. |
 | K | [Architecture documentaire cible](TARGET-DOCUMENTATION-ARCHITECTURE.md) | État observé, navigation, autorité des sources, emplacement futur conditionnel des implémentations et décisions à valider; aucune restructuration implicite. |
 | L | [Standard documentaire des implémentations](IMPLEMENTATION-DOCUMENTATION-STANDARD.md) | Contenu exigé des masters et prompts Implementation/Sprint/Sous-phase, chemins exacts, 24 rubriques autonomes et portes de création. |
-| M | [Dossiers et prompts préparés](../../Implementations/README.md) | 10 masters et prompts d’implémentation, 14 masters/prompts de sprint et 43 prompts de sous-phase; non exécutés, sans autorisation automatique. |
+| M | [Dossiers et prompts préparés](../../Implementations/README.md) | 10 masters/prompts d’implémentation, 14 masters/prompts de sprint, 43 prompts de sous-phase; ordre de lecture propre à chaque unité, chemins exacts, preuves et statuts réalisation/acceptation distincts; non exécutés, sans autorisation automatique. |
 
 ### Matrices et preuves de contrôle
 

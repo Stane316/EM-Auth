@@ -32,16 +32,31 @@ Résultat attendu: Constats rattachés à la version et parcours; aucune revendi
 
 ## 7. AC concernés
 
-- **AC-US025-01** (US-025, selon trace Phase 5) — Étant donné les parcours critiques, lorsque l'utilisateur navigue au clavier et avec les technologies retenues, alors les contrôles, erreurs et actions sont identifiables et utilisables. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
+- **AC-US025-01** (US-025, primaire) — Étant donné les parcours critiques, lorsque l'utilisateur navigue au clavier et avec les technologies retenues, alors les contrôles, erreurs et actions sont identifiables et utilisables. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
 
 Les traces distinguent AC primaires/appui; responsabilité Phase 3 par AC: AC-US025-01: IMP-07. Texte issu du crosswalk actuel et à confronter au backlog avant emploi.
 
 ## 8. Documents obligatoires à consulter
 
+Ordre de consultation des chemins ci-dessous (commencer par les sources d’autorité, puis le travail ciblé):
+1. Workflow de travail: `WORKFLOW_DE_TRAVAIL.md`.
+2. Master d’implémentation: `Docs/Implementations/IMP-07-inclusive-shared-device-ux/IMPLEMENTATION-MASTER.md`.
+3. Master de sprint: `Docs/Implementations/IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/SPRINT-MASTER.md`.
+4. Baseline, backlog et statuts pertinents: `Docs/Product-Management/PRODUCT_BACKLOG.md`, `Docs/Product-Management/STORY_STATUS_REGISTER.csv`, `Docs/Product-Management/ACCEPTANCE_REGISTER.md`, `Docs/Product-Management/PRODUCT_BASELINE.md`.
+5. Crosswalks et trace AC/sous-phase: `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`.
+6. Fiche et registre de sous-phase: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md`.
+7. Guides US concernés: `Docs/Product-Management/Verification-Guides/US-025.md`.
+8. Stratégie et matrice de vérification: `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv`.
+9. Références obligatoires/complémentaires propres à cette phase (Blueprint en dernier, historique uniquement): `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-2-CAPABILITY-AND-JOURNEY-MAP/AC-TO-CAPABILITY-JOURNEY-TRACE.csv`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-FICHES.md`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-4-HISTORICAL-RECONCILIATION/HISTORICAL-TO-IMP-CROSSWALK.csv`, `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-2-CAPABILITY-AND-JOURNEY-MAP/USER-JOURNEY-WALKS.md`, `Blueprint/Documentation/05-UX-UI/`.
+Lire les sections liées à l’AC et à l’objectif; ne pas imposer une lecture approfondie sans rapport. Les fichiers et tests du dépôt sont inspectés après les sources de planification, juste avant le travail autorisé. Toute référence Blueprint ci-dessus est ancienne et ne prévaut jamais sur `Docs/`.
+
 - `Docs/Implementations/IMP-07-inclusive-shared-device-ux/IMPLEMENTATION-MASTER.md` *(présent au commit de préparation)*
 - `Docs/Implementations/IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/SPRINT-MASTER.md` *(présent au commit de préparation)*
 - `WORKFLOW_DE_TRAVAIL.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/PRODUCT_BACKLOG.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/STORY_STATUS_REGISTER.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/ACCEPTANCE_REGISTER.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/PRODUCT_BASELINE.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md` *(présent au commit de préparation)*
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv` *(présent au commit de préparation)*
@@ -57,6 +72,8 @@ Les traces distinguent AC primaires/appui; responsabilité Phase 3 par AC: AC-US
 Toute référence sous `Blueprint/` est une pièce historique/corroborative uniquement: elle ne remplace pas les sources actuelles de `Docs/`, ne met pas à jour une décision et ne vaut pas preuve rejouée. En cas d’écart, signaler l’écart et s’appuyer sur les sources actuelles, sans déduire une approbation.
 
 ## 9. Documents complémentaires et raison
+
+Ces références sont conditionnelles à la raison indiquée : lire uniquement celles qui ont un lien direct avec l’objectif, les dépendances ou une vérification de cette sous-phase. Pour un document sans rapport, ne pas imposer sa lecture approfondie et noter `N/A` avec raison.
 
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-CATALOG.csv` *(présent au commit de préparation)* — source des IDs, groupes et AC Phase 3
 - `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-FICHES.md` *(présent au commit de préparation)* — contexte fonctionnel et décisions Phase 3
@@ -115,27 +132,33 @@ Si une surface identifiable existe, tester navigateur, clavier/AT, focus, erreur
 
 ## 18. Commandes / procédure manuelle
 
-- (commande de lancement à confirmer dans app/README.md)
-- revue manuelle
-- npm --prefix app test si code UI existant
+**Commandes de référence (à revalider au lancement; pas une autorisation):**
+- `npm --prefix app test`
 
-Commandes Phase 5 proposées comme référence: vérifier les scripts/configs et leur adéquation au lancement. Si une commande est absente/inadaptée, analyser l’obstacle et comparer des alternatives vérifiées; adopter et documenter une meilleure option avec ses impacts, puis actualiser les références. `BLOCKED` seulement si aucune voie sûre vérifiée n’existe ou si l’arbitrage sort du mandat; jamais de commande devinée. Consigner navigateur/viewport, clavier, focus, messages, contrastes et défaut reproductible.
+**Conditions / procédures manuelles non exécutables comme commandes:**
+- commande de lancement à confirmer dans `app/README.md`
+- revue manuelle
+- si code UI existant
+
+Si une commande manque ou est inadaptée, analyser le besoin, consulter manifests/documentation et comparer des solutions vérifiées; n’adopter qu’une option maintenable et autorisée, avec mise à jour de ses références. S’il n’existe pas de voie vérifiée ou si l’autorité manque, classer l’action dépendante `BLOCKED`; ne pas deviner.
+
+Vérifications techniques Phase 5: Consigner navigateur/viewport, clavier, focus, messages, contrastes et défaut reproductible.
 
 ## 19. Résultat attendu et classification
 
 Constats rattachés à la version et parcours; aucune revendication globale sans échantillonnage complet.
 
-Classer selon les preuves: `BLOCKED` (précondition/source/mandat manquant), `INCONNU` (non observé), `ÉCHEC` (vérification échouée), `PASS` (test documenté passé, sans acceptation implicite). Acceptance status distinct selon autorité.
+Classer le résultat de vérification selon les preuves: `BLOCKED` (précondition/source/mandat manquant), `INCONNU` (non observé), `ÉCHEC` (vérification échouée), `PASS` (test documenté passé, sans acceptation implicite). Reporter séparément les statuts de réalisation (`Non commencée`, `En cours`, `Réalisée`, `Partiellement réalisée`, `Bloquée`) et d’acceptation (`Non vérifiée`, `En vérification`, `Conforme`, `Partiellement conforme`, `Non conforme`, `Non applicable avec justification`) pour chaque story/AC; une preuve/test PASS ne fixe pas le statut d’acceptation.
 
 ## 20. Preuves et expurgation
 
-Fournir chemin de rapport autorisé par workflow, sortie réelle, commandes, diff, commit, AC et limitation. Expurger toutes valeurs secrètes, données personnelles réelles et identifiants sensibles; ne jamais joindre secrets/session/cookies/tokens. En l’absence d’autorisation stockage/preuve, arrêter et demander voie approuvée via processus normal.
+Rattacher chaque preuve à l’AC/story/sous-phase exact et fournir chemin/ID de l’artefact, commit/version, date, environnement/cible, méthode/commande et résultat attendu/réel, puis niveau et limites. Les preuves applicables peuvent être résultats de tests, sorties de commandes, captures/vidéos, réponses API, traces d’exécution, vérifications de données, rapports d’accessibilité ou résultats responsive. Expurger valeurs secrètes, données personnelles réelles et identifiants sensibles; ne joindre aucun secret/session/cookie/token. Sans autorisation de stocker une preuve, utiliser la voie approuvée ou classer `BLOCKED`.
 
 ## 21. Conditions de sortie
 
 Parcours a début/fin/erreurs et résultats reproductibles; UI inconnue reste BLOCKED pour acceptance.
 
-Sortie: résultat observé ou blocage explicite, AC séparément tracés, preuves, diff/revue et aucune revendication globale non prouvée.
+Clôture: vérifier les stories/AC, capacités/parcours concernés, contrôles techniques et visuels applicables, démonstrations, anomalies bloquantes, risques résiduels et documentation à jour. Sortie: résultat observé ou blocage explicite; AC séparément tracés par preuve; diff/revue et aucune revendication globale non prouvée.
 
 ## 22. Initiative technique et gestion des problèmes
 
@@ -149,7 +172,7 @@ Prendre autonomement les décisions techniques ordinaires, réversibles et dans 
 
 ## 23. Compte rendu requis
 
-Inclure état initial (branche/HEAD/statut), version des sources, portée/mandat, AC, actions, commandes exactes + sorties, tests, résultats, fichiers/diff, preuves expurgées, erreurs, écarts, blocages/inconnues, risques et statut. Aucune assertion non observée; ne pas modifier registre d’acceptation sans mandat.
+Inclure état initial (branche/HEAD/statut), version des sources, portée/mandat, AC, actions, commandes exactes + sorties, tests, résultats, fichiers/diff, preuves expurgées, erreurs, écarts, blocages/inconnues, risques et statut. Indiquer distinctement, par story/AC, statut d’implémentation et statut d’acceptation; lier chaque preuve à l’observable précis. Aucune assertion non observée; ne pas modifier registre d’acceptation sans mandat.
 
 ## 24. Condition de passage
 
