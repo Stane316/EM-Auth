@@ -1,0 +1,149 @@
+# PROMPT — R14-A: Fixer mandat de sortie, périmètre et formats cibles
+
+## 1. Identité de mission
+
+- ID: **R14-A**; sprint: **R14**; implémentation(s) liées aux AC: **IMP-10**.
+- Version: 1.0; préparation: 2026-11-03; statut: préparé, non exécuté. Cette identité de préparation ne donne aucune autorisation d’action.
+
+## 2. Contexte de l’implémentation
+
+AC attribués par la source Phase 3 à: IMP-10. Masters: `Docs/Implementations/IMP-10-exit-and-total-cost/IMPLEMENTATION-MASTER.md`. Les groupes actuels E00/Ixx ne remplacent pas les IDs d’implémentation.
+
+## 3. Contexte du sprint
+
+R14 — Réversibilité, export sous mandat et comparaison économique. Master: `Docs/Implementations/IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/SPRINT-MASTER.md`. Le sprint est une proposition Phase 5; preflight non effectué.
+
+## 4. Objectif précis et observable
+
+Définir qui peut autoriser l'export, quelles données/finalités et destination sont incluses, avant toute extraction.
+
+Résultat attendu: Export mandate and schema defined or BLOCKED; no real data leaves system.
+
+## 5. Périmètre, exclusions et mandat
+
+- Périmètre: Périmètre borné à l'objectif suivant : Définir qui peut autoriser l'export, quelles données/finalités et destination sont incluses, avant toute extraction. Le travail reste limité aux AC listés, au scénario identifié et aux prérequis de la fiche; toute extension de cible ou d'action est hors périmètre.
+- Capacités Phase 5: CF-22
+- Limite: R01 inventory; R03 roles; R07 data classification; destination owner, mandate and allowed format identified.
+- Travail documentaire/préparation permis par ce prompt uniquement; changement ou accès de cible demeure conditionné à mandat et readiness explicites. Pas d’action destructive, production, donnée réelle ou dépense implicite.
+
+## 6. User stories concernées
+
+- US-027 — Exporter et quitter sous mandat; guide exact: `Docs/Product-Management/Verification-Guides/US-027.md` *(présent au commit de préparation)*
+
+## 7. AC concernés
+
+- **AC-US027-01** (US-027, selon trace Phase 5) — Étant donné un mandat de sortie et un format approuvé, lorsque l'export est exécuté, alors seules les données autorisées sont exportées et le résultat est contrôlé. Source canonique: `Docs/Product-Management/PRODUCT_BACKLOG.md` et `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` (AC verbatim recopié pour lecture contrôlée).
+
+Les traces distinguent AC primaires/appui; responsabilité Phase 3 par AC: AC-US027-01: IMP-10. Texte issu du crosswalk actuel et à confronter au backlog avant emploi.
+
+## 8. Documents obligatoires à consulter
+
+- `Docs/Implementations/IMP-10-exit-and-total-cost/IMPLEMENTATION-MASTER.md` *(présent au commit de préparation)*
+- `Docs/Implementations/IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/SPRINT-MASTER.md` *(présent au commit de préparation)*
+- `WORKFLOW_DE_TRAVAIL.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/PRODUCT_BACKLOG.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/VERIFICATION-AND-DEMONSTRATION-MATRIX.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/Verification-Guides/US-027.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-2-CAPABILITY-AND-JOURNEY-MAP/AC-TO-CAPABILITY-JOURNEY-TRACE.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-FICHES.md` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-4-HISTORICAL-RECONCILIATION/HISTORICAL-TO-IMP-CROSSWALK.csv` *(présent au commit de préparation)*
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-2-CAPABILITY-AND-JOURNEY-MAP/CAPABILITY-CATALOG.md` *(présent au commit de préparation)*
+- `Blueprint/Documentation/03-TECHNOLOGY-RESEARCH/TCO_MODEL.md` *(présent au commit de préparation)*
+
+Toute référence sous `Blueprint/` est une pièce historique/corroborative uniquement: elle ne remplace pas les sources actuelles de `Docs/`, ne met pas à jour une décision et ne vaut pas preuve rejouée. En cas d’écart, signaler l’écart et s’appuyer sur les sources actuelles, sans déduire une approbation.
+
+## 9. Documents complémentaires et raison
+
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-CATALOG.csv` *(présent au commit de préparation)* — source des IDs, groupes et AC Phase 3
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-FICHES.md` *(présent au commit de préparation)* — contexte fonctionnel et décisions Phase 3
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv` *(présent au commit de préparation)* — objectif, dépendances et sortie du sprint
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv` *(présent au commit de préparation)* — registre opératoire Phase 5
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/DECISIONS-AND-RISKS.md` *(présent au commit de préparation)* — décisions/risques actuels à requalifier
+- `Docs/Product-Management/IMPLEMENTATION-PLAN/README.md` *(présent au commit de préparation)* — index et statut du plan
+
+## 10. Fichiers et composants
+
+Probables selon fiche Phase 5: Export service/schema not identified; app/fixtures synthetic only; source/destination systems to locate.
+
+Réexaminer existence, branche, contenu, rôle actuel et tests avant de toucher; un fichier probable n’est ni cible confirmée ni mandat. Aucun composant absent ne doit être inventé.
+
+## 11. État initial à vérifier
+
+Inspecter branche courante, HEAD/commit, statut Git, diff et travaux préexistants; versions/manifests/scripts; tests; architecture réelle; cible/environnement; acteurs, approbations et jeu de données synthétique. Les faits actuels ne sont pas déduits des snapshots historiques ou du commit documentaire. Cible/owner non établi = `BLOCKED` pour toute action de cible.
+
+## 12. Tests à préparer
+
+- Exigence Phase 5: Review allowlist against synthetic dataset; test unauthorized/expired/wrong-target mandates; no payload export until approved.
+- Comparer chaque comportement observé aux AC attribués à cette sous-phase; vérifier cas autorisé/refusé et non-mutation quand l'AC le requiert.
+- Pour toute modification de comportement, écrire tests avant code, avec cas nominal, refus/négatif et limite/non-mutation, par AC; test isolé/double étiqueté comme tel.
+- Exception si tâche documentaire/inspection uniquement: expliquer pourquoi aucun comportement produit ne change; ne pas écrire faux test runtime.
+
+## 13. Travail autorisé, borné et séquencé
+
+1. Vérifier les références; **BLOCKED** si source nécessaire absente (absentes constatées à cette génération: aucune dans les chemins inclus).
+2. Réconcilier IDs/AC/versions au backlog, crosswalk et fiche; relever faits, hypothèses et inconnues séparément.
+3. Effectuer seulement la préparation autorisée et les tests nécessaires à cette sous-phase après preflight; séquence spécifique: Specify export authority, target entity, fields, format, destination, encryption, checksum, expiry, retention, approval and stop condition.
+4. S’arrêter à la condition de sortie de la sous-phase; ne pas anticiper la suivante.
+
+## 14. Architecture, sécurité, qualité, données et secrets
+
+Périmètre borné à l'objectif suivant : Définir qui peut autoriser l'export, quelles données/finalités et destination sont incluses, avant toute extraction. Le travail reste limité aux AC listés, au scénario identifié et aux prérequis de la fiche; toute extension de cible ou d'action est hors périmètre.
+
+Réutiliser seulement composants confirmés; minimiser données; utiliser synthétique; ne pas exposer mot de passe, codes, cookie, jetons ou secrets; préserver les changements préexistants. Toute décision d’architecture/sécurité non couverte devient une question bloquante et suit le workflow.
+
+## 15. Vérifications techniques et preuves
+
+Verify no secrets/credentials/factors in allowlist; audit trail and ownership.
+
+Preuves minimales: commandes et sorties, diff, version/commit, état avant/après, artefacts expurgés et lien AC; ne pas confondre preuve de test avec acceptation.
+
+## 16. Vérifications fonctionnelles liées aux AC
+
+Comparer chaque comportement observé aux AC attribués à cette sous-phase; vérifier cas autorisé/refusé et non-mutation quand l'AC le requiert.
+
+Évaluer chaque AC ci-dessus séparément. Comparer l’observable à la formulation canonique, y compris refus, non-mutation et limites, sans revendiquer une couverture supérieure à celle réellement testée.
+
+## 17. Vérifications visuelles / UX / navigateur
+
+Review operator export confirmation/denial UI if present; no download link or user UI assumed.
+
+Si une surface identifiable existe, tester navigateur, clavier/AT, focus, erreurs, zoom et parcours pertinentes selon stratégie; sinon marquer non applicable avec raison ou `BLOCKED` faute de cible, sans inventer de maquette.
+
+## 18. Commandes / procédure manuelle
+
+- python scripts/phase5/check_phase5_plan.py
+- git diff --check
+
+Commandes proposées par Phase 5; existence des scripts/configs à revérifier avant exécution. Si commande absente ou non applicable: `BLOCKED`, pas de remplacement deviné. Verify no secrets/credentials/factors in allowlist; audit trail and ownership.
+
+## 19. Résultat attendu et classification
+
+Export mandate and schema defined or BLOCKED; no real data leaves system.
+
+Classer selon les preuves: `BLOCKED` (précondition/source/mandat manquant), `INCONNU` (non observé), `ÉCHEC` (vérification échouée), `PASS` (test documenté passé, sans acceptation implicite). Acceptance status distinct selon autorité.
+
+## 20. Preuves et expurgation
+
+Fournir chemin de rapport autorisé par workflow, sortie réelle, commandes, diff, commit, AC et limitation. Expurger toutes valeurs secrètes, données personnelles réelles et identifiants sensibles; ne jamais joindre secrets/session/cookies/tokens. En l’absence d’autorisation stockage/preuve, arrêter et demander voie approuvée via processus normal.
+
+## 21. Conditions de sortie
+
+Authority/scope/destination and expiry explicit; synthetic-only where decision absent.
+
+Sortie: résultat observé ou blocage explicite, AC séparément tracés, preuves, diff/revue et aucune revendication globale non prouvée.
+
+## 22. Gestion des problèmes
+
+En cas d’échec ou divergence: diagnostiquer sans affaiblir contrôles; proposer alternatives sûres, évaluer régression, puis escalader au responsable/autorité établi. Si responsable/source non identifié, consigner et arrêter. Préserver le workspace; suivre `WORKFLOW_DE_TRAVAIL.md`.
+
+## 23. Compte rendu requis
+
+Inclure état initial (branche/HEAD/statut), version des sources, portée/mandat, AC, actions, commandes exactes + sorties, tests, résultats, fichiers/diff, preuves expurgées, erreurs, écarts, blocages/inconnues, risques et statut. Aucune assertion non observée; ne pas modifier registre d’acceptation sans mandat.
+
+## 24. Condition de passage
+
+Sous-phase suivante indiquée par Phase 5: **R14-B**. Le passage est permis seulement après revue de la sortie et vérification des prérequis de la suivante par l’autorité compétente. Ce prompt n’autorise automatiquement ni sous-phase suivante, ni sprint suivant, ni acceptation de l’AC.

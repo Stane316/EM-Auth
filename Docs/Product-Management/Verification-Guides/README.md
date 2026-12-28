@@ -18,7 +18,35 @@ Les niveaux sont décrits dans `../IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-ST
 
 | Story | Guide |
 |---|---|
-| US-001 à US-029 | Fichiers `US-001.md` à `US-029.md` de ce répertoire; chacun a une section **Mode opératoire Phase 6** dédiée et une ligne par AC. |
+| US-001 | [Guide de vérification](./US-001.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-002 | [Guide de vérification](./US-002.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-003 | [Guide de vérification](./US-003.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-004 | [Guide de vérification](./US-004.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-005 | [Guide de vérification](./US-005.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-006 | [Guide de vérification](./US-006.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-007 | [Guide de vérification](./US-007.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-008 | [Guide de vérification](./US-008.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-009 | [Guide de vérification](./US-009.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-010 | [Guide de vérification](./US-010.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-011 | [Guide de vérification](./US-011.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-012 | [Guide de vérification](./US-012.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-013 | [Guide de vérification](./US-013.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-014 | [Guide de vérification](./US-014.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-015 | [Guide de vérification](./US-015.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-016 | [Guide de vérification](./US-016.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-017 | [Guide de vérification](./US-017.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-018 | [Guide de vérification](./US-018.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-019 | [Guide de vérification](./US-019.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-020 | [Guide de vérification](./US-020.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-021 | [Guide de vérification](./US-021.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-022 | [Guide de vérification](./US-022.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-023 | [Guide de vérification](./US-023.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-024 | [Guide de vérification](./US-024.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-025 | [Guide de vérification](./US-025.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-026 | [Guide de vérification](./US-026.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-027 | [Guide de vérification](./US-027.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-028 | [Guide de vérification](./US-028.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
+| US-029 | [Guide de vérification](./US-029.md) — section **Mode opératoire Phase 6**, un scénario par AC. |
 
 ## Commandes générales existantes
 

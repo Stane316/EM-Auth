@@ -12,7 +12,7 @@
 | PL-03 | Distinguer E00 (portée/données/chaîne de livraison) des capacités I01–I07. | R01/R02 sont habilitants et ne livrent pas un parcours de login; les appeler « implémentation fonctionnelle » surestimerait le résultat. | E00 est nécessaire et traçable, mais ne vaut pas achèvement d’une capacité produit. |
 | PL-04 | Garder backlog/AC et leurs décisions canoniques dans les registres actuels; le plan ajoute uniquement des mappings. | Évite la réécriture silencieuse, protège les identifiants et le workflow d’acceptation. | Aucun fichier source du backlog modifié par cette mission. |
 | PL-05 | Préserver S01–S12 et les preuves; réconciliation en registre parallèle. | Des suppressions/restructurations effaceraient l’origine et les divergences. | Aucun historique déplacé ou supprimé. |
-| PL-06 | Préparer le registre des prompts, différer la bibliothèque définitive. | Les prompts historiques comportent états et portes éventuellement obsolètes; rédaction exécutable avant validation de l’architecture future créerait du travail à jeter/risque d’action involontaire. | Les 56 PP génériques restent conservées comme trace historique; Phase 5 les remplace pour le découpage courant par 43 fiches spécifiques. Aucun prompt final ni mandat d'exécution n'est émis. |
+| PL-06 | Préparer le registre des prompts, différer la bibliothèque définitive. | Les prompts historiques comportent états et portes éventuellement obsolètes; rédaction exécutable avant validation de l’architecture future créerait du travail à jeter/risque d’action involontaire. | Les 56 PP génériques restent conservées comme trace historique; Phase 5 fournit 43 fiches spécifiques. À la demande explicite de préparation documentaire, les masters et prompts autonomes Phase 7 sont générés sous `Docs/Implementations/`; non exécutés, non mandatés et sans acceptation implicite. |
 | PL-07 | Garder J3/pilote, G4 et G5 conditionnels, hors de la séquence automatique. | Absence d’application/client/mandats/équipe et décisions de portes attestés; les anciens S10–S12 sont des plans. | Pas de dates, sollicitation, dépense, lancement ni prétention de readiness. |
 | PL-08 | Réutiliser BFF/OIDC, laboratoire MFA, modèles S06 et banc seulement après contrôle de versions/écarts. | Réduit duplication; le code actuel est de portée prototype/modèle et Phase 7 a apporté des corrections. | Reuse ciblé, jamais acceptation par présence de code. |
 
@@ -46,7 +46,7 @@ Les décisions suivantes ne sont pas nécessaires pour valider la structure docu
 | K07 — Moyenne | Reprise S08/S11 duplique exercice et coûts; S09 couvre tout en fin de projet. | Charges gonflées et lacunes masquées dans un sprint fourre-tout. | Regroupement R13, test par implémentation et checkpoint J2, pas sprint MVP unique. |
 | K08 — Moyenne | Dates/commits historiques contradictoires et dépôt shallow. | Fausse chronologie, attribution ou preuve d’exécution. | Conserver date source; ne pas réauthentifier SHA absents; vérifier `git show` lors d’une reprise. Dépôt courant shallow même si 91 commits atteignables. |
 | K09 — Moyenne | Dépendance/service/browser indisponible pris comme échec ou réussite. | Mauvais diagnostic fonctionnel. | États BLOCKED / INCONNU / NON EXÉCUTÉ; alternative locale/simulation avec niveau explicitement inférieur. |
-| K10 — Faible à moyenne | Génération anticipée d’une bibliothèque de prompts lourde, obsolète ou dangereuse. | Travail jeté ou exécution trop large/non autorisée. | Fiches de préparation seulement; générer prompt par Rxx après validation et préconditions. |
+| K10 — Faible à moyenne | Génération d’une bibliothèque de prompts obsolète ou interprétée comme mandat. | Travail jeté ou exécution trop large/non autorisée. | Références vérifiées, prompts bornés par unité et statuts non exécutés; refaire le preflight au lancement et ne jamais assimiler leur présence à une autorisation. |
 | K11 — Élevée avant G3–G5 | Contrat, base légale, coûts, support ou audit supposés résolus par les documents. | Engagement externe, coût imprévu ou non-conformité. | Conseil/autorité compétente et mandat; aucun contact, dépense, offre ou décision au nom du projet ici. |
 | K12 — Moyenne | Scénario accessible uniquement via UI textuelle ou capture. | Exclusion utilisateur et divulgation sur appareil partagé. | Périmètre appareils/personas; essais réels clavier/assistive, partage et récupération, sans prétention universelle. |
 
@@ -54,19 +54,25 @@ Les niveaux de priorité sont des **indications de séquencement** de ce plan, n
 
 ## D. Architecture documentaire cible proposée
 
-L’architecture détaillée après inspection du dépôt est décrite dans [`TARGET-DOCUMENTATION-ARCHITECTURE.md`](TARGET-DOCUMENTATION-ARCHITECTURE.md), et les rubriques exigées des masters/prompts par unité sont définies dans [`IMPLEMENTATION-DOCUMENTATION-STANDARD.md`](IMPLEMENTATION-DOCUMENTATION-STANDARD.md). Elle conserve l’emplacement réel `Docs/Product-Management/IMPLEMENTATION-PLAN/`, réutilise le backlog, les registres, matrices et index existants, et garde les archives `Blueprint/` en place. Il n’est pas proposé de créer maintenant `Implementation-Planning/`, `Implementations/` ou `Historical/` en doublons/vides.
+L’architecture détaillée après inspection du dépôt est décrite dans [`TARGET-DOCUMENTATION-ARCHITECTURE.md`](TARGET-DOCUMENTATION-ARCHITECTURE.md), et les rubriques exigées des masters/prompts par unité sont définies dans [`IMPLEMENTATION-DOCUMENTATION-STANDARD.md`](IMPLEMENTATION-DOCUMENTATION-STANDARD.md). Elle conserve l’emplacement réel `Docs/Product-Management/IMPLEMENTATION-PLAN/`, réutilise le backlog, les registres, matrices et index existants, et garde les archives `Blueprint/` en place. Aucun `Implementation-Planning/` ou `Historical/` concurrent n’est créé; les dossiers de préparation non vides sont sous `Docs/Implementations/` conformément à la demande et à l’architecture.
 
-La hiérarchie d’exécution par implémentation est conditionnelle : ajouter uniquement des dossiers non vides après préparation/readiness et autorisation de l’unité. Utiliser les IDs Rxx et sous-phases de Phase 5; ne pas copier l’ensemble des AC ni les preuves historiques dans les nouveaux masters. L’écart entre les identifiants `E00`/`I01–I07` des cartes/crosswalks récents et `IMP-01–IMP-10` de Phase 3/plusieurs catalogues Phase 5 doit être résolu explicitement avant de nommer un répertoire. L’architecture de trace doit référencer les sources canoniques sans inventer un second fichier maître.
+Les dossiers documentaires de préparation non vides sont créés sous `Docs/Implementations/`; ils utilisent les IDs IMP du catalogue Phase 3 et les unités Rxx/Rxx-A de Phase 5. Les liens E00/I01–I07 ↔ IMP sont publiés par AC, sans alias présumé. Les preuves historiques ne sont pas copiées. Cette organisation ne vaut pas autorisation d’exécution; readiness et mandat restent à établir avant chaque unité.
 
-Les décisions de validation restent celles de la section E. Cette proposition ne déplace ni ne renomme aucun fichier historique et ne lance aucune story.
+Les décisions stratégiques restantes sont listées à la section F. Aucun fichier historique n’est déplacé ou renommé et aucune story n’est lancée.
 
-## E. Validation du plan à demander au responsable
+## E. Décision documentaire de la livraison Phase 7
 
-Les arbitrages de validation souhaités, avant tout travail ultérieur :
+Sur instruction explicite de créer les dossiers et prompts par implémentation en respectant les correspondances AC multi-groupes, les dossiers de préparation utilisent les IDs `IMP-01` à `IMP-10` du catalogue Phase 3 comme clés de leurs unités documentaires. Ils ne renommment pas E00/I01–I07 et ne définissent pas d’alias un-à-un. La relation par AC, avec les groupes E00, I01–I07, est publiée dans `Docs/Implementations/README.md`. Les sprints composites R12 et R13 ont chacun une seule source documentaire sous le premier IMP de la paire du catalogue Phase 5; les masters des autres implémentations les référencent, et les prompts séparent les AC par sous-phase.
+
+Cette décision détermine les chemins des **documents de préparation seulement**. Elle n’approuve aucune correspondance comme identité produit/runtime, n’autorise aucun sprint ou sous-phase, ne résout pas les prérequis métier, cibles, owners ou approbations, et ne met aucun AC à l’état accepté. Les prompts sont autonomes selon le standard Phase 7; les chemins absents bloqueraient l’action dépendante, et les références `Blueprint/` n’ont qu’une valeur historique.
+
+## F. Arbitrages stratégiques toujours requis
+
+Les arbitrages de validation souhaités avant toute action d’implémentation ou décision produit :
 
 1. confirmer l’usage de l’option C et le regroupement E00 + I01–I07;
 2. confirmer que R01–R14 restent les incréments de référence et que la matrice 66 AC est le mapping de plan, sans changement d’AC;
-3. confirmer le traitement de S01–S12 (archives gardées, unités réaffectées/scindées et prompts finaux différés);
+3. confirmer le traitement historique de S01–S12 (archives gardées, unités réaffectées/scindées);
 4. confirmer que l’architecture documentaire cible reste dans `Docs/Product-Management/IMPLEMENTATION-PLAN/`.
 
-Cette validation est une décision de structure/documentation seulement; elle ne lance aucun sprint ou test produit et ne franchit aucune porte G1–G5.
+Ces arbitrages ne sont pas nécessaires pour constater que les livrables documentaires demandés ont été créés. Ils ne lancent aucun sprint ou test produit et ne franchissent aucune porte G1–G5.
