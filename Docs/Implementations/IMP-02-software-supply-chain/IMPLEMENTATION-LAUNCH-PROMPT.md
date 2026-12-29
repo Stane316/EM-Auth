@@ -62,6 +62,6 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R02: `Docs/Implementations/IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/SPRINT-MASTER.md` — Baseline de la chaîne logicielle et contrôles de livraison
+- R02: `Docs/Implementations/IMP-02-software-supply-chain/R02/SPRINT-MASTER.md` — Baseline de la chaîne logicielle et contrôles de livraison
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.

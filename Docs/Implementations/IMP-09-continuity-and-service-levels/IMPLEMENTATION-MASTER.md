@@ -79,7 +79,7 @@ Ces éléments sont des pistes à inspecter; code observé, dépendances suppos�
 ## 12. Organisation des sprints
 
 Ordre Phase 5 proposé, sans calendrier ni autorisation automatique:
-- **R13 — Incident, support, continuité et objectifs de service**: sprint transversal en source unique sous `Docs/Implementations/IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/SPRINT-MASTER.md` (hébergé par IMP-08; le partage ne fusionne pas les implémentations). Objectif: Séparer la réponse humaine au support/incident des mécanismes de restauration/mesure, en qualifiant owners, source d'état et limites. AC liés: AC-US020-01, AC-US020-02, AC-US022-01, AC-US022-02
+- **R13 — Incident, support, continuité et objectifs de service**: sprint transversal en source unique sous `Docs/Implementations/IMP-08-incident-and-support/R13/SPRINT-MASTER.md` (hébergé par IMP-08; le partage ne fusionne pas les implémentations). Objectif: Séparer la réponse humaine au support/incident des mécanismes de restauration/mesure, en qualifiant owners, source d'état et limites. AC liés: AC-US020-01, AC-US020-02, AC-US022-01, AC-US022-02
 
 L’implémentation est transversale aux capacités actuelles: I06: AC-US020-01, AC-US020-02, AC-US022-01, AC-US022-02. Les sprints composites R12/R13 sont publiés une seule fois et liés depuis chaque master concerné.
 

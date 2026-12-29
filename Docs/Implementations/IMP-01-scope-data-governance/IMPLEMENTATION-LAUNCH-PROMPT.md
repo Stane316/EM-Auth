@@ -66,7 +66,7 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R01: `Docs/Implementations/IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/SPRINT-MASTER.md` — Qualification de la cible, des chemins et des données
-- R07: `Docs/Implementations/IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/SPRINT-MASTER.md` — Demande de données et minimisation
+- R01: `Docs/Implementations/IMP-01-scope-data-governance/R01/SPRINT-MASTER.md` — Qualification de la cible, des chemins et des données
+- R07: `Docs/Implementations/IMP-01-scope-data-governance/R07/SPRINT-MASTER.md` — Demande de données et minimisation
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.

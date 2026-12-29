@@ -21,7 +21,7 @@ Consigne d’orchestration à ouvrir lorsqu’on choisit cette implémentation. 
 Contrat de pilotage de l’implémentation : objectif et limites, capacités/AC rattachés, dépendances, risques, preuves attendues, conditions de clôture et distinction réalisation/acceptation. C’est le document à lire pour comprendre le pourquoi, le périmètre et les portes de l’unité; il n’est pas le prompt qui orchestre son ouverture.
 
 ### Sous-dossiers
-- [`R13-incident-support-continuite-et-objectifs-de-service/`](R13-incident-support-continuite-et-objectifs-de-service/README.md) — **R13 — Incident, support, continuité et objectifs de service.** Sprint planifié **R13** au sein de IMP-08. Le master donne portée, AC, dépendances et ordre; le prompt de lancement cadre le préflight. Objet : Séparer la réponse humaine au support/incident des mécanismes de restauration/mesure, en qualifiant owners, source d'état et limites.
+- [`R13/`](R13/README.md) — **R13 — Incident, support, continuité et objectifs de service.** Sprint planifié **R13** au sein de IMP-08. Le master donne portée, AC, dépendances et ordre; le prompt de lancement cadre le préflight. Objet : Séparer la réponse humaine au support/incident des mécanismes de restauration/mesure, en qualifiant owners, source d'état et limites.
 
 **Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
 

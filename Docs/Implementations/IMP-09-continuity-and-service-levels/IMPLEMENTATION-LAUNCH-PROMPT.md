@@ -65,6 +65,6 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R13: `Docs/Implementations/IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/SPRINT-MASTER.md` — Incident, support, continuité et objectifs de service
+- R13: `Docs/Implementations/IMP-08-incident-and-support/R13/SPRINT-MASTER.md` — Incident, support, continuité et objectifs de service
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.

@@ -46,6 +46,8 @@ Les regroupements croisés notables sont donc explicitement multi-à-multi : E00
 
 ## Arborescence
 
+**Convention des dossiers de sprint/sous-phase :** sous chaque dossier `IMP-*`, les répertoires de sprint utilisent uniquement leur identifiant (`R01`, `R02`, …) et les sous-phases la forme compacte de leur identifiant (`R01A`, `R01B`, …; les identifiants canoniques affichés dans les contenus restent `R01-A`, `R01-B`, …). Le titre complet reste affiché dans les sections et README ci-dessous; les noms des fichiers à l’intérieur ne changent pas. Cette séparation raccourcit les chemins locaux sans altérer les libellés descriptifs.
+
 - `Docs/Implementations/IMP-01-scope-data-governance` — Qualifie le périmètre et gouverne les données
 - `Docs/Implementations/IMP-02-software-supply-chain` — Établit la chaîne de livraison et le cycle de vie des dépendances
 - `Docs/Implementations/IMP-03-identity-operations-audit` — Gouverne le cycle de vie des identités, opérations et traces
@@ -88,43 +90,43 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-01-scope-data-governance/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-01-scope-data-governance/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R01 — Qualification de la cible, des chemins et des données](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/README.md)
+#### [R01 — Qualification de la cible, des chemins et des données](IMP-01-scope-data-governance/R01/README.md)
 
 **Sur quoi porte ce sprint ?** Établir une cible explicitement bornée, ses propriétaires et ses flux/finalités avant toute affirmation de couverture ou traitement réel.
 
-- [`SPRINT-MASTER.md`](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-01-scope-data-governance/R01/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-01-scope-data-governance/R01/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R01-A — Désigner la cible, son propriétaire et les frontières de mandat](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/R01-A-designer-la-cible-son-proprietaire-et-les-frontieres-de-mandat/README.md)** — sous-phase autonome.
+- **[R01-A — Désigner la cible, son propriétaire et les frontières de mandat](IMP-01-scope-data-governance/R01/R01A/README.md)** — sous-phase autonome.
   Objet : Rendre explicites la cible étudiée, l'autorité de revue et les limites d'investigation.
-  - [`PROMPT.md`](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/R01-A-designer-la-cible-son-proprietaire-et-les-frontieres-de-mandat/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-01-scope-data-governance/R01/R01A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R01-B — Recenser les entrées, routes, API et chemins directs](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/R01-B-recenser-les-entrees-routes-api-et-chemins-directs/README.md)** — sous-phase autonome.
+- **[R01-B — Recenser les entrées, routes, API et chemins directs](IMP-01-scope-data-governance/R01/R01B/README.md)** — sous-phase autonome.
   Objet : Identifier les surfaces protégées et non maîtrisées à partir de la configuration réellement disponible.
-  - [`PROMPT.md`](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/R01-B-recenser-les-entrees-routes-api-et-chemins-directs/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-01-scope-data-governance/R01/R01B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R01-C — Qualifier flux, finalités et décisions sur les données](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/R01-C-qualifier-flux-finalites-et-decisions-sur-les-donnees/README.md)** — sous-phase autonome.
+- **[R01-C — Qualifier flux, finalités et décisions sur les données](IMP-01-scope-data-governance/R01/R01C/README.md)** — sous-phase autonome.
   Objet : Relier les flux de données et finalités aux responsables et décider ce qui reste inconnu avant toute collecte réelle.
-  - [`PROMPT.md`](IMP-01-scope-data-governance/R01-qualification-de-la-cible-des-chemins-et-des-donnees/R01-C-qualifier-flux-finalites-et-decisions-sur-les-donnees/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-01-scope-data-governance/R01/R01C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-#### [R07 — Demande de données et minimisation](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/README.md)
+#### [R07 — Demande de données et minimisation](IMP-01-scope-data-governance/R07/README.md)
 
 **Sur quoi porte ce sprint ?** Permettre une demande de données bornée, identifiée et acheminée au rôle autorisé sans divulguer les données au mauvais acteur.
 
-- [`SPRINT-MASTER.md`](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-01-scope-data-governance/R07/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-01-scope-data-governance/R07/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R07-A — Définir le catalogue minimal de données demandables](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/R07-A-definir-le-catalogue-minimal-de-donnees-demandables/README.md)** — sous-phase autonome.
+- **[R07-A — Définir le catalogue minimal de données demandables](IMP-01-scope-data-governance/R07/R07A/README.md)** — sous-phase autonome.
   Objet : Établir les catégories, champs et finalités nécessaires à une demande sans copier un corpus réel.
-  - [`PROMPT.md`](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/R07-A-definir-le-catalogue-minimal-de-donnees-demandables/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-01-scope-data-governance/R07/R07A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R07-B — Autoriser le demandeur et acheminer vers le bon responsable](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/R07-B-autoriser-le-demandeur-et-acheminer-vers-le-bon-responsable/README.md)** — sous-phase autonome.
+- **[R07-B — Autoriser le demandeur et acheminer vers le bon responsable](IMP-01-scope-data-governance/R07/R07B/README.md)** — sous-phase autonome.
   Objet : Vérifier la décision d'accès à la demande et le chemin de refus/absence d'identité ou de rôle.
-  - [`PROMPT.md`](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/R07-B-autoriser-le-demandeur-et-acheminer-vers-le-bon-responsable/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-01-scope-data-governance/R07/R07B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R07-C — Vérifier la réponse minimale et tracer la décision](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/R07-C-verifier-la-reponse-minimale-et-tracer-la-decision/README.md)** — sous-phase autonome.
+- **[R07-C — Vérifier la réponse minimale et tracer la décision](IMP-01-scope-data-governance/R07/R07C/README.md)** — sous-phase autonome.
   Objet : Démontrer la restitution limitée et la traçabilité d'une demande sans lancer de transfert réel non autorisé.
-  - [`PROMPT.md`](IMP-01-scope-data-governance/R07-demande-de-donnees-et-minimisation/R07-C-verifier-la-reponse-minimale-et-tracer-la-decision/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-01-scope-data-governance/R07/R07C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-02 — Établit la chaîne de livraison et le cycle de vie des dépendances](IMP-02-software-supply-chain/README.md)
 
@@ -135,24 +137,24 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-02-software-supply-chain/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-02-software-supply-chain/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R02 — Baseline de la chaîne logicielle et contrôles de livraison](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/README.md)
+#### [R02 — Baseline de la chaîne logicielle et contrôles de livraison](IMP-02-software-supply-chain/R02/README.md)
 
 **Sur quoi porte ce sprint ?** Qualifier la chaîne réellement présente et établir des contrôles reproductibles de build/dépendances sans reconstruire les artefacts déjà existants.
 
-- [`SPRINT-MASTER.md`](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-02-software-supply-chain/R02/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-02-software-supply-chain/R02/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R02-A — Établir la baseline reproductible du dépôt](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/R02-A-etablir-la-baseline-reproductible-du-depot/README.md)** — sous-phase autonome.
+- **[R02-A — Établir la baseline reproductible du dépôt](IMP-02-software-supply-chain/R02/R02A/README.md)** — sous-phase autonome.
   Objet : Mesurer l'état au commit de départ et éviter la duplication du banc, des lockfiles et des workflows déjà présents.
-  - [`PROMPT.md`](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/R02-A-etablir-la-baseline-reproductible-du-depot/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-02-software-supply-chain/R02/R02A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R02-B — Qualifier les dépendances et les règles de mise à jour](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/R02-B-qualifier-les-dependances-et-les-regles-de-mise-a-jour/README.md)** — sous-phase autonome.
+- **[R02-B — Qualifier les dépendances et les règles de mise à jour](IMP-02-software-supply-chain/R02/R02B/README.md)** — sous-phase autonome.
   Objet : Définir un contrôle vérifiable pour chaque dépendance, licence, vulnérabilité et exception sans achat ou politique implicite.
-  - [`PROMPT.md`](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/R02-B-qualifier-les-dependances-et-les-regles-de-mise-a-jour/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-02-software-supply-chain/R02/R02B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R02-C — Exercer un cycle de mise à jour et de non-régression](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/R02-C-exercer-un-cycle-de-mise-a-jour-et-de-non-regression/README.md)** — sous-phase autonome.
+- **[R02-C — Exercer un cycle de mise à jour et de non-régression](IMP-02-software-supply-chain/R02/R02C/README.md)** — sous-phase autonome.
   Objet : Vérifier que le dispositif détecte un changement et produit une preuve comparable, sans modifier la cible ni inventer une CI permanente.
-  - [`PROMPT.md`](IMP-02-software-supply-chain/R02-baseline-de-la-chaine-logicielle-et-controles-de-livraison/R02-C-exercer-un-cycle-de-mise-a-jour-et-de-non-regression/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-02-software-supply-chain/R02/R02C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-03 — Gouverne les identités, opérations d’accès et traces](IMP-03-identity-operations-audit/README.md)
 
@@ -163,43 +165,43 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-03-identity-operations-audit/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-03-identity-operations-audit/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R03 — Ordres d'accès, identité et liaison de compte](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/README.md)
+#### [R03 — Ordres d'accès, identité et liaison de compte](IMP-03-identity-operations-audit/R03/README.md)
 
 **Sur quoi porte ce sprint ?** Gouverner la demande/approbation d'accès et lier une personne au bon sujet sans collision, rejeu ni privilège implicite.
 
-- [`SPRINT-MASTER.md`](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-03-identity-operations-audit/R03/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-03-identity-operations-audit/R03/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R03-A — Définir source d'identité, rôle et contrat d'ordre](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/R03-A-definir-source-d-identite-role-et-contrat-d-ordre/README.md)** — sous-phase autonome.
+- **[R03-A — Définir source d'identité, rôle et contrat d'ordre](IMP-03-identity-operations-audit/R03/R03A/README.md)** — sous-phase autonome.
   Objet : Établir le modèle minimal de sujet, demande, approbation et refus avant d'invoquer une identité externe.
-  - [`PROMPT.md`](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/R03-A-definir-source-d-identite-role-et-contrat-d-ordre/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-03-identity-operations-audit/R03/R03A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R03-B — Lier identité et invitation sans collision ni rejeu](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/R03-B-lier-identite-et-invitation-sans-collision-ni-rejeu/README.md)** — sous-phase autonome.
+- **[R03-B — Lier identité et invitation sans collision ni rejeu](IMP-03-identity-operations-audit/R03/R03B/README.md)** — sous-phase autonome.
   Objet : Valider que l'invitation autorisée n'active que le sujet visé, tandis qu'une correspondance ambiguë est suspendue.
-  - [`PROMPT.md`](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/R03-B-lier-identite-et-invitation-sans-collision-ni-rejeu/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-03-identity-operations-audit/R03/R03B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R03-C — Attribuer des rôles limités et tracer l'opération minimale](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/R03-C-attribuer-des-roles-limites-et-tracer-l-operation-minimale/README.md)** — sous-phase autonome.
+- **[R03-C — Attribuer des rôles limités et tracer l'opération minimale](IMP-03-identity-operations-audit/R03/R03C/README.md)** — sous-phase autonome.
   Objet : Fermer la boucle d'autorisation en gardant l'événement d'ordre distinct de l'audit de service complet.
-  - [`PROMPT.md`](IMP-03-identity-operations-audit/R03-ordres-d-acces-identite-et-liaison-de-compte/R03-C-attribuer-des-roles-limites-et-tracer-l-operation-minimale/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-03-identity-operations-audit/R03/R03C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-#### [R12 — Administration, audit protégé et décision d'accès d'urgence](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/README.md)
+#### [R12 — Administration, audit protégé et décision d'accès d'urgence](IMP-03-identity-operations-audit/R12/README.md)
 
 **Sur quoi porte ce sprint ?** Définir l'applicabilité de l'accès d'urgence, verrouiller les rôles administratifs et protéger l'audit complet sans confondre la trace minimale R03.
 
-- [`SPRINT-MASTER.md`](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-03-identity-operations-audit/R12/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-03-identity-operations-audit/R12/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R12-A — Décider l'applicabilité et l'autorité de l'accès d'urgence](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/R12-A-decider-l-applicabilite-et-l-autorite-de-l-acces-d-urgence/README.md)** — sous-phase autonome.
+- **[R12-A — Décider l'applicabilité et l'autorité de l'accès d'urgence](IMP-03-identity-operations-audit/R12/R12A/README.md)** — sous-phase autonome.
   Objet : Établir par l'autorité compétente si cette capacité est nécessaire et quelles limites s'appliquent, avant toute réalisation.
-  - [`PROMPT.md`](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/R12-A-decider-l-applicabilite-et-l-autorite-de-l-acces-d-urgence/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-03-identity-operations-audit/R12/R12A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R12-B — Autoriser les opérations d'administration et borner les rôles](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/R12-B-autoriser-les-operations-d-administration-et-borner-les-roles/README.md)** — sous-phase autonome.
+- **[R12-B — Autoriser les opérations d'administration et borner les rôles](IMP-03-identity-operations-audit/R12/R12B/README.md)** — sous-phase autonome.
   Objet : Vérifier que les rôles admin permettent uniquement les opérations approuvées, avec séparation et retrait contrôlables.
-  - [`PROMPT.md`](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/R12-B-autoriser-les-operations-d-administration-et-borner-les-roles/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-03-identity-operations-audit/R12/R12B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R12-C — Protéger l'audit complet, l'accès et la rétention](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/R12-C-proteger-l-audit-complet-l-acces-et-la-retention/README.md)** — sous-phase autonome.
+- **[R12-C — Protéger l'audit complet, l'accès et la rétention](IMP-03-identity-operations-audit/R12/R12C/README.md)** — sous-phase autonome.
   Objet : Vérifier événements, champs minimaux, contrôle d'accès, altération et règles de rétention décidées.
-  - [`PROMPT.md`](IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/R12-C-proteger-l-audit-complet-l-acces-et-la-retention/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-03-identity-operations-audit/R12/R12C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-04 — Couvre l’authentification fédérée, l’autorisation des ressources et la session locale](IMP-04-federation-resource-session/README.md)
 
@@ -210,43 +212,43 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-04-federation-resource-session/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-04-federation-resource-session/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R04 — Profil d'authentification et fédération OIDC](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/README.md)
+#### [R04 — Profil d'authentification et fédération OIDC](IMP-04-federation-resource-session/R04/README.md)
 
 **Sur quoi porte ce sprint ?** Qualifier le contrat de profil, puis démontrer la fédération et le refus d'accès suivant les AC sans assimiler login et autorisation métier.
 
-- [`SPRINT-MASTER.md`](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-04-federation-resource-session/R04/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-04-federation-resource-session/R04/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R04-A — Décider le contrat de profil et les claims requis](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/R04-A-decider-le-contrat-de-profil-et-les-claims-requis/README.md)** — sous-phase autonome.
+- **[R04-A — Décider le contrat de profil et les claims requis](IMP-04-federation-resource-session/R04/R04A/README.md)** — sous-phase autonome.
   Objet : Lever la dépendance cyclique en décidant le profil minimal avant le flux sans prétendre avoir satisfait US-004.
-  - [`PROMPT.md`](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/R04-A-decider-le-contrat-de-profil-et-les-claims-requis/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-04-federation-resource-session/R04/R04A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R04-B — Exécuter la transaction fédérée avec validation stricte](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/R04-B-executer-la-transaction-federee-avec-validation-stricte/README.md)** — sous-phase autonome.
+- **[R04-B — Exécuter la transaction fédérée avec validation stricte](IMP-04-federation-resource-session/R04/R04B/README.md)** — sous-phase autonome.
   Objet : Valider le round-trip OIDC et ses frontières contre un IdP de test autorisé ou des doubles explicitement limités.
-  - [`PROMPT.md`](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/R04-B-executer-la-transaction-federee-avec-validation-stricte/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-04-federation-resource-session/R04/R04B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R04-C — Vérifier la connexion par profil et le refus sûr](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/R04-C-verifier-la-connexion-par-profil-et-le-refus-sur/README.md)** — sous-phase autonome.
+- **[R04-C — Vérifier la connexion par profil et le refus sûr](IMP-04-federation-resource-session/R04/R04C/README.md)** — sous-phase autonome.
   Objet : Fermer le comportement US-004, y compris le refus d'échec/inconnu, sans énumération de comptes ni octroi de droits.
-  - [`PROMPT.md`](IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/R04-C-verifier-la-connexion-par-profil-et-le-refus-sur/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-04-federation-resource-session/R04/R04C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-#### [R05 — Autorisation des ressources et cycle de session locale](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/README.md)
+#### [R05 — Autorisation des ressources et cycle de session locale](IMP-04-federation-resource-session/R05/README.md)
 
 **Sur quoi porte ce sprint ?** Relier chaque route/API qualifiée à des droits explicites et sécuriser session BFF, CSRF et fermeture locale.
 
-- [`SPRINT-MASTER.md`](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-04-federation-resource-session/R05/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-04-federation-resource-session/R05/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R05-A — Mapper les droits à chaque ressource et accès direct](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/R05-A-mapper-les-droits-a-chaque-ressource-et-acces-direct/README.md)** — sous-phase autonome.
+- **[R05-A — Mapper les droits à chaque ressource et accès direct](IMP-04-federation-resource-session/R05/R05A/README.md)** — sous-phase autonome.
   Objet : Rendre vérifiable l'autorisation de chaque API/route identifiée, y compris les accès qui contournent l'interface.
-  - [`PROMPT.md`](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/R05-A-mapper-les-droits-a-chaque-ressource-et-acces-direct/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-04-federation-resource-session/R05/R05A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R05-B — Protéger session locale, cookie et requêtes mutantes](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/R05-B-proteger-session-locale-cookie-et-requetes-mutantes/README.md)** — sous-phase autonome.
+- **[R05-B — Protéger session locale, cookie et requêtes mutantes](IMP-04-federation-resource-session/R05/R05B/README.md)** — sous-phase autonome.
   Objet : Vérifier l'isolation de la session BFF, sa rotation et les protections CSRF pour opérations mutantes.
-  - [`PROMPT.md`](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/R05-B-proteger-session-locale-cookie-et-requetes-mutantes/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-04-federation-resource-session/R05/R05B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R05-C — Fermer la session locale et qualifier les frontières de logout](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/R05-C-fermer-la-session-locale-et-qualifier-les-frontieres-de-logout/README.md)** — sous-phase autonome.
+- **[R05-C — Fermer la session locale et qualifier les frontières de logout](IMP-04-federation-resource-session/R05/R05C/README.md)** — sous-phase autonome.
   Objet : Démontrer ce qui est effectivement fermé lors du logout local et ce qui reste sous contrôle d'autres RP/IdP.
-  - [`PROMPT.md`](IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/R05-C-fermer-la-session-locale-et-qualifier-les-frontieres-de-logout/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-04-federation-resource-session/R05/R05C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-05 — Protège les actions privilégiées, la MFA et la récupération de compte](IMP-05-recovery-and-privileged-access/README.md)
 
@@ -257,43 +259,43 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-05-recovery-and-privileged-access/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-05-recovery-and-privileged-access/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R06 — Facteur fort et fraîcheur des actions sensibles](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/README.md)
+#### [R06 — Facteur fort et fraîcheur des actions sensibles](IMP-05-recovery-and-privileged-access/R06/README.md)
 
 **Sur quoi porte ce sprint ?** Protéger une action classée sensible par preuve conforme, liée à l'action/session et suffisamment fraîche selon une décision approuvée.
 
-- [`SPRINT-MASTER.md`](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-05-recovery-and-privileged-access/R06/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-05-recovery-and-privileged-access/R06/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R06-A — Classer l'action sensible et fixer la politique de preuve](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/R06-A-classer-l-action-sensible-et-fixer-la-politique-de-preuve/README.md)** — sous-phase autonome.
+- **[R06-A — Classer l'action sensible et fixer la politique de preuve](IMP-05-recovery-and-privileged-access/R06/R06A/README.md)** — sous-phase autonome.
   Objet : Établir la règle de décision avant de choisir un facteur ou d'implémenter une cérémonie.
-  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/R06-A-classer-l-action-sensible-et-fixer-la-politique-de-preuve/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R06/R06A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R06-B — Lier la cérémonie WebAuthn au sujet, à l'action et à la session](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/R06-B-lier-la-ceremonie-webauthn-au-sujet-a-l-action-et-a-la-session/README.md)** — sous-phase autonome.
+- **[R06-B — Lier la cérémonie WebAuthn au sujet, à l'action et à la session](IMP-05-recovery-and-privileged-access/R06/R06B/README.md)** — sous-phase autonome.
   Objet : Exercer ou adapter la cérémonie forte sans permettre rejeu, substitution d'origin ou transfert d'action.
-  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/R06-B-lier-la-ceremonie-webauthn-au-sujet-a-l-action-et-a-la-session/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R06/R06B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R06-C — Appliquer la fraîcheur et fermer les échecs sans contournement](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/R06-C-appliquer-la-fraicheur-et-fermer-les-echecs-sans-contournement/README.md)** — sous-phase autonome.
+- **[R06-C — Appliquer la fraîcheur et fermer les échecs sans contournement](IMP-05-recovery-and-privileged-access/R06/R06C/README.md)** — sous-phase autonome.
   Objet : Vérifier la durée, la consommation et le comportement de reprise après timeout, annulation ou preuve réutilisée.
-  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/R06-C-appliquer-la-fraicheur-et-fermer-les-echecs-sans-contournement/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R06/R06C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-#### [R08 — Récupération et facteur perdu sans contournement MFA](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/README.md)
+#### [R08 — Récupération et facteur perdu sans contournement MFA](IMP-05-recovery-and-privileged-access/R08/README.md)
 
 **Sur quoi porte ce sprint ?** Restaurer l'accès après perte selon une preuve indépendante et un processus autorisé, retirer l'ancien facteur et notifier via un canal vérifié.
 
-- [`SPRINT-MASTER.md`](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-05-recovery-and-privileged-access/R08/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-05-recovery-and-privileged-access/R08/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R08-A — Définir les preuves et rôles indépendants de récupération](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/R08-A-definir-les-preuves-et-roles-independants-de-recuperation/README.md)** — sous-phase autonome.
+- **[R08-A — Définir les preuves et rôles indépendants de récupération](IMP-05-recovery-and-privileged-access/R08/R08A/README.md)** — sous-phase autonome.
   Objet : Établir qui peut demander, vérifier et approuver une reprise sans réduire la MFA à un email ou une information publique.
-  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/R08-A-definir-les-preuves-et-roles-independants-de-recuperation/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R08/R08A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R08-B — Exécuter une récupération et retirer l'ancien facteur](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/R08-B-executer-une-recuperation-et-retirer-l-ancien-facteur/README.md)** — sous-phase autonome.
+- **[R08-B — Exécuter une récupération et retirer l'ancien facteur](IMP-05-recovery-and-privileged-access/R08/R08B/README.md)** — sous-phase autonome.
   Objet : Vérifier que le parcours valide rétablit le bon compte et invalide l'ancien facteur sans réutilisation.
-  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/R08-B-executer-une-recuperation-et-retirer-l-ancien-facteur/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R08/R08B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R08-C — Vérifier la notification, la livraison et les scénarios de panne](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/R08-C-verifier-la-notification-la-livraison-et-les-scenarios-de-panne/README.md)** — sous-phase autonome.
+- **[R08-C — Vérifier la notification, la livraison et les scénarios de panne](IMP-05-recovery-and-privileged-access/R08/R08C/README.md)** — sous-phase autonome.
   Objet : Confirmer que les notifications partent via le canal autorisé après décision et qu'une absence/échec ne constitue pas une notification.
-  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/R08-C-verifier-la-notification-la-livraison-et-les-scenarios-de-panne/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-05-recovery-and-privileged-access/R08/R08C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-06 — Organise le retrait d’accès et sa mesure par cible](IMP-06-access-withdrawal-and-measurement/README.md)
 
@@ -304,43 +306,43 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-06-access-withdrawal-and-measurement/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-06-access-withdrawal-and-measurement/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R10 — Suspension du compte et des nouvelles connexions](IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/README.md)
+#### [R10 — Suspension du compte et des nouvelles connexions](IMP-06-access-withdrawal-and-measurement/R10/README.md)
 
 **Sur quoi porte ce sprint ?** Démontrer la suspension autorisée et distinguer son effet sur nouvelles connexions, sessions existantes et restauration.
 
-- [`SPRINT-MASTER.md`](IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-06-access-withdrawal-and-measurement/R10/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R10/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R10-A — Contrôler l'autorité et l'effet sur les nouvelles connexions](IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/R10-A-controler-l-autorite-et-l-effet-sur-les-nouvelles-connexions/README.md)** — sous-phase autonome.
+- **[R10-A — Contrôler l'autorité et l'effet sur les nouvelles connexions](IMP-06-access-withdrawal-and-measurement/R10/R10A/README.md)** — sous-phase autonome.
   Objet : Vérifier qu'une suspension n'est exécutable que par acteur/règle autorisée et bloque une nouvelle authentification.
-  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/R10-A-controler-l-autorite-et-l-effet-sur-les-nouvelles-connexions/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R10/R10A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R10-B — Séparer sessions en cours, fenêtre d'effet et rétablissement](IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/R10-B-separer-sessions-en-cours-fenetre-d-effet-et-retablissement/README.md)** — sous-phase autonome.
+- **[R10-B — Séparer sessions en cours, fenêtre d'effet et rétablissement](IMP-06-access-withdrawal-and-measurement/R10/R10B/README.md)** — sous-phase autonome.
   Objet : Mesurer si les sessions existantes restent actives, définir limites temporelles et rétablir le compte sans confusion de résultats.
-  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/R10-B-separer-sessions-en-cours-fenetre-d-effet-et-retablissement/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R10/R10B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-#### [R11 — Retrait par cible, mesure et décision fail-closed](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/README.md)
+#### [R11 — Retrait par cible, mesure et décision fail-closed](IMP-06-access-withdrawal-and-measurement/R11/README.md)
 
 **Sur quoi porte ce sprint ?** Définir un protocole acyclique, observer chaque cible puis agréger les délais et refuser l'action lorsque l'état requis est inconnu.
 
-- [`SPRINT-MASTER.md`](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-06-access-withdrawal-and-measurement/R11/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R11-A — Fixer un protocole de retrait et d'observation acyclique](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-A-fixer-un-protocole-de-retrait-et-d-observation-acyclique/README.md)** — sous-phase autonome.
+- **[R11-A — Fixer un protocole de retrait et d'observation acyclique](IMP-06-access-withdrawal-and-measurement/R11/R11A/README.md)** — sous-phase autonome.
   Objet : Définir cibles, horloges, signaux et fenêtres avant de mesurer, sans dépendre du verdict final d'US-014.
-  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-A-fixer-un-protocole-de-retrait-et-d-observation-acyclique/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11/R11A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R11-B — Exercer les sondes de retrait US-015 par cible](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-B-exercer-les-sondes-de-retrait-us-015-par-cible/README.md)** — sous-phase autonome.
+- **[R11-B — Exercer les sondes de retrait US-015 par cible](IMP-06-access-withdrawal-and-measurement/R11/R11B/README.md)** — sous-phase autonome.
   Objet : Collecter réponses/états par cible sans agréger prématurément ni interpréter silence comme révocation.
-  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-B-exercer-les-sondes-de-retrait-us-015-par-cible/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11/R11B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R11-C — Agrégation et mesure temporelle US-014](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-C-agregation-et-mesure-temporelle-us-014/README.md)** — sous-phase autonome.
+- **[R11-C — Agrégation et mesure temporelle US-014](IMP-06-access-withdrawal-and-measurement/R11/R11C/README.md)** — sous-phase autonome.
   Objet : Calculer verdict/latence depuis observations US-015 sans dépendance circulaire et sans élargir le domaine mesuré.
-  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-C-agregation-et-mesure-temporelle-us-014/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11/R11C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R11-D — Appliquer fail-closed US-019 sur état invérifiable](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-D-appliquer-fail-closed-us-019-sur-etat-inverifiable/README.md)** — sous-phase autonome.
+- **[R11-D — Appliquer fail-closed US-019 sur état invérifiable](IMP-06-access-withdrawal-and-measurement/R11/R11D/README.md)** — sous-phase autonome.
   Objet : Vérifier qu'une action requérant une preuve de retrait refuse quand l'état/probe ne peut être confirmé et que le rapport classe la cause exactement.
-  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/R11-D-appliquer-fail-closed-us-019-sur-etat-inverifiable/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-06-access-withdrawal-and-measurement/R11/R11D/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-07 — Couvre l’inclusion, l’accessibilité et les postes partagés](IMP-07-inclusive-shared-device-ux/README.md)
 
@@ -351,24 +353,24 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-07-inclusive-shared-device-ux/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-07-inclusive-shared-device-ux/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R09 — Parcours en français, accessibilité et poste partagé](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/README.md)
+#### [R09 — Parcours en français, accessibilité et poste partagé](IMP-07-inclusive-shared-device-ux/R09/README.md)
 
 **Sur quoi porte ce sprint ?** Vérifier l'utilisabilité et la confidentialité contextuelle des parcours critiques sur interfaces et appareils effectivement identifiés.
 
-- [`SPRINT-MASTER.md`](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-07-inclusive-shared-device-ux/R09/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R09-A — Vérifier la langue française et la navigation clavier](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/R09-A-verifier-la-langue-francaise-et-la-navigation-clavier/README.md)** — sous-phase autonome.
+- **[R09-A — Vérifier la langue française et la navigation clavier](IMP-07-inclusive-shared-device-ux/R09/R09A/README.md)** — sous-phase autonome.
   Objet : Évaluer les parcours nommés sur une UI réellement disponible, incluant focus, textes et récupération compréhensible.
-  - [`PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/R09-A-verifier-la-langue-francaise-et-la-navigation-clavier/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09/R09A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R09-B — Exercer les technologies d'assistance et le responsive pertinent](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/R09-B-exercer-les-technologies-d-assistance-et-le-responsive-pertinent/README.md)** — sous-phase autonome.
+- **[R09-B — Exercer les technologies d'assistance et le responsive pertinent](IMP-07-inclusive-shared-device-ux/R09/R09B/README.md)** — sous-phase autonome.
   Objet : Tester les modes d'assistance réellement disponibles et la mise en page aux tailles d'écran prescrites par les parcours.
-  - [`PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/R09-B-exercer-les-technologies-d-assistance-et-le-responsive-pertinent/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09/R09B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R09-C — Vérifier l'isolation d'un poste partagé entre deux sujets](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/R09-C-verifier-l-isolation-d-un-poste-partage-entre-deux-sujets/README.md)** — sous-phase autonome.
+- **[R09-C — Vérifier l'isolation d'un poste partagé entre deux sujets](IMP-07-inclusive-shared-device-ux/R09/R09C/README.md)** — sous-phase autonome.
   Objet : Démontrer fermeture locale/cache et absence de fuite entre deux utilisateurs, sans prétendre fermer les sessions globales externes.
-  - [`PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/R09-C-verifier-l-isolation-d-un-poste-partage-entre-deux-sujets/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-07-inclusive-shared-device-ux/R09/R09C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-08 — Couvre les incidents, le support et les relais](IMP-08-incident-and-support/README.md)
 
@@ -379,28 +381,28 @@ Cette section complète le parcours général en donnant, dossier par dossier, l
 - [`IMPLEMENTATION-MASTER.md`](IMP-08-incident-and-support/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-08-incident-and-support/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R13 — Incident, support, continuité et objectifs de service](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/README.md)
+#### [R13 — Incident, support, continuité et objectifs de service](IMP-08-incident-and-support/R13/README.md)
 
 **Sur quoi porte ce sprint ?** Séparer la réponse humaine au support/incident des mécanismes de restauration/mesure, en qualifiant owners, source d'état et limites.
 
-- [`SPRINT-MASTER.md`](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-08-incident-and-support/R13/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-08-incident-and-support/R13/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R13-A — Qualifier les scénarios d'incident et les limites de preuve](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-A-qualifier-les-scenarios-d-incident-et-les-limites-de-preuve/README.md)** — sous-phase autonome.
+- **[R13-A — Qualifier les scénarios d'incident et les limites de preuve](IMP-08-incident-and-support/R13/R13A/README.md)** — sous-phase autonome.
   Objet : Établir une taxonomie utile aux opérations et distinguer incident observé, incident supposé, preuve manquante et erreur d'outil.
-  - [`PROMPT.md`](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-A-qualifier-les-scenarios-d-incident-et-les-limites-de-preuve/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-08-incident-and-support/R13/R13A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R13-B — Exercer support, relais et absence de canal habilité](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-B-exercer-support-relais-et-absence-de-canal-habilite/README.md)** — sous-phase autonome.
+- **[R13-B — Exercer support, relais et absence de canal habilité](IMP-08-incident-and-support/R13/R13B/README.md)** — sous-phase autonome.
   Objet : Vérifier qu'un cas reçoit un destinataire/owner réel ou que l'absence de service est signalée plutôt que contournée.
-  - [`PROMPT.md`](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-B-exercer-support-relais-et-absence-de-canal-habilite/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-08-incident-and-support/R13/R13B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R13-C — Restaurer isolément sans réactiver un retrait post-snapshot](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-C-restaurer-isolement-sans-reactiver-un-retrait-post-snapshot/README.md)** — sous-phase autonome.
+- **[R13-C — Restaurer isolément sans réactiver un retrait post-snapshot](IMP-08-incident-and-support/R13/R13C/README.md)** — sous-phase autonome.
   Objet : Vérifier l'intégrité du restore et réconcilier un retrait intervenu après la sauvegarde avant tout accès.
-  - [`PROMPT.md`](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-C-restaurer-isolement-sans-reactiver-un-retrait-post-snapshot/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-08-incident-and-support/R13/R13C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R13-D — Définir mesures de service, objectifs et portée de conclusion](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-D-definir-mesures-de-service-objectifs-et-portee-de-conclusion/README.md)** — sous-phase autonome.
+- **[R13-D — Définir mesures de service, objectifs et portée de conclusion](IMP-08-incident-and-support/R13/R13D/README.md)** — sous-phase autonome.
   Objet : Établir méthode/owner/seuil d'indicateurs, calculer sur observations datées et préserver INCONNU si service/source ne sont pas mesurés.
-  - [`PROMPT.md`](IMP-08-incident-and-support/R13-incident-support-continuite-et-objectifs-de-service/R13-D-definir-mesures-de-service-objectifs-et-portee-de-conclusion/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-08-incident-and-support/R13/R13D/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ### [IMP-09 — Couvre la continuité, la restauration et les objectifs de service](IMP-09-continuity-and-service-levels/README.md)
 
@@ -422,24 +424,24 @@ Cette implémentation ne contient pas de dossier de sprint propre; ses éventuel
 - [`IMPLEMENTATION-MASTER.md`](IMP-10-exit-and-total-cost/IMPLEMENTATION-MASTER.md) — document de référence : objectif, portée/exclusions, capacités, stories et AC, dépendances/readiness, historique, risques, stratégie de preuve et clôture. À lire pour comprendre l’unité avant de décider si elle est pertinente.
 - [`IMPLEMENTATION-LAUNCH-PROMPT.md`](IMP-10-exit-and-total-cost/IMPLEMENTATION-LAUNCH-PROMPT.md) — orchestration de son ouverture : ordre de lecture, état Git/contexte, vérification des sources et préflight sprint par sprint. À ouvrir après le master; ce fichier ne lance pas automatiquement les sprints.
 
-#### [R14 — Réversibilité, export sous mandat et comparaison économique](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/README.md)
+#### [R14 — Réversibilité, export sous mandat et comparaison économique](IMP-10-exit-and-total-cost/R14/README.md)
 
 **Sur quoi porte ce sprint ?** Préparer une sortie contrôlée et une comparaison TCO de périmètres équivalents avant tout engagement fournisseur.
 
-- [`SPRINT-MASTER.md`](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
-- [`SPRINT-LAUNCH-PROMPT.md`](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
+- [`SPRINT-MASTER.md`](IMP-10-exit-and-total-cost/R14/SPRINT-MASTER.md) — contrat du sprint : AC attribués, prérequis, dépendances, séquence et sorties. Le consulter pour choisir les sous-phases et savoir ce qui clôt le sprint.
+- [`SPRINT-LAUNCH-PROMPT.md`](IMP-10-exit-and-total-cost/R14/SPRINT-LAUNCH-PROMPT.md) — instructions de préflight du sprint; il impose la vérification d’autorité et l’arrêt à chaque transition, sans permission d’enchaîner.
 
-- **[R14-A — Fixer mandat de sortie, périmètre et formats cibles](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/R14-A-fixer-mandat-de-sortie-perimetre-et-formats-cibles/README.md)** — sous-phase autonome.
+- **[R14-A — Fixer mandat de sortie, périmètre et formats cibles](IMP-10-exit-and-total-cost/R14/R14A/README.md)** — sous-phase autonome.
   Objet : Définir qui peut autoriser l'export, quelles données/finalités et destination sont incluses, avant toute extraction.
-  - [`PROMPT.md`](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/R14-A-fixer-mandat-de-sortie-perimetre-et-formats-cibles/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-10-exit-and-total-cost/R14/R14A/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R14-B — Tester intégrité d'export et écarts de portabilité d'identité](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/R14-B-tester-integrite-d-export-et-ecarts-de-portabilite-d-identite/README.md)** — sous-phase autonome.
+- **[R14-B — Tester intégrité d'export et écarts de portabilité d'identité](IMP-10-exit-and-total-cost/R14/R14B/README.md)** — sous-phase autonome.
   Objet : Démontrer la complétude des objets autorisés et lister explicitement secrets/facteurs non exportables à ré-enrôler.
-  - [`PROMPT.md`](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/R14-B-tester-integrite-d-export-et-ecarts-de-portabilite-d-identite/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-10-exit-and-total-cost/R14/R14B/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
-- **[R14-C — Comparer le TCO sur des offres et hypothèses équivalentes](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/R14-C-comparer-le-tco-sur-des-offres-et-hypotheses-equivalentes/README.md)** — sous-phase autonome.
+- **[R14-C — Comparer le TCO sur des offres et hypothèses équivalentes](IMP-10-exit-and-total-cost/R14/R14C/README.md)** — sous-phase autonome.
   Objet : Construire une comparaison sourcée d'options, services et horizons sans traiter prix absent comme zéro ou recommander un achat par défaut.
-  - [`PROMPT.md`](IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/R14-C-comparer-le-tco-sur-des-offres-et-hypotheses-equivalentes/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
+  - [`PROMPT.md`](IMP-10-exit-and-total-cost/R14/R14C/PROMPT.md) : instructions de cette unité (24 rubriques, références, critères/tests à préparer, commandes à revalider, preuves/rapport et conditions de sortie); à ouvrir uniquement après sélection et préflight.
 
 ## Lecture à retenir
 

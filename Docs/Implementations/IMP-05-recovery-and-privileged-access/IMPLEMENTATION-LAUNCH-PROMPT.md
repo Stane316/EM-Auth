@@ -67,8 +67,8 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R06: `Docs/Implementations/IMP-05-recovery-and-privileged-access/R06-facteur-fort-et-fraicheur-des-actions-sensibles/SPRINT-MASTER.md` — Facteur fort et fraîcheur des actions sensibles
-- R08: `Docs/Implementations/IMP-05-recovery-and-privileged-access/R08-recuperation-et-facteur-perdu-sans-contournement-mfa/SPRINT-MASTER.md` — Récupération et facteur perdu sans contournement MFA
-- R12: `Docs/Implementations/IMP-03-identity-operations-audit/R12-administration-audit-protege-et-decision-d-acces-d-urgence/SPRINT-MASTER.md` — Administration, audit protégé et décision d'accès d'urgence
+- R06: `Docs/Implementations/IMP-05-recovery-and-privileged-access/R06/SPRINT-MASTER.md` — Facteur fort et fraîcheur des actions sensibles
+- R08: `Docs/Implementations/IMP-05-recovery-and-privileged-access/R08/SPRINT-MASTER.md` — Récupération et facteur perdu sans contournement MFA
+- R12: `Docs/Implementations/IMP-03-identity-operations-audit/R12/SPRINT-MASTER.md` — Administration, audit protégé et décision d'accès d'urgence
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.

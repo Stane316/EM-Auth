@@ -65,7 +65,7 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R04: `Docs/Implementations/IMP-04-federation-resource-session/R04-profil-d-authentification-et-federation-oidc/SPRINT-MASTER.md` — Profil d'authentification et fédération OIDC
-- R05: `Docs/Implementations/IMP-04-federation-resource-session/R05-autorisation-des-ressources-et-cycle-de-session-locale/SPRINT-MASTER.md` — Autorisation des ressources et cycle de session locale
+- R04: `Docs/Implementations/IMP-04-federation-resource-session/R04/SPRINT-MASTER.md` — Profil d'authentification et fédération OIDC
+- R05: `Docs/Implementations/IMP-04-federation-resource-session/R05/SPRINT-MASTER.md` — Autorisation des ressources et cycle de session locale
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.

@@ -21,7 +21,7 @@ Consigne d’orchestration à ouvrir lorsqu’on choisit cette implémentation. 
 Contrat de pilotage de l’implémentation : objectif et limites, capacités/AC rattachés, dépendances, risques, preuves attendues, conditions de clôture et distinction réalisation/acceptation. C’est le document à lire pour comprendre le pourquoi, le périmètre et les portes de l’unité; il n’est pas le prompt qui orchestre son ouverture.
 
 ### Sous-dossiers
-- [`R09-parcours-en-francais-accessibilite-et-poste-partage/`](R09-parcours-en-francais-accessibilite-et-poste-partage/README.md) — **R09 — Parcours en français, accessibilité et poste partagé.** Sprint planifié **R09** au sein de IMP-07. Le master donne portée, AC, dépendances et ordre; le prompt de lancement cadre le préflight. Objet : Vérifier l'utilisabilité et la confidentialité contextuelle des parcours critiques sur interfaces et appareils effectivement identifiés.
+- [`R09/`](R09/README.md) — **R09 — Parcours en français, accessibilité et poste partagé.** Sprint planifié **R09** au sein de IMP-07. Le master donne portée, AC, dépendances et ordre; le prompt de lancement cadre le préflight. Objet : Vérifier l'utilisabilité et la confidentialité contextuelle des parcours critiques sur interfaces et appareils effectivement identifiés.
 
 **Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
 

@@ -64,6 +64,6 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R14: `Docs/Implementations/IMP-10-exit-and-total-cost/R14-reversibilite-export-sous-mandat-et-comparaison-economique/SPRINT-MASTER.md` — Réversibilité, export sous mandat et comparaison économique
+- R14: `Docs/Implementations/IMP-10-exit-and-total-cost/R14/SPRINT-MASTER.md` — Réversibilité, export sous mandat et comparaison économique
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.

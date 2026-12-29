@@ -64,6 +64,6 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R09: `Docs/Implementations/IMP-07-inclusive-shared-device-ux/R09-parcours-en-francais-accessibilite-et-poste-partage/SPRINT-MASTER.md` — Parcours en français, accessibilité et poste partagé
+- R09: `Docs/Implementations/IMP-07-inclusive-shared-device-ux/R09/SPRINT-MASTER.md` — Parcours en français, accessibilité et poste partagé
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.

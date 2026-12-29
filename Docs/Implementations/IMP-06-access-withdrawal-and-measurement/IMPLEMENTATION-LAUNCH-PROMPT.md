@@ -65,7 +65,7 @@ Si une commande, un test, une dépendance ou une organisation devient inadapté,
 
 ## Unités planifiées associées
 
-- R10: `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/R10-suspension-du-compte-et-des-nouvelles-connexions/SPRINT-MASTER.md` — Suspension du compte et des nouvelles connexions
-- R11: `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/R11-retrait-par-cible-mesure-et-decision-fail-closed/SPRINT-MASTER.md` — Retrait par cible, mesure et décision fail-closed
+- R10: `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/R10/SPRINT-MASTER.md` — Suspension du compte et des nouvelles connexions
+- R11: `Docs/Implementations/IMP-06-access-withdrawal-and-measurement/R11/SPRINT-MASTER.md` — Retrait par cible, mesure et décision fail-closed
 
 **Fin obligatoire:** s’arrêter à la sortie de l’unité effectivement autorisée; rapporter `BLOCKED`/`INCONNU` sans combler les lacunes. La clôture du prompt ne vaut pas acceptation d’AC, de sprint ou d’implémentation.
