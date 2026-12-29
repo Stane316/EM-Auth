@@ -1,4 +1,5 @@
 # Phase 3 — Nouvelle organisation des implémentations
+[← Remonter au dossier parent — IMPLEMENTATION PLAN](../README.md)
 
 ## Statut
 
@@ -50,3 +51,37 @@ La sortie attendue de chaque IMP est un scénario lisible par un tiers, relié �
 ## Validation documentaire
 
 Contrôles : 10 IMP, couverture de 24 capacités, 29 titres US exacts, 66 AC exacts et uniques, 66 affectations individuelles, liens locaux et absence de changement d’AC. `git diff --check` est exécuté. **Aucun test produit n’est lancé**, car la Phase 3 porte sur l’organisation et la planification.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+
+### Fichiers présents
+#### [`AC-IMPLEMENTATION-CROSSWALK.csv`](AC-IMPLEMENTATION-CROSSWALK.csv)
+
+Relie des identifiants d’une source à leurs destinations (AC, capacités, implémentations, sprints, sous-phases ou parcours) afin de vérifier la couverture et conserver la provenance. Le fichier contient 66 lignes de données et ses clés de lecture incluent `AC_ID`, `Epic_ID`, `US_ID`, `Capability_ID`. Colonnes principales : `AC_ID`, `Epic_ID`, `US_ID`, `User_Story_title_exact`, `AC_text_exact`, `Capability_ID`, `Implementation_ID`, `Increment_Rxx`….
+
+#### [`CAPABILITY-IMPLEMENTATION-CROSSWALK.csv`](CAPABILITY-IMPLEMENTATION-CROSSWALK.csv)
+
+Relie des identifiants d’une source à leurs destinations (AC, capacités, implémentations, sprints, sous-phases ou parcours) afin de vérifier la couverture et conserver la provenance. Le fichier contient 24 lignes de données et ses clés de lecture incluent `Capability_ID`, `Implementation_ID`. Colonnes principales : `Capability_ID`, `Capability_name`, `User_Stories`, `AC_IDs`, `Implementation_ID`, `Implementation_name`, `Epic_IDs`, `Proposed_Rxx`….
+
+#### [`COVERAGE-AND-DECISIONS.md`](COVERAGE-AND-DECISIONS.md)
+
+Document de référence intitulé **Couverture des stories et décisions de découpage**. Il expose notamment : « Total par epic : EPIC-01 6 AC; EPIC-02 11; EPIC-03 5; EPIC-04 7; EPIC-05 11; EPIC-06 14; EPIC-07 8; EPIC-08 4 = 66 AC. Chaque AC, y compris les deux critères conditionnels US-012, a une seule affectation dans AC-IMPLEMENTATION-CROSSWALK.csv. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`IMPLEMENTATION-CATALOG.csv`](IMPLEMENTATION-CATALOG.csv)
+
+Catalogue structuré pour filtrer et consulter les unités, capacités, parcours ou sprints et leurs métadonnées; il sert d’index de référence à l’échelle indiquée par ses identifiants. Le fichier contient 10 lignes de données et ses clés de lecture incluent `Implementation_ID`. Colonnes principales : `Implementation_ID`, `Nom_fonctionnel`, `Domaine`, `Objectif_global`, `Probleme_resolu`, `Capacites_livrees`, `Epics_concernes`, `User_Stories_exactes`….
+
+#### [`IMPLEMENTATION-FICHES.md`](IMPLEMENTATION-FICHES.md)
+
+Document de référence intitulé **Fiches des implémentations proposées**. Il porte le titre « Fiches des implémentations proposées ». Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`IMPLEMENTATION-ORDER-AND-DEPENDENCIES.md`](IMPLEMENTATION-ORDER-AND-DEPENDENCIES.md)
+
+Document de référence intitulé **Ordre de réalisation proposé et dépendances**. Il expose notamment : « La proposition contient 10 implémentations fonctionnelles IMP-01 à IMP-10. Ce nombre résulte des frontières et des preuves de sortie, non d’un quota. Chaque IMP produit une capacité exploitable et démontrable; les lots Rxx existants restent des incréments de planification et peuvent contribuer à… » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->

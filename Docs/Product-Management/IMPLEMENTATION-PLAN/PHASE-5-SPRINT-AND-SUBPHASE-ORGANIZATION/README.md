@@ -1,4 +1,5 @@
 # Phase 5 — Organisation des sprints et sous-phases
+[← Remonter au dossier parent — IMPLEMENTATION PLAN](../README.md)
 
 ## Statut et autorité
 
@@ -38,3 +39,33 @@ Le contrôle vérifie les 14 Rxx, les 43 sous-phases, l'intégrité/largeur des 
 ## Limite avant le prochain travail
 
 La prochaine étape éventuelle est la revue humaine de cet ordre et des décisions/readiness par incrément, puis la préparation d'un prompt final pour une seule unité expressément autorisée. La présente livraison ne démarre pas R01 ni une implémentation applicative.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+
+### Fichiers présents
+#### [`AC-TO-SUBPHASE-TRACE.csv`](AC-TO-SUBPHASE-TRACE.csv)
+
+Relie des identifiants d’une source à leurs destinations (AC, capacités, implémentations, sprints, sous-phases ou parcours) afin de vérifier la couverture et conserver la provenance. Le fichier contient 66 lignes de données et ses clés de lecture incluent `AC_ID`, `Sprint_ID`, `Primary_Subphase_ID`, `Capability_ID`. Colonnes principales : `AC_ID`, `Sprint_ID`, `Primary_Subphase_ID`, `Supporting_Subphase_IDs`, `User_Story`, `Capability_ID`, `AC_text_exact`, `Implementation_ID`….
+
+#### [`SPRINT-CATALOG.csv`](SPRINT-CATALOG.csv)
+
+Catalogue structuré pour filtrer et consulter les unités, capacités, parcours ou sprints et leurs métadonnées; il sert d’index de référence à l’échelle indiquée par ses identifiants. Le fichier contient 14 lignes de données et ses clés de lecture incluent `Sprint_ID`, `Implementation_ID`. Colonnes principales : `Sprint_ID`, `Sprint_Name`, `Implementation_ID`, `Objective`, `Capabilities`, `User_Stories`, `AC_IDs`, `Prerequisites`….
+
+#### [`SPRINT-FICHES.md`](SPRINT-FICHES.md)
+
+Document de référence intitulé **Phase 5 — Fiches des sprints proposés R01–R14**. Il expose notamment : « Statut de planification : proposition documentaire; aucun sprint n'est lancé. Les identifiants R01–R14 conservent la roadmap et ne réutilisent pas les IDs d'archives S01–S12. Dépendances = ordre logique partiel, sans calendrier ni capacité d'équipe inventés. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`SUBPHASE-FICHES.md`](SUBPHASE-FICHES.md)
+
+Document de référence intitulé **Phase 5 — Fiches de préparation des sous-phases**. Il expose notamment : « Chaque fiche ci-dessous décrit une unité bornée, relayable via un prompt autonome après mandat propre. Ce document n'est pas lui-même une autorisation d'exécution : aucune cible réelle, dépense, notification, export, restauration, pilote ou production n'est autorisé par le plan. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`SUBPHASE-REGISTER.csv`](SUBPHASE-REGISTER.csv)
+
+Registre filtrable : une ligne porte un élément suivi, son identifiant, son état et ses références. Il sert à retrouver la valeur déclarée et son historique, pas à fabriquer un statut ou une preuve. Le fichier contient 43 lignes de données et ses clés de lecture incluent `Subphase_ID`, `Sprint_ID`. Colonnes principales : `Subphase_ID`, `Sprint_ID`, `Title`, `Objective`, `Scope`, `Capabilities`, `User_Stories`, `AC_IDs`….
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->

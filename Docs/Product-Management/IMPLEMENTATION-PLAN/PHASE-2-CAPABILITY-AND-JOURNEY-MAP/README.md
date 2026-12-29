@@ -1,4 +1,5 @@
 # Phase 2 — Cartographie des capacités et parcours démontrables
+[← Remonter au dossier parent — IMPLEMENTATION PLAN](../README.md)
 
 ## Portée et statut
 
@@ -36,3 +37,41 @@ La source des besoins reste [`PRODUCT_BACKLOG.md`](../../PRODUCT_BACKLOG.md). Le
 - Les tests historiques sont étiquetés comme références, avec baseline non acceptée conservée. Les preuves futures exigent version, cible, acteur, préconditions, commande/scénario, résultat, limites et contrôle d’acceptation distinct.
 
 Contrôles exécutés : comparaison des titres US/critères AC au backlog canonique, unicité des 66 IDs, couverture de l’ensemble US-001..029, association de chaque AC à un parcours/capacité, liens locaux résolus et `git diff --check`. Aucun test de l’application n’a été exécuté pour cette Phase 2.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+
+### Fichiers présents
+#### [`AC-TO-CAPABILITY-JOURNEY-TRACE.csv`](AC-TO-CAPABILITY-JOURNEY-TRACE.csv)
+
+Relie des identifiants d’une source à leurs destinations (AC, capacités, implémentations, sprints, sous-phases ou parcours) afin de vérifier la couverture et conserver la provenance. Le fichier contient 66 lignes de données et ses clés de lecture incluent `Epic_ID`, `User_Story_ID`, `AC_ID`, `Capability_ID`. Colonnes principales : `Epic_ID`, `User_Story_ID`, `User_Story_title_exact`, `AC_ID`, `AC_text_exact`, `Capability_ID`, `Capability_name`, `Journey_ID`….
+
+#### [`CAPABILITY-CATALOG.csv`](CAPABILITY-CATALOG.csv)
+
+Catalogue structuré pour filtrer et consulter les unités, capacités, parcours ou sprints et leurs métadonnées; il sert d’index de référence à l’échelle indiquée par ses identifiants. Le fichier contient 24 lignes de données et ses clés de lecture incluent `Capability_ID`, `Parcours_ID`. Colonnes principales : `Capability_ID`, `Nom`, `Domaine_fonctionnel`, `Probleme_resolu`, `Acteur_concerne`, `Situation_de_depart`, `Actions_utilisateur`, `Reponse_attendue_systeme`….
+
+#### [`CAPABILITY-CATALOG.md`](CAPABILITY-CATALOG.md)
+
+Document de référence intitulé **Catalogue détaillé des capacités fonctionnelles**. Il expose notamment : « Couverture : 24 capacités fonctionnelles, 19 parcours, 29 user stories et 66 AC. Consulter AC-TO-CAPABILITY-JOURNEY-TRACE.csv pour le lien AC par AC vers parcours, implémentation E00/Ixx, Rxx, sous-phase de préparation et tests/preuves. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`JOURNEY-CATALOG.csv`](JOURNEY-CATALOG.csv)
+
+Catalogue structuré pour filtrer et consulter les unités, capacités, parcours ou sprints et leurs métadonnées; il sert d’index de référence à l’échelle indiquée par ses identifiants. Le fichier contient 19 lignes de données et ses clés de lecture incluent `Parcours_ID`. Colonnes principales : `Parcours_ID`, `Nom`, `Surface_fonctionnelle`, `Acteurs_et_permissions`, `Etat_initial`, `Preconditions_et_donnees`, `Actions_etapes`, `Reponse_systeme`….
+
+#### [`STORY-AND-SURFACE-COVERAGE.md`](STORY-AND-SURFACE-COVERAGE.md)
+
+Document de référence intitulé **Contrôle du découpage des stories**. Il porte le titre « Contrôle du découpage des stories ». Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`SURFACE-AND-ROLE-MAP.md`](SURFACE-AND-ROLE-MAP.md)
+
+Document de référence intitulé **Surfaces fonctionnelles, acteurs et permissions**. Il expose notamment : « Cette carte distingue ce que demande le backlog, ce qui est techniquement présent dans le dépôt, et ce qui reste à décider/construire. Une route de laboratoire ou console IdP n’est pas renommée « portail admin produit » sans preuve. Les surfaces publiques, authentifiées et opérateur n’ont ni le… » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`USER-JOURNEY-WALKS.md`](USER-JOURNEY-WALKS.md)
+
+Document de référence intitulé **Parcours utilisateurs — scénarios de démonstration reproductibles**. Il expose notamment : « Chaque fiche donne un déroulé exploitable par un tiers. Les actions métier, résultats observables et preuves attendues viennent des besoins; le scénario reste une proposition à configurer selon la cible. Si une UI, un rôle, un canal ou un seuil manque, ne pas l’inventer : choisir la variante… » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->

@@ -1,4 +1,5 @@
 # Phase 1 — Analyse du nouvel écosystème produit
+[← Remonter au dossier parent — IMPLEMENTATION PLAN](../README.md)
 
 ## Objet et sources
 
@@ -79,3 +80,25 @@ Un même AC peut nécessiter ces formes ensemble. Un test planifié, un test sur
 - AC : **66**, une ligne et un identifiant unique par critère dans `AC-ANALYSIS.csv`.
 - Le texte de chaque story/AC et son ID ont été comparés au backlog canonique; aucune story/AC n’a été omise ou réécrite.
 - Aucun test produit n’a été lancé : la tâche est l’analyse Phase 1; les recommandations de vérification ne sont pas des résultats de test.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+
+### Fichiers présents
+#### [`AC-ANALYSIS.csv`](AC-ANALYSIS.csv)
+
+Analyse tabulaire, une ligne par élément étudié, destinée à comparer besoins, liens, risques et pistes de vérification sans réécrire la source canonique. Le fichier contient 66 lignes de données et ses clés de lecture incluent `AC_ID`, `Epic_ID`, `US_ID`. Colonnes principales : `AC_ID`, `Epic_ID`, `Epic_intitule`, `US_ID`, `Intitule_US_exact`, `Critere_acceptation_exact`, `Interpretation_du_comportement_verifie`, `Categories_analytiques`….
+
+#### [`EPIC-ANALYSIS.md`](EPIC-ANALYSIS.md)
+
+Document de référence intitulé **Analyse des huit epics**. Il expose notamment : « Objectif canonique : ne protéger et ne gérer que des identités, applications, chemins et opérations dont les responsabilités et l'autorisation sont établies. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`USER-STORY-ANALYSIS.csv`](USER-STORY-ANALYSIS.csv)
+
+Analyse tabulaire, une ligne par élément étudié, destinée à comparer besoins, liens, risques et pistes de vérification sans réécrire la source canonique. Le fichier contient 29 lignes de données et ses clés de lecture incluent `US_ID`, `Epic_ID`. Colonnes principales : `US_ID`, `Intitule_exact`, `Epic_ID`, `Epic_intitule_exact`, `Acteur_exact`, `User_Story_exacte`, `Besoin_analyse`, `Valeur_utilisateur`….
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->

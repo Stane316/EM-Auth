@@ -1,4 +1,5 @@
 # Phase 4 — Réconciliation des anciens sprints
+[← Remonter au dossier parent — IMPLEMENTATION PLAN](../README.md)
 
 ## Objet et règle de conservation
 
@@ -49,3 +50,29 @@ Les colonnes `User_Stories_exactes_concernees` et `AC_IDs_concernes` donnent le 
 L’audit historique de référence liste le statut documentaire des fichiers et tests, notamment les résultats Phase 7 rapportés et les écarts de dates S06. La matrice ne réauthentifie pas chaque capture ou résultat de test. Les suites applicatives n’ont pas été rejouées dans Phase 4; une référence historique est citée comme telle et une reprise locale ou cible réelle est prescrite uniquement lorsqu’elle est justifiée par l’AC/la cible.
 
 Aucun test produit ni opération de sprint n’a été exécuté pour cette Phase 4. Cette phase ne met à jour aucun AC ni statut du `STORY_STATUS_REGISTER.csv` et ne donne aucune autorisation d’activation, d’achat, d’intégration client, de test réel, de pilote ou de gate G3/G4/G5.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+
+### Fichiers présents
+#### [`DECISIONS-AND-COVERAGE.md`](DECISIONS-AND-COVERAGE.md)
+
+Document de référence intitulé **Décisions et contrôle de couverture Phase 4**. Il expose notamment : « La matrice HISTORICAL-TO-IMP-CROSSWALK.csv contient exactement les 64 IDs de HISTORICAL-RECONCILIATION.csv : 58 sous-phases planifiées (S01–S12) et 6 compléments (S02.5, S05.6–S05.8, S06.8, S06-POINT-AVANCEMENT). Les décisions primaires totalisent 64 : » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`HISTORICAL-SOURCES-INDEX.md`](HISTORICAL-SOURCES-INDEX.md)
+
+Document de référence intitulé **Index de continuité documentaire — anciens sprints**. Il expose notamment : « Tous les dossiers historiques demeurent à leur emplacement d’origine. Cet index ajoute des liens; aucun fichier ancien n’est déplacé, renommé ou supprimé. La matrice [HISTORICAL-TO-IMP-CROSSWALK.csv](HISTORICAL-TO-IMP-CROSSWALK.csv) donne le rattachement détaillé à IMP/capacité/US/AC et la décision. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`HISTORICAL-TO-IMP-CROSSWALK.csv`](HISTORICAL-TO-IMP-CROSSWALK.csv)
+
+Relie des identifiants d’une source à leurs destinations (AC, capacités, implémentations, sprints, sous-phases ou parcours) afin de vérifier la couverture et conserver la provenance. Le fichier contient 64 lignes de données et ses clés de lecture incluent `Element_historique_ID`. Colonnes principales : `Element_historique_ID`, `Ancien_sprint`, `Ancienne_phase_sous_phase`, `Fonctionnalite_ou_objectif_vise`, `Travail_reellement_effectue_ou_etat_observe`, `Niveau_de_preuve_historique`, `Capacites_fonctionnelles_correspondantes`, `User_Stories_exactes_concernees`….
+
+#### [`PARTIAL-WORK-RECOVERY.md`](PARTIAL-WORK-RECOVERY.md)
+
+Document de référence intitulé **Reprise des travaux partiellement réalisés**. Il expose notamment : « Ne pas repartir de zéro et ne pas classer une story « terminée » à partir d’un module, test de modèle, rapport ancien ou sous-sprint décrit comme exécuté. Pour une future IMP : » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->

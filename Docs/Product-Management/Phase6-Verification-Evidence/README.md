@@ -1,4 +1,5 @@
 # Exécutions locales — Phase 6, préparation de baseline
+[← Remonter au dossier parent — Product Management](../README.md)
 
 - **Date d’exécution :** 2026-11-03 (UTC, date de session).
 - **Commit du code testé :** `1b28d1521eec325160074d6408b692ec1356e012` (HEAD avant modifications documentaires Phase 6).
@@ -23,3 +24,29 @@ a494f336097215401382db660661a7e59550ebd5f78b975087b9314acbb37f1f  bench-npm-test
 ```
 
 Recalculer depuis ce répertoire avec `sha256sum *.txt` (ou `Get-FileHash *.txt -Algorithm SHA256` sous PowerShell). Les commandes/compteurs sont aussi consignés dans la stratégie; aucun rapport des phases historiques n’est présenté comme résultat de cette exécution.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Traces de sorties/tests conservées comme éléments historiques de vérification; leur présence ne rejoue pas l’essai et ne vaut pas acceptation.
+
+### Fichiers présents
+#### [`app-npm-test.txt`](app-npm-test.txt)
+
+Transcription texte brute d’une commande ou d’un essai antérieur, conservée pour consulter ce qui a été rapporté. Elle ne prouve pas un nouveau test dans le checkout courant et doit être évaluée avec son contexte/date. Extrait : Command: npm test em-auth-app-synthetique@0.0.0 test.
+
+#### [`app-test-s05.txt`](app-test-s05.txt)
+
+Transcription texte brute d’une commande ou d’un essai antérieur, conservée pour consulter ce qui a été rapporté. Elle ne prouve pas un nouveau test dans le checkout courant et doit être évaluée avec son contexte/date. Extrait : Command: npm run test:s05 em-auth-app-synthetique@0.0.0 test:s05.
+
+#### [`app-test-s06.txt`](app-test-s06.txt)
+
+Transcription texte brute d’une commande ou d’un essai antérieur, conservée pour consulter ce qui a été rapporté. Elle ne prouve pas un nouveau test dans le checkout courant et doit être évaluée avec son contexte/date. Extrait : Command: npm run test:s06 em-auth-app-synthetique@0.0.0 test:s06.
+
+#### [`bench-npm-test.txt`](bench-npm-test.txt)
+
+Transcription texte brute d’une commande ou d’un essai antérieur, conservée pour consulter ce qui a été rapporté. Elle ne prouve pas un nouveau test dans le checkout courant et doit être évaluée avec son contexte/date. Extrait : Command: npm test Working directory: bench/ Node: v22.22.3.
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->

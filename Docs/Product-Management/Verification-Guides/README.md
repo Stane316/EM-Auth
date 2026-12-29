@@ -1,4 +1,5 @@
 # Guides de vérification opératoires — US-001 à US-029
+[← Remonter au dossier parent — Product Management](../README.md)
 
 Ces 29 guides sont des **procédures de préparation** à exécuter avec l’équipe au moment où chaque story est autorisée et réalisée. Ils ne signalent pas que ces tests ont déjà été effectués et ne prennent aucune décision d’acceptation.
 
@@ -51,3 +52,129 @@ Les niveaux sont décrits dans `../IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-ST
 ## Commandes générales existantes
 
 Depuis la racine du dépôt, l’installation/test local se fait avec `Push-Location app; npm ci --no-audit --no-fund; npm test; npm run test:s05; npm run test:s06; Pop-Location`. `bench/` utilise `npm test` sans dépendance npm. Référence détaillée et conditions d’intégration : `../IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md`. Ne pas confondre ces suites avec l’acceptation d’un AC individuel.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Guides de vérification, un par story utilisateur, reliant les AC aux scénarios, observables, prérequis et preuves attendues.
+
+### Fichiers présents
+#### [`US-001.md`](US-001.md)
+
+Document de référence intitulé **Guide de vérification — US-001**. Il expose notamment : « Epic : EPIC-01 — Qualification, mandat et identité » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-002.md`](US-002.md)
+
+Document de référence intitulé **Guide de vérification — US-002**. Il expose notamment : « Epic : EPIC-01 — Qualification, mandat et identité » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-003.md`](US-003.md)
+
+Document de référence intitulé **Guide de vérification — US-003**. Il expose notamment : « Epic : EPIC-01 — Qualification, mandat et identité » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-004.md`](US-004.md)
+
+Document de référence intitulé **Guide de vérification — US-004**. Il expose notamment : « Epic : EPIC-02 — Authentification et accès aux ressources » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-005.md`](US-005.md)
+
+Document de référence intitulé **Guide de vérification — US-005**. Il expose notamment : « Epic : EPIC-02 — Authentification et accès aux ressources » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-006.md`](US-006.md)
+
+Document de référence intitulé **Guide de vérification — US-006**. Il expose notamment : « Epic : EPIC-02 — Authentification et accès aux ressources » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-007.md`](US-007.md)
+
+Document de référence intitulé **Guide de vérification — US-007**. Il expose notamment : « Epic : EPIC-02 — Authentification et accès aux ressources » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-008.md`](US-008.md)
+
+Document de référence intitulé **Guide de vérification — US-008**. Il expose notamment : « Epic : EPIC-03 — Sessions et preuve fraîche » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-009.md`](US-009.md)
+
+Document de référence intitulé **Guide de vérification — US-009**. Il expose notamment : « Epic : EPIC-03 — Sessions et preuve fraîche » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-010.md`](US-010.md)
+
+Document de référence intitulé **Guide de vérification — US-010**. Il expose notamment : « Epic : EPIC-04 — Récupération et accès d'urgence » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-011.md`](US-011.md)
+
+Document de référence intitulé **Guide de vérification — US-011**. Il expose notamment : « Epic : EPIC-04 — Récupération et accès d'urgence » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-012.md`](US-012.md)
+
+Document de référence intitulé **Guide de vérification — US-012**. Il expose notamment : « Epic : EPIC-04 — Récupération et accès d'urgence » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-013.md`](US-013.md)
+
+Document de référence intitulé **Guide de vérification — US-013**. Il expose notamment : « Epic : EPIC-05 — Suspension, retrait, droits et administration » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-014.md`](US-014.md)
+
+Document de référence intitulé **Guide de vérification — US-014**. Il expose notamment : « Epic : EPIC-05 — Suspension, retrait, droits et administration » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-015.md`](US-015.md)
+
+Document de référence intitulé **Guide de vérification — US-015**. Il expose notamment : « Epic : EPIC-05 — Suspension, retrait, droits et administration » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-016.md`](US-016.md)
+
+Document de référence intitulé **Guide de vérification — US-016**. Il expose notamment : « Epic : EPIC-05 — Suspension, retrait, droits et administration » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-017.md`](US-017.md)
+
+Document de référence intitulé **Guide de vérification — US-017**. Il expose notamment : « Epic : EPIC-06 — Journaux, incidents, panne et exploitation » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-018.md`](US-018.md)
+
+Document de référence intitulé **Guide de vérification — US-018**. Il expose notamment : « Epic : EPIC-06 — Journaux, incidents, panne et exploitation » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-019.md`](US-019.md)
+
+Document de référence intitulé **Guide de vérification — US-019**. Il expose notamment : « Epic : EPIC-06 — Journaux, incidents, panne et exploitation » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-020.md`](US-020.md)
+
+Document de référence intitulé **Guide de vérification — US-020**. Il expose notamment : « Epic : EPIC-06 — Journaux, incidents, panne et exploitation » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-021.md`](US-021.md)
+
+Document de référence intitulé **Guide de vérification — US-021**. Il expose notamment : « Epic : EPIC-06 — Journaux, incidents, panne et exploitation » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-022.md`](US-022.md)
+
+Document de référence intitulé **Guide de vérification — US-022**. Il expose notamment : « Epic : EPIC-06 — Journaux, incidents, panne et exploitation » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-023.md`](US-023.md)
+
+Document de référence intitulé **Guide de vérification — US-023**. Il expose notamment : « Epic : EPIC-07 — Données, minimisation et inclusion » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-024.md`](US-024.md)
+
+Document de référence intitulé **Guide de vérification — US-024**. Il expose notamment : « Epic : EPIC-07 — Données, minimisation et inclusion » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-025.md`](US-025.md)
+
+Document de référence intitulé **Guide de vérification — US-025**. Il expose notamment : « Epic : EPIC-07 — Données, minimisation et inclusion » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-026.md`](US-026.md)
+
+Document de référence intitulé **Guide de vérification — US-026**. Il expose notamment : « Epic : EPIC-07 — Données, minimisation et inclusion » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-027.md`](US-027.md)
+
+Document de référence intitulé **Guide de vérification — US-027**. Il expose notamment : « Epic : EPIC-08 — Sortie et économie » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-028.md`](US-028.md)
+
+Document de référence intitulé **Guide de vérification — US-028**. Il expose notamment : « Epic : EPIC-08 — Sortie et économie » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`US-029.md`](US-029.md)
+
+Document de référence intitulé **Guide de vérification — US-029**. Il expose notamment : « Epic : EPIC-06 — Journaux, incidents, panne et exploitation » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->

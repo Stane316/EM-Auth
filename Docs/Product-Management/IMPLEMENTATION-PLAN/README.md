@@ -1,4 +1,5 @@
 # Plan directeur de réorganisation des implémentations — EM AUTH
+[← Remonter au dossier parent — Product Management](../README.md)
 
 **Version :** 0.3 — plan documentaire enrichi par les Phases 1–6
 **Établi le :** 2026-11-03 UTC (date de référence de la session)
@@ -75,3 +76,104 @@ Le contrôle documentaire de livraison vérifie les 66 identifiants AC uniques, 
 - **Source de vérité :** le backlog garde texte/IDs des AC; `STORY_STATUS_REGISTER.csv` garde verdicts et acceptations courants; les crosswalks/matrices portent des relations ou préparations et ne deviennent pas une copie concurrente des sources.
 - **Mise à jour :** modifier d’abord la source canonique sous son processus, actualiser les matrices dépendantes et rejouer les contrôles structurels. Distinguer en tout temps plan, référence historique, test exécuté, preuve courante et acceptation. Les décisions majeures sont inscrites dans le registre approprié et référencées ici.
 - **Archives et livrables préparés :** garder les sources S01–S12 à leur emplacement et ne créer aucun dossier vide. `Docs/Implementations/` contient les unités non vides préparées selon IDs IMP de Phase 3; les groupes récents E00/I01–I07 sont liés par AC sans alias. Aucun sprint/sous-phase n’est lancé; une autorisation distincte reste obligatoire.
+
+<!-- AUTO-CARTOGRAPHIE:DEBUT -->
+## Cartographie locale du dossier
+
+Plan directeur : cartes de capacités/parcours, séquencement, liens AC, réconciliation historique, préparation des unités, stratégie de vérification et décisions.
+
+### Fichiers présents
+#### [`AC-IMPLEMENTATION-CROSSWALK.csv`](AC-IMPLEMENTATION-CROSSWALK.csv)
+
+Relie des identifiants d’une source à leurs destinations (AC, capacités, implémentations, sprints, sous-phases ou parcours) afin de vérifier la couverture et conserver la provenance. Le fichier contient 66 lignes de données et ses clés de lecture incluent `AC_ID`, `Capability_ID`, `Implementation_ID`. Colonnes principales : `AC_ID`, `Requirement_IDs`, `Test_Requirement_IDs`, `Epic`, `User_Story`, `Capability_ID`, `Capability_Title`, `Implementation_ID`….
+
+#### [`AC-VERIFICATION-CONTROL-MATRIX.csv`](AC-VERIFICATION-CONTROL-MATRIX.csv)
+
+Matrice de contrôle : chaque ligne rend vérifiable une relation, une préparation, un risque, une exigence ou une preuve attendue. Elle aide à repérer les trous et écarts sans signifier exécution/acceptation. Le fichier contient 66 lignes de données et ses clés de lecture incluent `AC_ID`. Colonnes principales : `User_Story`, `User_Story_Title`, `AC_ID`, `Test`, `Technical_Verification`, `Visual_Verification`, `Preconditions`, `Expected_Observable_Result`….
+
+#### [`BACKLOG-COVERAGE-MATRIX.csv`](BACKLOG-COVERAGE-MATRIX.csv)
+
+Matrice de contrôle : chaque ligne rend vérifiable une relation, une préparation, un risque, une exigence ou une preuve attendue. Elle aide à repérer les trous et écarts sans signifier exécution/acceptation. Le fichier contient 66 lignes de données et ses clés de lecture incluent `Epic_ID`, `User_Story_ID`, `AC_ID`, `Capability_ID`. Colonnes principales : `Epic_ID`, `User_Story_ID`, `AC_ID`, `Capability_ID`, `Implementation_ID`, `Sprint_ID`, `Primary_Subphase_ID`, `Supporting_Subphase_IDs`….
+
+#### [`DECISIONS-AND-RISKS.md`](DECISIONS-AND-RISKS.md)
+
+Document de référence intitulé **Décisions de planification, inconnues et risques**. Il expose notamment : « Date de référence : 2026-11-03 UTC. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`DEPENDENCY-AND-READINESS-MATRIX.csv`](DEPENDENCY-AND-READINESS-MATRIX.csv)
+
+Matrice de contrôle : chaque ligne rend vérifiable une relation, une préparation, un risque, une exigence ou une preuve attendue. Elle aide à repérer les trous et écarts sans signifier exécution/acceptation. Le fichier contient 14 lignes de données et ses clés de lecture incluent `Increment_ID`. Colonnes principales : `Increment_ID`, `Functional_Implementation`, `Stories`, `AC_Count`, `Dependencies`, `Entry_Prerequisites`, `Readiness_Baseline`, `Required_Start_Evidence`….
+
+#### [`FUNCTIONAL-CAPABILITY-MAP.md`](FUNCTIONAL-CAPABILITY-MAP.md)
+
+Document de référence intitulé **Carte des capacités fonctionnelles**. Il expose notamment : « Sources : cahier officiel v3, PRODUCTBACKLOG.md, registre 66 AC, roadmap R01–R14, code et tests app/ et bench/. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`HISTORICAL-RECONCILIATION-CONTROL-MATRIX.csv`](HISTORICAL-RECONCILIATION-CONTROL-MATRIX.csv)
+
+Matrice de contrôle : chaque ligne rend vérifiable une relation, une préparation, un risque, une exigence ou une preuve attendue. Elle aide à repérer les trous et écarts sans signifier exécution/acceptation. Le fichier contient 64 lignes de données et ses clés de lecture incluent `Source_Unit_ID`. Colonnes principales : `Historical_Sprint`, `Historical_Subphase`, `Actual_State`, `Recoverable_Work`, `New_Destination`, `Decision`, `Source_Unit_ID`, `Source_Plan`….
+
+#### [`HISTORICAL-RECONCILIATION.csv`](HISTORICAL-RECONCILIATION.csv)
+
+Table de données structurées, exploitable par filtre et tri; lire ses en-têtes pour identifier le grain de chaque ligne et conserver les identifiants exacts lors d’une mise à jour. Le fichier contient 64 lignes de données et ses clés de lecture incluent `Unit_ID`. Colonnes principales : `Unit_ID`, `Historical_Sprint`, `Unit_Title`, `Source_Plan`, `Historical_Prompt_Source`, `Historical_Evidence_or_Deliverables`, `Evidence_Status_At_Plan_Review`, `Proposed_Treatment`….
+
+#### [`HISTORICAL-SPRINT-AUDIT.md`](HISTORICAL-SPRINT-AUDIT.md)
+
+Document de référence intitulé **Audit historique des sprints S01–S12**. Il expose notamment : « État du dépôt contrôlé : branche arena/b6e9d1a0-em-auth, HEAD 72679e2adc241f238eeaa9a50c62fd5c19cecd74 (docs: audit mission completion criteria); checkout shallow; git rev-list --count HEAD = 91 au contrôle. Répertoire non suivi Blueprint/Project-Reconstruction/ préservé. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`IMPLEMENTATION-DEPENDENCY-CONTROL-MATRIX.csv`](IMPLEMENTATION-DEPENDENCY-CONTROL-MATRIX.csv)
+
+Matrice de contrôle : chaque ligne rend vérifiable une relation, une préparation, un risque, une exigence ou une preuve attendue. Elle aide à repérer les trous et écarts sans signifier exécution/acceptation. Le fichier contient 27 lignes de données et ses clés de lecture incluent `Implementation`, `Dependency`, `Nature`, `Justification`. Colonnes principales : `Implementation`, `Dependency`, `Nature`, `Justification`, `Consequence_on_Order`, `Source_Documents`.
+
+#### [`IMPLEMENTATION-DOCUMENTATION-STANDARD.md`](IMPLEMENTATION-DOCUMENTATION-STANDARD.md)
+
+Document de référence intitulé **Standard documentaire des implémentations, sprints et sous-phases**. Il expose notamment : « Chaque dossier d’implémentation doit pouvoir être compris depuis son IMPLEMENTATION-MASTER.md sans parcourir d’abord tous ses sprints. Chaque sprint doit pouvoir être compris depuis son SPRINT-MASTER.md. Chaque prompt de sous-phase doit être autonome quant à son identité, ses critères, ses… » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`IMPLEMENTATION-ROADMAP.md`](IMPLEMENTATION-ROADMAP.md)
+
+Document de référence intitulé **Plan directeur des implémentations**. Il expose notamment : « Référentiel d’incréments : Docs/Product-Management/SPRINTROADMAP.md (R01–R14, orientation indicative déjà validée). Le présent document regroupe ces incréments sous l’enabler E00 et sept implémentations fonctionnelles I01–I07; il ne change pas leur contenu AC. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`MISSION-SUCCESS-AUDIT.md`](MISSION-SUCCESS-AUDIT.md)
+
+Document de référence intitulé **Audit des conditions de réussite de la mission**. Il expose notamment : « Établi le : 2026-11-03 UTC » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`PROMPT-PREPARATION-CONTROL-MATRIX.csv`](PROMPT-PREPARATION-CONTROL-MATRIX.csv)
+
+Matrice de contrôle : chaque ligne rend vérifiable une relation, une préparation, un risque, une exigence ou une preuve attendue. Elle aide à repérer les trous et écarts sans signifier exécution/acceptation. Le fichier contient 91 lignes de données et ses clés de lecture incluent `Prompt_Record_ID`, `Implementation_ID`, `Sprint_ID`, `Subphase_ID`. Colonnes principales : `Prompt_Record_ID`, `Implementation_ID`, `Sprint_ID`, `Subphase_ID`, `Prompt_Planned`, `Prompt_Type`, `Required_Documents`, `Dependencies`….
+
+#### [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv)
+
+Registre filtrable : une ligne porte un élément suivi, son identifiant, son état et ses références. Il sert à retrouver la valeur déclarée et son historique, pas à fabriquer un statut ou une preuve. Le fichier contient 205 lignes de données et ses clés de lecture incluent `Record_ID`. Colonnes principales : `Record_ID`, `Scope`, `Source_Unit`, `Prompt_Source`, `Purpose`, `Disposition`, `Reuse_Conditions`, `Final_Prompt_Status`….
+
+#### [`PROMPT-REUSE-REGISTER.md`](PROMPT-REUSE-REGISTER.md)
+
+Document de référence intitulé **Registre de réemploi et de préparation des prompts**. Il expose notamment : « Registre unifié : [PROMPT-REUSE-REGISTER.csv](PROMPT-REUSE-REGISTER.csv) conserve 114 lignes historiques (58 unités avec prompt repéré + 56 propositions génériques PP-Rxx) et ajoute 91 fiches cible avec IDs, chemins exacts, AC et références : 10 masters d’implémentation + 10 prompts de lancement… » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`SPRINT-ORGANIZATION.md`](SPRINT-ORGANIZATION.md)
+
+Document de référence intitulé **Organisation cible des implémentations, sprints et sous-phases**. Il expose notamment : « Les 14 incréments R01–R14 conservent leur identifiant de la roadmap et sont détaillés avec leur IMP de rattachement, les capacités, US/AC, prérequis, dépendances, résultats, vérifications, conditions de clôture et transitions. Le catalogue comporte 43 sous-phases spécifiques; chacune remplit les… » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`TARGET-DOCUMENTATION-ARCHITECTURE.md`](TARGET-DOCUMENTATION-ARCHITECTURE.md)
+
+Document de référence intitulé **Architecture documentaire cible — EM AUTH**. Il expose notamment : « Phase : 7 — conception, après inspection du dépôt. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`TEST-AND-DEMONSTRATION-STRATEGY.md`](TEST-AND-DEMONSTRATION-STRATEGY.md)
+
+Document de référence intitulé **Phase 6 — stratégie de tests, qualité et démonstration**. Il expose notamment : « Périmètre traçable : 66 critères AC-USxxx-yy, 29 guides opératoires US-001 à US-029. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`USER-JOURNEY-MAP.md`](USER-JOURNEY-MAP.md)
+
+Document de référence intitulé **Cartographie des parcours utilisateurs et démonstrations**. Il expose notamment : « Principe : l’application réelle, ses chemins d’accès, ses acteurs et son IdP doivent être qualifiés avant une démonstration de capacité produit. La route /api/notes est uniquement une ressource synthétique connue. » Utilisez-le pour comprendre ce sujet et ses décisions; si une source canonique ou un registre est désigné dans le document, celui-ci reste subordonné à cette source.
+
+#### [`VERIFICATION-AND-DEMONSTRATION-MATRIX.csv`](VERIFICATION-AND-DEMONSTRATION-MATRIX.csv)
+
+Matrice de contrôle : chaque ligne rend vérifiable une relation, une préparation, un risque, une exigence ou une preuve attendue. Elle aide à repérer les trous et écarts sans signifier exécution/acceptation. Le fichier contient 66 lignes de données et ses clés de lecture incluent `AC_ID`, `Implementation_ID`, `Increment_ID`. Colonnes principales : `AC_ID`, `Requirement_IDs`, `Test_Requirement_IDs`, `Epic`, `User_Story`, `Implementation_ID`, `Increment_ID`, `Acceptance_Criteria`….
+
+### Sous-dossiers
+- [`PHASE-1-ECOSYSTEM-ANALYSIS/`](PHASE-1-ECOSYSTEM-ANALYSIS/README.md) — **Phase 1 — Analyse du nouvel écosystème produit.** Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+- [`PHASE-2-CAPABILITY-AND-JOURNEY-MAP/`](PHASE-2-CAPABILITY-AND-JOURNEY-MAP/README.md) — **Phase 2 — Cartographie des capacités et parcours démontrables.** Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+- [`PHASE-3-IMPLEMENTATION-REORGANIZATION/`](PHASE-3-IMPLEMENTATION-REORGANIZATION/README.md) — **Phase 3 — Nouvelle organisation des implémentations.** Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+- [`PHASE-4-HISTORICAL-RECONCILIATION/`](PHASE-4-HISTORICAL-RECONCILIATION/README.md) — **Phase 4 — Réconciliation des anciens sprints.** Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+- [`PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/`](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/README.md) — **Phase 5 — Organisation des sprints et sous-phases.** Dossier de livrables d’une phase du plan directeur; le README de phase décrit les questions, les résultats attendus et les limites de cette étape.
+
+**Comment utiliser cette carte :** le texte décrit le rôle documentaire des fichiers, pas leur preuve de fraîcheur ou d’acceptation. Suivre les liens vers la source canonique indiquée dans le document; respecter les statuts, prérequis et autorisations propres au dossier.
+
+<!-- AUTO-CARTOGRAPHIE:FIN -->
