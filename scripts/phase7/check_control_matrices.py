@@ -135,15 +135,34 @@ require(len({r["Historical_Sprint"] for r in rows(PLAN / "HISTORICAL-RECONCILIAT
 require(len(prompts) == len(registry) == 91, "16.5: expected all 91 target prompt records")
 require(Counter(r["Prompt_Type"] for r in prompts) == Counter({"master implémentation": 10, "lancement implémentation": 10, "master sprint": 14, "lancement sprint": 14, "prompt sous-phase": 43}), "16.5: prompt library category counts drift")
 require({r["Prompt_Planned"] for r in prompts} == {r["Prompt_Source"] for r in registry} and {r["Prompt_Record_ID"] for r in prompts} == {r["Record_ID"] for r in registry}, "16.5: target prompt path set mismatch")
+reg_by_id = {r["Record_ID"]: r for r in registry}
+executable_prompt_count = 0
 for r in prompts:
-    require(Path(r["Prompt_Planned"]).is_file(), f"16.5: missing prompt draft {r['Prompt_Planned']}")
-    require(r["Prompt_Record_ID"] and r["Implementation_ID"] and r["Prompt_Type"] and r["Required_Documents"] and r["Dependencies"] and r["AC_IDs"], f"16.5: incomplete prompt row {r['Prompt_Planned']}")
-    require("NON DÉFINITIF" in r["Readiness_Status"] and "NON APPROUVÉ" in r["Readiness_Status"] and "NON AUTORISÉ" in r["Readiness_Status"], f"16.5: prompt status overstated {r['Prompt_Planned']}")
+    path = Path(r["Prompt_Planned"])
+    require(path.is_file(), f"16.5: missing prompt/master document {path}")
+    require(r["Prompt_Record_ID"] and r["Implementation_ID"] and r["Prompt_Type"] and r["Required_Documents"] and r["Dependencies"] and r["AC_IDs"], f"16.5: incomplete prompt row {path}")
+    reg = reg_by_id[r["Prompt_Record_ID"]]
+    body = path.read_text(encoding="utf-8")
+    is_master = r["Prompt_Type"].startswith("master ")
+    if is_master:
+        require(r["Readiness_Status"].startswith("MASTER DE RÉFÉRENCE") and reg["Final_Prompt_Status"].startswith("SANS OBJET — MASTER"), f"16.5: master misclassified as executable prompt {path}")
+        require("non autorisant" in r["Readiness_Status"].lower(), f"16.5: master authority boundary missing {path}")
+    else:
+        executable_prompt_count += 1
+        require(r["Readiness_Status"].startswith("PROMPT FINALISÉ — PRÊT À OUVRIR") and "NON EXÉCUTÉ" in r["Readiness_Status"], f"16.5: prompt not final/ready or execution implied {path}")
+        require(reg["Final_Prompt_Status"].startswith("FINALISÉ / PRÊT À OUVRIR") and "NON EXÉCUTÉ" in reg["Final_Prompt_Status"], f"16.5: registry status mismatch {path}")
+        require("PROMPT FINALISÉ" in body and "NON EXÉCUTÉ" in body and "mandat" in body.lower() and "BLOCKED" in body, f"16.5: prompt preflight/authority banner missing {path}")
+        if r["Prompt_Type"] in {"lancement implémentation", "lancement sprint"}:
+            require(re.search(r"^## .*?(?:procédure bornée|preflight et séquence)", body, re.MULTILINE | re.IGNORECASE) and "préflight" in body.lower() and "autorisation" in body.lower(), f"16.5: launch prompt lacks explicit bounded preflight {path}")
+        if r["Prompt_Type"] == "prompt sous-phase":
+            section_numbers = [int(n) for n in re.findall(r"^##\s+(\d+)\.", body, re.MULTILINE)]
+            require(section_numbers == list(range(1, 25)), f"16.5: subphase prompt rubric incomplete/out of order {path}")
     for ref in r["Required_Documents"].split(";"):
         ref = ref.strip()
         if ref:
-            require(Path(ref).exists(), f"16.5: missing required document {ref} ({r['Prompt_Planned']})")
+            require(Path(ref).exists(), f"16.5: missing required document {ref} ({path})")
+require(executable_prompt_count == 67, f"16.5: expected 67 final execution prompts, got {executable_prompt_count}")
 
-print("PASS contrôle de complétude — 8 epics / 29 US / 66 AC; 10 IMP, 14 sprints / 43 sous-phases; 24 capacités / 19 parcours / 29 guides; 64 unités historiques / 58 prompts legacy; 91 prompts cibles.")
-print("PASS matrices 16.1–16.5 — couverture backlog, réconciliation, dépendances E00/I01–I07, vérification AC et préparation des prompts.")
+print("PASS contrôle de complétude — 8 epics / 29 US / 66 AC; 10 IMP, 14 sprints / 43 sous-phases; 24 capacités / 19 parcours / 29 guides; 64 unités historiques / 58 prompts legacy.")
+print("PASS matrices 16.1–16.5 — 24 masters de référence + 67 prompts finaux prêts à ouvrir; non exécutés, sans mandat implicite.")
 print("Contrôle documentaire uniquement : aucun test produit, aucune exécution de prompt et aucune acceptation d’AC.")

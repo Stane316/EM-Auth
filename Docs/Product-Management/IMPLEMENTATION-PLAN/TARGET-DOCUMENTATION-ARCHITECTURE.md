@@ -13,7 +13,7 @@ Les dossiers de produit, planification, exécution et archives doivent se distin
 
 - le backlog et les registres produit actuels restent la source des besoins, AC, verdicts et acceptations;
 - `IMPLEMENTATION-PLAN/` reste le lieu des cartes, plans, décisions et répertoires de phase;
-- les dossiers de préparation par implémentation sont créés sous `Docs/Implementations/` selon le standard Phase 7; leur présence n’autorise pas l’exécution, qui exige readiness et mandat propres à chaque unité;
+- les dossiers maîtres et 67 prompts d’exécution sont présents sous `Docs/Implementations/`; les prompts sont finalisés/prêts à ouvrir pour préflight, mais toute action produit exige readiness et mandat propres à l’unité;
 - `Blueprint/Sprints/Sprint-01` à `Sprint-12` et les rapports/archives existants restent dans leur emplacement historique; ils ne sont pas renommés « Historical » ni déplacés.
 
 La préparation documentaire crée des masters et prompts, mais ne lance aucun sprint et ne change pas l’état des 29 US / 66 AC.
@@ -25,11 +25,11 @@ La préparation documentaire crée des masters et prompts, mais ne lance aucun s
 | Vision/baseline produit | `Docs/Product-Management/PRODUCT_BASELINE.md` et son DOCX | Garder comme baseline; ne pas créer `Product-Vision/` juste pour reproduire l’arbre exemple. |
 | Epics, stories, backlog | `PRODUCT_BACKLOG.md`, `ACCEPTANCE_REGISTER.md`, `STORY_STATUS_REGISTER.csv` directement sous `Product-Management/` | Garder les sources canoniques à leurs chemins actuels; liens depuis l’index. Pas de copies réparties dans trois dossiers. |
 | Planification d’implémentation | `Product-Management/IMPLEMENTATION-PLAN/` et ses sous-répertoires `PHASE-1` à `PHASE-5`, puis la stratégie Phase 6 et ses preuves | Réutiliser; ne pas créer un second `Docs/Implementation-Planning/`. Ajouter un document d’architecture dans ce dossier existant. |
-| Implémentations par capacité | `Docs/Implementations/` contient les dossiers de préparation IMP-01…IMP-10, leurs sprints et prompts | Réutiliser les dossiers non vides préparés selon le standard; chaque lancement reste conditionné à ses propres prérequis/mandat. |
+| Implémentations par capacité | `Docs/Implementations/` contient 10 unités IMP, 14 sprints, 43 sous-phases, 24 masters et 67 prompts finalisés | Ouvrir le prompt final de l’unité choisie; son préflight vérifie les sources/portes; aucun lancement d’action n’est automatique. |
 | Archives historiques | `Blueprint/Sprints/`, `Blueprint/Rapports/`, audits et preuves | Maintenir en place comme source historique. Les index de plan y pointent sans déplacer ni recopier les preuves. |
 | Traçabilité intégrée | `IMPLEMENTATION_TRACEABILITY.md` (récit de provenance/historique), plusieurs matrices AC/capacité/implémentation/sous-phase/vérification | Réutiliser le récit existant; définir un contrat de données commun et consolider le lien AC dans la matrice au prochain travail de traçabilité, après réconciliation des identifiants. Ne pas introduire un deuxième CSV « maître » dans cette étape. |
 
-Les répertoires d’exemple `Product-Vision/`, `Epics/`, `User-Stories/`, `Product-Backlog/`, `Implementation-Planning/` et `Historical/` ne sont pas recréés sous `Docs/Product-Management/` : leurs fonctions sont couvertes par les sources actuelles ou les archives existantes. Les dossiers de préparation des unités sont maintenant sous `Docs/Implementations/`; ils ne représentent pas des unités lancées.
+Les répertoires d’exemple `Product-Vision/`, `Epics/`, `User-Stories/`, `Product-Backlog/`, `Implementation-Planning/` et `Historical/` ne sont pas recréés sous `Docs/Product-Management/` : leurs fonctions sont couvertes par les sources actuelles ou les archives existantes. Les masters et prompts finaux des unités sont sous `Docs/Implementations/`; leur disponibilité n’indique ni unité lancée ni AC accepté.
 
 ## 3. Navigation cible et emplacements
 
@@ -54,29 +54,29 @@ Docs/
         ├── VERIFICATION-AND-DEMONSTRATION-MATRIX.csv # AC → test/préparation/preuve
         ├── HISTORICAL-SPRINT-AUDIT.md               # synthèse S01–S12
         ├── HISTORICAL-RECONCILIATION.csv             # détail historique disposition/source
-        ├── PROMPT-REUSE-REGISTER.md / .csv           # inventaire, pas prompts exécutables
+        ├── PROMPT-REUSE-REGISTER.md / .csv           # historique + bibliothèque de prompts finaux prêts au préflight
         ├── TEST-AND-DEMONSTRATION-STRATEGY.md       # principes/niveaux/preuves Phase 6
         ├── DECISIONS-AND-RISKS.md                    # propositions, inconnues, risques, portes
         ├── IMPLEMENTATION-DOCUMENTATION-STANDARD.md # contrats des masters et prompts par unité
         ├── PHASE-1…PHASE-5/                          # analyses et unités de planification existantes
         └── [fiches d’exécution autorisées seulement] # ajout au moment du travail, pas maintenant
 
-Docs/Implementations/                                # réservé, absent et non créé
-└── <ID-IMP>-<nom-court>/                             # dossiers de préparation créés; lancement sous mandat distinct
+Docs/Implementations/                                # arborescence opérationnelle IMP-01…IMP-10, dossiers/sprints/sous-phases
+└── <ID-IMP>-<nom-court>/                             # master, sprint masters et prompts; action sous mandat distinct
     ├── README.md                                    # index de l’unité réelle
     ├── IMPLEMENTATION-MASTER.md                     # contrat, AC liés, dépendances, clôture
-    ├── IMPLEMENTATION-LAUNCH-PROMPT.md              # seulement si approuvé pour exécution
+    ├── IMPLEMENTATION-LAUNCH-PROMPT.md              # finalisé; prêt à ouvrir pour préflight, non mandatant
     └── Rxx-<nom-du-sprint>/                         # conserver les IDs R01–R14 du plan actuel
         ├── SPRINT-MASTER.md
-        ├── SPRINT-LAUNCH-PROMPT.md                  # seulement après readiness/autorisation
+        ├── SPRINT-LAUNCH-PROMPT.md                  # finalisé; préflight requis avant action
         └── Rxx-A-<nom-de-sous-phase>/                # garder l’ID exact de Phase 5
-            └── PROMPT.md                            # prompt de cette seule unité, après accord
+            └── PROMPT.md                            # prompt final de cette unité; préflight/mandat avant action
 
 Blueprint/Sprints/Sprint-01…Sprint-12/               # archives existantes, inchangées
 Blueprint/Rapports/                                   # rapports et audits existants, inchangés
 ```
 
-L’arbre sous `Docs/Implementations/` est maintenant créé avec des dossiers non vides: masters et prompts autonomes liés à leurs fiches Phase 5. Ils sont des spécifications préparées, non des ordres d’exécution. Aucun fichier historique n’a été déplacé; aucun propriétaire, readiness, résultat d’exécution ou acceptation n’est inventé.
+L’arbre sous `Docs/Implementations/` contient les masters et prompts autonomes liés aux fiches Phase 5. Les 67 prompts sont finalisés et prêts à ouvrir; leur préflight est obligatoire et ils ne constituent pas un mandat d’action. Aucun fichier historique n’a été déplacé; aucun propriétaire, readiness, résultat d’exécution ou acceptation n’est inventé.
 
 ## 4. Rôle précis des documents directeurs
 
@@ -88,7 +88,7 @@ L’arbre sous `Docs/Implementations/` est maintenant créé avec des dossiers n
 | `IMPLEMENTATION-ROADMAP.md` | `IMPLEMENTATION-PLAN/IMPLEMENTATION-ROADMAP.md` et `SPRINT_ROADMAP.md` | Ordre sans calendrier, objectif/résultat de chaque incrément, dépendances, capacité, readiness/prérequis et portes de sortie. Une roadmap ne vaut pas autorisation d’exécuter. |
 | `IMPLEMENTATION-TRACEABILITY.md` | `Product-Management/IMPLEMENTATION_TRACEABILITY.md`, crosswalk AC et matrices Phase 2/5/6 | Rendre navigable la chaîne Epic → US → AC → capacité → ID d’implémentation → Rxx/sous-phase → test → preuve/verdict. À l’état actuel, les informations sont réparties : le récit `IMPLEMENTATION_TRACEABILITY.md` couvre surtout la provenance/historique, `AC-IMPLEMENTATION-CROSSWALK.csv` l’association AC/capacité/implémentation, `AC-TO-SUBPHASE-TRACE.csv` le Rxx/sous-phase, la matrice Phase 6 la préparation/test/preuve et le registre canonique l’état courant. L’index doit référencer ces sources; la future consolidation devra dériver les liens, pas maintenir des copies manuelles en parallèle. |
 | `HISTORICAL-SPRINT-AUDIT.md` | fichier existant + `HISTORICAL-RECONCILIATION.csv` | Synthèse sourcée S01–S12, niveau de preuve, récupération/écart/destination et limites. Pas de réécriture du journal ou des preuves historiques. |
-| `PROMPT-REUSE-REGISTER.md` | fichier et CSV existants | Prompts historiques retrouvés, traitement, lien à Rxx/US, risques de versions obsolètes; prompts finaux séparés et différés à une unité autorisée. |
+| `PROMPT-REUSE-REGISTER.md` | fichier et CSV existants | Prompts historiques retrouvés et évalués; registre de 67 prompts finalisés et prêts au préflight, sans autorisation d’action. |
 | `TEST-AND-DEMONSTRATION-STRATEGY.md` | fichier existant Phase 6 | PDD/test-first, commandes connues, niveaux, UI réelle, preuves, verdicts et séparation des intégrations réelles/simulations. La matrice et les guides sont les références opératoires par AC/story. |
 | `IMPLEMENTATION-DOCUMENTATION-STANDARD.md` | nouveau standard Phase 7 | Contrat de contenu et d’autonomie pour Implementation Master/Launch Prompt, Sprint Master/Launch Prompt et PROMPT de chaque sous-phase; 24 rubriques, chemins exacts, préconditions, contrôles et sorties. Ne constitue pas à lui seul des prompts finaux ou un mandat. |
 | `DECISIONS-AND-RISKS.md` | fichier existant | Décisions de plan proposées, alternatives, incertitudes, risques/propriétaire/porte; ne pas y présenter une recommandation comme approbation légale, financière ou produit. |
@@ -125,7 +125,7 @@ La future ligne consolidée conserve l’identifiant et le texte exact de l’AC
 4. Ordre et préparation : `IMPLEMENTATION-ROADMAP.md` → Phase 5 `SPRINT-ORGANIZATION.md` et fiche Rxx/sous-phase.
 5. Vérification : `TEST-AND-DEMONSTRATION-STRATEGY.md` → matrice Phase 6 → guide de l’US → enregistrement/preuve daté.
 6. Historique : `HISTORICAL-SPRINT-AUDIT.md` → `HISTORICAL-RECONCILIATION.csv` → source originale `Blueprint/Sprints/` ou `Blueprint/Rapports/`.
-7. Travail d’implémentation futur : utiliser les prompts préparés seulement après les autorisations applicables; arrêter si la fiche, la cible ou un prérequis manque.
+7. Travail d’implémentation : ouvrir le prompt final de l’unité choisie; compléter son préflight et commencer seulement les actions explicitement autorisées; arrêter si la cible ou un prérequis manque.
 
 ## 8. Contrôles de cohérence adaptés
 

@@ -1,6 +1,6 @@
 # Standard documentaire des implémentations, sprints et sous-phases
 
-**Statut :** spécification documentaire Phase 7; elle définit les livrables à préparer pour chaque unité. Elle ne crée pas de mission d’implémentation et ne vaut ni prompt de lancement approuvé ni autorisation d’exécution.
+**Statut :** spécification documentaire Phase 7; elle définit les contrats des livrables par unité. La bibliothèque correspondante existe sous `Docs/Implementations/`; ses 67 prompts d’exécution sont finalisés et prêts à ouvrir pour préflight, mais aucun n’a été exécuté. Ni ce standard, ni un prompt finalisé, ni sa présence ne créent une mission ou une autorisation d’exécution.
 
 ## 1. Principe d’indépendance et arborescence par unité
 
@@ -18,7 +18,7 @@ Docs/Implementations/<ID-CANONIQUE>-<nom-court>/
         └── PROMPT.md
 ```
 
-Créer cette arborescence uniquement quand l’ID canonique et ses liens sont approuvés, qu’au moins une unité peut être préparée et qu’elle ne sera pas vide. Les identifiants planifiés R01–R14 et Rxx-A de Phase 5 sont conservés, afin de les distinguer des archives `Blueprint/Sprints/Sprint-01` à `Sprint-12`. Les répertoires d’exécution n’existent pas actuellement; le chemin ci-dessus est une convention de destination, pas un chemin à inventer pour une exécution courante.
+L’arborescence de référence est instanciée sous `Docs/Implementations/` pour les 10 unités IMP, leurs 14 sprints et 43 sous-phases répertoriés. Les identifiants planifiés R01–R14 et Rxx-A de Phase 5 sont conservés afin de les distinguer des archives `Blueprint/Sprints/Sprint-01` à `Sprint-12`. Cette disposition documentaire rend les prompts navigables; elle ne confirme pas une cible/runtime, un propriétaire, une readiness ou un mandat d’action. Toute modification de l’arborescence doit conserver les IDs et liens canoniques et être contrôlée avant livraison.
 
 ### Arbitrage préalable sur les identifiants d’implémentation
 
@@ -35,7 +35,7 @@ Le rapprochement des deux crosswalks par `AC_ID` donne les références suivante
 | I06 | IMP-08 (US-018/021); IMP-09 (US-020/022) | la capacité récente réunit deux anciens groupes |
 | I07 | IMP-10 | relation observée sur les AC de I07 |
 
-**Décision non présumée :** cette relation descriptive dérivée des crosswalks n’approuve pas un renommage ni une table d’alias. Avant de créer un dossier nommé `Ixx` ou `IMP-xx`, le responsable doit désigner l’ID d’exécution canonique et confirmer la disposition des groupes scindés/réunis. Tant que ce point reste ouvert, préparer les spécifications et matrices sous `IMPLEMENTATION-PLAN/`; ne créer aucun dossier d’exécution ambigu.
+**Limite de correspondance :** les dossiers conservent les IDs IMP de la Phase 3/Phase 5 et les unités Rxx, tandis que les crosswalks E00/I01–I07 servent à la traçabilité. Cette correspondance descriptive n’approuve pas de renommage, alias universel, cible/runtime ni relation un-à-un; les groupes scindés/réunis restent tels que tracés par AC. Ne pas inférer de la nomenclature documentaire une décision métier ou une autorité d’exécution.
 
 ## 2. `IMPLEMENTATION-MASTER.md` — contrat maître de l’implémentation
 
@@ -64,7 +64,7 @@ Le master résume et relie les fiches sprint. Il n’a pas à contenir le détai
 
 ## 3. `IMPLEMENTATION-LAUNCH-PROMPT.md` — orchestration de l’implémentation
 
-Un prompt par unité canonique approuvée. Il doit demander à l’agent de :
+Un prompt final par unité planifiée du registre, prêt à ouvrir pour préflight. Il doit demander à l’agent de :
 
 - lire le master exact et chacun des documents de référence nommés avec chemin repository-relative exact;
 - confirmer que ces chemins existent et lire leur contenu avant de planifier; si une référence obligatoire est absente/ambiguë, arrêter et signaler `BLOCKED`, sans fabriquer un chemin ni demander au responsable de le compléter;
@@ -133,7 +133,7 @@ Le rédacteur du prompt recherche et confirme les références à partir du back
 ## 7. Séparation entre prompt, autorisation et preuve
 
 - Un prompt exécutable est un mode opératoire prêt à l’emploi, mais sa présence n’est jamais un mandat de cible réelle, une autorisation de dépense, une acceptation de risque ou un feu vert à la production.
-- Les documents indiquent « préparé / non exécuté » jusqu’à obtention des résultats. Les rapports décrivent uniquement ce qui a réellement été tenté.
+- Le statut documentaire indique « PROMPT FINALISÉ — PRÊT À OUVRIR POUR PRÉFLIGHT; NON EXÉCUTÉ »; cet état décrit la préparation du prompt, pas une autorisation. Les rapports décrivent uniquement ce qui a réellement été tenté.
 - L’agent doit conserver les changements préexistants, travailler sur la branche de session et ne faire ni merge vers `develop` ni opération externe non mandatée.
 - À chaque blocage, poursuivre les préparations indépendantes, documenter l’impact et la meilleure voie sûre; ne pas affaiblir un test, inventer une référence ou avancer silencieusement à l’unité suivante.
 - La clôture d’un prompt n’accepte pas automatiquement son AC, son sprint ou son implémentation. Chaque preuve est liée à un résultat précis; code présent, test vert ou sprint réalisé ne signifie pas conformité/acceptation.
@@ -142,7 +142,7 @@ Le rédacteur du prompt recherche et confirme les références à partir du back
 
 Pour chaque livraison d’implémentation/sprint/sous-phase : vérifier IDs et correspondances contre les sources canoniques, existence de tous les liens obligatoires, conformité des 18 rubriques Master et des 24 rubriques de `PROMPT.md`, commandes de référence présentes dans les manifests/scripts actuels, traitement documenté de toute adaptation ultérieure (écart, motif, alternatives, impacts et sources modifiées), ordre et conditions de transition, absence de placeholders de chemin, et cohérence des statuts. Un contrôle structural ne prouve pas que le prompt est sûr, que les tests couvrent l’AC ou qu’une unité est acceptée; une revue humaine du contenu demeure nécessaire.
 
-Aucune arborescence d’exécution ni prompt n’est généré par ce standard seul. Le dossier des implémentations sera créé seulement lorsque les identifiants canoniques et l’autorité auront été établis.
+Ce standard décrit le contrat et ne génère pas, à lui seul, d’arborescence ni de prompt. L’arborescence actuelle est la bibliothèque documentaire des unités planifiées; tout lancement reste soumis au préflight, à la readiness et aux autorisations propres à l’unité.
 
 
 ## 9. Initiative technique et adaptation au contexte réel

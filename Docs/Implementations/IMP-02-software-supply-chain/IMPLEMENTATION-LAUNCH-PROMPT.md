@@ -1,6 +1,6 @@
 # IMPLEMENTATION-LAUNCH-PROMPT — IMP-02: Établit la chaîne de livraison et le cycle de vie des dépendances
 
-**Statut : BROUILLON détaillé existant — NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.**
+**Statut : PROMPT FINALISÉ le 2026-11-03 — PRÊT À OUVRIR POUR LE PRÉFLIGHT DE CETTE UNITÉ; NON EXÉCUTÉ. Ce statut ne vaut pas mandat d’implémentation ni autorisation de test produit, cible réelle, accès externe, dépense ou déploiement. Appliquer les portes du workflow et classer BLOCKED toute action sans autorité requise.**
 
 ## Mission
 

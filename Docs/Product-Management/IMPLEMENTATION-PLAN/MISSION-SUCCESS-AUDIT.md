@@ -42,11 +42,11 @@ Le catalogue comprend **14 sprints R01–R14 et 43 sous-phases**. Chaque sprint 
 
 Sources : [`SPRINT-CATALOG.csv`](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv), [`SUBPHASE-REGISTER.csv`](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv), [`SUBPHASE-FICHES.md`](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md). Le contrôle Phase 5 passe sur les 14 sprints, 43 sous-phases et 66 AC primaires.
 
-## 5. Préparation des prompts — SATISFAIT POUR L’INVENTAIRE ET LA PRÉPARATION
+## 5. Préparation des prompts — SATISFAIT; BIBLIOTHÈQUE FINALISÉE, EXÉCUTION NON LANCÉE
 
-Les **43 sous-phases** ont chacune une fiche Phase 5 et une entrée prompt; les chemins de prompt et documents obligatoires associés ont été contrôlés. Le registre cible couvre **91 livrables** : 10 masters + 10 lancements d’implémentation, 14 masters + 14 lancements de sprint, et 43 prompts de sous-phase. Chaque entrée de la matrice précise son unité, le chemin, les lectures nécessaires, les dépendances et les AC associés.
+Les **43 sous-phases** ont chacune une fiche Phase 5 et un prompt finalisé; les chemins de prompt et documents obligatoires associés ont été contrôlés. Le registre cible couvre **91 livrables** : 24 masters de référence et 67 prompts d’exécution finalisés (10 lancements d’implémentation, 14 lancements de sprint, 43 prompts de sous-phase). Chaque entrée de la matrice précise son unité, le chemin, les lectures nécessaires, les dépendances et les AC associés.
 
-Les fiches définissent, pour les sous-phases, tests/vérifications à préparer, revue visuelle/UX, commandes ou procédure, résultats et critères de sortie. Toutes les valeurs sont renseignées; la commande prévue n’est pas nécessairement une commande produit exécutable maintenant et reste à revalider au preflight. Les documents existants sont des **brouillons non définitifs, non approuvés et non autorisés**; l’inventaire n’en fait ni des prompts finaux ni un mandat.
+Les fiches définissent, pour les sous-phases, tests/vérifications à préparer, revue visuelle/UX, commandes ou procédure, résultats et critères de sortie. Toutes les valeurs sont renseignées; la commande prévue doit être revalidée au préflight et ne constitue pas en soi un ordre d’exécuter un test produit. Les prompts sont prêts à ouvrir pour le préflight, mais aucun n’a été exécuté et aucun mandat produit, cible réelle ou acceptation ne découle de leur finalisation.
 
 Sources : [`PROMPT-PREPARATION-CONTROL-MATRIX.csv`](PROMPT-PREPARATION-CONTROL-MATRIX.csv), [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv), [`IMPLEMENTATION-DOCUMENTATION-STANDARD.md`](IMPLEMENTATION-DOCUMENTATION-STANDARD.md). Le contrôle 16.5 vérifie les 91 chemins de prompts et documents requis.
 
@@ -66,7 +66,7 @@ Les contrôles structurels/documentaires sont passés :
 - `python scripts/phase5/check_phase5_plan.py` — 14 sprints, 43 sous-phases, 66/66 AC primaires, liens et sources;
 - `python scripts/phase6/check_phase6_verification.py` — 66 AC uniques, 29/29 guides;
 - `python scripts/phase7/check_phase7_docs.py` — registres, 29 guides, références et liens documentaires;
-- `python scripts/phase7/check_control_matrices.py` — couverture 8/29/66, 64 unités historiques, dépendances E00/I01–I07, 66 lignes de vérification, 91 prompts.
+- `python scripts/phase7/check_control_matrices.py` — couverture 8/29/66, 64 unités historiques, dépendances E00/I01–I07, 66 lignes de vérification, 24 masters de référence et 67 prompts finalisés prêts au préflight.
 
 Ces contrôles prouvent la cohérence structurelle des documents et des liens testés, **pas la couverture réelle du comportement, la readiness d’une cible, l’exécution d’un test produit, la validité juridique, une démonstration réelle ou l’acceptation d’un AC**. Toute conclusion plus forte attend un lancement explicitement autorisé, les prérequis compétents et des preuves par AC.
 

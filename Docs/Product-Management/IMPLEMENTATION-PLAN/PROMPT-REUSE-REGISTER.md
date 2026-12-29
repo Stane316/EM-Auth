@@ -1,13 +1,13 @@
 # Registre de réemploi et de préparation des prompts
 
-**Statut :** registre de réemploi historique et inventaire de la bibliothèque cible; cette étape ne finalise ni n’autorise aucun prompt d’exécution.
-**Registre unifié :** [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) conserve 114 lignes historiques (58 unités avec prompt repéré + 56 propositions génériques PP-Rxx) et ajoute 91 fiches de bibliothèque cible avec IDs, chemins exacts, AC et références documentaires : 10 Implementation Masters + 10 prompts de lancement d’implémentation, 14 Sprint Masters + 14 prompts de lancement de sprint, et 43 prompts de sous-phase.
+**Statut :** registre historique et bibliothèque de prompts finalisés pour ouverture au préflight. Les 67 prompts sont prêts à être utilisés comme modes opératoires d’unité; aucun n’a été exécuté et aucun mandat d’action produit n’en découle.
+**Registre unifié :** [`PROMPT-REUSE-REGISTER.csv`](PROMPT-REUSE-REGISTER.csv) conserve 114 lignes historiques (58 unités avec prompt repéré + 56 propositions génériques PP-Rxx) et ajoute 91 fiches cible avec IDs, chemins exacts, AC et références : 10 masters d’implémentation + 10 prompts de lancement d’implémentation, 14 masters de sprint + 14 prompts de lancement de sprint, et 43 prompts de sous-phase.
 
-Les fichiers correspondants sous `Docs/Implementations/` existent à l’état de **brouillons détaillés produits antérieurement**, marqués désormais `NON DÉFINITIF / NON APPROUVÉ / NON AUTORISÉ`. La directive actuelle ne demande pas de les finaliser, d’en créer davantage ni de lancer une unité. Le CSV sert à déterminer exactement ce qui devra être revu/finalisé ultérieurement, sans convertir les brouillons en autorisation. Les 56 PP-Rxx restent conservées comme historique; le découpage actuel est celui des [43 sous-phases Phase 5](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md) et de leur [registre structuré](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv).
+Les 24 masters sont des références de périmètre/décision/clôture, pas des prompts autonomes. Les 67 prompts (10 + 14 + 43) sont finalisés selon le standard Phase 7 et prêts à ouvrir pour le préflight de leur unité. Ils conservent les portes d’autorité, d’environnement et de données; finalisation du prompt ≠ mandat d’implémentation, test produit, accès réel, dépense, déploiement ou acceptation d’AC. Les 56 PP-Rxx restent historiques; le découpage courant est celui des [43 sous-phases Phase 5](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md) et de leur [registre structuré](PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv).
 
-## Inventaire de la bibliothèque cible à finaliser ultérieurement
+## Bibliothèque finalisée — contrôle et ouverture
 
-Le CSV énumère chaque livrable avec son type, son ID d’unité, son chemin exact, ses AC associés et les chemins des sources à relire. La vue 16.5, [`PROMPT-PREPARATION-CONTROL-MATRIX.csv`](PROMPT-PREPARATION-CONTROL-MATRIX.csv), consolide les mêmes 91 entrées avec Implementation/Sprint/Sous-phase, lectures obligatoires et dépendances. Les entrées `TARGET-*` ne sont pas des prompts finaux : elles indiquent un fichier brouillon existant et son contrat de révision, afin de ne pas réinventer la bibliothèque lors d’une étape autorisée. L’ordre de lecture et les sources spécifiques par sous-phase sont consignés dans ces enregistrements. Les fichiers `PROMPT.md` de sous-phase doivent être revus unité par unité après décision sur cette phase; aucune approbation collective n’est déduite.
+Le CSV énumère chaque élément avec son type, son ID d’unité, son chemin exact, ses AC et ses sources. La vue 16.5, [`PROMPT-PREPARATION-CONTROL-MATRIX.csv`](PROMPT-PREPARATION-CONTROL-MATRIX.csv), consolide les 91 éléments avec Implementation/Sprint/Sous-phase, documents obligatoires et dépendances. Les lignes `TARGET-*` de type lancement/sous-phase pointent vers les prompts finalisés; les lignes master pointent vers les documents de référence. L’ordre de lecture et les conditions à revalider sont propres à chaque unité. Ouvrir seulement le prompt de l’unité choisie; suivre son préflight et stopper l’action dépendante si une source, autorité ou précondition manque.
 
 ## Constat des fichiers historiques
 
@@ -41,7 +41,7 @@ Le modèle PP historique décrit :
 
 Ces entrées ne sont que des fiches de préparation. Elles ne contiennent pas les instructions détaillées à copier dans un agent et ne doivent pas être transformées automatiquement en prompts exécutables avant validation du plan, du Rxx et de ses prérequis.
 
-## Exigences de qualité du prompt définitif futur
+## Contrat maintenu des prompts d’exécution finalisés
 
 - Ancrage des AC par identifiant stable et liens de source; aucune paraphrase qui change leur sens.
 - Distinguer le mandat du sprint de l’autorisation sur chaque action externe/réelle; l’absence de prérequis met le cas en BLOCKED.
@@ -50,4 +50,4 @@ Ces entrées ne sont que des fiches de préparation. Elles ne contiennent pas le
 - Décrire explicitement données fictives, secrets interdits, surface autorisée, sauvegarde/restauration, arrêt et retour arrière; pas d’accès tiers, d’achat, de publication, de pilote ou de production sans décision correspondante.
 - Terminer à l’unité autorisée, avec preuves expurgées, AC mis à jour dans registre canonique, limites/décisions et transmission. Pas d’exécution du Rxx suivant.
 
-La production de prompts finaux approuvés demeure **hors de cette étape**. Les brouillons présents sont seulement inventoriés et étiquetés non définitifs; toute finalisation/approbation future sera distincte et unité par unité après revue des sources, prérequis et autorisations.
+Ces 67 prompts sont finalisés comme instructions d’exécution d’unité et prêts à ouvrir. Ils imposent la revue des sources courantes, du contexte, des tests, des prérequis et des autorisations avant toute action produit; leur présence ne fait pas office de mandat et ne lance jamais automatiquement la sous-phase, le sprint ou l’implémentation suivante.

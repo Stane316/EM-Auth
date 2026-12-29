@@ -3,7 +3,7 @@
 ## 1. Identité de mission
 
 - ID: **R14-B**; sprint: **R14**; implémentation(s) liées aux AC: **IMP-10**.
-- Version: 1.0; préparation: 2026-11-03; statut: BROUILLON détaillé existant, non définitif / non approuvé / non autorisé. Ne pas exécuter; voir `Docs/Product-Management/IMPLEMENTATION-PLAN/PROMPT-REUSE-REGISTER.csv`.
+- Version: 1.0; finalisation: 2026-11-03; statut: PROMPT FINALISÉ — PRÊT À OUVRIR POUR LE PRÉFLIGHT DE CETTE SOUS-PHASE; NON EXÉCUTÉ. Ce statut ne vaut pas mandat d’implémentation ni autorisation de test produit, cible réelle, accès externe, dépense ou déploiement; appliquer les portes du workflow et classer BLOCKED toute action sans autorité requise.
 
 ## 2. Contexte de l’implémentation
 
