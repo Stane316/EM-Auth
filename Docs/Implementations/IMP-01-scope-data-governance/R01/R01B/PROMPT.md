@@ -3,7 +3,7 @@
 ## 1. Identité de mission
 
 - ID: **R01-B**; sprint: **R01**; implémentation(s) liées aux AC: **IMP-01**.
-- Version: 1.0; finalisation: 2026-11-03; statut: PROMPT FINALISÉ — PRÊT À OUVRIR POUR LE PRÉFLIGHT DE CETTE SOUS-PHASE; NON EXÉCUTÉ. Ce statut ne vaut pas mandat d’implémentation ni autorisation de test produit, cible réelle, accès externe, dépense ou déploiement; appliquer les portes du workflow et classer BLOCKED toute action sans autorité requise.
+- Version: 1.0; finalisation: 2026-11-03; statut: PROMPT FINALISÉ; R01-B exécutée en revue statique du laboratoire synthétique (rapport et matrice d’exécution du 2026-11-03). Cette réalisation ne vaut ni acceptation d’AC, ni vérification d’une cible réelle, ni autorisation d’accès externe, dépense, déploiement ou lancement de R01-C.
 
 ## 2. Contexte de l’implémentation
 
@@ -11,7 +11,7 @@ AC attribués par la source Phase 3 à: IMP-01. Masters: `Docs/Implementations/I
 
 ## 3. Contexte du sprint
 
-R01 — Qualification de la cible, des chemins et des données. Master: `Docs/Implementations/IMP-01-scope-data-governance/R01/SPRINT-MASTER.md`. Le sprint est une proposition Phase 5; preflight non effectué.
+R01 — Qualification de la cible, des chemins et des données. Master: `Docs/Implementations/IMP-01-scope-data-governance/R01/SPRINT-MASTER.md`. Le sprint complet R01 reste une proposition Phase 5; son preflight n’est pas effectué. Le preflight et la réalisation bornée de R01-B sont consignés dans `RAPPORT-EXECUTION-R01-B-2026-11-03.md`.
 
 ## 4. Objectif précis et observable
 
@@ -90,7 +90,7 @@ Réexaminer existence, branche, contenu, rôle actuel et tests avant de toucher;
 
 ## 11. État initial à vérifier
 
-Inspecter branche courante, HEAD/commit, statut Git, diff et travaux préexistants; versions/manifests/scripts; tests; architecture réelle; cible/environnement; acteurs, approbations et jeu de données synthétique. Les faits actuels ne sont pas déduits des snapshots historiques ou du commit documentaire. Cible/owner non établi = `BLOCKED` pour toute action de cible.
+Inspecter branche courante, HEAD/commit, statut Git, diff et travaux préexistants; versions/manifests/scripts; tests; architecture réellement présente; cible/environnement; acteurs, approbations et jeu de données synthétique. Les faits actuels ne sont pas déduits des snapshots historiques ou du commit documentaire. Pour une cible cliente réelle ou un accès externe, cible/owner/mandat manquant = `BLOCKED`; pour le scénario de laboratoire, s’appuyer uniquement sur le cadrage synthétique et les owners déclarés dans R01-A.
 
 ## 12. Tests à préparer
 
