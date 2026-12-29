@@ -120,7 +120,7 @@ Cet addendum complète le relevé initial ci-dessus; il ne réécrit pas ce qui 
 - Le cahier des charges officiel EM AUTH v3.0 nomme la plateforme d’authentification/gestion des accès, prévoit une première tranche pour une organisation et une application Web interne intégrable, et prescrit **un banc synthétique d’abord** (PDF officiel, pp. 1–6). La source et la règle de priorité sont répertoriées dans `Blueprint/Documentation/00-REFERENCE-OFFICIELLE-CAHIER-DES-CHARGES.md`.
 - Il faut distinguer **le produit EM AUTH** de **l’application métier/RP cliente qu’il pourrait protéger**. Le porteur a identifié le premier; aucune application cliente réelle, son owner ou ses routes ne sont identifiés par cette réponse.
 - La fiche et le prompt R01-A peuvent donc avancer pour définir le périmètre du produit et du laboratoire synthétique dans le dépôt. L’application cliente réelle demeure `INCONNUE`; aucune couverture client ne sera revendiquée.
-- Le porteur valide explicitement le nom de travail **`EM11 Web 01`** pour le scénario synthétique le 2026-11-03. Le `app/` du dépôt, ses fixtures fictives et `/api/notes` peuvent servir de base à cette étude, sous réserve de vérifier leur rôle exact. Ne pas appeler `/api/notes` une application cliente autonome.
+- Le porteur valide explicitement le nom de travail **`EMAUTH-SYNTH-WEB-01`** pour le scénario synthétique le 2026-11-03. Le `app/` du dépôt, ses fixtures fictives et `/api/notes` peuvent servir de base à cette étude, sous réserve de vérifier leur rôle exact. Ne pas appeler `/api/notes` une application cliente autonome.
 
 ### 10.2 Responsabilités et limites du mandat actuel
 

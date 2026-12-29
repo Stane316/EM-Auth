@@ -12,7 +12,7 @@ La route recommandée est donc :
 
 1. **Produit en construction :** EM AUTH, plateforme réelle d’authentification et de gestion des accès, version initiale Web.
 2. **Premier environnement de preuve :** laboratoire local, isolé, à coût nul et entièrement synthétique, fondé sur les éléments déjà présents dans `app/` et `bench/`; il sert à faire progresser le produit, pas à prétendre qu’un client ou son application a été qualifié.
-3. **Premier cas de démonstration :** scénario de travail **EM11 Web 01**, validé par le porteur le 2026-11-03 : une organisation et une application métier Web fictives, avec une ressource/API fictive. Le chemin existant `/api/notes` peut être le point de départ du scénario de démonstration, après vérification de son rôle exact dans l’architecture; ne pas l’appeler « RP client » ni prétendre qu’il s’agit d’une intégration complète tant qu’une RP distincte et le flux réel ne sont pas démontrés.
+3. **Premier cas de démonstration :** scénario de travail **EMAUTH-SYNTH-WEB-01**, validé par le porteur le 2026-11-03 : une organisation et une application métier Web fictives, avec une ressource/API fictive. Le chemin existant `/api/notes` peut être le point de départ du scénario de démonstration, après vérification de son rôle exact dans l’architecture; ne pas l’appeler « RP client » ni prétendre qu’il s’agit d’une intégration complète tant qu’une RP distincte et le flux réel ne sont pas démontrés.
 4. **Première tranche fonctionnelle :** conserver les 13 modules M01–M13 et les exigences du cahier; les livrer par parcours verticaux, pas en un gros sprint ni en une page de connexion isolée.
 5. **Cible réelle d’un client :** non identifiée. Cela bloque une promesse de protection ou un pilote client, mais **ne bloque pas** la poursuite du laboratoire synthétique ni les tests locaux autorisés.
 6. **Mobile natif :** le garder comme évolution future, hors première tranche Web. Préserver une conception API/identité réutilisable, sans commencer maintenant une seconde interface mobile ni promettre la compatibilité avant un besoin et des appareils spécifiés.
@@ -46,7 +46,7 @@ Le PDF est consulté directement sous `Blueprint/Documentation/CAHIER_DES_CHARGE
 
 ### 3.2 Candidat synthétique pour le banc
 
-**Nom de travail validé par le porteur le 2026-11-03 :** `EM11 Web 01` — « démonstrateur local d’authentification EM AUTH avec ressource Web/API fictive ». Ce nom désigne le scénario synthétique uniquement, pas un client ni une application métier réelle.
+**Nom de travail validé par le porteur le 2026-11-03 :** `EMAUTH-SYNTH-WEB-01` — « démonstrateur local d’authentification EM AUTH avec ressource Web/API fictive ». Ce nom désigne le scénario synthétique uniquement, pas un client ni une application métier réelle.
 
 - **Base existante à réutiliser :** `app/` (BFF OIDC de laboratoire et logique d’authentification/session) et `bench/` (banc à vérifier avant démarrage).
 - **Ressource fictive visible :** `/api/notes`, avec fixtures `alice@example.com` et `bob@example.org`; les fichiers indiquent explicitement des données fictives.
@@ -154,7 +154,7 @@ Pour chaque AC, conserver séparément : version/commit, environnement, méthode
 
 ### Arbitrages reçus du porteur
 
-- **Nom de travail du scénario :** `EM11 Web 01`, validé explicitement par le porteur le 2026-11-03.
+- **Nom de travail du scénario :** `EMAUTH-SYNTH-WEB-01`, validé explicitement par le porteur le 2026-11-03.
 - **Produit et propriétaire :** EM AUTH est le produit réel à construire; le porteur assume les responsabilités technique, métier et applicative d’EM AUTH.
 - **Plateforme :** première version Web; l’évolution mobile vient ensuite. Cela concorde avec la première tranche Web du cahier; le détail mobile sera cadré avant son incrément, pas maintenant.
 - **Mandat de travail :** inspection de tout le dépôt, recherche documentaire et tests locaux/synthétiques autorisés; aucune personne ne sera contactée sans instruction distincte.
