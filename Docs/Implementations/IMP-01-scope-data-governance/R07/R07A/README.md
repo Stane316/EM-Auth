@@ -2,6 +2,7 @@
 [← Remonter au dossier parent — R07 demande de donnees et minimisation](../README.md)
 
 - [Prompt autonome (24 rubriques)](PROMPT.md)
+- [Catalogue candidat de données demandables (2026-11-03)](CATALOGUE-CANDIDAT-R07-A-2026-11-03.md)
 - Sprint: `Docs/Implementations/IMP-01-scope-data-governance/R07/SPRINT-MASTER.md`
 - Source fiche: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md`; registre: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv`
 
