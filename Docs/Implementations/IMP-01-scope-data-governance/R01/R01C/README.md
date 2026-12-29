@@ -2,6 +2,8 @@
 [← Remonter au dossier parent — R01 qualification de la cible des chemins et des donnees](../README.md)
 
 - [Prompt autonome (24 rubriques)](PROMPT.md)
+- [Matrice documentaire des flux et finalités (2026-11-03)](MATRICE-FLUX-FINALITES-R01-C-2026-11-03.md)
+- [Registre des décisions, inconnues et escalades (2026-11-03)](REGISTRE-DECISIONS-R01-C-2026-11-03.md)
 - Sprint: `Docs/Implementations/IMP-01-scope-data-governance/R01/SPRINT-MASTER.md`
 - Source fiche: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-FICHES.md`; registre: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv`
 
