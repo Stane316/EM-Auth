@@ -145,3 +145,33 @@ Cet addendum complète le relevé initial ci-dessus; il ne réécrit pas ce qui 
 - `npm --prefix bench test` : **17 tests, 16 réussis, 0 échec, 1 ignoré/bloqué** (T-10, Docker absent); la configuration et les fixtures passent les contrôles statiques, mais la disponibilité réelle du banc n’a pas été vérifiée.
 - `python scripts/phase5/check_phase5_plan.py` : PASS statique pour 14 sprints, 43 sous-phases et 66/66 AC primaires; cela ne vérifie pas le produit et n’accepte aucun AC.
 - Aucun contact externe, accès à une application cliente, donnée réelle, pilote ou déploiement n’a eu lieu.
+
+## 11. Addendum — exécution de R01-A le 2026-11-03
+
+Cet addendum consigne l’état courant de la sous-phase après l’autorisation du porteur de réaliser R01-A et sa validation des recommandations de route. Il complète les photographies historiques des sections 1–9 et l’addendum de désignation §10; il ne réécrit pas les faits observés au préflight initial.
+
+### 11.1 Résultat courant de cadrage
+
+- **Réalisation R01-A : `RÉALISÉE` dans son périmètre de cadrage documentaire et synthétique.** Le produit EM AUTH, son owner déclaré, la première forme Web et le scénario local nommé sont établis; limites, exclusions et inconnues sont consignées.
+- **Scénario retenu : `EMAUTH-SYNTH-WEB-01`.** Le contrôle global de cette livraison confirme qu’aucune occurrence de l’ancien nom `ancien libellé de travail rejeté` ne subsiste dans le dépôt.
+- **Référence du laboratoire examinée :** commit d’entrée `af29e746d0905f71589e823b4b853acb749f1c21`, branche `arena/b6e9d1a0-em-auth`; HEAD était égal à la référence distante et l’arbre de travail propre avant les modifications documentaires de cette exécution.
+- **Périmètre concret observé :** `app/` est le BFF/laboratoire OIDC; `app/fixtures/lab-config.json` et `users.json` déclarent un contexte synthétique; `app/server.mjs` implémente `/api/notes` comme ressource fictive protégée. `/api/notes` n’est ni une RP autonome démontrée ni une intégration cliente complète.
+- **Owner/revue :** le porteur assume les responsabilités métier, applicative et technique d’EM AUTH selon sa déclaration du 2026-11-03. Il a autorisé l’exécution locale/synthétique de R01-A et validé les recommandations. Le directeur est attendu pour l’audit global au jalon avancé/final selon le porteur; aucune approbation du directeur n’est prétendue ici.
+- **Environnement de tests :** Node `v22.22.3`, npm `10.9.8`. Les tests locaux des suites existantes ont été lancés; Docker/Keycloak réel n’a pas été démarré.
+
+### 11.2 Vérifications et preuve de réalisation
+
+- `npm --prefix app run test:all` : 148 tests, 130 réussis, 0 échec, 18 ignorés/bloqués; code de sortie 0.
+- `npm --prefix bench test` : 17 tests, 16 réussis, 0 échec, 1 ignoré/bloqué (T-10); code de sortie 0.
+- `python scripts/phase5/check_phase5_plan.py` : PASS structurel (14 sprints, 43 sous-phases, 66/66 AC primaires); ce contrôle ne vérifie pas le produit.
+- `git diff --check` : PASS sur le diff de livraison.
+- Les scénarios d’intégration exigeant Keycloak/Docker restent ignorés/bloqués et ne sont pas crédités comme réussis. Aucun test client réel, navigateur ou intégration réelle n’est revendiqué.
+- Le détail des commandes, résultats, classifications et limites est dans [`RAPPORT-EXECUTION-R01-A-2026-11-03.md`](RAPPORT-EXECUTION-R01-A-2026-11-03.md).
+
+### 11.3 AC et limites de clôture
+
+AC-US001-01 reste **`NON EXÉCUTÉ` pour son observable complet et `NON ACCEPTÉ`**. Le cadrage du scénario ne livre pas l’inventaire exhaustif et approuvé de chaque entrée, API, propriétaire et responsable avec preuve datée. Cet inventaire de routes est hors de l’objet de R01-A; il n’est pas remplacé par la seule route `/api/notes`. L’application cliente réelle, son owner, ses routes et son approbateur restent `INCONNUS`.
+
+Aucun AC, registre canonique d’acceptation ou statut produit canonique n’a été modifié. La réalisation documentaire/synthétique de R01-A ne vaut ni conformité, ni acceptation d’AC, ni preuve de couverture client.
+
+R01-B, R01-C, R02, tout pilote réel et tout déploiement ne démarrent pas automatiquement par cette réalisation. Toute progression ultérieure suit ses prérequis, son mandat et sa revue propres.

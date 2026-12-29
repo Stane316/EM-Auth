@@ -3,7 +3,7 @@
 ## 1. Identité de mission
 
 - ID: **R01-A**; sprint: **R01**; implémentation(s) liées aux AC: **IMP-01**.
-- Version: 1.0; finalisation: 2026-11-03; statut: PROMPT FINALISÉ; cadrage local/synthétique repris après autorisation explicite du porteur du 2026-11-03. Cela ne signifie ni clôture de R01-A, ni acceptation d’AC, ni autorisation client/production.
+- Version: 1.0; finalisation: 2026-11-03; statut: PROMPT FINALISÉ et R01-A exécutée pour le cadrage borné (rapport d’exécution du 2026-11-03). Cela ne signifie ni acceptation d’AC, ni autorisation client/production, ni lancement d’une autre sous-phase.
 - **Addendum d’autorité postérieur à la génération :** le porteur identifie EM AUTH comme produit réel, Web d’abord puis mobile ultérieurement; il se désigne owner technique, métier et applicatif d’EM AUTH. Il autorise la lecture de tout le dépôt, la recherche documentaire et les tests sur ce dépôt/fixtures synthétiques. Ces instructions remplacent les restrictions antérieures du prompt uniquement pour le travail local et synthétique ainsi borné. Aucun contact, décision au nom d’EM Consulting, scan ou accès à un système tiers, donnée réelle, dépense ou déploiement n’est autorisé par cet addendum.
 - **Distinction de cible :** EM AUTH (produit en construction) n’est pas une application métier cliente/RP. Le cahier des charges officiel prescrit un banc synthétique d’abord; le porteur valide le nom de travail **`EMAUTH-SYNTH-WEB-01`** pour ce scénario. `app/` et `/api/notes` sont un laboratoire/ressource fictifs, pas une intégration client complète. L’application cliente réelle, son owner et ses routes restent INCONNUS; aucune couverture client ni acceptation AC-US001-01 n’est revendiquée. Voir [`CADRAGE-CIBLE-R01-A-2026-11-03.md` §10](CADRAGE-CIBLE-R01-A-2026-11-03.md) et [`RECOMMANDATIONS-ROUTE-IMP01-R01A-2026-11-03.md`](RECOMMANDATIONS-ROUTE-IMP01-R01A-2026-11-03.md).
 - **Revue :** selon le porteur, le directeur effectuera l’audit global à une étape avancée/finale; ne pas le présenter comme approbateur d’un artefact local courant. Les décisions produit dépassant l’autorité du porteur restent des recommandations à lui soumettre, puis à relayer au directeur si nécessaire.
@@ -14,7 +14,7 @@ AC attribués par la source Phase 3 à: IMP-01. Masters: `Docs/Implementations/I
 
 ## 3. Contexte du sprint
 
-R01 — Qualification de la cible, des chemins et des données. Master: `Docs/Implementations/IMP-01-scope-data-governance/R01/SPRINT-MASTER.md`. Le sprint est une proposition Phase 5; preflight non effectué.
+R01 — Qualification de la cible, des chemins et des données. Master: `Docs/Implementations/IMP-01-scope-data-governance/R01/SPRINT-MASTER.md`. Le sprint demeure une proposition Phase 5; le preflight initial R01-A est consigné dans `PREFLIGHT-REPORT-2026-11-03.md` et l’exécution locale/synthétique autorisée est consignée dans `RAPPORT-EXECUTION-R01-A-2026-11-03.md`. Cela ne change pas le statut d’acceptation ni n’ouvre le sprint complet R01.
 
 ## 4. Objectif précis et observable
 
