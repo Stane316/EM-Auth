@@ -68,3 +68,17 @@ Aucun registre canonique n’a été modifié. Le contrôle de documents ou la p
 - Code/fixtures cités dans la table — inspection statique, pas exécution de test ou service.
 
 Les sources `Blueprint/` sont historiques seulement; aucune décision n’en est tirée.
+
+## 7. Compte rendu du préflight R07-A
+
+**État d’entrée revalidé :** branche `arena/b6e9d1a0-em-auth`, commit `db555b0f2a3b4f14411625af507d323f74116da0`; branche distante au même SHA et arbre propre. Les critères AC-US024-01/02 correspondent au backlog; la trace Phase 5 attribue AC-US024-01 à R07-A et AC-US024-02 à R07-B. Les deux AC restent, dans `STORY_STATUS_REGISTER.csv`, implémentation `NON COMMENCÉE`, verdict `NON EXÉCUTÉ`, acceptation `NON ACCEPTÉE`.
+
+**Commandes et résultats de cette revue :**
+
+- `python scripts/phase5/check_phase5_plan.py` — `PASS statique Phase 5 — 14 sprints, 43 sous-phases, 66/66 AC primaires; liens et sources vérifiés.` Le script confirme qu’il s’agit d’un contrôle documentaire uniquement, sans test produit ni acceptation.
+- `git diff --check` — code de sortie 0, aucune sortie.
+- Contrôle local des liens Markdown relatifs du README et du présent catalogue — liens résolus.
+
+**Tests produit :** non lancés. La tâche n’a apporté aucun changement de comportement applicatif; aucun formulaire, API ou environnement de demande produit n’est identifié. Le scénario `SYN-REQ-001` est seulement une procédure de table-top proposée, pas une exécution, un `PASS` ni une preuve d’AC.
+
+**Résultat R07-A :** préparation documentaire disponible; catalogue réel et allowlist restent **BLOCKED**. Les préconditions de catalogue produit (catégories d’identité et périmètre de demande décidés par un owner) ne sont pas établies. Ne pas passer à une demande ou réponse réelle et ne pas ouvrir R07-B sur une cible réelle. Toute suite synthétique doit rester étiquetée comme simulation et suivre sa porte propre.
