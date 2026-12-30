@@ -127,24 +127,22 @@ Pour obtenir rapidement un résultat défendable sans couper la sécurité, je r
 
 Ne pas ajouter une autre application de démo avant d’avoir déterminé si l’application et le banc déjà présents couvrent ce parcours. Si une RP autonome est indispensable au cahier pour démontrer l’intégration, la proposer comme petite application fictive distincte, versionnée et incluse seulement après arbitrage du porteur; ne pas la confondre avec EM AUTH BFF.
 
-## 6. Règles de décision et de preuve recommandées
+## 6. Règles de décision et de preuve — clarifiées par le porteur
 
-### Décisions que le porteur peut préparer sans solliciter le directeur à chaque détail
+Le porteur est l’unique owner et décideur produit, métier et technique du projet EM AUTH. Il prend les décisions de périmètre produit, de priorité, d’architecture dans le mandat, de parcours, de fixtures et d’exclusions; il conduit le projet à terme. L’agent réalise les décisions techniques réversibles dans le champ convenu, les explique et les vérifie; les choix qui modifient une politique, une portée ou un risque sont documentés pour décision du porteur, pas renvoyés automatiquement au directeur.
 
-- choisir les noms internes, l’organisation des tâches et les outils locaux réversibles;
-- examiner le dépôt, les manifests, les fixtures, les tests et les documents disponibles;
-- corriger un défaut technique circonscrit dans le périmètre de story ouvert, ajouter tests et preuves;
-- réaliser des tests unitaires/locaux sur fixtures synthétiques et lancer les contrôles du dépôt;
-- comparer les alternatives techniques et rédiger une recommandation argumentée avec impacts et réversibilité.
+Le directeur intervient uniquement dans le circuit décrit par le porteur :
 
-### Décisions à remettre au porteur, puis à relayer au directeur si elles dépassent l’autorité du stage
+1. décision/approbation monétaire ou budgétaire si un service implique une dépense, sur demande motivée du porteur;
+2. revue-cadrage finale ou à un jalon avancé, pour vérifier la correspondance au cahier et signaler les améliorations.
 
-1. Validation que la première tranche du produit est bien **Web uniquement**, mobile en évolution ultérieure (recommandation ci-dessus; cohérente avec le PDF).
-2. Tout changement au périmètre fonctionnel approuvé, aux exigences essentielles, à la pile technologique de référence ou aux exclusions de la première tranche.
-3. Dépense, choix de fournisseur payant, hébergement public, nom de domaine, service partagé ou contrat.
-4. Connexion à un tenant/IdP réel, accès à une application/client, scan, contact externe, données réelles ou production.
-5. Dérogation à un contrôle, seuil métier/SLO/SLA, risque résiduel accepté ou passage pilote.
-6. Attribution de responsabilités d’entreprise, support, traitement de données ou engagements au nom d’EM Consulting.
+Il n’est pas un approbateur opérationnel courant, owner produit/technique ou arbitre des changements internes sans coût. Cette règle ne crée aucune dépense, souscription ou obligation externe.
+
+Les accès à des systèmes de tiers, les données réelles, les contrats, la production et les obligations légales propres à une organisation cliente demeurent hors du mandat synthétique et requièrent leur propre base/autorisation; ces frontières ne réattribuent pas au directeur le rôle courant de décideur projet.
+
+### Décisions de route reçues
+
+Le porteur confirme Voie A laboratoire local/synthétique en priorité et Voie B application cliente réelle distincte à une étape ultérieure, après identification de la cible et du mandat adéquat. Il confirme aussi, pour la seule démonstration R07-A, `subject` + `email` fictifs inclus, avec rôles et secrets exclus. Voir [`DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md`](../../DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md).
 
 ### Dossier de preuve par story/AC
 
@@ -200,3 +198,11 @@ Ce découpage remplace le message simplificateur « tout R01-A est bloqué faute
 - `Docs/Product-Management/SPRINT_ROADMAP.md` — séquence indicative R01–R14 et dépendances.
 - `Docs/Implementations/IMP-01-scope-data-governance/R01/R01A/CADRAGE-CIBLE-R01-A-2026-11-03.md` — fiche de cadrage et présent addendum.
 - `app/README.md`, `app/package.json`, `app/fixtures/` — portée et preuves locales du laboratoire.
+
+## 10. Mise à jour de gouvernance — directive du porteur du 2026-11-03
+
+Cette section **remplace toute formulation antérieure** de ce document qui présentait le directeur comme arbitre courant de décisions produit/techniques ou comme approbateur routinier. Le porteur confirme être l’unique owner et décideur produit, métier et technique d’EM AUTH et conduire lui-même le projet. Le directeur est sollicité pour les décisions monétaires/budgétaires si un service implique une dépense; à la fin/à un jalon avancé, il exerce le rôle de revue-cadrage (vérifier la conformité aux attentes et signaler les améliorations). Aucune approbation intermédiaire du directeur n’est un prérequis aux choix locaux réversibles.
+
+Le porteur a validé la route **Voie A prioritaire (labo local synthétique)** et **Voie B ultérieure (application cliente réelle séparée)**, ainsi que `subject` + `email` fictifs pour la démo R07-A, avec rôles et secrets exclus. Voir la décision opératoire consolidée [`DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md`](../../DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md).
+
+Cette gouvernance interne n’annule pas les obligations légales/contractuelles d’une application tierce et n’autorise pas un accès, contact, traitement, service payant ou déploiement externe. La Voie B reste conditionnée à la cible et au mandat applicables; ce n’est pas une approbation du directeur pour chaque étape.

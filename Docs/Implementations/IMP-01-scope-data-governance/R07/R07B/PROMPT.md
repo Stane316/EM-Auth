@@ -172,3 +172,11 @@ Inclure état initial (branche/HEAD/statut), version des sources, portée/mandat
 ## 24. Condition de passage
 
 Sous-phase suivante indiquée par Phase 5: **R07-C**. Le passage est permis seulement après revue de la sortie et vérification des prérequis de la suivante par l’autorité compétente. Ce prompt n’autorise automatiquement ni sous-phase suivante, ni sprint suivant, ni acceptation de l’AC.
+
+## Addendum opératoire — directive du porteur et mode R07-B autorisé
+
+Le porteur est l’unique owner/décideur produit et technique d’EM AUTH. Le directeur n’est pas approbateur courant; il intervient pour les décisions monétaires/budgétaires et la revue-cadrage finale selon la directive du porteur. Pour le scénario R07-B **synthétique/tabletop**, le porteur lui-même est le responsable logique de routage `OWNER_PROJET_EM_AUTH`.
+
+La décision R07-A est : `subject` + `email` fictifs inclus dans la démo seulement; `roles` et secrets exclus. La simulation peut être parcourue maintenant : si identité/rôle non établi ou champ hors périmètre, n’exposer aucune valeur, conserver seulement un identifiant de cas synthétique et marquer `À_REVOIR_PAR_OWNER`. Il s’agit d’un routage logique/tabletop; ne pas envoyer de courriel, notification ou requête à une personne/canal et ne pas créer de réponse de données réelle. Les fixtures/roles locaux ne prouvent pas une identité humaine.
+
+L’application n’a pas de formulaire/API de demande ni de file owner R07. Le tabletop est autorisé et peut être documenté; il ne constitue pas l’implémentation du parcours et ne permet pas de promouvoir AC-US024-02. Une nouvelle interface doit être conçue/testée comme fonctionnalité synthétique avant de revendiquer le comportement AC. La Voie B reste une activité future séparée : aucune cible cliente, données, accès externe, dépense ou déploiement n’est autorisé par cet addendum. Rapport : [`RAPPORT-TABLETOP-R07-B-2026-11-03.md`](RAPPORT-TABLETOP-R07-B-2026-11-03.md).

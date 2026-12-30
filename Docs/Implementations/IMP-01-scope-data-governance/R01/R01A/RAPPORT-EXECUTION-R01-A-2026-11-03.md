@@ -87,3 +87,7 @@ Aucun texte d’AC, backlog, registre de statut ou registre canonique d’accept
 - Sources techniques consultées : `app/README.md`, `app/server.mjs`, `app/fixtures/lab-config.json`, `app/fixtures/users.json`, `app/package.json`.
 - État Git à l’entrée : branche de session, HEAD égal à la référence distante et aucun changement suivi/non suivi (`git status --short --branch`).
 - Aucun changement de code, aucun secret ajouté et aucune action externe.
+
+## Addendum — décision de gouvernance consolidée du porteur
+
+Après le relevé de ce rapport, le porteur a précisé qu’il est l’unique owner et décideur produit/technique du projet EM AUTH. Le directeur n’intervient que pour l’arbitrage monétaire/budgétaire lorsqu’une dépense de service est requise et pour la revue-cadrage finale/avancée; il n’est pas un approbateur projet de routine. Cette décision clarifie la gouvernance interne mais ne nomme toujours aucune application cliente ni n’autorise une cible/donnée réelle. La Voie A synthétique reste prioritaire; la Voie B réelle reste distincte et soumise à mandat spécifique. Référence : [`DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md`](../../DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md).

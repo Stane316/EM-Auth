@@ -56,3 +56,9 @@ Les deux formulations ont été comparées au backlog, au crosswalk AC→IMP, à
 - [Guide US-023](../../../../Product-Management/Verification-Guides/US-023.md)
 - [Master IMP-01](../../IMPLEMENTATION-MASTER.md)
 - [Master R01](../SPRINT-MASTER.md)
+
+## Addendum — propriétaire projet désigné, portée des inconnues préservée
+
+Le porteur a précisé le 2026-11-03 qu’il est l’unique owner et décideur produit/technique d’EM AUTH; aucune autre personne n’intervient dans la conduite du projet. Le directeur n’est sollicité que pour les décisions budgétaires/monétaires et la revue-cadrage finale. En conséquence, les formulations D-02/D-03 de ce registre qui peuvent être lues comme « owner EM AUTH non identifié » sont remplacées pour le **scénario synthétique** : le porteur décide finalité fonctionnelle, catégories/champs de démonstration et route interne.
+
+Ne sont pas résolues pour un client réel : owner de l’application cliente, responsabilité de traitement externe, rôle contractuel, destinataires/fournisseurs, lieux/régions, durée de conservation et obligations applicables. Ces réserves ne signifient pas que le directeur prend ces décisions; elles signifient que le périmètre réel/les autorités concernées ne sont pas encore qualifiés. L’allowlist R07-A synthétique `subject` + `email`, rôles/secrets exclus, est décidée séparément par le porteur. Aucune décision juridique ou autorisation externe n’est inférée. Voir [`../DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md`](../../DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md).

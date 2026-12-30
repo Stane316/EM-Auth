@@ -6,7 +6,7 @@ Document v1.0 — préparé 2026-11-03. **Statut: planifié, non exécuté; read
 
 - ID d’implémentation Phase 3: **IMP-01** — Qualifie le périmètre et gouverne les données.
 - Liens AC vers IDs actuels: E00: AC-US001-01, AC-US001-02, AC-US023-01, AC-US023-02; I05: AC-US024-01, AC-US024-02. Ce sont des relations dérivées par AC, jamais des alias.
-- Version documentaire: 1.0; date de préparation: 2026-11-03; propriétaire: **non identifié dans les sources**; décisionnaire et autorité d’exécution: non identifiés ici; statut `PLANIFIÉ / NON LANCÉ`.
+- Version documentaire: 1.0; date de préparation: 2026-11-03; owner et décideur projet produit/métier/technique: **porteur (unique), selon sa directive du 2026-11-03**; directeur: arbitrage monétaire/budgétaire pour dépense de service et revue-cadrage finale seulement; statut `PLANIFIÉ / NON LANCÉ` pour l’implémentation globale (les préparations R01/R07 et le tabletop R07-B sont des livrables séparés).
 - Référence canonique: `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-3-IMPLEMENTATION-REORGANIZATION/IMPLEMENTATION-CATALOG.csv` et `Docs/Product-Management/IMPLEMENTATION-PLAN/IMPLEMENTATION-DOCUMENTATION-STANDARD.md`.
 
 ## 2. Objectif et résultat
@@ -35,7 +35,7 @@ Les IDs `CF-*` de Phase 3 / Phase 2 et les groupes récents sont maintenus sépa
 
 ## 6. Acteurs
 
-Acteurs concernés selon la définition produit: Périmètre produit, gouvernance et protection des données. Owners, opérateurs, approbateurs et décideurs sont ceux à désigner par les sources de préparation et ne sont pas considérés confirmés à partir d’un simple rôle générique. Dépendances/acteurs à qualifier: Décision de cible/owner; autorité traitement/conformité; inventaire de flux, champs, destinataires et routes; pour parcours US-024, responsable et canal; UI seulement si elle existe..
+Acteurs du projet EM AUTH: le porteur est l’unique owner et décideur produit/métier/technique; aucun autre intervenant opérationnel n’est désigné. Le directeur intervient uniquement pour les décisions monétaires/budgétaires liées à un service payant et la revue-cadrage finale/avancée. Ces rôles ne désignent pas les owners ou autorités d’une future organisation cliente. Inconnues externes: cible/RP réelle, ses responsables et destinataires, lieux/rétention, obligations applicables et canaux réels. Pour le scénario R07 synthétique, le porteur est le destinataire logique owner; aucun canal réel n’est activé.
 
 ## 7. Epics, stories et AC
 
@@ -54,9 +54,9 @@ Source d’édition et contrôle: `Docs/Product-Management/PRODUCT_BACKLOG.md`; 
 
 ## 8. Dépendances et prérequis
 
-Décision de cible/owner; autorité traitement/conformité; inventaire de flux, champs, destinataires et routes; pour parcours US-024, responsable et canal; UI seulement si elle existe.
+Voie A synthétique: owner/décideur produit connu (porteur), mini-allowlist R07 de démo décidée (`subject` + `email`, rôles/secrets exclus), destinataire logique du tabletop connu (porteur); UI de demande R07 absente. Voie B réelle: cible/RP et son owner, environnement, autorisation d’accès, flux/champs, destinataires, lieux, rétention et responsabilités externes restent à identifier/qualifier.
 
-État initial des portes: `INCONNU / BLOCKED` jusqu’à confirmation sourcée des owners, cible, données, rôles, outils et autorisations applicables. `Docs/Product-Management/IMPLEMENTATION-PLAN/DEPENDENCY-AND-READINESS-MATRIX.csv` est la matrice à requalifier avant action.
+État des portes: travaux synthétiques/documentaires autorisés par la directive; aucun accès, traitement, dépense ou déploiement réel n’en découle. AC canoniques restent indépendants. Requalifier `Docs/Product-Management/IMPLEMENTATION-PLAN/DEPENDENCY-AND-READINESS-MATRIX.csv` avant une action sur une cible ou un traitement réel.
 
 ## 9. État initial
 

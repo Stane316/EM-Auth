@@ -91,3 +91,9 @@ Si une commande manque ou est inadaptée, analyser le besoin, consulter manifest
 ## Référence source et cross-implementation
 
 `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SPRINT-CATALOG.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/SUBPHASE-REGISTER.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`; `Docs/Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv`. AC par implémentation Phase 3: IMP-01 (AC-US024-01, AC-US024-02).
+
+## Addendum — gouvernance et décision de route du porteur (2026-11-03)
+
+Le porteur est l’unique propriétaire et décideur de produit/technique d’EM AUTH. Le directeur intervient pour les dépenses/services payants et la revue-cadrage finale; les formulations générales de ce master sur une « autorité compétente » ne désignent pas le directeur comme approbateur projet. Les obligations externes restent à qualifier uniquement si une cible ou un traitement réel est envisagé.
+
+Voie A locale/synthétique prioritaire; mini-allowlist de la démo approuvée : `subject` + `email`, rôles et secrets exclus. Voie B cliente réelle ultérieure et distincte, sans accès réel autorisé pour l’instant. R07-B peut avancer en tabletop avec le porteur comme destinataire logique; la préparation est décrite dans `R07B/RAPPORT-TABLETOP-R07-B-2026-11-03.md`. Aucun workflow UI/API, canal réel ou acceptation AC-US024-02 n’en est déduit.

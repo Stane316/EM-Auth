@@ -22,10 +22,10 @@ Distinction à garder à chaque bilan :
 |---|---|---|---|---|
 | **R01-A** | Cadrage d’EM AUTH comme produit en construction, owner déclaré, périmètre Web-first et scénario `EMAUTH-SYNTH-WEB-01`; tests locaux existants rejoués. | AC-US001-01 complet non vérifié : pas d’inventaire approuvé, daté et exhaustif d’une application candidate et de ses propriétaires/routes. L’application cliente réelle n’est pas désignée. 18 tests app ont été ignorés/bloqués; bench a 1 skip T-10 car Docker était absent. | Oui pour le scénario R01-A et les suites locales; skips liés aux préconditions d’intégration ne sont pas des succès. | Implémentation `NON COMMENCÉE`; verdict `NON EXÉCUTÉ`; acceptation `NON ACCEPTÉE`. |
 | **R01-B** | Inventaire statique de **25 handlers** présents dans le checkout (7 BFF, 18 labo); 2 tests d’autorisation et 2 tests de frontière HTTP locale PASS; chemins directs non maîtrisés du labo étiquetés hors couverture. | Pas d’inventaire d’une RP cliente, ingress/proxy ni déploiement externe; toutes les routes non présentes dans les deux fichiers inspectés restent inconnues. Les tests ne prouvent pas les 25 routes individuellement ni les chemins d’un client. | Oui : résultats limités au code du laboratoire. Le banc contient des chemins de démonstration volontairement sans authentification réelle (`POST /lab/session/ouvrir`, `GET /lab/journal`). | Implémentation `NON COMMENCÉE`; verdict `NON EXÉCUTÉ`; acceptation `NON ACCEPTÉE` au registre. |
-| **R01-C** | Matrice documentaire de 9 flux/lignes du labo et registre de 12 questions/décisions; aucune donnée réelle ni service démarré. | Aucun schéma client, finalité approuvée, catégorie nécessaire, propriétaire spécifique des flux, destinataire/sous-traitant réel, lieu ou durée sourcés. Le produit owner est identifié par R01-A; le rôle d’approbateur/propriétaire **des flux et décisions de données** reste à préciser. | Oui pour les chemins observés; les données de déploiement/client ne sont pas dans ce banc. | Pour AC-US023-01/02 : implémentation `NON COMMENCÉE`; verdict `NON EXÉCUTÉ`; acceptation `NON ACCEPTÉE` pour chacun. |
-| **R07-A** | Catalogue candidat de 7 catégories techniques synthétiques, avec toutes exclues d’une réponse réelle; exemple `SYN-REQ-001` proposé comme procédure documentaire. | Allowlist réelle vide : ni périmètre du type de demande, ni finalité/champs autorisés, ni décideur de la nécessité ne sont déterminés. Aucun workflow produit de demande n’est présent. Aucun test produit n’a été lancé, car aucun comportement n’a changé et aucun parcours produit n’existe à tester. | En grande partie : les champs viennent de fixtures/lab. Toutefois, la définition du périmètre et l’approbation de l’allowlist sont des décisions de produit, pas un problème que la présence d’une app réelle résout toute seule. | AC-US024-01/02 : implémentation `NON COMMENCÉE`; verdict `NON EXÉCUTÉ`; acceptation `NON ACCEPTÉE` pour chacun. R07-A porte le premier AC, R07-B le second. |
+| **R01-C** | Matrice documentaire de 9 flux/lignes du labo et registre de 12 questions/décisions; aucune donnée réelle ni service démarré. | Le porteur décide maintenant les finalités/champs du scénario EM AUTH synthétique. Aucun schéma client, destinataire/sous-traitant réel, lieu/région ou durée client n’est sourcé. | Oui pour les chemins observés; les données de déploiement/client ne sont pas dans ce banc. | Pour AC-US023-01/02 : implémentation `NON COMMENCÉE`; verdict `NON EXÉCUTÉ`; acceptation `NON ACCEPTÉE` pour chacun. |
+| **R07-A** | Catalogue candidat de 7 catégories techniques synthétiques; mini-allowlist de démo décidée séparément par le porteur (`subject` + `email`), rôles et secrets exclus. | Allowlist réelle vide et bloquée; aucun parcours produit de demande n’existe. Le test produit n’a pas été lancé dans R07-A car aucun comportement de demande n’existait à tester. | Oui : les champs admis sont fictifs. La décision de produit est maintenant résolue pour la démo, pas pour un client. | AC-US024-01 : implémentation `NON COMMENCÉE`; verdict `NON EXÉCUTÉ`; acceptation `NON ACCEPTÉE`. R07-A porte cet AC. AC-US024-02 relève de R07-B et garde les mêmes statuts canoniques. |
 
-**Conclusion de route :** on peut continuer les travaux synthétiques et documentaires. R07-A n’a pas encore une allowlist validée; R07-B/C réels ne sont pas prêts. Une simulation R07-B pourrait être préparée seulement comme tabletop explicitement fictif, avec ses propres limites et sans transfert de données.
+**Conclusion de route mise à jour après la décision du porteur :** Voie A synthétique prioritaire; la mini-allowlist de démonstration `subject` + `email` est approuvée, avec `roles` et secrets exclus. Voie B reste une piste ultérieure distincte pour une cible réelle mandatée. R07-B peut démarrer en tabletop fictif dirigé vers le rôle logique d’owner du projet (porteur); le rapport tabletop est maintenant produit. Aucun parcours UI/API, transfert réel ou test/acceptation canonique n’en découle.
 
 ## 2. Décisions déjà prises et frontière de leur portée
 
@@ -35,15 +35,15 @@ R01-A et les recommandations associées consignent les choix suivants comme vali
 2. **Première version Web; mobile ensuite** comme évolution ultérieure à cadrer.
 3. Le porteur se déclare **owner métier, applicatif et technique d’EM AUTH**.
 4. Le scénario de labo retenu est **`EMAUTH-SYNTH-WEB-01`**; le dépôt et les fixtures synthétiques peuvent servir à des travaux locaux dans le mandat déjà donné.
-5. Le directeur fera l’audit global à une étape avancée/finale, selon l’indication du porteur; cet audit final n’a pas été effectué ici.
+5. Le porteur est l’unique owner et décideur de produit/technique du projet EM AUTH. Le directeur intervient dans les demandes monétaires/budgétaires et la revue-cadrage finale selon la directive du porteur; cette revue finale n’a pas été effectuée ici.
 
-Ces décisions débloquent le cadrage et les vérifications locales sur EM AUTH. Elles ne désignent pas un client, un owner de RP cliente, un responsable de traitement externe, un propriétaire nominatif pour chaque champ/route, un approbateur de transfert, ni une autorisation de contact, de déploiement ou de données réelles.
+Ces décisions débloquent les choix internes et vérifications locales sur EM AUTH; le porteur est l’unique décideur projet. Elles ne désignent toujours pas un client ni son owner RP/responsable externe et ne constituent pas une autorisation de contact, déploiement ou données réelles. Une autorité externe ou une obligation applicable, lorsqu’elle est pertinente pour une vraie cible, demeure à qualifier sans réattribuer au directeur un rôle projet ordinaire.
 
 ### Clarification d’une formulation antérieure
 
 Le préflight initial de R01-A indiquait `BLOCKED` faute de cible/scénario. Ce relevé était une **photographie avant** les précisions du porteur. Le rapport d’exécution R01-A et son addendum (§§10–11) enregistrent ensuite le scénario synthétique et l’owner EM AUTH; ils prévalent pour l’état courant de la sous-phase. Le blocage client et l’AC-US001-01 incomplet demeurent.
 
-De même, lorsque R01-C/R07-A indiquent « owner de flux/données non identifié », il faut lire **owner spécifique de la décision de données ou approbateur non identifié**. L’owner produit EM AUTH est déjà déclaré dans R01-A. Ce rôle produit ne vaut pas automatiquement désignation comme autorité juridique, propriétaire d’une application cliente ou approbateur de chaque transfert.
+Les rapports R01-C/R07-A reflètent leur photographie initiale. Depuis la directive du porteur du 2026-11-03, l’owner EM AUTH et décideur des choix de données **du scénario synthétique** est connu : le porteur seul. Restent inconnus les owners/responsabilités propres à toute application ou organisation cliente. L’owner produit ne vaut pas automatiquement qualité juridique ou autorité sur un tiers.
 
 ## 3. Analyse détaillée des blocages, causes et moyens de résolution
 
@@ -82,10 +82,10 @@ De même, lorsque R01-C/R07-A indiquent « owner de flux/données non identifié
 **Causes qui ne sont pas simplement “banc synthétique” :**
 - le banc ne contient pas de schéma d’une application cliente ni un flux déployé;
 - la finalité/nécessité de chaque champ et la liste de catégories retenues n’ont pas été décidées;
-- l’owner produit EM AUTH existe, mais le décideur de finalité, l’approbateur des flux, les destinataires/tiers, lieux, rôle de chaque partie, durée et politique de journaux ne sont pas précisés pour le traitement considéré;
-- l’autorité qui qualifie les obligations n’est pas désignée; aucun avis juridique n’est fourni ni inféré.
+- pour le scénario EM AUTH local, le porteur décide maintenant la finalité de la démonstration et la mini-allowlist; les destinataires/tiers, régions, rétentions et règles de journalisation d’un déploiement réel restent inconnus;
+- aucune qualification juridique ou obligation d’une application cliente n’est établie par la seule décision interne du porteur; aucun avis juridique n’est fourni ni inféré.
 
-**Pour lever :** pour le labo, le porteur peut décider la finalité et l’allowlist du jeu fictif en tant qu’owner produit, sans conclure sur la légalité d’un traitement. Pour une app cliente réelle, son owner et les autorités/responsabilités propres au client et au déploiement devront également être fournis. Une vraie app aide à observer les champs; elle ne décide pas leur nécessité, les durées ou la responsabilité à la place des owners compétents.
+**État et suite :** la décision du porteur lève le blocage de décision pour le jeu fictif seulement. Pour une app cliente réelle, son owner et les responsabilités propres au client/déploiement devront être établis séparément. Une vraie app aidera à observer les champs, mais ne décidera pas à elle seule leur nécessité, les durées ou les responsabilités.
 
 ### R07-A — catalogue minimal de demande
 
@@ -95,10 +95,10 @@ De même, lorsque R01-C/R07-A indiquent « owner de flux/données non identifié
 
 **Causes séparées :**
 - **Limite du labo :** fixtures de comptes/notes ne sont pas un corpus de données de demande et ne démontrent pas un workflow.
-- **Décision de produit requise, même en synthétique :** type de demande à simuler, catégorie/champs fictifs à autoriser, but de la démonstration, champs à exclure et owner qui approuve cet allowlist de démonstration.
-- **Dépendance à R03/R07-B :** identité/sujet, rôle, responsable et canal n’ont pas de workflow produit effectif. Les rôles dans une fixture sont des doubles, non une preuve d’habilitation humaine.
+- **Décision de produit synthétique :** désormais résolue par le porteur : `subject` et `email` admis dans la seule réponse fictive; `roles` et secrets exclus. Ce choix ne constitue pas une allowlist réelle.
+- **Dépendance à R03/R07-B :** l’identité/sujet et les rôles du système réel et les canaux client n’ont pas de workflow effectif. Le propriétaire du projet est maintenant identifié comme destination logique tabletop; les rôles dans une fixture restent des doubles, non une preuve d’habilitation humaine.
 
-**Pour lever :** valider d’abord un scénario de démonstration synthétique et sa mini-allowlist; ensuite table-top séparé R07-B peut exercer le refus/routage avec des acteurs fictifs. Aucune de ces étapes ne mettra à jour l’acceptation canonique ou n’autorisera un export réel.
+**Suite :** le tabletop R07-B a été réalisé/documenté avec le porteur comme destinataire logique et sans notification. Une UI/API de demande reste absente; aucun de ces travaux ne met à jour l’acceptation canonique ou n’autorise un export réel.
 
 ## 4. Recommandation de route la plus faisable
 
@@ -107,9 +107,10 @@ De même, lorsque R01-C/R07-A indiquent « owner de flux/données non identifié
 **Voie A — continuer EM AUTH local/synthétique :**
 1. Maintenir `EMAUTH-SYNTH-WEB-01`, Web-first et l’owner EM AUTH déclaré.
 2. Garder le service localhost; traiter les deux routes directes R01-B comme hors couverture tant qu’elles ne sont pas corrigées/isolées.
-3. Pour R07, obtenir une décision du porteur sur le scénario de demande et les champs de démonstration avant de revendiquer un catalogue minimal. Puis effectuer R07-B/C uniquement en tabletop/fixture et documenter les doubles.
-4. Revoir les tests ignorés du rapport R01-A : démarrer Docker/Keycloak **uniquement pour le banc local** si ces cas sont encore utiles et si les préconditions du test sont satisfaites; conserver skip si le service n’est pas disponible. Cela améliore la preuve locale, pas une preuve client.
-5. Préserver les statuts canoniques tant que les observables complets et la décision d’acceptation ne sont pas revus par la personne autorisée.
+3. Appliquer la décision du porteur R07-A : `subject` + `email` fictifs permis dans l’exercice seulement; rôles et secrets exclus; aucune allowlist réelle.
+4. Continuer R07-B en tabletop puis concevoir la UI; le tableau d’exercice existe dans le rapport R07-B. Construire/tester le parcours produit séparément avant toute revendication AC.
+5. Si les tests ignorés de R01-A restent utiles, démarrer Docker/Keycloak **uniquement pour le banc local** sur le poste qui le permet; cela améliore la preuve locale, pas une preuve client.
+6. Préserver les statuts canoniques; le porteur, owner du projet, prend les décisions internes. Son choix ne remplace pas les exigences/mandats applicables à une cible externe.
 
 **Voie B — éventuelle application cliente réelle :**
 1. Attendre la désignation de l’application et de son owner/approbateur; obtenir un mandat distinct avant accès/test.
@@ -119,26 +120,24 @@ De même, lorsque R01-C/R07-A indiquent « owner de flux/données non identifié
 
 **Pourquoi cette option :** elle permet au produit d’avancer sans attendre un client, limite l’investissement à des tests réversibles et réutilise le travail déjà livré. En parallèle, elle empêche que des tests en mémoire, fixtures et routes de démonstration soient présentés comme couverture d’une application cliente.
 
-## 5. Recommandation concrète soumise au porteur — R07-A
+## 5. Décision du porteur enregistrée — R07-A
 
-Pour lever le blocage de **la démonstration synthétique seulement**, je recommande une demande fictive par une personne fictive concernant son propre profil de laboratoire, avec la mini-allowlist candidate suivante :
+Le porteur a explicitement validé la recommandation pour une demande fictive concernant un profil de laboratoire, avec cette mini-allowlist **limitée au scénario synthétique** :
 
 | Proposition pour l’exercice seulement | Statut proposé |
 |---|---|
-| `subject` (identifiant synthétique) et `email` (adresse de domaine réservé) | Champs candidats de la démo; nécessité à valider par le porteur comme owner EM AUTH. Aucune donnée réelle. |
+| `subject` (identifiant synthétique) et `email` (adresse de domaine réservé) | Inclus dans la réponse fictive de démonstration; décision du porteur. Aucune donnée réelle. |
 | `roles` | Exclu de la réponse de la démo par défaut : claim d’autorisation interne, pas automatiquement une donnée à restituer. Peut être changé par décision du porteur pour le scénario fictif. |
 | Credential IDs, clés privées, assertion/challenge, mot de passe, OTP, session cookie, jetons, secret client et journal complet | Exclus définitivement du jeu de preuve et de la réponse synthétique. Ne pas demander ni afficher de valeurs. |
 | Destination, durée, destinataire et responsabilité de service réel | `INCONNU`; ne pas remplir avec des valeurs de laboratoire. |
 
-Cette proposition **n’est pas encore une décision prise** : elle ne s’appuie pas sur une obligation juridique et ne fixe pas le catalogue client. Le choix recommandé est d’autoriser ces deux champs seulement pour le scénario synthétique, garder les rôles exclus et n’ouvrir aucun export réel. Le porteur peut valider ou corriger cette recommandation.
+Cette décision porte uniquement sur les fixtures et la démo EM AUTH; elle n’est ni une conclusion juridique ni un catalogue client. `roles` restent exclus et aucun export réel n’est autorisé.
 
-### Décisions à valider/contredire avant R07-B
+### Portée confirmée et étapes restantes avant l’implémentation produit R07-B
 
-1. **Portée de l’owner EM AUTH :** confirmez-vous que votre rôle d’owner métier/applicatif inclut la décision sur la finalité et les champs du seul scénario `EMAUTH-SYNTH-WEB-01` — sans vous attribuer par défaut le rôle d’autorité de traitement d’un client réel?
-2. **Mini-allowlist synthétique :** validez-vous `subject` + `email` comme sortie fictive du scénario, avec `roles` et toutes les données d’authentification/log exclues? Sinon, donnez la correction voulue, en restant sur les fixtures fictives.
-3. **RP séparée :** recommandation actuelle : ne pas créer une nouvelle application de démonstration et ne pas assimiler `/api/notes` à une gestion de profil; garder une fixture/tabletop distincte pour R07. Un endpoint/app de demande ne se justifiera qu’après décision d’architecture et test-first.
+Le porteur a confirmé qu’il prend seul les décisions projet de produit/technique; le directeur intervient pour les décisions monétaires/budgétaires et la revue-cadrage finale. Il a validé la Voie A prioritaire, la Voie B ultérieure et la mini-allowlist synthétique. La recommandation reste de ne pas créer une RP de démo séparée ni de prétendre que `/api/notes` est le parcours de demande.
 
-Aucune réponse à ces questions n’est présumée dans cet audit. R07-B réel, données réelles, transfert externe et acceptation restent bloqués jusqu’aux décisions et autorités nécessaires.
+R07-B peut avancer en tabletop fictif, désormais documenté dans [`RAPPORT-TABLETOP-R07-B-2026-11-03.md`](R07/R07B/RAPPORT-TABLETOP-R07-B-2026-11-03.md). La suite UI doit être définie/test-first; aucune réponse réelle, notification, accès externe ou acceptation d’AC n’est autorisé par cette décision.
 
 ## 6. État AC — synthèse sans promotion
 
@@ -149,13 +148,13 @@ Aucune réponse à ces questions n’est présumée dans cet audit. R07-B réel,
 | AC-US023-01 | R01-C | `NON COMMENCÉE` | `NON EXÉCUTÉ` | `NON ACCEPTÉE` | Matrice des flux techniques labo et questions d’arbitrage | Finalité/nécessité/champs, accès, sous-traitants, lieux, durée, responsabilités pour un service qualifié, sourcés et revus |
 | AC-US023-02 | R01-C | `NON COMMENCÉE` | `NON EXÉCUTÉ` | `NON ACCEPTÉE` | Porte d’arrêt et escalade consignée dans le scénario documentaire | Une destination/rôle/obligation réelle qualifiée ou un test d’arrêt autorisé et une escalade vers un décideur désigné |
 | AC-US024-01 | R07-A | `NON COMMENCÉE` | `NON EXÉCUTÉ` | `NON ACCEPTÉE` | Sept candidats synthétiques inventoriés et maintenus hors allowlist | Un parcours défini, revue champ-par-champ, finalité, besoin, décision owner et test/refus de champ non allowlist selon niveau requis |
-| AC-US024-02 | R07-B | `NON COMMENCÉE` | `NON EXÉCUTÉ` | `NON ACCEPTÉE` | Aucun travail R07-B n’est crédité par R07-A | Identité/rôle, owner/canal et destination déterminés ou tabletop fictif annoncé; absence d’exposition prouvée au niveau autorisé |
+| AC-US024-02 | R07-B | `NON COMMENCÉE` | `NON EXÉCUTÉ` | `NON ACCEPTÉE` | Tabletop documentaire parcouru; propriétaire logique connu dans le scénario | Un workflow UI/API testable, contrôles d’identité/rôle et absence de fuite observés dans une exécution adaptée; aucun message/canal réel n’est requis pour la simulation |
 
 Le statut de réalisation de chaque sous-phase ne doit pas être substitué à ces statuts AC. La présence de la matrice, un `PASS` de script Phase 5 ou un test synthétique ne met pas à jour le registre canonique.
 
 ## 7. Convention de bilan pour toutes les prochaines sous-phases
 
-À partir de R07-B (et ensuite pour toute phase IMP-01), le bilan devra comporter, par AC et par unité :
+Pour toute phase IMP-01, en particulier la suite de R07-B, le bilan devra comporter, par AC et par unité :
 
 1. **Réalisé / non réalisé / non exécuté / bloqué / inconnu**, sans fusionner les statuts.
 2. **Cause précise**, classée au minimum comme : limite du banc synthétique; prérequis d’environnement/outillage; cible/donnée/owner absent; décision produit/politique en attente; mandat/autorité manquant; exclusion volontaire.
@@ -167,7 +166,7 @@ Le statut de réalisation de chaque sous-phase ne doit pas être substitué à c
 
 Cette consolidation est documentaire : aucune commande produit, cible, service, donnée réelle ou test runtime n’a été utilisé. Les AC/status sont rapprochés des rapports R01-A/B, des artefacts R01-C/R07-A et des registres canoniques; aucun registre canonique n’est modifié par cette note.
 
-Contrôles exécutés pour ce document : contrôle de différences sans index (`git diff --no-index --check` contre `/dev/null`, sans erreur d’espacement après correction), vérification de ses **19 liens locaux** (aucun manquant) et `python scripts/phase5/check_phase5_plan.py` (`PASS` : 14 sprints, 43 sous-phases, 66/66 AC primaires). Le checker Phase 5 est structurel; il ne vérifie pas les conclusions de l’audit, ne lance aucun test produit et ne constitue pas une acceptation.
+Contrôles exécutés pour ce document : contrôle de différences sans index (`git diff --no-index --check` contre `/dev/null`, sans erreur d’espacement après correction), vérification de ses **27 liens locaux** (aucun manquant) et `python scripts/phase5/check_phase5_plan.py` (`PASS` : 14 sprints, 43 sous-phases, 66/66 AC primaires). Le checker Phase 5 est structurel; il ne vérifie pas les conclusions de l’audit, ne lance aucun test produit et ne constitue pas une acceptation.
 
 ## 9. Sources dans le dépôt
 
@@ -175,7 +174,33 @@ Contrôles exécutés pour ce document : contrôle de différences sans index (`
 - R01-B : [rapport d’exécution](R01/R01B/RAPPORT-EXECUTION-R01-B-2026-11-03.md), [matrice des surfaces](R01/R01B/MATRICE-SURFACES-R01-B-2026-11-03.md).
 - R01-C : [matrice des flux et finalités](R01/R01C/MATRICE-FLUX-FINALITES-R01-C-2026-11-03.md), [registre de décisions](R01/R01C/REGISTRE-DECISIONS-R01-C-2026-11-03.md).
 - R07-A : [catalogue candidat](R07/R07A/CATALOGUE-CANDIDAT-R07-A-2026-11-03.md).
+- Décision propriétaire et orientation : [décision du porteur](DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md).
+- R07-B : [prompt](R07/R07B/PROMPT.md), [rapport tabletop](R07/R07B/RAPPORT-TABLETOP-R07-B-2026-11-03.md), [guide local et captures](R07/DEMO-GUIDE-LOCAL-ET-CAPTURES-2026-11-03.md).
 - Sources AC/statut : [backlog](../../Product-Management/PRODUCT_BACKLOG.md), [registre de statut](../../Product-Management/STORY_STATUS_REGISTER.csv), [registre d’acceptation](../../Product-Management/ACCEPTANCE_REGISTER.md), [crosswalk AC](../../Product-Management/IMPLEMENTATION-PLAN/AC-IMPLEMENTATION-CROSSWALK.csv), [trace AC–sous-phase](../../Product-Management/IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv).
 - Masters/stratégie : [master IMP-01](IMPLEMENTATION-MASTER.md), [master R01](R01/SPRINT-MASTER.md), [master R07](R07/SPRINT-MASTER.md), [décisions et risques](../../Product-Management/IMPLEMENTATION-PLAN/DECISIONS-AND-RISKS.md), [stratégie de test et démonstration](../../Product-Management/IMPLEMENTATION-PLAN/TEST-AND-DEMONSTRATION-STRATEGY.md).
 
 `Blueprint/` est consulté seulement comme source historique/corroborative; il n’est pas utilisé pour inférer un client, une approbation, une obligation ou une autorisation actuelle.
+
+## 10. Mise à jour après validation du porteur — R07-B et interface
+
+La directive du porteur du 2026-11-03 ferme les décisions proposées dans l’ancienne section 5 : le porteur est l’unique owner/décideur produit et technique; le directeur n’intervient que pour une décision budgétaire/monétaire et la revue-cadrage finale. Le porteur valide Voie A en priorité, Voie B plus tard, et la mini-allowlist synthétique `subject` + `email`, avec rôles/secrets exclus. Le document de décision [`DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md`](DECISIONS-PORTEUR-ET-ORIENTATION-2026-11-03.md) est désormais la référence consolidée; les addenda aux rapports R01-A, R01-C et R07-A alignent leurs photographies historiques sans effacer leur état à la date de revue.
+
+**R07-B : oui, on peut poursuivre maintenant en voie A fictive.** Un tabletop documenté figure dans [`R07B/RAPPORT-TABLETOP-R07-B-2026-11-03.md`](R07/R07B/RAPPORT-TABLETOP-R07-B-2026-11-03.md). Le porteur est la destination logique de rôle; aucune notification n’a été envoyée. Cette avancée documentaire ne change pas les registres canoniques : AC-US024-02 reste non commencé, non exécuté et non accepté, car le parcours UI/API et le canal de produit n’existent pas dans l’application.
+
+### Banc synthétique et Figma : complémentarité, pas opposition
+
+Le banc synthétique protège la **preuve des comportements techniques** (OIDC/session, CSRF, contrôle d’accès, refus, minimisation) tout en gardant les données fictives et les cas répétables. Figma sert à éprouver la **compréhension du parcours, la hiérarchie visuelle, les messages, la navigation et l’accessibilité**. La maquette seule ne prouve pas les contrôles serveur; le banc seul ne prouve pas que l’interface est utilisable. Le projet avait commencé par le banc sur recommandation de risque réduit et de démonstration fictive; le coût constaté est le retard de l’UX/UI. L’ajustement recommandé est de développer désormais maquette/prototype visuel et tests synthétiques en parallèle, avant d’étendre le backend de demandes.
+
+### Captures d’écran — limite constatée et prochaine action
+
+Le code courant sert de petits fragments HTML directement via Express; aucune page CSS/Figma de demande R07 n’a été trouvée. Dans ce sandbox, Docker/Compose et un navigateur/moteur de rendu exploitable ne sont pas disponibles; l’app OIDC nécessite en plus Keycloak et un secret local. Les dépendances Node ont été installées et `npm run test:stable` a donné **77 tests, 69 PASS, 0 échec, 8 ignorés/bloqués**. Ce sont des tests S04/S05; ils n’ajoutent aucune preuve R07 et ne produisent pas de capture. Aucune capture ou UI fictive n’est jointe en remplacement.
+
+Le porteur peut démarrer le parcours actuel sur son poste en suivant [`R07/DEMO-GUIDE-LOCAL-ET-CAPTURES-2026-11-03.md`](R07/DEMO-GUIDE-LOCAL-ET-CAPTURES-2026-11-03.md), puis joindre des captures expurgées. Ce guide montre seulement l’interface existante; l’écran de demande R07 devra d’abord être conçu puis implémenté avant de pouvoir être capturé.
+
+### Décision de progression
+
+- **R07-B tabletop synthétique : démarrable maintenant; la première revue documentaire est faite.**
+- **R07-B produit/UI : pas encore livré.** La prochaine tranche visuelle/fonctionnelle doit spécifier les écrans et états; implémenter avec tests-first et vérifier au navigateur local.
+- **AC-US024-02 :** reste non commencé/non exécuté/non accepté jusqu’à preuve de comportement dans un workflow; le tabletop n’est pas promu en AC.
+- **Voie B réelle :** pas démarrée; cible/mandat propres à cette application restent requis.
+- **Décision directeur :** aucune requise pour le travail local sans frais; une dépense de service devrait être soumise au porteur pour décision budgétaire avec le directeur selon son mandat.

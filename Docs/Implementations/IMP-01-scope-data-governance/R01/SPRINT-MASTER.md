@@ -88,6 +88,10 @@ Si une commande manque ou est inadaptée, analyser le besoin, consulter manifest
 - Résultats attendus: Inventaire versionné des entrées/API/chemins, owners et exclusions; registre des flux, finalités et décisions ouvertes; aucune donnée réelle requise pour produire le cadrage.
 - Conserver diff, sortie complète des commandes, environnement, cible/données synthétiques, preuve expurgée et résultat par AC; marquer chaque absence `BLOCKED` ou `INCONNU`.
 - État historique ne vaut pas preuve rejouée; acceptation exige l’autorité du registre.
+
+## Addendum de gouvernance — directive du porteur (2026-11-03)
+
+Le porteur est l’unique owner/décideur produit/métier/technique d’EM AUTH. Le directeur intervient pour les décisions monétaires/budgétaires concernant une dépense de service et la revue-cadrage finale/avancée seulement. Les décisions projet internes ne lui sont pas routées en approbation courante. Le porteur a validé Voie A synthétique prioritaire; Voie B réelle demeure distincte et conditionnée à la cible et au mandat propres. Cette clarification ne modifie pas les AC canoniques et ne confère aucun accès externe.
 - Lier chaque preuve à son AC/story/sous-phase : ID et chemin d’artefact, version/commit, date, cible/environnement, méthode/commande, attendu/réel, résultat et limites. Types possibles selon pertinence : tests, sorties commandes, captures/vidéos, réponses API, traces, vérifications de données, rapports d’accessibilité et responsive.
 - Reporter séparément, par AC, réalisation (`Non commencée`, `En cours`, `Réalisée`, `Partiellement réalisée`, `Bloquée`) et acceptation (`Non vérifiée`, `En vérification`, `Conforme`, `Partiellement conforme`, `Non conforme`, `Non applicable avec justification`).
 - Clôturer le sprint seulement avec AC/story couverts, vérifications techniques/fonctionnelles/UX applicables, démonstrations, anomalies bloquantes résolues ou qualifiées, risques résiduels documentés et documents/rapports à jour; aucune clôture produit ne se déduit d’un test vert seul.
