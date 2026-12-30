@@ -84,3 +84,25 @@
 - `Docs/Implementations/IMP-01-scope-data-governance/R07/R07B/PROMPT.md`
 - `Docs/Product-Management/PRODUCT_BACKLOG.md`, `STORY_STATUS_REGISTER.csv`, `ACCEPTANCE_REGISTER.md`, `IMPLEMENTATION-PLAN/PHASE-5-SPRINT-AND-SUBPHASE-ORGANIZATION/AC-TO-SUBPHASE-TRACE.csv`
 - `app/server.mjs`, `app/fixtures/users.json`, `app/package.json`
+
+## 9. Relecture de préflight documentaire — 2026-11-03
+
+Cette section complète le rapport historique; elle ne rejoue pas les cas tabletop et ne remplace pas les preuves citées ci-dessus.
+
+### État vérifié dans le checkout
+
+- Branche `arena/b6e9d1a0-em-auth`; HEAD et `origin/arena/b6e9d1a0-em-auth` concordaient à `12e32f85cbf5147dda025e21f0cd4e5eb3189438`; arbre propre avant cette mise à jour documentaire.
+- Le texte d’AC-US024-02 a été confronté au backlog, au crosswalk Phase 3, à la trace AC–sous-phase et au guide US-024 : texte cohérent; affectation IMP-01/R07-B confirmée. La fiche, le master IMP-01/R07, la stratégie et la matrice de vérification réitèrent que tabletop/revue documentaire ne valent ni test applicatif ni acceptation.
+- Le registre canonique reste distinct : réalisation `NON COMMENCÉE`, vérification `NON EXÉCUTÉE`/`NON VÉRIFIÉE`, acceptation `NON ACCEPTÉE`. Aucun statut canonique n’a été modifié.
+- Une recherche statique actuelle de `app/server.mjs` ne retrouve ni route `/requests`, ni `/api/requests`, ni file d’owner R07. Aucun fichier HTML/CSS produit séparé correspondant à ce parcours n’a été trouvé. Les rôles OIDC/fixtures et la ressource fictive `/api/notes` ne prouvent donc pas ce flux.
+- Contrôles documentaires exécutés : `node scripts/phase3/Check-ProductDocs.mjs` → PASS statique (29/29 stories, 66 AC; le script précise qu’il n’exécute ni produit ni acceptation); `node scripts/phase6/Check-StoryTracking.mjs` → PASS statique (29/29 stories, 66/66 AC uniques; qualité des preuves et acceptation explicitement hors contrôle); `git diff --check` → code retour 0; `git status --short --branch` → après annulation des changements transitoires, seul ce rapport documentaire a été modifié.
+
+### Limites et actions non effectuées
+
+- Aucun cas tabletop supplémentaire n’a été rejoué durant cette relecture; les quatre cas TB-R07B-01 à 04 restent l’exercice documentaire historique décrit en section 4, pas une observation fraîche d’un parcours produit.
+- Aucun navigateur, canal de notification, identité humaine, cible réelle ou dossier de données n’a été sollicité. Aucun test runtime de R07-B n’a été effectué sur le checkout final; l’absence de route produit suffit à maintenir le flux applicatif non démontré.
+- Une tentative transitoire de création de route et de tests HTTP a été commencée avant la relecture complète du mandat; ces fichiers ont été entièrement restaurés/supprimés avant clôture, et le workspace est revenu propre. Les commandes exécutées pendant cette tentative (`node --test app/tests/08-request-routing.test.mjs`, puis la même commande et `npm --prefix app run test:stable`) portaient sur ce code temporaire; leur sortie, y compris les succès après implémentation provisoire, est **écartée comme preuve** et ne décrit pas le checkout final. Aucun test ne doit être ajouté à ce rapport comme preuve produit R07-B.
+
+### Conclusion de préflight
+
+Le rapport antérieur est cohérent comme compte rendu d’un tabletop documentaire et explicite correctement ses limites. Il ne démontre ni le parcours applicatif, ni la transmission technique à un owner, ni la satisfaction/acceptation d’AC-US024-02. La seule conclusion actuelle est donc : preuve tabletop historique consultée; comportement applicatif absent/non vérifié; AC toujours non accepté. Toute conception ou modification logicielle ultérieure nécessite un mandat distinct; aucune voie B, cible réelle ou notification n’est autorisée par cette relecture.
