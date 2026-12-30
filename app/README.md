@@ -92,6 +92,12 @@ node --test --test-reporter=spec "tests/*.test.mjs" 2>&1 | Out-File -Encoding ut
 - Session en mémoire (labo) ; PostgreSQL production non implémenté (DEC-09 à qualifier).
 - Aucun pilote, aucune sécurité globale, aucune conformité. Arrêt non destructif (volume conservé).
 
+## R07-C — statut du workflow de réponse
+
+Le workflow HTTP R07-C n’est pas implémenté dans l’arbre conservé. Le scénario local synthétique avait été prototypé et ses 10 tests passaient, mais ce code n’a pas été retenu : le périmètre R07-C autorise ici la préparation documentaire, pas une modification d’application ni un accès à une cible sans mandat et readiness explicites. Ce résultat transitoire n’est donc ni une preuve produit, ni un résultat reproductible depuis le dépôt actuel, ni une acceptation d’AC-US024-01/02.
+
+Aucune identité réelle, donnée de personne, cible externe, owner opérationnel ou transfert n’a été utilisé. La purge/rétention et les preuves de transfert/checksum restent à clarifier par les propriétaires compétents. Les routes `/requests` et `/owner/requests`, le rôle `request-owner` et les claims synthétiques R07 ne sont pas disponibles dans la version conservée.
+
 ## Références
 - Catalogue intégration : [Blueprint/Sprints/Sprint-04/Livrables/S04-4-CATALOGUE-INTEGRATION.md](../Blueprint/Sprints/Sprint-04/Livrables/S04-4-CATALOGUE-INTEGRATION.md)
 - Preuve verte : [Blueprint/Sprints/Sprint-04/Livrables/S04-4-PREUVE-INTEGRATION.txt](../Blueprint/Sprints/Sprint-04/Livrables/S04-4-PREUVE-INTEGRATION.txt)

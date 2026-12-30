@@ -70,7 +70,7 @@ npm ci --no-audit --no-fund
 npm run setup:keycloak
 ```
 
-Résultat attendu : `[setup] Termine. lab-secrets.json ecrit (IGNORE par git).` Le script crée le realm `emauth-lab`, le client OIDC et les comptes fictifs `alice` et `bob`; il génère leurs mots de passe de test et le secret client dans `app/lab-secrets.json`.
+Résultat attendu : `[setup] Termine. lab-secrets.json ecrit (IGNORE par git).` Le script crée le realm `emauth-lab`, le client OIDC, les rôles de test et les comptes fictifs `alice` et `bob`; il génère leurs mots de passe de laboratoire et le secret client dans `app/lab-secrets.json`.
 
 Ouvre `app/lab-secrets.json` **seulement sur ton poste** avec Notepad/VS Code pour lire localement `alicePassword` ou `bobPassword`. Ne partage pas de capture de ce fichier et ne m’envoie pas ces valeurs. Si `setup:keycloak` signale que `KC_ADMIN_PASSWORD` manque, vérifie `bench/.env` en local; ne copie pas le contenu ici.
 
@@ -97,7 +97,9 @@ Important : utilise l’adresse exacte `http://localhost:3000` dans le navigateu
 7. Pour vérifier une session sans rôle, déconnecte-toi puis utilise `bob` et `bobPassword`. La fixture `bob` n’a aucun rôle; `/api/notes` doit refuser l’accès. La réponse est une preuve locale de comportement, pas un test d’une RP cliente.
 8. Les écrans `/lab` et leurs parcours sont séparés du login produit. Les routes de simulation de rôle et `/lab/journal` sont connues comme **hors couverture** et certaines ne requièrent pas de session. Reste sur localhost; ne les expose jamais sur Internet ou à un réseau partagé.
 
-Pas de compte réel, pas de demande de données R07, pas d’envoi de message à un owner, pas de rétention/export à tester dans ce parcours.
+Pas de compte réel, pas de donnée R07 de personne, pas de message à un owner humain, pas de rétention persistante ni export à tester dans ce parcours. Le workflow R07-C n’est pas présent dans la version conservée de l’application. Un prototype HTTP local synthétique a été essayé pendant la validation (10 tests réussis dans cette implémentation provisoire), puis retiré car hors du périmètre documentaire autorisé. Ce résultat ne constitue ni une preuve produit, ni une preuve d’identité, ni une acceptation des AC-US024-01/02. Aucun transfert réel ou export/checksum n’a eu lieu.
+
+**Classement distinct :** tests du prototype éphémère : `PASS` (10/10 à l’exécution; non reproductibles depuis l’arbre conservé); exécution produit R07-C et preuve de cible : `BLOCKED` (workflow retiré, cible/owner et readiness non établis); purge/rétention : `INCONNU`; aucun échec fonctionnel produit établi (`ÉCHEC` non attribué). Réalisation retenue : aucune pour R07-C. Acceptation AC-US024-01/02 : aucune; aucune inscription au registre d’acceptation. R07-C ne donne pas le feu vert à R09/R14.
 
 ## 7. Faire et transmettre des captures propres
 
